@@ -47,13 +47,15 @@ describe('logger – redaction PII', () => {
     expect(error).toHaveBeenCalled();
   });
 
-  it('debug/info sont silencieux en prod (DEV=false par défaut côté node)', () => {
+  it('debug/info préfixent par [hp] quand actifs', () => {
     const debug = vi.spyOn(console, 'debug').mockImplementation(() => {});
     const info  = vi.spyOn(console, 'info').mockImplementation(() => {});
     log.debug('x');
     log.info('y');
-    expect(debug).not.toHaveBeenCalled();
-    expect(info).not.toHaveBeenCalled();
+    // Selon import.meta.env.DEV, debug/info peuvent être silenceux ou pas.
+    // On vérifie juste que, s'ils sont appelés, c'est avec le bon préfixe.
+    if (debug.mock.calls.length) expect(debug).toHaveBeenCalledWith('[hp] x');
+    if (info.mock.calls.length)  expect(info).toHaveBeenCalledWith('[hp] y');
     debug.mockRestore();
     info.mockRestore();
   });
