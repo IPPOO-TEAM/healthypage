@@ -1,78 +1,90 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import {
-  ArrowRight, Leaf, Trees, Sprout, Flower2, FlaskConical, Microscope, BookOpen, Library, Droplets,
-  Gem, Wheat, GraduationCap, HandHeart, Handshake, Heart, CheckCircle2, Search, Sparkles,
-  ShieldCheck, TrendingUp, Bird, MapPin, Layers, Soup, Coffee, Salad, Recycle, Sun, Tractor,
-  TreeDeciduous, Bean, Send, ScrollText, Telescope, Lightbulb, Waves, Users, Building2, Archive,
+  MoveRight, MoveLeft, CornerRightDown, Plus, Minus, Mouse, ChevronRight, Search,
+  Droplets, Sprout, Recycle, Gem, Waves, Sun, Check,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { LandingNav } from '../components/LandingNav';
 import { LandingFooter } from '../components/LandingFooter';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 
-/* --------------------------------------------------------------------------
-   Images — botanique, ressources naturelles et savoirs africains.
-   Règle : chaque image n'est utilisée qu'UNE seule fois sur la page
-   (et aucune n'est déjà utilisée ailleurs sur le site).
-   -------------------------------------------------------------------------- */
-const u = (id: string, w = 1200) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+/* ==========================================================================
+   ZOUN-MIN — direction artistique inspirée de cosentino.com :
+   blanc / gris chaud #ecece8 / anthracite #3c3c3b, titres capitales très fins,
+   angles vifs, boutons rectangulaires, flèches longues, onglet jaune latéral.
+   Règle images : chaque photo n'apparaît qu'UNE seule fois sur la page.
+   ========================================================================== */
+
+const u = (id: string, w = 1400) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 
 const IMG = {
-  // Héros
-  heroForest: u('1526749837599-b4eba9fd855e', 1400),      // forêt dorée au lever du jour
-  heroMoringa: u('1771643033515-0028fd03b708', 800),      // feuilles de moringa
-  heroBissap: u('1713289590440-3159f2d6063c', 800),       // calices de bissap séchés
-  heroGrinding: u('1768729340804-dd94f6dd612e', 800),     // mains broyant des épices au mortier
-  heroBaobab: u('1651999739984-0dc2a15dcd66', 1000),      // baobab au Sénégal
+  // Héros (diaporama)
+  heroForest: u('1526749837599-b4eba9fd855e', 2000),
+  heroMoringa: u('1771643033515-0028fd03b708', 2000),
+  heroGrinding: u('1768729340804-dd94f6dd612e', 2000),
+  heroBaobab: u('1651999739984-0dc2a15dcd66', 2000),
   // Vision
-  vision: u('1570742544137-3a469196c32b', 1400),          // allée de baobabs au crépuscule
+  vision: u('1570742544137-3a469196c32b', 1600),
   // Forêts
-  forestBanner: u('1642086069337-8043ef96e29b', 1600),    // forêt luxuriante
-  medicinal: u('1570295835271-04c05b4ed943', 900),        // aloès
-  aromatic: u('1788228934500-0a73b2d0ccf4', 900),         // citronnelle (Tanzanie)
-  food: u('1667928729816-0ed8c59cd3c9', 900),             // folioles de moringa
-  nursery: u('1625758477842-ac2296b6b78a', 900),          // pépinière d'arbres
-  biodiversity: u('1617157382389-771cf2691904', 900),     // abeille pollinisatrice
-  pedagogic: u('1730660338791-8d63548efc75', 900),        // jardin botanique tropical (Nigeria)
-  // Patrimoine
-  roots: u('1611072852766-94c5cd01d2f5', 900),            // racines séchées
-  seeds: u('1597105528066-afa7ed0c53e8', 900),            // graines et noix
-  bark: u('1542178592-012064e82076', 900),                // feuilles et écorces séchées
-  hibiscus: u('1567990989224-6441e1483ac8', 900),         // fleur d'hibiscus
-  herbariumFern: u('1720714411283-4fddb1c74ea9', 900),    // planche d'herbier
+  medicinal: u('1570295835271-04c05b4ed943', 900),
+  aromatic: u('1788228934500-0a73b2d0ccf4', 900),
+  food: u('1667928729816-0ed8c59cd3c9', 900),
+  nursery: u('1625758477842-ac2296b6b78a', 900),
+  biodiversity: u('1617157382389-771cf2691904', 900),
+  pedagogic: u('1730660338791-8d63548efc75', 900),
+  // Patrimoine (nuancier)
+  roots: u('1611072852766-94c5cd01d2f5', 600),
+  leaves: u('1542178592-012064e82076', 600),
+  seeds: u('1597105528066-afa7ed0c53e8', 600),
+  hibiscus: u('1567990989224-6441e1483ac8', 600),
+  bissap: u('1713289590440-3159f2d6063c', 600),
+  herbarium: u('1720714411283-4fddb1c74ea9', 600),
   // Recherche
-  researchLeaves: u('1584725272786-8d98c7793f7f', 1200),  // feuilles en verrerie de laboratoire
-  phyto: u('1609138429624-82b48e5f4cb0', 900),            // cultures végétales in vitro
-  ethno: u('1720714412195-5ea918a09210', 900),            // spécimen d'herbier
-  mineral: u('1725205782568-bf826e53b827', 900),          // argile et terre minérale
-  nutritionResearch: u('1768729340925-2749ecdc211c', 900),// curcuma : racine, morceaux, poudre
-  formulation: u('1764272778267-ffaec1cd766a', 900),      // flacons de pétales séchés
+  phyto: u('1609138429624-82b48e5f4cb0', 1000),
+  ethno: u('1720714412195-5ea918a09210', 1000),
+  mineral: u('1725205782568-bf826e53b827', 1000),
+  nutritionResearch: u('1768729340925-2749ecdc211c', 1000),
+  formulation: u('1764272778267-ffaec1cd766a', 1000),
   // Nutrition
-  legumes: u('1765144815957-6bc44c13fc2c', 900),          // légumineuses et céréales
-  spices: u('1623569559000-c3031217d717', 900),           // épices en poudre
-  ginger: u('1635843104103-ddd88e1c5141', 900),           // gingembre frais
+  legumes: u('1765144815957-6bc44c13fc2c', 1400),
+  spices: u('1623569559000-c3031217d717', 800),
+  ginger: u('1635843104103-ddd88e1c5141', 800),
+  infusion: u('1620490448396-d03342d5f352', 800),
   // Environnement
-  water: u('1682765009789-7e36a383a628', 1000),           // ruisseau forestier
-  soilHands: u('1590682680695-43b964a3ae17', 900),        // mains plantant un semis
-  compost: u('1492496913980-501348b61469', 900),          // terre fertile dans les mains
+  water: u('1682765009789-7e36a383a628', 1400),
+  soilHands: u('1590682680695-43b964a3ae17', 800),
   // Agroforesterie
-  farmer: u('1741874299706-2b8e16839aaa', 1200),          // producteur dans ses cultures
-  seedlings: u('1623008922946-c64327c03a59', 900),        // jeunes plants en godets
+  farmer: u('1741874299706-2b8e16839aaa', 1400),
+  seedlings: u('1623008922946-c64327c03a59', 900),
   // Profils
-  pProducer: u('1509099381441-ea3c0cf98b94', 900),        // productrice au champ
-  pCoop: u('1509100194014-d49809396daa', 900),            // agricultrice souriante
-  pStudent: u('1607844475769-19cc63cbbc23', 900),         // jeune passionnée de botanique
-  pResearcher: u('1766297246935-b0546638f63e', 900),      // chercheuse au microscope
-  pHealer: u('1622182476528-da0467612510', 900),          // aînée, gardienne des savoirs
-  pNutrition: u('1768729340164-7d83fe18384d', 900),       // curcuma en poudre et racines
-  pCitizen: u('1537280788811-0cc64e2c028b', 900),         // aînée en forêt
-  // Bibliothèque & final
-  library: u('1720714411649-74f22df976f5', 900),          // planche botanique
-  canopy: u('1714141815674-073d530e4a4c', 1400),          // canopée tropicale
+  pProducer: u('1509099381441-ea3c0cf98b94', 1400),
+  pCoop: u('1509100194014-d49809396daa', 1400),
+  pStudent: u('1607844475769-19cc63cbbc23', 1400),
+  pResearcher: u('1766297246935-b0546638f63e', 1400),
+  pHealer: u('1622182476528-da0467612510', 1400),
+  pNutrition: u('1768729340164-7d83fe18384d', 1400),
+  pCitizen: u('1537280788811-0cc64e2c028b', 1400),
+  // Bibliothèque
+  library: u('1720714411649-74f22df976f5', 1200),
+  // Engagement
+  ePreserve: u('1642086069337-8043ef96e29b', 1000),
+  eDocument: u('1681390367143-9862b755cb5c', 1000),
+  eStudy: u('1631816290138-9f0f79cada3b', 1000),
+  eProduce: u('1761634373241-5abcfcaa0c39', 1000),
+  eValue: u('1676852148076-7a92002419f3', 1000),
+  // Citation
+  canopy: u('1714141815674-073d530e4a4c', 2000),
 };
 
 /* ---------- Contenus ---------- */
+
+const SLIDES = [
+  { word: 'Forêts', img: IMG.heroForest, alt: 'Forêt baignée de lumière au lever du jour', caption: 'Forêts de vie', sub: 'Espaces de conservation' },
+  { word: 'Plantes', img: IMG.heroMoringa, alt: 'Feuillage de moringa', caption: 'Moringa oleifera', sub: 'Plantes de grandes vertus' },
+  { word: 'Savoirs', img: IMG.heroGrinding, alt: 'Mains préparant des épices au mortier', caption: 'Savoirs ancestraux', sub: 'Transmission' },
+  { word: 'Territoires', img: IMG.heroBaobab, alt: 'Baobab dans la savane', caption: 'Adansonia digitata', sub: 'Patrimoine des savanes' },
+];
 
 const SECTIONS = [
   { id: 'vision', label: 'Vision' },
@@ -82,28 +94,31 @@ const SECTIONS = [
   { id: 'nutrition', label: 'Nutrition naturelle' },
   { id: 'environnement', label: 'Eau, sols & minéraux' },
   { id: 'agroforesterie', label: 'Agroforesterie' },
-  { id: 'profils', label: 'Pour qui ?' },
+  { id: 'profils', label: 'Profils' },
   { id: 'bibliotheque', label: 'Bibliothèque' },
   { id: 'engagement', label: 'Engagement' },
   { id: 'rejoindre', label: 'Rejoindre' },
 ];
 
-const VIVID = [
-  { bg: 'bg-emerald-100', border: 'border-emerald-300', icon: 'from-emerald-500 to-green-600', text: 'text-emerald-700' },
-  { bg: 'bg-amber-100', border: 'border-amber-300', icon: 'from-amber-400 to-yellow-500', text: 'text-amber-700' },
-  { bg: 'bg-lime-100', border: 'border-lime-300', icon: 'from-lime-500 to-green-600', text: 'text-lime-700' },
-  { bg: 'bg-orange-100', border: 'border-orange-300', icon: 'from-orange-500 to-amber-600', text: 'text-orange-700' },
-  { bg: 'bg-teal-100', border: 'border-teal-300', icon: 'from-teal-500 to-emerald-600', text: 'text-teal-700' },
-  { bg: 'bg-yellow-100', border: 'border-yellow-300', icon: 'from-yellow-500 to-amber-600', text: 'text-yellow-700' },
+const FOREST_PARTS = [
+  { title: 'Jardins de plantes médicinales', text: 'Conservation et identification des espèces traditionnellement utilisées dans les pratiques de soin.', img: IMG.medicinal, alt: 'Aloès cultivé dans un jardin' },
+  { title: 'Forêts aromatiques', text: 'Développement de plantes riches en composés aromatiques et en substances naturelles d’intérêt.', img: IMG.aromatic, alt: 'Touffe de citronnelle' },
+  { title: 'Espaces de plantes alimentaires', text: 'Valorisation des espèces contribuant à la diversité nutritionnelle.', img: IMG.food, alt: 'Folioles de moringa' },
+  { title: 'Collections d’arbres et de plantes forestières', text: 'Préservation des espèces locales et développement de pépinières.', img: IMG.nursery, alt: 'Pépinière de jeunes arbres' },
+  { title: 'Espaces de biodiversité', text: 'Observation et protection de la faune, des insectes pollinisateurs et des écosystèmes.', img: IMG.biodiversity, alt: 'Abeille butinant une fleur' },
+  { title: 'Zones botaniques et pédagogiques', text: 'Apprentissage, documentation et découverte des propriétés des différentes espèces.', img: IMG.pedagogic, alt: 'Allée d’un jardin botanique tropical' },
 ];
 
-const FOREST_PARTS: { title: string; text: string; img: string; alt: string; Icon: LucideIcon }[] = [
-  { title: 'Jardins de plantes médicinales', text: 'Conservation et identification des espèces traditionnellement utilisées dans les pratiques de soin.', img: IMG.medicinal, alt: 'Aloès cultivé dans un jardin', Icon: Flower2 },
-  { title: 'Forêts aromatiques', text: 'Développement de plantes riches en composés aromatiques et en substances naturelles d’intérêt.', img: IMG.aromatic, alt: 'Touffe de citronnelle', Icon: Leaf },
-  { title: 'Espaces de plantes alimentaires', text: 'Valorisation des espèces contribuant à la diversité nutritionnelle.', img: IMG.food, alt: 'Folioles de moringa', Icon: Salad },
-  { title: 'Collections d’arbres et de plantes forestières', text: 'Préservation des espèces locales et développement de pépinières.', img: IMG.nursery, alt: 'Pépinière de jeunes arbres', Icon: TreeDeciduous },
-  { title: 'Espaces de biodiversité', text: 'Observation et protection de la faune, des insectes pollinisateurs et des écosystèmes.', img: IMG.biodiversity, alt: 'Abeille butinant une fleur', Icon: Bird },
-  { title: 'Zones botaniques et pédagogiques', text: 'Apprentissage, documentation et découverte des propriétés des différentes espèces.', img: IMG.pedagogic, alt: 'Allée d’un jardin botanique tropical', Icon: GraduationCap },
+const RES_FILTERS = ['Toutes les ressources', 'Racines', 'Feuilles', 'Graines & fruits', 'Fleurs', 'Herbier'] as const;
+type ResFilter = (typeof RES_FILTERS)[number];
+
+const RESOURCES: { name: string; cat: Exclude<ResFilter, 'Toutes les ressources'>; img: string; alt: string; note: string }[] = [
+  { name: 'Racines', cat: 'Racines', img: IMG.roots, alt: 'Racines séchées et fibres végétales', note: 'Racines séchées' },
+  { name: 'Feuilles', cat: 'Feuilles', img: IMG.leaves, alt: 'Feuilles séchées', note: 'Feuilles séchées' },
+  { name: 'Graines & noix', cat: 'Graines & fruits', img: IMG.seeds, alt: 'Graines et noix séchées', note: 'Graines et noix' },
+  { name: 'Fleurs', cat: 'Fleurs', img: IMG.hibiscus, alt: 'Fleur d’hibiscus', note: 'Hibiscus' },
+  { name: 'Calices', cat: 'Fleurs', img: IMG.bissap, alt: 'Calices de bissap séchés dans une calebasse', note: 'Bissap · calices séchés' },
+  { name: 'Herbier', cat: 'Herbier', img: IMG.herbarium, alt: 'Planche d’herbier', note: 'Spécimen de référence' },
 ];
 
 const HERITAGE_AXES = [
@@ -116,21 +131,21 @@ const HERITAGE_AXES = [
   'Conditions de conservation, de transformation et de valorisation.',
 ];
 
-const RESEARCH: { title: string; text: string; img: string; alt: string; Icon: LucideIcon; span: string }[] = [
-  { title: 'Recherche phytochimique', text: 'Étude des constituants naturels des plantes, identification des molécules d’intérêt et analyse de leurs caractéristiques.', img: IMG.phyto, alt: 'Cultures végétales en tubes de laboratoire', Icon: FlaskConical, span: 'sm:col-span-2 sm:row-span-2' },
-  { title: 'Recherche ethnobotanique', text: 'Documentation des usages traditionnels, des pratiques locales et des connaissances transmises par les communautés.', img: IMG.ethno, alt: 'Spécimen d’herbier', Icon: ScrollText, span: 'sm:row-span-2' },
-  { title: 'Recherche minérale', text: 'Étude des ressources minérales naturelles, de leur composition et de leurs applications potentielles dans les domaines nutritionnels et scientifiques.', img: IMG.mineral, alt: 'Texture d’argile minérale', Icon: Gem, span: '' },
-  { title: 'Recherche nutritionnelle', text: 'Exploration des plantes alimentaires, des épices, des graines, des fruits et des ressources naturelles susceptibles d’enrichir la diversité alimentaire.', img: IMG.nutritionResearch, alt: 'Curcuma frais, séché et en poudre', Icon: Wheat, span: '' },
-  { title: 'Innovation et formulation', text: 'Développement de projets de transformation et de formulation à partir de matières premières naturelles, dans le respect des exigences de qualité, de sécurité et de réglementation.', img: IMG.formulation, alt: 'Flacons de pétales séchés', Icon: Lightbulb, span: 'sm:col-span-2' },
+const RESEARCH = [
+  { title: 'Recherche phytochimique', tag: 'Phytochimie', text: 'Étude des constituants naturels des plantes, identification des molécules d’intérêt et analyse de leurs caractéristiques.', img: IMG.phyto, alt: 'Cultures végétales en tubes de laboratoire' },
+  { title: 'Recherche ethnobotanique', tag: 'Ethnobotanique', text: 'Documentation des usages traditionnels, des pratiques locales et des connaissances transmises par les communautés.', img: IMG.ethno, alt: 'Spécimen d’herbier' },
+  { title: 'Recherche minérale', tag: 'Minéraux', text: 'Étude des ressources minérales naturelles, de leur composition et de leurs applications potentielles dans les domaines nutritionnels et scientifiques.', img: IMG.mineral, alt: 'Texture d’argile minérale' },
+  { title: 'Recherche nutritionnelle', tag: 'Nutrition', text: 'Exploration des plantes alimentaires, des épices, des graines, des fruits et des ressources naturelles susceptibles d’enrichir la diversité alimentaire.', img: IMG.nutritionResearch, alt: 'Curcuma frais, séché et en poudre' },
+  { title: 'Innovation et formulation', tag: 'Formulation', text: 'Développement de projets de transformation et de formulation à partir de matières premières naturelles, dans le respect des exigences de qualité, de sécurité et de réglementation.', img: IMG.formulation, alt: 'Flacons de pétales séchés' },
 ];
 
-const NUTRITION: { title: string; text: string; Icon: LucideIcon }[] = [
-  { title: 'Préparations végétales', text: 'Bouillies enrichies, infusions et préparations alimentaires traditionnelles.', Icon: Soup },
-  { title: 'Compléments nutritionnels', text: 'Exploration de formulations à base de plantes, de vitamines et de minéraux, après évaluation de leur sécurité et de leur intérêt nutritionnel.', Icon: ShieldCheck },
-  { title: 'Épices et aromates', text: 'Valorisation des plantes aromatiques dans les préparations culinaires.', Icon: Sparkles },
-  { title: 'Ressources protéiques végétales', text: 'Valorisation des légumineuses, champignons et autres sources végétales.', Icon: Bean },
-  { title: 'Boissons naturelles', text: 'Développement de préparations issues de ressources locales sélectionnées.', Icon: Coffee },
-  { title: 'Alimentation traditionnelle', text: 'Documentation et modernisation des pratiques alimentaires patrimoniales.', Icon: BookOpen },
+const NUTRITION = [
+  { title: 'Préparations végétales', text: 'Bouillies enrichies, infusions et préparations alimentaires traditionnelles.' },
+  { title: 'Compléments nutritionnels', text: 'Exploration de formulations à base de plantes, de vitamines et de minéraux, après évaluation de leur sécurité et de leur intérêt nutritionnel.' },
+  { title: 'Épices et aromates', text: 'Valorisation des plantes aromatiques dans les préparations culinaires.' },
+  { title: 'Ressources protéiques végétales', text: 'Valorisation des légumineuses, champignons et autres sources végétales.' },
+  { title: 'Boissons naturelles', text: 'Développement de préparations issues de ressources locales sélectionnées.' },
+  { title: 'Alimentation traditionnelle', text: 'Documentation et modernisation des pratiques alimentaires patrimoniales.' },
 ];
 
 const ENVIRONMENT: { text: string; Icon: LucideIcon }[] = [
@@ -153,9 +168,9 @@ const SPECIES = [
 
 type ProfileId = 'producteur' | 'cooperative' | 'etudiant' | 'chercheur' | 'tradipraticien' | 'nutrition' | 'particulier';
 
-const PROFILES: { id: ProfileId; tab: string; Icon: LucideIcon; question: string; lead: string; text: string[]; cta: string; img: string; alt: string }[] = [
+const PROFILES: { id: ProfileId; tab: string; question: string; lead: string; text: string[]; cta: string; img: string; alt: string }[] = [
   {
-    id: 'producteur', tab: 'Producteur agricole', Icon: Tractor,
+    id: 'producteur', tab: 'Producteur agricole',
     question: 'Vous êtes producteur agricole ?',
     lead: 'Faites de votre exploitation un espace de production et de préservation du patrimoine naturel.',
     text: [
@@ -166,7 +181,7 @@ const PROFILES: { id: ProfileId; tab: string; Icon: LucideIcon; question: string
     cta: 'Devenir producteur partenaire', img: IMG.pProducer, alt: 'Productrice travaillant dans son champ',
   },
   {
-    id: 'cooperative', tab: 'Agriculteur, éleveur, coopérative', Icon: Users,
+    id: 'cooperative', tab: 'Agriculteur, éleveur, coopérative',
     question: 'Vous êtes agriculteur, éleveur ou membre d’une coopérative ?',
     lead: 'Associez vos activités à une démarche de valorisation durable des ressources naturelles.',
     text: [
@@ -176,7 +191,7 @@ const PROFILES: { id: ProfileId; tab: string; Icon: LucideIcon; question: string
     cta: 'Rejoindre le réseau des producteurs', img: IMG.pCoop, alt: 'Agricultrice souriante plantant dans un potager',
   },
   {
-    id: 'etudiant', tab: 'Étudiant & jeune passionné', Icon: GraduationCap,
+    id: 'etudiant', tab: 'Étudiant',
     question: 'Vous êtes étudiant ou jeune passionné de botanique ?',
     lead: 'Transformez votre curiosité pour la nature en connaissances et en compétences.',
     text: [
@@ -187,7 +202,7 @@ const PROFILES: { id: ProfileId; tab: string; Icon: LucideIcon; question: string
     cta: 'Participer aux activités pédagogiques', img: IMG.pStudent, alt: 'Jeune femme observant des plantes',
   },
   {
-    id: 'chercheur', tab: 'Chercheur & laboratoire', Icon: Microscope,
+    id: 'chercheur', tab: 'Chercheur & laboratoire',
     question: 'Vous êtes chercheur, botaniste ou professionnel de laboratoire ?',
     lead: 'Mettez votre expertise au service d’un patrimoine naturel riche en possibilités de recherche.',
     text: [
@@ -197,7 +212,7 @@ const PROFILES: { id: ProfileId; tab: string; Icon: LucideIcon; question: string
     cta: 'Proposer une collaboration scientifique', img: IMG.pResearcher, alt: 'Chercheuse observant un échantillon au microscope',
   },
   {
-    id: 'tradipraticien', tab: 'Tradipraticien & gardien des savoirs', Icon: HandHeart,
+    id: 'tradipraticien', tab: 'Tradipraticien',
     question: 'Vous êtes tradipraticien ou détenteur de connaissances ancestrales ?',
     lead: 'Votre savoir constitue une part essentielle de notre patrimoine collectif.',
     text: [
@@ -208,7 +223,7 @@ const PROFILES: { id: ProfileId; tab: string; Icon: LucideIcon; question: string
     cta: 'Transmettre vos connaissances', img: IMG.pHealer, alt: 'Aînée souriante au milieu d’un jardin',
   },
   {
-    id: 'nutrition', tab: 'Nutrition, bien-être & transformation', Icon: Building2,
+    id: 'nutrition', tab: 'Nutrition & transformation',
     question: 'Vous êtes professionnel de la nutrition, du bien-être ou de la transformation ?',
     lead: 'Explorez de nouvelles ressources naturelles et participez à l’émergence de solutions innovantes.',
     text: [
@@ -218,7 +233,7 @@ const PROFILES: { id: ProfileId; tab: string; Icon: LucideIcon; question: string
     cta: 'Développer un partenariat', img: IMG.pNutrition, alt: 'Curcuma en poudre et racines',
   },
   {
-    id: 'particulier', tab: 'Particulier', Icon: Heart,
+    id: 'particulier', tab: 'Particulier',
     question: 'Vous êtes un particulier sensible à la nature et à votre bien-être ?',
     lead: 'Redécouvrez les richesses naturelles et les pratiques qui rapprochent l’homme de son environnement.',
     text: [
@@ -233,779 +248,959 @@ const LIBRARY_FILTERS = ['Toutes', 'Arbres', 'Plantes aromatiques', 'Plantes ali
 type LibFilter = (typeof LIBRARY_FILTERS)[number];
 
 const FICHES: { name: string; latin: string; family: string; territory: string; uses: string; cat: Exclude<LibFilter, 'Toutes'>; status: 'Documentée' | 'En cours' }[] = [
-  { name: 'Moringa', latin: 'Moringa oleifera', family: 'Moringaceae', territory: 'Afrique de l’Ouest et de l’Est', uses: 'Feuilles consommées en sauces et poudres', cat: 'Plantes alimentaires', status: 'Documentée' },
+  { name: 'Moringa', latin: 'Moringa oleifera', family: 'Moringaceae', territory: 'Afrique de l’Ouest et de l’Est', uses: 'Feuilles consommées en sauces et en poudres', cat: 'Plantes alimentaires', status: 'Documentée' },
   { name: 'Baobab', latin: 'Adansonia digitata', family: 'Malvaceae', territory: 'Savanes africaines', uses: 'Pulpe du fruit, feuilles, fibres de l’écorce', cat: 'Arbres', status: 'Documentée' },
   { name: 'Kinkéliba', latin: 'Combretum micranthum', family: 'Combretaceae', territory: 'Sahel et Afrique de l’Ouest', uses: 'Feuilles préparées en infusion traditionnelle', cat: 'Plantes médicinales', status: 'En cours' },
   { name: 'Bissap', latin: 'Hibiscus sabdariffa', family: 'Malvaceae', territory: 'Afrique de l’Ouest', uses: 'Calices utilisés en boissons et confitures', cat: 'Plantes alimentaires', status: 'Documentée' },
   { name: 'Karité', latin: 'Vitellaria paradoxa', family: 'Sapotaceae', territory: 'Zone soudano-sahélienne', uses: 'Beurre issu des amandes, usages alimentaires et cosmétiques', cat: 'Arbres', status: 'Documentée' },
-  { name: 'Citronnelle', latin: 'Cymbopogon citratus', family: 'Poaceae', territory: 'Régions tropicales', uses: 'Feuilles aromatiques en cuisine et infusions', cat: 'Plantes aromatiques', status: 'Documentée' },
+  { name: 'Citronnelle', latin: 'Cymbopogon citratus', family: 'Poaceae', territory: 'Régions tropicales', uses: 'Feuilles aromatiques en cuisine et en infusion', cat: 'Plantes aromatiques', status: 'Documentée' },
   { name: 'Neem', latin: 'Azadirachta indica', family: 'Meliaceae', territory: 'Naturalisé dans de nombreuses régions d’Afrique', uses: 'Arbre d’ombrage, usages domestiques traditionnels', cat: 'Plantes médicinales', status: 'En cours' },
   { name: 'Gingembre', latin: 'Zingiber officinale', family: 'Zingiberaceae', territory: 'Cultivé en Afrique de l’Ouest', uses: 'Rhizome utilisé en épice et en boissons', cat: 'Plantes aromatiques', status: 'Documentée' },
 ];
 
-const COMMITMENTS: { title: string; text: string; Icon: LucideIcon }[] = [
-  { title: 'Préserver', text: 'Protéger les espèces végétales et les ressources naturelles.', Icon: ShieldCheck },
-  { title: 'Documenter', text: 'Recueillir et transmettre les connaissances botaniques et traditionnelles.', Icon: Archive },
-  { title: 'Étudier', text: 'Encourager la recherche et l’analyse scientifique.', Icon: Telescope },
-  { title: 'Produire', text: 'Développer les jardins, les forêts médicinales et les plantations agroforestières.', Icon: Sprout },
-  { title: 'Valoriser', text: 'Favoriser les applications agricoles, alimentaires, nutritionnelles, cosmétiques et industrielles des ressources naturelles.', Icon: TrendingUp },
+const COMMITMENTS = [
+  { title: 'Préserver', text: 'Protéger les espèces végétales et les ressources naturelles.', img: IMG.ePreserve, alt: 'Forêt luxuriante à flanc de montagne', target: 'forets' },
+  { title: 'Documenter', text: 'Recueillir et transmettre les connaissances botaniques et traditionnelles.', img: IMG.eDocument, alt: 'Racines séchées disposées comme des spécimens', target: 'bibliotheque' },
+  { title: 'Étudier', text: 'Encourager la recherche et l’analyse scientifique.', img: IMG.eStudy, alt: 'Chercheur au microscope dans un laboratoire', target: 'recherche' },
+  { title: 'Produire', text: 'Développer les jardins, les forêts médicinales et les plantations agroforestières.', img: IMG.eProduce, alt: 'Agricultrices plantant dans un champ', target: 'agroforesterie' },
+  { title: 'Valoriser', text: 'Favoriser les applications agricoles, alimentaires, nutritionnelles, cosmétiques et industrielles des ressources naturelles.', img: IMG.eValue, alt: 'Flacons d’huiles végétales et fleurs séchées', target: 'nutrition' },
 ];
 
-/* ---------- Utilitaires d'affichage ---------- */
+/* ---------- Primitives visuelles ---------- */
 
-const btnPrimary = 'px-5 sm:px-7 py-3.5 sm:py-4 bg-emerald-700 hover:bg-emerald-800 text-white rounded-full font-medium inline-flex items-center justify-center gap-2 shadow-lg shadow-emerald-700/30 transition text-sm sm:text-base';
-const btnSecondary = 'px-5 sm:px-7 py-3.5 sm:py-4 bg-white border border-slate-300 hover:border-emerald-400 hover:text-emerald-800 rounded-full font-medium inline-flex items-center justify-center gap-2 transition shadow-sm text-sm sm:text-base';
-const btnSmall = 'inline-flex items-center gap-2 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-6 py-3 shadow-md transition';
-
-function Eyebrow({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return (
-    <p className={`inline-flex items-center gap-2 text-xs text-emerald-800 font-semibold uppercase tracking-wide ${className}`}>
-      <Leaf className="w-3.5 h-3.5" /> {children}
-    </p>
-  );
-}
+const INK = 'text-[#3c3c3b]';
+const H2 = 'uppercase font-light text-[2rem] sm:text-[2.6rem] leading-[1.06] tracking-[-0.005em] text-[#3c3c3b]';
+const H3 = 'uppercase font-light text-[1.55rem] sm:text-[1.9rem] leading-[1.1] text-[#3c3c3b]';
+const LEAD = 'text-[17px] leading-relaxed text-[#3c3c3b]';
+const BODY = 'text-[15px] leading-relaxed text-[#3c3c3b]/80';
+const RAIL = 'flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
+const IMG_BG = 'bg-[#dedcd5]';
+const pad = (n: number) => String(n).padStart(2, '0');
+const nf = (n: number) => n.toLocaleString('fr-FR');
 
 function goTo(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+function Arrow({ className = 'w-5 h-5' }: { className?: string }) {
+  return <MoveRight strokeWidth={1.25} className={`${className} transition-transform duration-300 group-hover:translate-x-1`} aria-hidden />;
+}
+
+function BtnOutline({ children, onClick, light = false }: { children: ReactNode; onClick: () => void; light?: boolean }) {
+  return (
+    <button
+      onClick={onClick}
+      className={`group inline-flex items-center gap-4 border px-5 py-3 text-sm transition-colors ${light ? 'border-white text-white hover:bg-white hover:text-[#3c3c3b]' : 'border-[#3c3c3b] text-[#3c3c3b] hover:bg-[#3c3c3b] hover:text-white'}`}
+    >
+      {children} <Arrow />
+    </button>
+  );
+}
+
+function BtnDark({ children, onClick }: { children: ReactNode; onClick: () => void }) {
+  return (
+    <button onClick={onClick} className="group inline-flex items-center gap-4 bg-[#3c3c3b] hover:bg-[#1f1f1e] px-5 py-3 text-sm text-white transition-colors">
+      {children} <Arrow />
+    </button>
+  );
+}
+
+function TextLink({ children, onClick }: { children: ReactNode; onClick: () => void }) {
+  return (
+    <button onClick={onClick} className={`group inline-flex items-center gap-3 border-b border-[#3c3c3b] pb-1 text-sm ${INK}`}>
+      {children} <Arrow className="w-4 h-4" />
+    </button>
+  );
+}
+
+function Eyebrow({ children, center = false }: { children: ReactNode; center?: boolean }) {
+  return <p className={`text-sm ${INK} ${center ? 'text-center' : ''}`}>{children}</p>;
+}
+
+/* Carrousel horizontal façon Cosentino : compteur 01/06, piste, flèches. */
+function useRail() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const [count, setCount] = useState(0);
+
+  const step = () => {
+    const el = ref.current;
+    const first = el?.firstElementChild as HTMLElement | null;
+    if (!el || !first) return 0;
+    return first.offsetWidth + parseFloat(getComputedStyle(el).columnGap || '0');
+  };
+
+  const update = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    const n = el.children.length;
+    setCount(n);
+    const s = step();
+    const scrollable = el.scrollWidth > el.clientWidth + 4;
+    const atEnd = scrollable && el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+    setIndex(atEnd ? n - 1 : s ? Math.round(el.scrollLeft / s) : 0);
+  }, []);
+
+  useEffect(() => {
+    update();
+    const el = ref.current;
+    if (!el) return;
+    el.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      el.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [update]);
+
+  const go = (dir: 1 | -1) => ref.current?.scrollBy({ left: dir * (step() || ref.current.clientWidth), behavior: 'smooth' });
+  const reset = () => { ref.current?.scrollTo({ left: 0 }); requestAnimationFrame(update); };
+
+  return { ref, index, count, go, reset, update };
+}
+type Rail = ReturnType<typeof useRail>;
+
+function RailControls({ rail, label }: { rail: Rail; label: string }) {
+  const n = Math.max(rail.count, 1);
+  return (
+    <div className={`flex items-center gap-5 sm:gap-8 ${INK}`}>
+      <span className="text-sm tabular-nums w-12 shrink-0">{pad(Math.min(rail.index + 1, n))}/{pad(n)}</span>
+      <div className="relative flex-1 h-px bg-[#3c3c3b]/25">
+        <span
+          className="absolute -top-px h-[3px] bg-[#3c3c3b] transition-all duration-500"
+          style={{ width: `${100 / n}%`, left: `${(Math.min(rail.index, n - 1) * 100) / n}%` }}
+        />
+      </div>
+      <div className="flex items-center gap-3 shrink-0">
+        <button onClick={() => rail.go(-1)} disabled={rail.index === 0} aria-label={`${label} : précédent`} className="p-1 disabled:opacity-25 hover:-translate-x-0.5 transition">
+          <MoveLeft strokeWidth={1.25} className="w-7 h-7" />
+        </button>
+        <button onClick={() => rail.go(1)} disabled={rail.index >= n - 1} aria-label={`${label} : suivant`} className="p-1 disabled:opacity-25 hover:translate-x-0.5 transition">
+          <MoveRight strokeWidth={1.25} className="w-7 h-7" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 /* ========================================================================== */
 
 export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
-  const [profile, setProfile] = useState<ProfileId>('producteur');
+  const [slide, setSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [active, setActive] = useState('');
+  const [resFilter, setResFilter] = useState<ResFilter>('Toutes les ressources');
+  const [openAxis, setOpenAxis] = useState<number | null>(null);
   const [hectares, setHectares] = useState(2);
   const [share, setShare] = useState<5 | 10>(5);
+  const [profile, setProfile] = useState<ProfileId>('producteur');
   const [query, setQuery] = useState('');
-  const [filter, setFilter] = useState<LibFilter>('Toutes');
-  const [active, setActive] = useState('vision');
-  const [form, setForm] = useState({ name: '', email: '', profile: 'producteur' as ProfileId, message: '' });
+  const [libFilter, setLibFilter] = useState<LibFilter>('Toutes');
+  const [form, setForm] = useState({ name: '', email: '', profile: 'producteur' as ProfileId, message: '', consent: false });
   const [sent, setSent] = useState(false);
+
+  const forestRail = useRail();
+  const resRail = useRail();
+  const researchRail = useRail();
+  const engageRail = useRail();
+  const searchRef = useRef<HTMLInputElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => { document.title = 'ZOUN-MIN — Les forêts de vie | HEALTHY PAGE'; }, []);
 
-  // Sous-navigation : surligne la section visible
+  // Diaporama du héros
+  useEffect(() => {
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (paused || reduce) return;
+    const t = window.setInterval(() => setSlide((s) => (s + 1) % SLIDES.length), 5500);
+    return () => window.clearInterval(t);
+  }, [paused]);
+
+  // Sous-navigation : section visible
   useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); }),
-      { rootMargin: '-45% 0px -50% 0px' },
+      { rootMargin: '-40% 0px -55% 0px' },
     );
     SECTIONS.forEach((s) => { const el = document.getElementById(s.id); if (el) io.observe(el); });
     return () => io.disconnect();
   }, []);
 
-  const current = PROFILES.find((p) => p.id === profile)!;
-  const area = hectares * 10000;
-  const m2 = Math.round(area * (share / 100));
+  const resources = useMemo(
+    () => RESOURCES.filter((r) => resFilter === 'Toutes les ressources' || r.cat === resFilter),
+    [resFilter],
+  );
+  useEffect(() => { resRail.reset(); }, [resFilter]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const fiches = useMemo(() => {
     const q = query.trim().toLowerCase();
     return FICHES.filter((f) =>
-      (filter === 'Toutes' || f.cat === filter) &&
+      (libFilter === 'Toutes' || f.cat === libFilter) &&
       (!q || [f.name, f.latin, f.family, f.territory, f.uses].some((v) => v.toLowerCase().includes(q))),
     );
-  }, [query, filter]);
+  }, [query, libFilter]);
 
+  const current = PROFILES.find((p) => p.id === profile)!;
+  const area = hectares * 10000;
+  const m2 = Math.round(area * (share / 100));
+
+  const focusForm = () => window.setTimeout(() => nameRef.current?.focus({ preventScroll: true }), 700);
   const joinAs = (p: ProfileId) => {
     setForm((f) => ({ ...f, profile: p }));
     setSent(false);
     goTo('rejoindre');
+    focusForm();
+  };
+  const openLibrary = () => {
+    goTo('almanach');
+    window.setTimeout(() => searchRef.current?.focus({ preventScroll: true }), 700);
   };
 
+  const s = SLIDES[slide];
+  const atForm = active === 'rejoindre';
+
   return (
-    <div className="relative min-h-screen bg-slate-100 text-slate-900 overflow-x-clip">
+    <div className={`relative min-h-screen bg-white ${INK} overflow-x-clip [font-family:Urbanist,ui-sans-serif,system-ui,sans-serif] selection:bg-[#f2e56f] selection:text-[#2b2b2a]`}>
       <LandingNav onStart={onStart} />
 
-      {/* ================= HERO ================= */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-emerald-100 via-lime-50 to-amber-50">
-        <div className="absolute -top-20 -right-20 w-[32rem] h-[32rem] bg-emerald-200/50 blur-3xl rounded-full pointer-events-none" />
-        <div className="absolute top-40 -left-32 w-[36rem] h-[36rem] bg-lime-200/40 blur-3xl rounded-full pointer-events-none" />
-        <div className="absolute -bottom-32 right-0 w-[28rem] h-[28rem] bg-amber-100/50 blur-3xl rounded-full pointer-events-none" />
+      {/* Onglet latéral jaune (signature Cosentino « Demandez un devis ») */}
+      <button
+        onClick={() => joinAs(form.profile)}
+        tabIndex={atForm ? -1 : 0}
+        aria-hidden={atForm}
+        className={`group fixed z-30 right-0 top-[44%] hidden md:inline-flex items-center gap-4 bg-[#f2e56f] hover:bg-[#ebdb4c] text-[#2b2b2a] font-semibold text-[15px] pl-7 pr-5 py-4 shadow-[0_8px_30px_rgba(0,0,0,0.12)] transition-all duration-500 ${atForm ? 'translate-x-full opacity-0 pointer-events-none' : ''}`}
+      >
+        Participer au programme
+        <span className="w-7 h-7 rounded-full border border-current flex items-center justify-center transition-transform group-hover:translate-x-0.5"><ChevronRight className="w-4 h-4" strokeWidth={1.5} /></span>
+      </button>
+      <button
+        onClick={() => joinAs(form.profile)}
+        tabIndex={atForm ? -1 : 0}
+        aria-hidden={atForm}
+        className={`fixed z-30 bottom-4 left-4 md:hidden inline-flex items-center gap-2 bg-[#f2e56f] text-[#2b2b2a] font-semibold text-sm px-4 py-3 shadow-[0_8px_30px_rgba(0,0,0,0.18)] transition-all duration-500 ${atForm ? 'translate-y-24 opacity-0 pointer-events-none' : ''}`}
+      >
+        Participer <ChevronRight className="w-4 h-4" />
+      </button>
 
-        <div className="relative max-w-7xl mx-auto px-4 pt-8 pb-16 sm:pt-16 sm:pb-28 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <div className="lg:col-span-6 relative z-10">
-            <div className="inline-flex flex-col gap-1">
-              <span className="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-white/85 border border-emerald-300 text-emerald-800 text-xs font-bold tracking-[0.22em] shadow-sm">
-                <Trees className="w-4 h-4" /> ZOUN-MIN
-              </span>
-              <span className="mt-2 text-xs sm:text-sm text-emerald-900/80 font-medium max-w-md">
-                Les forêts de vie, les plantes de grandes vertus et les ressources naturelles au service du bien-être humain
-              </span>
-            </div>
-            <h1 className="mt-5 text-[2.25rem] leading-[1.05] sm:text-5xl lg:text-7xl font-bold tracking-tight text-teal-900">
-              Retrouver l’essentiel<br />
-              <span className="bg-gradient-to-r from-emerald-600 via-lime-600 to-amber-500 bg-clip-text text-transparent">au cœur de la nature.</span>
-            </h1>
-            <p className="mt-4 sm:mt-6 text-base sm:text-lg font-semibold text-slate-800 leading-relaxed max-w-xl">
-              La nature possède un patrimoine extraordinaire. Apprenons à le préserver, à le comprendre et à en valoriser toutes les richesses.
-            </p>
-            <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
-              ZOUN-MIN est un concept dédié à la préservation, à la connaissance et à la valorisation des plantes de grandes vertus, des ressources botaniques, minérales et naturelles d’Afrique. À travers la création de jardins et de forêts médicinales, la transmission des savoirs ancestraux, la recherche botanique et le développement de nouvelles formulations naturelles, nous construisons un environnement où la nature, la connaissance et le bien-être humain se rencontrent.
-            </p>
-            <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
-              <strong className="text-emerald-800">Notre ambition :</strong> faire de chaque territoire un espace de conservation, d’apprentissage, de production et de valorisation de son patrimoine naturel.
-            </p>
-            <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-2.5 sm:gap-3">
-              <button onClick={() => goTo('vision')} className={`w-full sm:w-auto ${btnPrimary}`}>
-                Découvrir l’univers ZOUN-MIN <ArrowRight className="w-4 h-4" />
-              </button>
-              <button onClick={() => goTo('rejoindre')} className={`w-full sm:w-auto ${btnSecondary}`}>
-                <Sprout className="w-4 h-4" /> Participer au programme
-              </button>
-            </div>
+      {/* ================= HÉROS ================= */}
+      <section
+        className="relative h-[calc(100svh-3.5rem)] sm:h-[calc(100svh-4rem)] min-h-[600px] max-h-[1000px] overflow-hidden bg-[#2b2b2a]"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        aria-label="ZOUN-MIN"
+      >
+        {SLIDES.map((sl, i) => (
+          <div key={sl.word} className={`absolute inset-0 transition-opacity duration-[1400ms] ${i === slide ? 'opacity-100' : 'opacity-0'}`} aria-hidden={i !== slide}>
+            <ImageWithFallback
+              src={sl.img}
+              alt={sl.alt}
+              className={`w-full h-full object-cover transition-transform duration-[8000ms] ease-out ${i === slide ? 'scale-100' : 'scale-110'}`}
+            />
           </div>
+        ))}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/5" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/5 to-transparent" />
 
-          {/* Collage */}
-          <div className="lg:col-span-6 relative">
-            <div className="relative grid grid-cols-6 grid-rows-6 gap-2 sm:gap-3 aspect-[5/6] sm:aspect-[6/7]">
-              <div className="col-span-4 row-span-4 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl ring-1 ring-slate-300 bg-emerald-900">
-                <ImageWithFallback src={IMG.heroForest} alt="Forêt baignée de lumière au lever du jour" className="absolute inset-0 w-full h-full object-cover" />
-              </div>
-              <div className="col-span-2 row-span-2 relative rounded-2xl overflow-hidden shadow-xl ring-1 ring-slate-300 bg-emerald-800">
-                <ImageWithFallback src={IMG.heroMoringa} alt="Feuilles de moringa" className="absolute inset-0 w-full h-full object-cover" />
-              </div>
-              <div className="col-span-2 row-span-2 relative rounded-2xl overflow-hidden shadow-xl ring-1 ring-slate-300 bg-rose-900">
-                <ImageWithFallback src={IMG.heroBissap} alt="Calices de bissap séchés dans une calebasse" className="absolute inset-0 w-full h-full object-cover" />
-              </div>
-              <div className="col-span-2 row-span-2 relative rounded-2xl overflow-hidden shadow-xl ring-1 ring-slate-300 bg-amber-900">
-                <ImageWithFallback src={IMG.heroGrinding} alt="Mains préparant des épices au mortier" className="absolute inset-0 w-full h-full object-cover" />
-              </div>
-              <div className="col-span-4 row-span-2 relative rounded-2xl overflow-hidden shadow-xl ring-1 ring-slate-300 bg-amber-200">
-                <ImageWithFallback src={IMG.heroBaobab} alt="Baobab dans la savane sénégalaise" className="absolute inset-0 w-full h-full object-cover" />
-              </div>
-            </div>
-
-            <div className="hidden md:flex absolute -left-4 top-12 bg-white rounded-2xl shadow-2xl p-3 items-center gap-2.5 border border-slate-300 z-10">
-              <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center"><Leaf className="w-5 h-5" /></div>
-              <div>
-                <div className="text-[10px] text-slate-500 uppercase tracking-wider">Fiche botanique</div>
-                <div className="text-sm font-semibold italic">Moringa oleifera</div>
-              </div>
-            </div>
-            <div className="hidden md:flex absolute -right-3 top-1/2 bg-white rounded-2xl shadow-2xl p-3 flex-col gap-1 border border-slate-300 w-52 z-10">
-              <div className="flex items-center justify-between">
-                <div className="text-xs text-emerald-700 font-medium inline-flex items-center gap-1"><TreeDeciduous className="w-3.5 h-3.5" /> Forêt ZOUN-MIN</div>
-                <span className="text-[10px] text-emerald-600">6 espaces</span>
-              </div>
-              <div className="h-1.5 bg-emerald-100 rounded-full overflow-hidden"><div className="h-full w-2/3 bg-gradient-to-r from-emerald-500 to-lime-500" /></div>
-              <div className="text-[10px] text-slate-500">Médicinal · aromatique · alimentaire…</div>
-            </div>
-            <div className="hidden lg:flex absolute -bottom-4 left-12 bg-white rounded-2xl shadow-2xl p-3 items-center gap-2 border border-slate-300 z-10">
-              <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-              <div className="text-xs">
-                <div className="font-semibold">Savoir transmis</div>
-                <div className="text-slate-500">Documenté pour les générations futures</div>
-              </div>
-            </div>
-          </div>
+        <div className="relative h-full max-w-[1440px] mx-auto px-5 sm:px-10 flex flex-col justify-end pb-16 sm:pb-20">
+          <p className="text-[11px] tracking-[0.45em] uppercase text-white/75">Zoun-Min</p>
+          <p className="mt-3 max-w-[20rem] text-[15px] leading-snug text-white">
+            Les forêts de vie, les plantes de grandes vertus et les ressources naturelles au service du bien-être humain
+          </p>
+          <ul className="mt-6 sm:mt-9">
+            {SLIDES.map((sl, i) => (
+              <li key={sl.word}>
+                <button
+                  onClick={() => setSlide(i)}
+                  onMouseEnter={() => setSlide(i)}
+                  onFocus={() => { setSlide(i); setPaused(true); }}
+                  onBlur={() => setPaused(false)}
+                  aria-pressed={i === slide}
+                  className={`block text-left uppercase font-extralight leading-[0.98] tracking-[-0.01em] text-[2.6rem] sm:text-7xl lg:text-[5.6rem] transition-colors duration-500 ${i === slide ? 'text-white' : 'text-white/35 hover:text-white/70'}`}
+                >
+                  {sl.word}
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
+
+        <div className="absolute bottom-6 right-5 sm:right-10 hidden sm:flex items-center gap-6 text-xs text-white">
+          <span className="font-semibold">{s.caption}</span>
+          <span className="text-white/75">{s.sub}</span>
+          <span className="flex gap-1.5" aria-hidden>
+            {SLIDES.map((sl, i) => <span key={sl.word} className={`h-px transition-all duration-500 ${i === slide ? 'w-8 bg-white' : 'w-4 bg-white/40'}`} />)}
+          </span>
+        </div>
+        <button onClick={() => goTo('introduction')} aria-label="Faire défiler vers le contenu" className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden sm:block text-white/80 hover:text-white">
+          <Mouse strokeWidth={1.1} className="w-7 h-7 animate-bounce [animation-duration:2.4s]" />
+        </button>
       </section>
 
       {/* Sous-navigation */}
-      <nav aria-label="Sections ZOUN-MIN" className="sticky top-14 sm:top-16 z-30 bg-white/90 backdrop-blur-md border-y border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 flex gap-2 overflow-x-auto py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {SECTIONS.map((s) => (
+      <nav aria-label="Sections ZOUN-MIN" className="sticky top-14 sm:top-16 z-20 bg-white/95 backdrop-blur border-b border-[#3c3c3b]/10">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 flex gap-7 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {SECTIONS.map((sec) => (
             <button
-              key={s.id}
-              onClick={() => goTo(s.id)}
-              aria-current={active === s.id ? 'true' : undefined}
-              className={`flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition ${active === s.id ? 'bg-emerald-700 text-white shadow-sm' : 'text-slate-600 hover:bg-emerald-50 hover:text-emerald-800'}`}
+              key={sec.id}
+              onClick={() => goTo(sec.id)}
+              aria-current={active === sec.id ? 'true' : undefined}
+              className={`shrink-0 py-3.5 text-[13px] border-b transition-colors ${active === sec.id ? 'border-[#3c3c3b] text-[#3c3c3b]' : 'border-transparent text-[#3c3c3b]/55 hover:text-[#3c3c3b]'}`}
             >
-              {s.label}
+              {sec.label}
             </button>
           ))}
         </div>
       </nav>
 
-      {/* ================= Chiffres clés (bande sombre) ================= */}
-      <section className="relative bg-slate-900 text-white overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/50 via-slate-900 to-amber-900/30" />
-        <div className="absolute -top-32 -right-32 w-[28rem] h-[28rem] bg-emerald-500/15 blur-3xl rounded-full" />
-        <div className="absolute -bottom-32 -left-32 w-[28rem] h-[28rem] bg-amber-500/15 blur-3xl rounded-full" />
-        <div className="relative max-w-6xl mx-auto px-4 py-12 sm:py-16">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-            {[
-              { v: '6', l: 'composantes dans chaque forêt', Icon: Trees, c: 'from-emerald-500 to-teal-500' },
-              { v: '5', l: 'axes de recherche', Icon: FlaskConical, c: 'from-lime-500 to-emerald-500' },
-              { v: '5–10 %', l: 'de la parcelle en plantations botaniques', Icon: Layers, c: 'from-amber-500 to-orange-500' },
-              { v: '7', l: 'profils de contributeurs', Icon: Users, c: 'from-teal-500 to-cyan-500' },
-            ].map((s) => (
-              <div key={s.l} className={`relative bg-gradient-to-br ${s.c} backdrop-blur border border-white/30 rounded-2xl p-5 sm:p-6 shadow-lg`}>
-                <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${s.c} flex items-center justify-center shadow-lg mb-3 ring-2 ring-white/20`}><s.Icon className="w-5 h-5 text-white" /></div>
-                <div className="text-2xl sm:text-4xl font-bold tracking-tight">{s.v}</div>
-                <div className="text-xs sm:text-sm text-white/85 mt-1">{s.l}</div>
-              </div>
-            ))}
+      {/* ================= INTRODUCTION ================= */}
+      <section id="introduction" className="scroll-mt-28 max-w-[1440px] mx-auto px-5 sm:px-10 pt-16 sm:pt-24 pb-20 sm:pb-28">
+        <div className="max-w-3xl mx-auto text-center">
+          <Eyebrow center>ZOUN-MIN · Healthy Page</Eyebrow>
+          <h1 className="mt-5 uppercase font-light text-[2.2rem] sm:text-[2.9rem] leading-[1.05]">Retrouver l’essentiel au cœur de la nature</h1>
+          <p className={`mt-6 max-w-xl mx-auto ${LEAD}`}>
+            La nature possède un patrimoine extraordinaire. Apprenons à le préserver, à le comprendre et à en valoriser toutes les richesses.
+          </p>
+        </div>
+        <div className="mt-14 sm:mt-20 grid lg:grid-cols-12 gap-8 lg:gap-10">
+          <p className="lg:col-span-4 uppercase font-light text-xl sm:text-[1.4rem] leading-snug">
+            Un concept dédié aux plantes de grandes vertus et aux ressources naturelles d’Afrique
+          </p>
+          <p className={`lg:col-span-4 ${BODY}`}>
+            ZOUN-MIN est un concept dédié à la préservation, à la connaissance et à la valorisation des plantes de grandes vertus, des ressources botaniques, minérales et naturelles d’Afrique. À travers la création de jardins et de forêts médicinales, la transmission des savoirs ancestraux, la recherche botanique et le développement de nouvelles formulations naturelles, nous construisons un environnement où la nature, la connaissance et le bien-être humain se rencontrent.
+          </p>
+          <div className="lg:col-span-4">
+            <p className={BODY}>
+              <span className="font-semibold text-[#3c3c3b]">Notre ambition :</span> faire de chaque territoire un espace de conservation, d’apprentissage, de production et de valorisation de son patrimoine naturel.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <BtnDark onClick={() => goTo('vision')}>Découvrir l’univers ZOUN-MIN</BtnDark>
+              <BtnOutline onClick={() => joinAs('producteur')}>Participer au programme</BtnOutline>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ================= NOTRE VISION ================= */}
-      <section id="vision" className="scroll-mt-32 max-w-6xl mx-auto px-4 py-12 sm:py-24 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl aspect-[4/5] bg-amber-200">
-          <ImageWithFallback src={IMG.vision} alt="Allée de baobabs au crépuscule" className="absolute inset-0 w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-emerald-950/60 via-transparent to-transparent" />
-          <div className="absolute bottom-5 left-5 right-5 text-white">
-            <div className="text-[10px] uppercase tracking-[0.18em] text-amber-200 font-medium">Notre vision</div>
-            <div className="mt-1 text-lg font-semibold leading-snug">La nature, première source de vie, de ressources et de connaissances.</div>
+      {/* ================= VISION ================= */}
+      <section id="vision" className="scroll-mt-28">
+        <div className="bg-[#ecece8]">
+          <div className="max-w-[1440px] mx-auto grid lg:grid-cols-2">
+            <div className="px-5 sm:px-10 py-14 sm:py-20 flex flex-col justify-between gap-12">
+              <div>
+                <Eyebrow>Notre vision</Eyebrow>
+                <h2 className={`mt-4 ${H2}`}>Réconcilier l’homme avec son patrimoine naturel</h2>
+                <p className={`mt-6 max-w-md ${LEAD}`}>La nature constitue notre première source de vie, de ressources et de connaissances.</p>
+              </div>
+              <div><BtnOutline onClick={() => goTo('engagement')}>Notre engagement</BtnOutline></div>
+            </div>
+            <div className={`relative min-h-[380px] lg:min-h-[600px] ${IMG_BG}`}>
+              <ImageWithFallback src={IMG.vision} alt="Allée de baobabs au crépuscule" className="absolute inset-0 w-full h-full object-cover" />
+            </div>
           </div>
         </div>
-        <div>
-          <Eyebrow>Notre vision</Eyebrow>
-          <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-teal-900">Réconcilier l’homme avec son patrimoine naturel</h2>
-          <p className="mt-4 font-semibold text-slate-800 leading-relaxed">La nature constitue notre première source de vie, de ressources et de connaissances.</p>
-          <p className="mt-3 text-slate-600 leading-relaxed">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-16 sm:py-24 grid lg:grid-cols-12 gap-8 lg:gap-10">
+          <h3 className={`lg:col-span-4 ${H3}`}>Savoirs traditionnels, botanique et innovation</h3>
+          <p className={`lg:col-span-4 ${BODY}`}>
             Depuis des générations, les populations africaines entretiennent une relation étroite avec leur environnement. Les plantes, les arbres, les racines, les écorces, les feuilles, les fruits, les minéraux et les ressources aquatiques occupent une place importante dans les pratiques alimentaires, les traditions de soin et les modes de vie.
           </p>
-          <p className="mt-3 text-slate-600 leading-relaxed">
-            ZOUN-MIN entend préserver cet héritage et lui donner une nouvelle dimension à travers une démarche associant savoirs traditionnels, botanique, recherche scientifique, agriculture durable et innovation.
-          </p>
-          <p className="mt-3 text-slate-600 leading-relaxed">
-            Nous souhaitons contribuer à une meilleure connaissance des ressources naturelles africaines, à leur conservation et à leur valorisation économique, nutritionnelle, environnementale et scientifique.
-          </p>
-          <div className="mt-6 grid grid-cols-3 gap-4">
-            {[
-              { Icon: BookOpen, t: 'Savoirs', d: 'traditionnels' },
-              { Icon: Microscope, t: 'Science', d: 'et botanique' },
-              { Icon: Sprout, t: 'Agriculture', d: 'durable' },
-            ].map((v) => (
-              <div key={v.t} className="text-center p-3 bg-emerald-50/70 rounded-2xl border border-emerald-300">
-                <v.Icon className="w-5 h-5 text-emerald-700 mx-auto mb-1" />
-                <div className="text-sm font-semibold">{v.t}</div>
-                <div className="text-[11px] text-slate-500">{v.d}</div>
-              </div>
-            ))}
+          <div className={`lg:col-span-4 space-y-4 ${BODY}`}>
+            <p>ZOUN-MIN entend préserver cet héritage et lui donner une nouvelle dimension à travers une démarche associant savoirs traditionnels, botanique, recherche scientifique, agriculture durable et innovation.</p>
+            <p>Nous souhaitons contribuer à une meilleure connaissance des ressources naturelles africaines, à leur conservation et à leur valorisation économique, nutritionnelle, environnementale et scientifique.</p>
           </div>
         </div>
       </section>
 
-      {/* ================= LES FORÊTS ZOUN-MIN ================= */}
-      <section id="forets" className="scroll-mt-32 relative overflow-hidden bg-gradient-to-br from-emerald-200 via-lime-100 to-emerald-100 border-y border-emerald-300">
-        <div className="max-w-6xl mx-auto px-4 py-12 sm:py-24">
-          <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl mb-10 sm:mb-14 bg-emerald-900">
-            <ImageWithFallback src={IMG.forestBanner} alt="Forêt tropicale luxuriante" className="absolute inset-0 w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-r from-emerald-950/85 via-emerald-950/55 to-transparent" />
-            <div className="relative p-6 sm:p-12 max-w-2xl text-white">
-              <p className="inline-flex items-center gap-2 text-xs text-lime-200 font-semibold uppercase tracking-wide"><Trees className="w-3.5 h-3.5" /> Les forêts ZOUN-MIN</p>
-              <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight">Des espaces naturels dédiés à la vie</h2>
-              <p className="mt-4 font-semibold text-white/95">Et si chaque forêt devenait aussi un espace de connaissance, de découverte et de préservation du vivant ?</p>
-              <p className="mt-3 text-sm sm:text-base text-white/85 leading-relaxed">
-                Les forêts ZOUN-MIN sont des espaces aménagés pour accueillir, préserver et étudier une grande diversité de plantes à vertus traditionnelles, d’espèces alimentaires, aromatiques, médicinales et forestières. Inspirées notamment des traditions africaines liées aux forêts sacrées, elles associent biodiversité, transmission culturelle, observation botanique et recherche.
+      {/* ================= FORÊTS ================= */}
+      <section id="forets" className="scroll-mt-28 border-t border-[#3c3c3b]/10">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
+          <div className="max-w-3xl mx-auto text-center">
+            <Eyebrow center>Les forêts ZOUN-MIN</Eyebrow>
+            <h2 className={`mt-4 ${H2}`}>Des espaces naturels dédiés à la vie</h2>
+            <p className={`mt-6 ${LEAD}`}>Et si chaque forêt devenait aussi un espace de connaissance, de découverte et de préservation du vivant ?</p>
+            <p className={`mt-4 ${BODY}`}>
+              Les forêts ZOUN-MIN sont des espaces aménagés pour accueillir, préserver et étudier une grande diversité de plantes à vertus traditionnelles, d’espèces alimentaires, aromatiques, médicinales et forestières. Inspirées notamment des traditions africaines liées aux forêts sacrées, elles associent biodiversité, transmission culturelle, observation botanique et recherche.
+            </p>
+          </div>
+
+          <div className="mt-14 flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-10">
+            <p className="text-sm sm:w-72 shrink-0">Chaque espace est organisé autour de plusieurs composantes</p>
+            <div className="flex-1"><RailControls rail={forestRail} label="Forêts" /></div>
+          </div>
+          <div ref={forestRail.ref} className={`mt-6 ${RAIL}`}>
+            {FOREST_PARTS.map((p) => (
+              <article key={p.title} className={`group relative snap-start shrink-0 w-[82%] sm:w-[46%] lg:w-[calc((100%_-_2rem)/3)] aspect-[4/5] overflow-hidden ${IMG_BG} text-white`}>
+                <ImageWithFallback src={p.img} alt={p.alt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/0 to-black/70" />
+                <h3 className="absolute top-6 left-6 right-6 text-[17px] font-medium leading-snug">{p.title}</h3>
+                <div className="absolute bottom-6 left-6 right-6">
+                  <p className="text-sm leading-relaxed text-white/90 max-w-xs">{p.text}</p>
+                  <MoveRight strokeWidth={1} className="mt-5 w-8 h-8 transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden />
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-12 grid lg:grid-cols-12 gap-6 items-end">
+            <p className="lg:col-span-8 uppercase font-light text-xl sm:text-[1.6rem] leading-snug">
+              Chaque forêt devient ainsi un patrimoine vivant, un espace de production et un centre de transmission des connaissances.
+            </p>
+            <div className="lg:col-span-4 lg:text-right">
+              <BtnOutline onClick={() => joinAs('particulier')}>Découvrir les forêts ZOUN-MIN</BtnOutline>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= PATRIMOINE ================= */}
+      <section id="patrimoine" className="scroll-mt-28 border-t border-[#3c3c3b]/10">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10">
+            <div className="lg:col-span-4">
+              <Eyebrow>Le patrimoine botanique africain</Eyebrow>
+              <h2 className={`mt-4 ${H2}`}>Redonner de la valeur aux connaissances ancestrales</h2>
+            </div>
+            <div className="lg:col-span-4 space-y-4">
+              <p className={LEAD}>Des générations de connaissances, des milliers de ressources naturelles et un patrimoine à transmettre.</p>
+              <p className={BODY}>L’Afrique possède une diversité botanique remarquable et des traditions ethnobotaniques profondément ancrées dans ses sociétés.</p>
+            </div>
+            <div className={`lg:col-span-4 space-y-4 ${BODY}`}>
+              <p>ZOUN-MIN s’intéresse particulièrement aux connaissances relatives aux plantes, aux racines, aux écorces, aux feuilles, aux graines, aux fruits et aux autres ressources naturelles traditionnellement utilisées dans les pratiques alimentaires et de bien-être.</p>
+              <p>Notre démarche consiste à collecter, documenter, identifier et organiser ces connaissances afin de constituer un véritable répertoire du patrimoine botanique africain.</p>
+            </div>
+          </div>
+
+          {/* Nuancier botanique */}
+          <div className="mt-16 sm:mt-20 grid lg:grid-cols-[13rem_1fr] gap-8 lg:gap-0">
+            <aside className="lg:border-r lg:border-[#3c3c3b]/25 lg:pr-8 lg:mr-8">
+              <p className="text-sm text-[#3c3c3b]/50">Ressources</p>
+              <ul className="mt-4 flex lg:flex-col gap-x-6 gap-y-2.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {RES_FILTERS.map((f) => (
+                  <li key={f} className="shrink-0">
+                    <button onClick={() => setResFilter(f)} aria-pressed={resFilter === f} className={`text-[15px] transition-colors ${resFilter === f ? 'font-semibold text-[#3c3c3b]' : 'text-[#3c3c3b]/65 hover:text-[#3c3c3b]'}`}>
+                      {f}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+            <div className="min-w-0">
+              <RailControls rail={resRail} label="Ressources" />
+              <div ref={resRail.ref} className={`mt-7 ${RAIL}`}>
+                {resources.map((r) => (
+                  <figure key={r.name} className="snap-start shrink-0 w-[44%] sm:w-[30%] lg:w-[calc((100%_-_4rem)/5)] animate-in fade-in duration-500">
+                    <figcaption className="text-[15px] mb-2.5">{r.name}</figcaption>
+                    <div className={`relative aspect-[1/2] overflow-hidden ${IMG_BG}`}>
+                      <ImageWithFallback src={r.img} alt={r.alt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] hover:scale-105" />
+                    </div>
+                    <p className="mt-2.5 text-xs text-[#3c3c3b]/55">{r.note}</p>
+                    <div className="mt-3"><TextLink onClick={openLibrary}>Voir l’almanach</TextLink></div>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Axes */}
+          <div className="mt-20 sm:mt-24 grid lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-4">
+              <h3 className={H3}>Les informations recueillies sont structurées autour de plusieurs axes</h3>
+              <p className={`mt-6 ${BODY}`}>
+                Les savoirs transmis par les communautés, les tradipraticiens, les botanistes et les chercheurs trouvent ainsi un espace de documentation et de transmission intergénérationnelle.
+              </p>
+              <div className="mt-8"><BtnDark onClick={openLibrary}>Explorer le patrimoine botanique</BtnDark></div>
+            </div>
+            <ol className="lg:col-span-8 grid sm:grid-cols-2 gap-x-10">
+              {HERITAGE_AXES.map((a, i) => (
+                <li key={a} className="flex gap-6 border-t border-[#3c3c3b]/15 py-5">
+                  <span className="text-sm tabular-nums text-[#3c3c3b]/45 pt-0.5">{pad(i + 1)}</span>
+                  <span className="text-[15px] leading-relaxed">{a}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= RECHERCHE ================= */}
+      <section id="recherche" className="scroll-mt-28 bg-[#ecece8]">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-24">
+          <p className="inline-flex items-center gap-3 uppercase text-[15px] tracking-wide">
+            Recherche et innovation <CornerRightDown strokeWidth={1.25} className="w-5 h-5" />
+          </p>
+          <div className="mt-8 grid lg:grid-cols-12 gap-8 lg:gap-10">
+            <h2 className={`lg:col-span-6 ${H2}`}>De la connaissance traditionnelle aux applications modernes</h2>
+            <div className="lg:col-span-6 space-y-4 lg:pt-1">
+              <p className={LEAD}>Observer, comprendre, analyser et valoriser les ressources naturelles.</p>
+              <p className={BODY}>
+                ZOUN-MIN développe une approche collaborative entre détenteurs de savoirs traditionnels, spécialistes de la botanique, laboratoires, chercheurs, nutritionnistes et professionnels de la transformation. L’objectif consiste à mieux comprendre les caractéristiques des ressources naturelles et à explorer leurs différentes possibilités d’utilisation.
               </p>
             </div>
           </div>
 
-          <div className="max-w-2xl mx-auto text-center mb-8">
-            <h3 className="text-xl sm:text-3xl font-bold tracking-tight text-teal-900">Chaque espace est organisé autour de plusieurs composantes</h3>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {FOREST_PARTS.map((p, i) => {
-              const c = VIVID[i % VIVID.length];
+          <div className="mt-14"><RailControls rail={researchRail} label="Axes de recherche" /></div>
+          <div ref={researchRail.ref} className={`mt-6 ${RAIL}`}>
+            {RESEARCH.map((r, i) => {
+              const open = openAxis === i;
               return (
-                <article key={p.title} className={`group bg-white rounded-3xl border ${c.border} overflow-hidden shadow-sm hover:shadow-xl transition`}>
-                  <div className="relative aspect-[16/10] overflow-hidden bg-emerald-100">
-                    <ImageWithFallback src={p.img} alt={p.alt} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
-                    <div className={`absolute top-4 left-4 w-11 h-11 rounded-xl bg-gradient-to-br ${c.icon} text-white flex items-center justify-center shadow-md`}><p.Icon className="w-5 h-5" /></div>
-                  </div>
-                  <div className="p-5">
-                    <h4 className={`font-bold ${c.text}`}>{p.title}</h4>
-                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">{p.text}</p>
+                <article key={r.title} className={`group relative snap-start shrink-0 w-[85%] sm:w-[46%] lg:w-[calc((100%_-_2rem)/3)] aspect-[4/5] sm:aspect-[6/5] overflow-hidden ${IMG_BG} text-white`}>
+                  <ImageWithFallback src={r.img} alt={r.alt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] group-hover:scale-105" />
+                  <div className={`absolute inset-0 transition-colors duration-500 ${open ? 'bg-[#2b2b2a]/90' : 'bg-gradient-to-b from-black/55 via-black/10 to-black/35'}`} />
+                  <div className="absolute inset-0 p-6 flex flex-col">
+                    <p className="text-sm text-white/85">Axe {pad(i + 1)}</p>
+                    <h3 className="mt-3 uppercase font-light text-[1.55rem] leading-[1.08] max-w-[15ch]">{r.title}</h3>
+                    <p className={`mt-4 text-sm leading-relaxed text-white/90 transition-all duration-500 ${open ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 pointer-events-none'}`} aria-hidden={!open}>
+                      {r.text}
+                    </p>
+                    <div className="mt-auto flex items-center justify-between">
+                      <button
+                        onClick={() => setOpenAxis(open ? null : i)}
+                        aria-expanded={open}
+                        aria-label={open ? `Masquer : ${r.title}` : `Lire : ${r.title}`}
+                        className="w-11 h-11 rounded-full bg-white/20 hover:bg-white/35 backdrop-blur flex items-center justify-center transition-colors"
+                      >
+                        {open ? <Minus strokeWidth={1.25} className="w-5 h-5" /> : <Plus strokeWidth={1.25} className="w-5 h-5" />}
+                      </button>
+                      <span className="text-[11px] font-medium px-2 py-1 bg-[#f2e56f] text-[#2b2b2a]">{r.tag}</span>
+                    </div>
                   </div>
                 </article>
               );
             })}
           </div>
-          <p className="mt-10 text-center text-slate-700 max-w-2xl mx-auto">
-            Chaque forêt devient ainsi <strong className="text-emerald-800">un patrimoine vivant, un espace de production et un centre de transmission des connaissances.</strong>
-          </p>
-          <div className="mt-6 text-center">
-            <button onClick={() => joinAs('particulier')} className={btnSmall}>Découvrir les forêts ZOUN-MIN <ArrowRight className="w-4 h-4" /></button>
+
+          <div className="mt-12 grid lg:grid-cols-12 gap-6 items-end">
+            <p className={`lg:col-span-7 ${LEAD}`}>
+              Les résultats des recherches contribuent à constituer une base documentaire évolutive, au service de l’innovation et de la valorisation des ressources naturelles.
+            </p>
+            <div className="lg:col-span-5 lg:text-right">
+              <BtnOutline onClick={() => joinAs('chercheur')}>Découvrir nos axes de recherche</BtnOutline>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ================= PATRIMOINE BOTANIQUE ================= */}
-      <section id="patrimoine" className="scroll-mt-32 max-w-7xl mx-auto px-4 py-12 sm:py-24">
-        <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
-          <Eyebrow>Le patrimoine botanique africain</Eyebrow>
-          <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-teal-900">Redonner de la valeur aux connaissances ancestrales</h2>
-          <p className="mt-4 font-semibold text-slate-800">Des générations de connaissances, des milliers de ressources naturelles et un patrimoine à transmettre.</p>
-          <p className="mt-3 text-slate-600">L’Afrique possède une diversité botanique remarquable et des traditions ethnobotaniques profondément ancrées dans ses sociétés.</p>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-12">
-          {[
-            { src: IMG.roots, alt: 'Racines séchées', label: 'Racines' },
-            { src: IMG.seeds, alt: 'Graines et noix', label: 'Graines & fruits', shift: true },
-            { src: IMG.bark, alt: 'Feuilles et écorces séchées', label: 'Feuilles & écorces' },
-            { src: IMG.hibiscus, alt: 'Fleur d’hibiscus', label: 'Fleurs', shift: true },
-          ].map((m) => (
-            <div key={m.label} className={`relative aspect-square sm:aspect-[4/5] rounded-2xl overflow-hidden shadow-sm bg-amber-100 ${m.shift ? 'sm:translate-y-6' : ''}`}>
-              <ImageWithFallback src={m.src} alt={m.alt} className="absolute inset-0 w-full h-full object-cover" />
-              <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-slate-900/75 to-transparent">
-                <span className="text-sm font-semibold text-white">{m.label}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start mt-16">
-          <div>
-            <p className="text-slate-600 leading-relaxed">
-              ZOUN-MIN s’intéresse particulièrement aux connaissances relatives aux plantes, aux racines, aux écorces, aux feuilles, aux graines, aux fruits et aux autres ressources naturelles traditionnellement utilisées dans les pratiques alimentaires et de bien-être.
-            </p>
-            <p className="mt-3 text-slate-600 leading-relaxed">
-              Notre démarche consiste à <strong className="text-emerald-800">collecter, documenter, identifier et organiser</strong> ces connaissances afin de constituer un véritable répertoire du patrimoine botanique africain.
-            </p>
-            <div className="mt-6 relative rounded-2xl overflow-hidden shadow-md ring-1 ring-slate-300 bg-amber-50 aspect-[4/3]">
-              <ImageWithFallback src={IMG.herbariumFern} alt="Planche d’herbier ancienne" className="absolute inset-0 w-full h-full object-cover" />
-            </div>
-            <p className="mt-6 text-slate-600 leading-relaxed">
-              Les savoirs transmis par les communautés, les tradipraticiens, les botanistes et les chercheurs trouvent ainsi un espace de documentation et de transmission intergénérationnelle.
-            </p>
-          </div>
-          <div className="bg-white rounded-3xl border border-emerald-300 p-6 sm:p-8 shadow-sm">
-            <h3 className="text-lg sm:text-xl font-bold text-teal-900">Les informations recueillies sont structurées autour de plusieurs axes</h3>
-            <ol className="mt-5 space-y-3">
-              {HERITAGE_AXES.map((a, i) => (
-                <li key={a} className="flex gap-3 items-start">
-                  <span className="flex-shrink-0 w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-lime-500 text-white text-sm font-bold flex items-center justify-center shadow-sm">{i + 1}</span>
-                  <span className="text-sm text-slate-700 leading-relaxed pt-1.5">{a}</span>
-                </li>
-              ))}
-            </ol>
-            <button onClick={() => goTo('bibliotheque')} className={`mt-7 ${btnSmall}`}>Explorer le patrimoine botanique <ArrowRight className="w-4 h-4" /></button>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= RECHERCHE & INNOVATION ================= */}
-      <section id="recherche" className="scroll-mt-32 relative overflow-hidden bg-gradient-to-br from-teal-200 via-emerald-100 to-cyan-100 border-y border-teal-300">
-        <div className="max-w-7xl mx-auto px-4 py-12 sm:py-24">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-10 sm:mb-14">
-            <div className="lg:col-span-6">
-              <Eyebrow>Recherche et innovation</Eyebrow>
-              <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-teal-900">De la connaissance traditionnelle aux applications modernes</h2>
-              <p className="mt-4 font-semibold text-slate-800">Observer, comprendre, analyser et valoriser les ressources naturelles.</p>
-              <p className="mt-3 text-slate-600 leading-relaxed">
-                ZOUN-MIN développe une approche collaborative entre détenteurs de savoirs traditionnels, spécialistes de la botanique, laboratoires, chercheurs, nutritionnistes et professionnels de la transformation. L’objectif consiste à mieux comprendre les caractéristiques des ressources naturelles et à explorer leurs différentes possibilités d’utilisation.
-              </p>
-            </div>
-            <div className="lg:col-span-6 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl aspect-[16/10] bg-teal-100">
-              <ImageWithFallback src={IMG.researchLeaves} alt="Feuilles fraîches dans une verrerie de laboratoire" className="absolute inset-0 w-full h-full object-cover" />
-            </div>
-          </div>
-
-          <h3 className="text-lg sm:text-xl font-bold text-teal-900 mb-5">Les travaux s’articulent notamment autour de :</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-4 grid-flow-dense auto-rows-[220px] gap-3 sm:gap-4">
-            {RESEARCH.map((r) => (
-              <article key={r.title} className={`group relative rounded-2xl overflow-hidden shadow-md ring-1 ring-slate-300 hover:shadow-2xl transition bg-teal-900 ${r.span}`}>
-                <ImageWithFallback src={r.img} alt={r.alt} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/45 to-slate-900/10" />
-                <div className="absolute top-4 left-4 w-10 h-10 rounded-xl bg-white/20 backdrop-blur text-white flex items-center justify-center ring-1 ring-white/30"><r.Icon className="w-5 h-5" /></div>
-                <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 text-white">
-                  <h4 className="text-base sm:text-lg font-semibold leading-tight">{r.title}</h4>
-                  <p className="mt-1.5 text-xs sm:text-sm text-white/85 leading-relaxed line-clamp-4">{r.text}</p>
-                </div>
-              </article>
-            ))}
-            <div className="sm:col-span-2 rounded-2xl bg-white/85 border border-teal-300 p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-sm">
-              <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-                Les résultats des recherches contribuent à constituer une <strong className="text-teal-800">base documentaire évolutive</strong>, au service de l’innovation et de la valorisation des ressources naturelles.
-              </p>
+      {/* ================= NUTRITION ================= */}
+      <section id="nutrition" className="scroll-mt-28">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
+            <div className="flex flex-col justify-between gap-10 lg:py-2">
               <div>
-                <button onClick={() => joinAs('chercheur')} className={btnSmall}>Découvrir nos axes de recherche <ArrowRight className="w-4 h-4" /></button>
+                <Eyebrow>Nutrition naturelle</Eyebrow>
+                <h2 className={`mt-4 ${H2}`}>Valoriser les ressources qui nourrissent et revitalisent</h2>
+              </div>
+              <div className="max-w-md">
+                <p className={LEAD}>Le bien-être commence aussi dans nos habitudes alimentaires et dans la qualité de nos ressources nutritionnelles.</p>
+                <p className={`mt-4 ${BODY}`}>
+                  Depuis des générations, les populations africaines ont développé des pratiques alimentaires faisant appel à une grande variété de plantes, de céréales, de légumineuses, de fruits, de graines, d’épices et de préparations naturelles. ZOUN-MIN souhaite redonner une place importante à cette diversité à travers l’étude et la valorisation des ressources nutritionnelles locales.
+                </p>
+                <div className="mt-8"><BtnDark onClick={() => joinAs('nutrition')}>Explorer la nutrition naturelle</BtnDark></div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= NUTRITION NATURELLE ================= */}
-      <section id="nutrition" className="scroll-mt-32 relative overflow-hidden bg-gradient-to-b from-amber-100 via-lime-50 to-emerald-50">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-24 right-0 w-96 h-96 rounded-full bg-amber-200/40 blur-3xl" />
-          <div className="absolute bottom-0 -left-24 w-[28rem] h-[28rem] rounded-full bg-lime-200/40 blur-3xl" />
-        </div>
-        <div className="relative max-w-7xl mx-auto px-4 py-16 sm:py-24">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-5">
-              <Eyebrow>Nutrition naturelle</Eyebrow>
-              <h2 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight text-teal-900 leading-[1.05]">
-                Valoriser les ressources qui <span className="bg-gradient-to-br from-emerald-600 via-lime-500 to-amber-500 bg-clip-text text-transparent">nourrissent et revitalisent</span>
-              </h2>
-              <p className="mt-5 font-semibold text-slate-800 leading-relaxed">Le bien-être commence aussi dans nos habitudes alimentaires et dans la qualité de nos ressources nutritionnelles.</p>
-              <p className="mt-3 text-slate-600 leading-relaxed">
-                Depuis des générations, les populations africaines ont développé des pratiques alimentaires faisant appel à une grande variété de plantes, de céréales, de légumineuses, de fruits, de graines, d’épices et de préparations naturelles. ZOUN-MIN souhaite redonner une place importante à cette diversité à travers l’étude et la valorisation des ressources nutritionnelles locales.
-              </p>
-            </div>
-            <div className="lg:col-span-7 grid grid-cols-3 grid-rows-2 gap-3 aspect-[4/3]">
-              <div className="col-span-2 row-span-2 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl bg-amber-200">
-                <ImageWithFallback src={IMG.legumes} alt="Légumineuses et grains de maïs variés" className="absolute inset-0 w-full h-full object-cover" />
-              </div>
-              <div className="relative rounded-2xl overflow-hidden shadow-lg bg-orange-200">
-                <ImageWithFallback src={IMG.spices} alt="Épices en poudre" className="absolute inset-0 w-full h-full object-cover" />
-              </div>
-              <div className="relative rounded-2xl overflow-hidden shadow-lg bg-amber-100">
-                <ImageWithFallback src={IMG.ginger} alt="Rhizomes de gingembre frais" className="absolute inset-0 w-full h-full object-cover" />
-              </div>
+            <div className={`relative aspect-[4/3] lg:aspect-auto lg:min-h-[600px] ${IMG_BG}`}>
+              <ImageWithFallback src={IMG.legumes} alt="Légumineuses et céréales variées" className="absolute inset-0 w-full h-full object-cover" />
             </div>
           </div>
 
-          <h3 className="mt-14 text-lg sm:text-xl font-bold text-teal-900">Nos axes de développement</h3>
-          <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {NUTRITION.map((n, i) => {
-              const c = VIVID[(i + 1) % VIVID.length];
-              return (
-                <div key={n.title} className={`${c.bg} rounded-2xl border ${c.border} p-5 hover:shadow-lg transition`}>
-                  <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${c.icon} text-white flex items-center justify-center mb-3 shadow-sm`}><n.Icon className="w-5 h-5" /></div>
-                  <div className={`font-semibold ${c.text}`}>{n.title}</div>
-                  <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{n.text}</p>
+          <div className="mt-20 sm:mt-24 grid lg:grid-cols-12 gap-8 lg:gap-10">
+            <h3 className={`lg:col-span-4 ${H3}`}>Nos axes de développement</h3>
+            <div className="lg:col-span-8 grid sm:grid-cols-2 gap-x-10">
+              {NUTRITION.map((n, i) => (
+                <div key={n.title} className="border-t border-[#3c3c3b]/15 py-6">
+                  <p className="text-sm tabular-nums text-[#3c3c3b]/45">{pad(i + 1)}</p>
+                  <h4 className="mt-2 text-[17px] font-medium">{n.title}</h4>
+                  <p className={`mt-2 ${BODY}`}>{n.text}</p>
                 </div>
-              );
-            })}
+              ))}
+            </div>
           </div>
-          <div className="mt-8 rounded-2xl bg-white/80 border border-emerald-300 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
-            <p className="text-sm sm:text-base text-slate-700 max-w-2xl">
-              Notre ambition est de favoriser une alimentation <strong className="text-emerald-800">diversifiée, culturellement enracinée et adaptée</strong> aux ressources disponibles dans chaque environnement.
-            </p>
-            <button onClick={() => joinAs('nutrition')} className={`flex-shrink-0 ${btnSmall}`}>Explorer la nutrition naturelle <ArrowRight className="w-4 h-4" /></button>
+
+          <div className="mt-14 grid grid-cols-3 gap-2 sm:gap-4">
+            {[
+              { src: IMG.spices, alt: 'Épices en poudre', label: 'Épices et aromates' },
+              { src: IMG.ginger, alt: 'Rhizomes de gingembre frais', label: 'Gingembre' },
+              { src: IMG.infusion, alt: 'Infusion ambrée dans une tasse en verre', label: 'Boissons naturelles' },
+            ].map((g) => (
+              <figure key={g.label}>
+                <div className={`relative aspect-[3/4] overflow-hidden ${IMG_BG}`}>
+                  <ImageWithFallback src={g.src} alt={g.alt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] hover:scale-105" />
+                </div>
+                <figcaption className="mt-3 text-xs sm:text-sm">{g.label}</figcaption>
+              </figure>
+            ))}
           </div>
+
+          <p className="mt-14 max-w-3xl uppercase font-light text-xl sm:text-[1.6rem] leading-snug">
+            Notre ambition est de favoriser une alimentation diversifiée, culturellement enracinée et adaptée aux ressources disponibles dans chaque environnement.
+          </p>
+          <p className="mt-4 text-xs text-[#3c3c3b]/55">Toute formulation ou complément fait l’objet d’une évaluation préalable de sa sécurité, de son intérêt nutritionnel et de sa conformité réglementaire.</p>
         </div>
       </section>
 
       {/* ================= EAU, SOLS & MINÉRAUX ================= */}
-      <section id="environnement" className="scroll-mt-32 max-w-6xl mx-auto px-4 py-12 sm:py-24 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-        <div className="order-2 lg:order-1">
-          <Eyebrow>L’eau, les sols et les minéraux</Eyebrow>
-          <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-teal-900">Préserver les fondements du vivant</h2>
-          <p className="mt-4 font-semibold text-slate-800 leading-relaxed">La santé des écosystèmes participe directement à la qualité de notre environnement et de nos ressources.</p>
-          <p className="mt-3 text-slate-600 leading-relaxed">
-            L’eau, les sols, les minéraux, la lumière, l’air et la matière organique constituent des éléments essentiels au développement des plantes et au maintien de la biodiversité. ZOUN-MIN intègre ces composantes dans son approche de préservation et de valorisation du patrimoine naturel.
-          </p>
-          <h3 className="mt-6 text-sm font-bold uppercase tracking-wide text-slate-500">Nos initiatives portent notamment sur</h3>
-          <ul className="mt-3 space-y-3">
-            {ENVIRONMENT.map((e) => (
-              <li key={e.text} className="flex gap-3 text-sm text-slate-700">
-                <span className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0"><e.Icon className="w-4 h-4" /></span>
-                <span className="pt-1.5">{e.text}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-slate-600 leading-relaxed">
-            Chaque projet tient compte des particularités géographiques, climatiques, pédologiques et hydrologiques de son territoire. Cette approche permet de développer des espaces naturels adaptés à leur environnement et de favoriser la pérennité des ressources.
-          </p>
-          <button onClick={() => joinAs('particulier')} className={`mt-7 ${btnSmall}`}>Découvrir notre approche environnementale <ArrowRight className="w-4 h-4" /></button>
-        </div>
-        <div className="order-1 lg:order-2 grid grid-cols-2 gap-3 sm:gap-4">
-          <div className="col-span-2 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl aspect-[16/10] bg-emerald-900">
-            <ImageWithFallback src={IMG.water} alt="Ruisseau clair traversant une forêt" className="absolute inset-0 w-full h-full object-cover" />
-            <span className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-white/90 text-xs font-semibold text-sky-800 inline-flex items-center gap-1.5"><Droplets className="w-3.5 h-3.5" /> Ressources hydriques</span>
+      <section id="environnement" className="scroll-mt-28 border-t border-[#3c3c3b]/10">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10">
+            <div className="lg:col-span-4">
+              <Eyebrow>L’eau, les sols et les minéraux</Eyebrow>
+              <h2 className={`mt-4 ${H2}`}>Préserver les fondements du vivant</h2>
+            </div>
+            <div className="lg:col-span-4 space-y-4">
+              <p className={LEAD}>La santé des écosystèmes participe directement à la qualité de notre environnement et de nos ressources.</p>
+              <p className={BODY}>L’eau, les sols, les minéraux, la lumière, l’air et la matière organique constituent des éléments essentiels au développement des plantes et au maintien de la biodiversité. ZOUN-MIN intègre ces composantes dans son approche de préservation et de valorisation du patrimoine naturel.</p>
+            </div>
+            <p className={`lg:col-span-4 ${BODY}`}>
+              Chaque projet tient compte des particularités géographiques, climatiques, pédologiques et hydrologiques de son territoire. Cette approche permet de développer des espaces naturels adaptés à leur environnement et de favoriser la pérennité des ressources.
+            </p>
           </div>
-          <div className="relative rounded-2xl overflow-hidden shadow-lg aspect-square bg-amber-900">
-            <ImageWithFallback src={IMG.soilHands} alt="Mains plantant un jeune semis dans la terre" className="absolute inset-0 w-full h-full object-cover" />
-            <span className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-white/90 text-xs font-semibold text-emerald-800">Fertilité des sols</span>
-          </div>
-          <div className="relative rounded-2xl overflow-hidden shadow-lg aspect-square bg-amber-800">
-            <ImageWithFallback src={IMG.compost} alt="Terre fertile tenue dans les mains" className="absolute inset-0 w-full h-full object-cover" />
-            <span className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-white/90 text-xs font-semibold text-amber-800">Matière organique</span>
+
+          <div className="mt-14 grid lg:grid-cols-2">
+            <div className="bg-[#ecece8] px-6 sm:px-14 py-14 sm:py-16 flex flex-col items-center text-center">
+              <p className="uppercase tracking-[0.3em] text-base sm:text-xl font-medium">Eau · Sols · Minéraux</p>
+              <div className={`mt-8 relative w-full max-w-sm aspect-[4/3] overflow-hidden ${IMG_BG}`}>
+                <ImageWithFallback src={IMG.soilHands} alt="Mains plantant un jeune semis dans la terre" className="absolute inset-0 w-full h-full object-cover" />
+              </div>
+              <p className={`mt-8 max-w-md ${LEAD}`}>Nos initiatives portent notamment sur :</p>
+              <ul className="mt-5 w-full max-w-md text-left">
+                {ENVIRONMENT.map((e) => (
+                  <li key={e.text} className="flex gap-4 py-3 border-t border-[#3c3c3b]/15 text-[15px] leading-relaxed">
+                    <e.Icon strokeWidth={1.25} className="w-5 h-5 shrink-0 mt-0.5" aria-hidden />
+                    {e.text}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-9"><BtnOutline onClick={() => joinAs('particulier')}>Découvrir notre approche environnementale</BtnOutline></div>
+            </div>
+            <div className={`relative min-h-[420px] ${IMG_BG}`}>
+              <ImageWithFallback src={IMG.water} alt="Ruisseau clair traversant une forêt" className="absolute inset-0 w-full h-full object-cover" />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ================= PROGRAMME AGROFORESTIER ================= */}
-      <section id="agroforesterie" className="scroll-mt-32 relative overflow-hidden bg-gradient-to-br from-lime-200 via-amber-100 to-emerald-200 border-y border-lime-300">
-        <div className="max-w-6xl mx-auto px-4 py-12 sm:py-24">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            <div>
-              <Eyebrow>Programme agroforestier</Eyebrow>
-              <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-teal-900">Intégrer les plantes de grandes vertus dans les exploitations agricoles</h2>
-              <p className="mt-4 font-semibold text-slate-800">Produire, préserver et diversifier les ressources de chaque exploitation.</p>
-              <p className="mt-3 text-slate-600 leading-relaxed">
-                ZOUN-MIN s’intègre également au dispositif agricole <strong className="text-emerald-800">AAGRO</strong> à travers un programme de développement de parcelles agroforestières et de plantations de plantes à grandes vertus. Les producteurs et membres du réseau agricole participent à la constitution progressive d’un patrimoine végétal intégré à leurs exploitations.
-              </p>
-              <p className="mt-3 text-slate-600 leading-relaxed">
-                Dans le cadre de ce programme, une superficie comprise entre <strong className="text-emerald-800">5 et 10 % de la parcelle agricole</strong> est consacrée aux plantations botaniques et aux espèces sélectionnées.
-              </p>
+      {/* ================= AGROFORESTERIE ================= */}
+      <section id="agroforesterie" className="scroll-mt-28">
+        <div className="bg-[#ecece8]">
+          <div className="max-w-[1440px] mx-auto grid lg:grid-cols-2">
+            <div className="px-5 sm:px-10 py-14 sm:py-20 flex flex-col justify-between gap-12">
+              <div>
+                <Eyebrow>Programme agroforestier · AAGRO</Eyebrow>
+                <h2 className={`mt-4 ${H2}`}>Intégrer les plantes de grandes vertus dans les exploitations agricoles</h2>
+              </div>
+              <div className="max-w-lg space-y-4">
+                <p className={LEAD}>Produire, préserver et diversifier les ressources de chaque exploitation.</p>
+                <p className={BODY}>ZOUN-MIN s’intègre également au dispositif agricole AAGRO à travers un programme de développement de parcelles agroforestières et de plantations de plantes à grandes vertus. Les producteurs et membres du réseau agricole participent à la constitution progressive d’un patrimoine végétal intégré à leurs exploitations.</p>
+                <p className={BODY}>Dans le cadre de ce programme, une superficie comprise entre <span className="font-semibold text-[#3c3c3b]">5 et 10 % de la parcelle agricole</span> est consacrée aux plantations botaniques et aux espèces sélectionnées.</p>
+              </div>
             </div>
-            <div className="grid grid-cols-5 gap-3">
-              <div className="col-span-3 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl aspect-[3/4] bg-emerald-800">
-                <ImageWithFallback src={IMG.farmer} alt="Producteur entretenant ses cultures" className="absolute inset-0 w-full h-full object-cover" />
-              </div>
-              <div className="col-span-2 self-end relative rounded-2xl overflow-hidden shadow-lg aspect-[3/4] bg-emerald-700">
-                <ImageWithFallback src={IMG.seedlings} alt="Jeunes plants prêts à être plantés" className="absolute inset-0 w-full h-full object-cover" />
-              </div>
+            <div className={`relative min-h-[380px] lg:min-h-[640px] ${IMG_BG}`}>
+              <ImageWithFallback src={IMG.farmer} alt="Producteur entretenant ses cultures" className="absolute inset-0 w-full h-full object-cover" />
             </div>
           </div>
+        </div>
 
-          {/* Simulateur */}
-          <div className="mt-12 grid lg:grid-cols-5 gap-5">
-            <div className="lg:col-span-3 bg-white rounded-3xl border border-lime-300 p-6 sm:p-8 shadow-sm">
-              <div className="flex items-center gap-2 text-emerald-800 font-semibold"><Layers className="w-5 h-5" /> Simulez votre parcelle botanique</div>
-              <label className="mt-6 block">
-                <span className="flex items-end justify-between text-sm text-slate-600">
-                  Superficie de l’exploitation
-                  <span className="text-2xl font-bold text-teal-900">{hectares.toLocaleString('fr-FR')} ha</span>
-                </span>
-                <input type="range" min={0.5} max={20} step={0.5} value={hectares} onChange={(e) => setHectares(+e.target.value)} className="mt-3 w-full accent-emerald-700" aria-label="Superficie en hectares" />
-                <span className="mt-1 flex justify-between text-[11px] text-slate-400"><span>0,5 ha</span><span>20 ha</span></span>
-              </label>
-              <div className="mt-6 text-sm text-slate-600">Part consacrée aux plantations botaniques</div>
-              <div className="mt-2 inline-flex p-1 rounded-full bg-slate-100 border border-slate-200">
-                {([5, 10] as const).map((v) => (
-                  <button key={v} onClick={() => setShare(v)} aria-pressed={share === v} className={`px-5 py-2 rounded-full text-sm font-semibold transition ${share === v ? 'bg-emerald-700 text-white shadow' : 'text-slate-600 hover:text-emerald-800'}`}>{v} %</button>
-                ))}
-              </div>
-              <div className="mt-6 grid sm:grid-cols-2 gap-3">
-                <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
-                  <div className="text-xs uppercase tracking-wide text-emerald-700 font-semibold">Surface botanique</div>
-                  <div className="mt-1 text-3xl font-bold text-teal-900">{m2.toLocaleString('fr-FR')} m²</div>
-                  <div className="text-xs text-slate-500">soit {(m2 / 100).toLocaleString('fr-FR')} ares</div>
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-16 sm:py-24">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
+            <div className="lg:col-span-7">
+              <p className="inline-flex items-center gap-3 uppercase text-[15px] tracking-wide">
+                Simulez votre parcelle botanique <CornerRightDown strokeWidth={1.25} className="w-5 h-5" />
+              </p>
+              <div className="mt-8 border-t border-[#3c3c3b]/15 pt-8">
+                <div className="flex items-end justify-between gap-4">
+                  <label htmlFor="zm-ha" className="text-[15px]">Superficie de l’exploitation</label>
+                  <output htmlFor="zm-ha" className="font-extralight text-5xl sm:text-6xl tabular-nums leading-none">{nf(hectares)} ha</output>
                 </div>
-                <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4">
-                  <div className="text-xs uppercase tracking-wide text-amber-700 font-semibold">Fourchette du programme</div>
-                  <div className="mt-1 text-lg font-bold text-slate-800">{Math.round(area * 0.05).toLocaleString('fr-FR')} – {Math.round(area * 0.1).toLocaleString('fr-FR')} m²</div>
-                  <div className="text-xs text-slate-500">entre 5 % et 10 % de {hectares.toLocaleString('fr-FR')} ha</div>
+                <input
+                  id="zm-ha" type="range" min={0.5} max={20} step={0.5} value={hectares}
+                  onChange={(e) => setHectares(+e.target.value)}
+                  className="mt-7 w-full accent-[#3c3c3b] cursor-pointer"
+                />
+                <div className="mt-2 flex justify-between text-xs text-[#3c3c3b]/50"><span>0,5 ha</span><span>20 ha</span></div>
+              </div>
+              <div className="mt-8 border-t border-[#3c3c3b]/15 pt-8 flex flex-wrap items-center justify-between gap-4">
+                <span className="text-[15px]">Part consacrée aux plantations botaniques</span>
+                <div className="inline-flex border border-[#3c3c3b]">
+                  {([5, 10] as const).map((v) => (
+                    <button key={v} onClick={() => setShare(v)} aria-pressed={share === v} className={`px-7 py-2.5 text-sm transition-colors ${share === v ? 'bg-[#3c3c3b] text-white' : 'hover:bg-[#3c3c3b]/5'}`}>{v} %</button>
+                  ))}
                 </div>
               </div>
-              <p className="mt-4 text-xs text-slate-500">Exemple du programme : pour 2 hectares, 5 % représentent 1 000 m² et 10 % représentent 2 000 m² consacrés aux plantations botaniques.</p>
+              <div className="mt-8 grid sm:grid-cols-2 border-t border-[#3c3c3b]/15">
+                <div className="pt-8 sm:pr-8">
+                  <p className="text-sm text-[#3c3c3b]/60">Surface botanique</p>
+                  <p className="mt-2 font-extralight text-5xl sm:text-6xl tabular-nums leading-none">{nf(m2)} m²</p>
+                  <p className="mt-2 text-sm text-[#3c3c3b]/60">soit {nf(m2 / 100)} ares</p>
+                </div>
+                <div className="pt-8 sm:pl-8 sm:border-l border-[#3c3c3b]/15">
+                  <p className="text-sm text-[#3c3c3b]/60">Fourchette du programme</p>
+                  <p className="mt-2 font-light text-2xl tabular-nums">{nf(Math.round(area * 0.05))} – {nf(Math.round(area * 0.1))} m²</p>
+                  <p className="mt-2 text-sm text-[#3c3c3b]/60">entre 5 % et 10 % de {nf(hectares)} ha</p>
+                </div>
+              </div>
+              <p className="mt-8 text-xs text-[#3c3c3b]/55">Exemple du programme : pour 2 hectares, 5 % représentent 1 000 m² et 10 % représentent 2 000 m² consacrés aux plantations botaniques.</p>
             </div>
-            <div className="lg:col-span-2 bg-white rounded-3xl border border-lime-300 p-6 sm:p-8 shadow-sm flex flex-col">
-              <div className="text-sm font-semibold text-slate-700">Visualisation de la parcelle</div>
-              <div className="mt-4 grid grid-cols-10 gap-1 aspect-square" role="img" aria-label={`${share} cases sur 100 consacrées aux plantations botaniques`}>
+            <div className="lg:col-span-5">
+              <p className="text-sm text-[#3c3c3b]/60">Visualisation de la parcelle · 1 case = 1 %</p>
+              <div className="mt-4 grid grid-cols-10 gap-[3px] aspect-square" role="img" aria-label={`${share} cases sur 100 consacrées aux plantations botaniques`}>
                 {Array.from({ length: 100 }).map((_, i) => (
-                  <span key={i} className={`rounded-[3px] transition-colors duration-300 ${i < share ? 'bg-emerald-600' : 'bg-amber-100 border border-amber-200'}`} />
+                  <span key={i} className={`transition-colors duration-500 ${i < share ? 'bg-[#55633f]' : 'bg-[#ecece8]'}`} />
                 ))}
               </div>
-              <div className="mt-4 flex flex-wrap gap-4 text-xs text-slate-600">
-                <span className="inline-flex items-center gap-1.5"><span className="w-3 h-3 rounded-sm bg-emerald-600" /> Plantations botaniques</span>
-                <span className="inline-flex items-center gap-1.5"><span className="w-3 h-3 rounded-sm bg-amber-100 border border-amber-200" /> Cultures de l’exploitation</span>
+              <div className="mt-4 flex flex-wrap gap-6 text-xs">
+                <span className="inline-flex items-center gap-2"><span className="w-3 h-3 bg-[#55633f]" /> Plantations botaniques</span>
+                <span className="inline-flex items-center gap-2"><span className="w-3 h-3 bg-[#ecece8]" /> Cultures de l’exploitation</span>
               </div>
             </div>
           </div>
 
-          <div className="mt-8 grid lg:grid-cols-2 gap-5">
-            <div className="bg-white/80 rounded-3xl border border-emerald-300 p-6">
-              <h3 className="font-bold text-teal-900">Les plantations envisagées peuvent notamment intégrer</h3>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {SPECIES.map((s) => <span key={s} className="px-3 py-1.5 rounded-full bg-emerald-100 border border-emerald-300 text-sm text-emerald-900 inline-flex items-center gap-1.5"><Sprout className="w-3.5 h-3.5" /> {s}</span>)}
+          <div className="mt-20 grid lg:grid-cols-12 gap-10">
+            <div className={`lg:col-span-4 relative aspect-[4/5] overflow-hidden ${IMG_BG}`}>
+              <ImageWithFallback src={IMG.seedlings} alt="Jeunes plants prêts à être plantés" className="absolute inset-0 w-full h-full object-cover" />
+            </div>
+            <div className="lg:col-span-4">
+              <h3 className={H3}>Les plantations envisagées peuvent notamment intégrer</h3>
+              <ul className="mt-7">
+                {SPECIES.map((sp) => (
+                  <li key={sp} className="flex gap-4 border-t border-[#3c3c3b]/15 py-3.5 text-[15px]">
+                    <span className="text-[#3c3c3b]/40">—</span>{sp}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="lg:col-span-4 flex flex-col justify-between gap-10">
+              <div>
+                <h3 className={H3}>Une sélection adaptée à chaque territoire</h3>
+                <p className={`mt-7 ${BODY}`}>Les espèces sont sélectionnées en fonction du climat, de la nature des sols, de la disponibilité en eau, des besoins de conservation et des perspectives de valorisation.</p>
+                <p className={`mt-4 ${BODY}`}>Le programme s’inscrit dans une perspective de développement pluriannuel, avec une attention particulière portée à l’implantation, à l’entretien, à la croissance et à la valorisation des plantations.</p>
               </div>
+              <div><BtnDark onClick={() => joinAs('producteur')}>Intégrer le programme agroforestier</BtnDark></div>
             </div>
-            <div className="bg-white/80 rounded-3xl border border-emerald-300 p-6">
-              <h3 className="font-bold text-teal-900">Une sélection adaptée à chaque territoire</h3>
-              <p className="mt-3 text-sm text-slate-600 leading-relaxed">Les espèces sont sélectionnées en fonction du climat, de la nature des sols, de la disponibilité en eau, des besoins de conservation et des perspectives de valorisation.</p>
-              <p className="mt-3 text-sm text-slate-600 leading-relaxed">Le programme s’inscrit dans une perspective de développement pluriannuel, avec une attention particulière portée à l’implantation, à l’entretien, à la croissance et à la valorisation des plantations.</p>
-            </div>
-          </div>
-          <div className="mt-8 text-center">
-            <button onClick={() => joinAs('producteur')} className={btnSmall}>Intégrer le programme agroforestier <ArrowRight className="w-4 h-4" /></button>
           </div>
         </div>
       </section>
 
       {/* ================= PROFILS ================= */}
-      <section id="profils" className="scroll-mt-32 max-w-6xl mx-auto px-4 py-12 sm:py-24">
-        <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-10">
-          <Eyebrow>Une approche adaptée à chaque profil</Eyebrow>
-          <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-teal-900">Quelle est votre place dans ZOUN-MIN ?</h2>
-        </div>
-        <div role="tablist" aria-label="Profils" className="flex gap-2 overflow-x-auto pb-2 lg:flex-wrap lg:justify-center [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {PROFILES.map((p) => (
-            <button
-              key={p.id}
-              role="tab"
-              aria-selected={profile === p.id}
-              onClick={() => setProfile(p.id)}
-              className={`flex-shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium border transition ${profile === p.id ? 'bg-emerald-700 text-white border-emerald-700 shadow-md' : 'bg-white text-slate-700 border-slate-300 hover:border-emerald-400'}`}
-            >
-              <p.Icon className="w-4 h-4" /> {p.tab}
-            </button>
-          ))}
-        </div>
-        <article key={current.id} className="mt-6 bg-white rounded-3xl border border-slate-300 overflow-hidden shadow-sm grid md:grid-cols-2 animate-in fade-in duration-300">
-          <div className="relative min-h-[280px] bg-emerald-100">
-            <ImageWithFallback src={current.img} alt={current.alt} className="absolute inset-0 w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/60 to-transparent" />
-            <div className="absolute top-4 left-4 w-12 h-12 rounded-2xl bg-white/95 backdrop-blur flex items-center justify-center text-emerald-800 shadow-md"><current.Icon className="w-6 h-6" /></div>
+      <section id="profils" className="scroll-mt-28 border-t border-[#3c3c3b]/10">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
+          <div className="max-w-2xl">
+            <Eyebrow>Une approche adaptée à chaque profil</Eyebrow>
+            <h2 className={`mt-4 ${H2}`}>Quelle est votre place dans ZOUN-MIN ?</h2>
           </div>
-          <div className="p-6 sm:p-8">
-            <h3 className="text-xl sm:text-2xl font-bold text-teal-900">{current.question}</h3>
-            <p className="mt-3 font-semibold text-slate-800">{current.lead}</p>
-            {current.text.map((t) => <p key={t} className="mt-3 text-sm text-slate-600 leading-relaxed">{t}</p>)}
-            <button onClick={() => joinAs(current.id)} className="mt-6 w-full sm:w-auto px-6 py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-full text-sm font-medium inline-flex items-center justify-center gap-2 transition">
-              {current.cta} <ArrowRight className="w-4 h-4" />
-            </button>
+          <div role="tablist" aria-label="Profils" className="mt-10 flex gap-8 overflow-x-auto border-b border-[#3c3c3b]/15 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {PROFILES.map((p) => (
+              <button
+                key={p.id}
+                role="tab"
+                id={`tab-${p.id}`}
+                aria-selected={profile === p.id}
+                aria-controls="profil-panel"
+                onClick={() => setProfile(p.id)}
+                className={`shrink-0 pb-3.5 -mb-px border-b text-[15px] transition-colors ${profile === p.id ? 'border-[#3c3c3b] text-[#3c3c3b]' : 'border-transparent text-[#3c3c3b]/55 hover:text-[#3c3c3b]'}`}
+              >
+                {p.tab}
+              </button>
+            ))}
           </div>
-        </article>
+          <div key={current.id} id="profil-panel" role="tabpanel" aria-labelledby={`tab-${current.id}`} className="mt-10 grid lg:grid-cols-12 gap-8 lg:gap-14 animate-in fade-in duration-500">
+            <div className={`lg:col-span-7 relative aspect-[4/3] overflow-hidden ${IMG_BG}`}>
+              <ImageWithFallback src={current.img} alt={current.alt} className="absolute inset-0 w-full h-full object-cover" />
+            </div>
+            <div className="lg:col-span-5 flex flex-col">
+              <h3 className={H3}>{current.question}</h3>
+              <p className={`mt-6 ${LEAD}`}>{current.lead}</p>
+              {current.text.map((t) => <p key={t} className={`mt-4 ${BODY}`}>{t}</p>)}
+              <div className="mt-8 lg:mt-auto lg:pt-8"><BtnDark onClick={() => joinAs(current.id)}>{current.cta}</BtnDark></div>
+            </div>
+          </div>
+        </div>
       </section>
 
-      {/* ================= TRANSMISSION & MÉMOIRE ================= */}
-      <section id="bibliotheque" className="scroll-mt-32 relative overflow-hidden bg-gradient-to-br from-amber-200 via-yellow-100 to-orange-100 border-y border-amber-300">
-        <div className="max-w-6xl mx-auto px-4 py-12 sm:py-24">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-7">
-              <Eyebrow>Transmission et mémoire</Eyebrow>
-              <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-teal-900">Un patrimoine à documenter pour les générations futures</h2>
-              <p className="mt-4 font-semibold text-slate-800">Les connaissances d’hier constituent une source d’inspiration pour les innovations de demain.</p>
-              <p className="mt-3 text-slate-600 leading-relaxed">
-                ZOUN-MIN ambitionne de constituer un véritable almanach des ressources naturelles et des connaissances botaniques africaines. Cette bibliothèque évolutive rassemble des fiches descriptives, des photographies, des vidéos, des observations de terrain, des témoignages et des travaux scientifiques.
-              </p>
-              <p className="mt-3 text-slate-600 leading-relaxed">
-                Les contenus sont organisés par espèces, familles botaniques, territoires, caractéristiques, usages traditionnels et résultats de recherche. La transmission intergénérationnelle occupe une place centrale dans cette démarche.
-              </p>
+      {/* ================= BIBLIOTHÈQUE ================= */}
+      <section id="bibliotheque" className="scroll-mt-28 bg-[#ecece8]">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
+            <div className="lg:col-span-6 flex flex-col justify-between gap-10">
+              <div>
+                <Eyebrow>Transmission et mémoire</Eyebrow>
+                <h2 className={`mt-4 ${H2}`}>Un patrimoine à documenter pour les générations futures</h2>
+              </div>
+              <div className="max-w-lg space-y-4">
+                <p className={LEAD}>Les connaissances d’hier constituent une source d’inspiration pour les innovations de demain.</p>
+                <p className={BODY}>ZOUN-MIN ambitionne de constituer un véritable almanach des ressources naturelles et des connaissances botaniques africaines. Cette bibliothèque évolutive rassemble des fiches descriptives, des photographies, des vidéos, des observations de terrain, des témoignages et des travaux scientifiques.</p>
+                <p className={BODY}>Les contenus sont organisés par espèces, familles botaniques, territoires, caractéristiques, usages traditionnels et résultats de recherche. La transmission intergénérationnelle occupe une place centrale dans cette démarche.</p>
+                <div className="pt-4"><BtnOutline onClick={openLibrary}>Accéder à la bibliothèque botanique</BtnOutline></div>
+              </div>
             </div>
-            <div className="lg:col-span-5 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl aspect-[4/5] bg-amber-50">
+            <div className={`lg:col-span-6 relative aspect-[4/5] lg:aspect-auto lg:min-h-[620px] overflow-hidden ${IMG_BG}`}>
               <ImageWithFallback src={IMG.library} alt="Planche botanique d’herbier" className="absolute inset-0 w-full h-full object-cover" />
-              <span className="absolute bottom-4 left-4 px-3 py-1.5 rounded-full bg-white/90 text-xs font-semibold text-amber-900 inline-flex items-center gap-1.5"><Library className="w-3.5 h-3.5" /> Almanach botanique</span>
             </div>
           </div>
 
-          {/* Aperçu de la bibliothèque */}
-          <div className="mt-12 bg-white rounded-3xl border border-amber-300 p-5 sm:p-7 shadow-sm">
-            <div className="flex flex-col lg:flex-row lg:items-center gap-4 justify-between">
-              <div className="relative flex-1 max-w-md">
-                <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Rechercher une espèce, une famille, un territoire…"
-                  aria-label="Rechercher dans la bibliothèque botanique"
-                  className="w-full h-12 pl-11 pr-4 rounded-full bg-slate-50 border border-slate-300 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
-                />
-              </div>
-              <div className="flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div id="almanach" className="scroll-mt-32 mt-20">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#3c3c3b]/20">
+              <div className="flex gap-7 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {LIBRARY_FILTERS.map((f) => (
-                  <button key={f} onClick={() => setFilter(f)} aria-pressed={filter === f} className={`flex-shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border transition ${filter === f ? 'bg-amber-500 border-amber-500 text-white' : 'bg-white border-slate-300 text-slate-700 hover:border-amber-400'}`}>{f}</button>
+                  <button key={f} onClick={() => setLibFilter(f)} aria-pressed={libFilter === f} className={`shrink-0 pb-3.5 -mb-px border-b text-[15px] transition-colors ${libFilter === f ? 'border-[#3c3c3b] text-[#3c3c3b]' : 'border-transparent text-[#3c3c3b]/55 hover:text-[#3c3c3b]'}`}>
+                    {f}
+                  </button>
                 ))}
               </div>
+              <label className="relative lg:w-96 mb-4">
+                <span className="sr-only">Rechercher dans la bibliothèque botanique</span>
+                <Search strokeWidth={1.5} className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#3c3c3b]/50" />
+                <input
+                  ref={searchRef}
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Espèce, famille, territoire…"
+                  className="w-full h-12 pl-11 pr-4 bg-white text-[15px] placeholder:text-[#3c3c3b]/45 outline-none focus:ring-1 focus:ring-[#3c3c3b]"
+                />
+              </label>
             </div>
-            <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {fiches.map((f) => (
-                <article key={f.latin} className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 hover:border-emerald-300 hover:bg-white hover:shadow-md transition">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-lime-500 text-white flex items-center justify-center font-bold">{f.name.charAt(0)}</span>
-                    <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${f.status === 'Documentée' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>{f.status === 'Documentée' ? 'Fiche documentée' : 'En cours de documentation'}</span>
+                <article key={f.latin} className="bg-white p-6 flex flex-col animate-in fade-in duration-300">
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="text-xs text-[#3c3c3b]/55">{f.cat}</span>
+                    <span className={`text-[11px] px-2 py-0.5 whitespace-nowrap ${f.status === 'Documentée' ? 'border border-[#3c3c3b]/30' : 'bg-[#f2e56f] text-[#2b2b2a]'}`}>
+                      {f.status === 'Documentée' ? 'Fiche documentée' : 'En cours de documentation'}
+                    </span>
                   </div>
-                  <h3 className="mt-3 font-bold text-teal-900">{f.name}</h3>
-                  <div className="text-sm italic text-slate-500">{f.latin}</div>
-                  <dl className="mt-3 space-y-1 text-xs text-slate-600">
-                    <div className="flex gap-1.5"><dt className="font-semibold text-slate-700 whitespace-nowrap">Famille :</dt><dd>{f.family}</dd></div>
-                    <div className="flex gap-1.5"><dt className="font-semibold text-slate-700"><MapPin className="w-3 h-3 inline -mt-0.5" aria-label="Territoire" /></dt><dd>{f.territory}</dd></div>
-                    <div className="flex gap-1.5"><dt className="font-semibold text-slate-700 whitespace-nowrap">Usages :</dt><dd>{f.uses}</dd></div>
+                  <h3 className="mt-10 uppercase font-light text-[1.7rem] leading-none">{f.name}</h3>
+                  <p className="mt-2 text-sm italic text-[#3c3c3b]/60">{f.latin}</p>
+                  <dl className="mt-7 text-sm">
+                    <div className="flex justify-between gap-4 border-t border-[#3c3c3b]/10 py-2.5"><dt className="text-[#3c3c3b]/50">Famille</dt><dd className="text-right">{f.family}</dd></div>
+                    <div className="flex justify-between gap-4 border-t border-[#3c3c3b]/10 py-2.5"><dt className="text-[#3c3c3b]/50">Territoire</dt><dd className="text-right">{f.territory}</dd></div>
+                    <div className="border-t border-[#3c3c3b]/10 pt-2.5"><dt className="text-[#3c3c3b]/50">Usages traditionnels documentés</dt><dd className="mt-1">{f.uses}</dd></div>
                   </dl>
                 </article>
               ))}
-              {fiches.length === 0 && <p className="sm:col-span-2 lg:col-span-4 text-center text-sm text-slate-500 py-6">Aucune fiche ne correspond à votre recherche pour le moment.</p>}
-            </div>
-            <p className="mt-5 text-xs text-slate-500">Les fiches présentent des usages traditionnels documentés à titre informatif. Elles ne constituent pas un avis médical.</p>
-            <div className="mt-6">
-              <button onClick={() => joinAs('tradipraticien')} className={btnSmall}>Accéder à la bibliothèque botanique <ArrowRight className="w-4 h-4" /></button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= NOTRE ENGAGEMENT ================= */}
-      <section id="engagement" className="scroll-mt-32 max-w-6xl mx-auto px-4 py-12 sm:py-24">
-        <div className="max-w-3xl mx-auto text-center mb-10">
-          <Eyebrow>Notre engagement</Eyebrow>
-          <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-teal-900">Préserver la nature, valoriser la vie</h2>
-          <p className="mt-4 font-semibold text-slate-800">Retrouver sa place au sein de la nature, c’est apprendre à comprendre ses équilibres et à participer à leur préservation.</p>
-          <p className="mt-3 text-slate-600">ZOUN-MIN repose sur une vision globale qui associe l’être humain, le monde végétal, la faune, les ressources minérales et les écosystèmes. Notre engagement s’articule autour de cinq priorités :</p>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {COMMITMENTS.map((c, i) => {
-            const v = VIVID[i % VIVID.length];
-            return (
-              <div key={c.title} className={`${v.bg} rounded-2xl border ${v.border} p-5 hover:shadow-lg transition flex flex-col`}>
-                <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${v.icon} text-white flex items-center justify-center shadow-sm`}><c.Icon className="w-5 h-5" /></div>
-                <div className={`mt-3 text-lg font-bold ${v.text}`}>{c.title}</div>
-                <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{c.text}</p>
-              </div>
-            );
-          })}
-        </div>
-        <p className="mt-10 text-center text-slate-700 max-w-2xl mx-auto">
-          Chaque initiative contribue à une <strong className="text-emerald-800">économie du vivant</strong> fondée sur la connaissance, la préservation et la valorisation responsable du patrimoine naturel.
-        </p>
-      </section>
-
-      {/* ================= REJOIGNEZ L'UNIVERS ZOUN-MIN ================= */}
-      <section id="rejoindre" className="scroll-mt-32 max-w-6xl mx-auto px-4 pb-12 sm:pb-24">
-        <div className="relative overflow-hidden rounded-[1.5rem] sm:rounded-[2rem] bg-gradient-to-br from-emerald-700 via-teal-700 to-lime-700 p-6 sm:p-12 lg:p-14 text-white shadow-2xl">
-          <ImageWithFallback src={IMG.canopy} alt="" aria-hidden className="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-luminosity" />
-          <div className="absolute -top-20 -left-20 w-72 h-72 bg-white/15 blur-3xl rounded-full" />
-          <div className="absolute -bottom-24 -right-16 w-80 h-80 bg-amber-300/20 blur-3xl rounded-full" />
-          <div className="relative grid lg:grid-cols-2 gap-8 lg:gap-10 items-start">
-            <div>
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 border border-white/30 text-xs font-bold tracking-[0.22em]"><Trees className="w-4 h-4" /> ZOUN-MIN</span>
-              <h2 className="mt-5 text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-white">Rejoignez l’univers ZOUN-MIN</h2>
-              <p className="mt-4 font-semibold text-white">La richesse de la nature prend toute sa valeur lorsque nous apprenons à la préserver et à la partager.</p>
-              <p className="mt-3 text-white/90 leading-relaxed">
-                Que vous soyez producteur, chercheur, étudiant, tradipraticien, professionnel ou simple passionné de nature, votre participation peut contribuer au développement de cet écosystème.
-              </p>
-              <p className="mt-3 text-white/90 leading-relaxed">
-                Ensemble, faisons des ressources naturelles africaines un patrimoine vivant, documenté, préservé et valorisé.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <button onClick={() => document.getElementById('zm-name')?.focus()} className="px-7 py-3.5 bg-white text-emerald-800 hover:bg-emerald-50 rounded-full font-semibold inline-flex items-center gap-2 shadow-lg">
-                  Rejoindre ZOUN-MIN <ArrowRight className="w-4 h-4" />
-                </button>
-                <button onClick={() => { setForm((f) => ({ ...f, profile: 'nutrition' })); document.getElementById('zm-name')?.focus(); }} className="px-7 py-3.5 bg-white/15 backdrop-blur hover:bg-white/25 rounded-full font-semibold inline-flex items-center gap-2 border border-white/30">
-                  <Handshake className="w-4 h-4" /> Devenir partenaire
-                </button>
-              </div>
-              <button onClick={() => goTo('profils')} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-white underline underline-offset-4 decoration-white/50 hover:decoration-white">
-                Participer à nos programmes <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-
-            <form
-              onSubmit={(e) => { e.preventDefault(); if (form.name.trim() && /\S+@\S+\.\S+/.test(form.email)) setSent(true); }}
-              className="bg-white text-slate-900 rounded-3xl p-6 sm:p-7 shadow-2xl"
-              aria-label="Formulaire d’adhésion ZOUN-MIN"
-            >
-              {sent ? (
-                <div className="py-8 text-center" role="status">
-                  <div className="mx-auto w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center"><CheckCircle2 className="w-7 h-7" /></div>
-                  <h3 className="mt-4 text-xl font-bold text-teal-900">Merci {form.name.split(' ')[0]} !</h3>
-                  <p className="mt-2 text-sm text-slate-600">Votre demande « {PROFILES.find((p) => p.id === form.profile)?.cta} » a bien été enregistrée. L’équipe ZOUN-MIN vous recontacte par e-mail.</p>
-                  <button type="button" onClick={() => { setSent(false); setForm({ name: '', email: '', profile: 'producteur', message: '' }); }} className="mt-5 text-sm font-semibold text-emerald-700 underline underline-offset-4">Envoyer une autre demande</button>
-                </div>
-              ) : (
-                <>
-                  <h3 className="text-lg font-bold text-teal-900">Je souhaite contribuer</h3>
-                  <div className="mt-4 grid gap-3">
-                    <label className="text-sm">
-                      <span className="text-slate-600">Nom complet</span>
-                      <input id="zm-name" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="mt-1 w-full h-11 px-4 rounded-xl border border-slate-300 bg-slate-50 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100" />
-                    </label>
-                    <label className="text-sm">
-                      <span className="text-slate-600">E-mail</span>
-                      <input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="mt-1 w-full h-11 px-4 rounded-xl border border-slate-300 bg-slate-50 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100" />
-                    </label>
-                    <label className="text-sm">
-                      <span className="text-slate-600">Je suis</span>
-                      <select value={form.profile} onChange={(e) => setForm({ ...form, profile: e.target.value as ProfileId })} className="mt-1 w-full h-11 px-3 rounded-xl border border-slate-300 bg-slate-50 outline-none focus:border-emerald-500">
-                        {PROFILES.map((p) => <option key={p.id} value={p.id}>{p.tab}</option>)}
-                      </select>
-                    </label>
-                    <label className="text-sm">
-                      <span className="text-slate-600">Message (facultatif)</span>
-                      <textarea rows={3} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Votre territoire, vos espèces, votre projet…" className="mt-1 w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 resize-none" />
-                    </label>
-                  </div>
-                  <button type="submit" className="mt-5 w-full py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-full font-semibold inline-flex items-center justify-center gap-2 shadow-md">
-                    <Send className="w-4 h-4" /> {PROFILES.find((p) => p.id === form.profile)?.cta}
-                  </button>
-                  <p className="mt-3 text-[11px] text-slate-500">Vos informations servent uniquement à vous recontacter au sujet de ZOUN-MIN.</p>
-                </>
+              {fiches.length === 0 && (
+                <p className="sm:col-span-2 lg:col-span-4 py-10 text-center text-[15px] text-[#3c3c3b]/60">Aucune fiche ne correspond à votre recherche pour le moment.</p>
               )}
-            </form>
+            </div>
+            <p className="mt-6 text-xs text-[#3c3c3b]/55">Les fiches présentent des usages traditionnels documentés, à titre informatif. Elles ne constituent pas un avis médical.</p>
           </div>
         </div>
       </section>
 
-      <LandingFooter accent="emerald" onStart={onStart} />
+      {/* ================= ENGAGEMENT ================= */}
+      <section id="engagement" className="scroll-mt-28">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10">
+            <div className="lg:col-span-4">
+              <Eyebrow>Notre engagement</Eyebrow>
+              <h2 className={`mt-4 ${H2}`}>Préserver la nature, valoriser la vie</h2>
+            </div>
+            <p className={`lg:col-span-4 ${LEAD}`}>Retrouver sa place au sein de la nature, c’est apprendre à comprendre ses équilibres et à participer à leur préservation.</p>
+            <p className={`lg:col-span-4 ${BODY}`}>ZOUN-MIN repose sur une vision globale qui associe l’être humain, le monde végétal, la faune, les ressources minérales et les écosystèmes. Notre engagement s’articule autour de cinq priorités.</p>
+          </div>
+          <div className="mt-14"><RailControls rail={engageRail} label="Engagements" /></div>
+          <div ref={engageRail.ref} className={`mt-6 ${RAIL}`}>
+            {COMMITMENTS.map((c) => (
+              <article key={c.title} className={`group relative snap-start shrink-0 w-[84%] sm:w-[46%] lg:w-[calc((100%_-_2rem)/3)] aspect-[4/5] overflow-hidden ${IMG_BG} text-white`}>
+                <ImageWithFallback src={c.img} alt={c.alt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/10 to-black/75" />
+                <h3 className="absolute top-6 left-6 right-6 uppercase font-extralight text-[2.3rem] sm:text-5xl leading-none tracking-[-0.01em]">{c.title}</h3>
+                <div className="absolute bottom-6 left-6 right-6">
+                  <p className="text-[15px] leading-relaxed text-white/90 max-w-xs">{c.text}</p>
+                  <button onClick={() => goTo(c.target)} className="group/l mt-5 inline-flex items-center gap-3 text-sm">
+                    En savoir plus <MoveRight strokeWidth={1.25} className="w-6 h-6 transition-transform group-hover/l:translate-x-1" />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="mt-12 max-w-3xl uppercase font-light text-xl sm:text-[1.6rem] leading-snug">
+            Chaque initiative contribue à une économie du vivant fondée sur la connaissance, la préservation et la valorisation responsable du patrimoine naturel.
+          </p>
+        </div>
+      </section>
+
+      {/* ================= CITATION PLEIN CADRE ================= */}
+      <section className="relative h-[70vh] min-h-[440px] max-h-[760px] overflow-hidden bg-[#2b2b2a]" aria-label="Manifeste">
+        <ImageWithFallback src={IMG.canopy} alt="Canopée tropicale vue du sous-bois" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-black/45" />
+        <div className="relative h-full max-w-[1440px] mx-auto px-5 sm:px-10 flex flex-col items-center justify-center text-center text-white">
+          <p className="text-[11px] tracking-[0.45em] uppercase text-white/75">Zoun-Min</p>
+          <p className="mt-6 max-w-4xl uppercase font-extralight text-[1.9rem] sm:text-5xl leading-[1.08]">
+            Ensemble, faisons des ressources naturelles africaines un patrimoine vivant, documenté, préservé et valorisé.
+          </p>
+        </div>
+      </section>
+
+      {/* ================= REJOINDRE ================= */}
+      <section id="rejoindre" className="scroll-mt-28">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28 grid lg:grid-cols-12 gap-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <h2 className="uppercase font-light text-[2.4rem] sm:text-[3.2rem] leading-[1.02]">Rejoignez l’univers ZOUN-MIN</h2>
+            <p className={`mt-6 ${LEAD}`}>La richesse de la nature prend toute sa valeur lorsque nous apprenons à la préserver et à la partager.</p>
+            <p className={`mt-4 ${BODY}`}>Que vous soyez producteur, chercheur, étudiant, tradipraticien, professionnel ou simple passionné de nature, votre participation peut contribuer au développement de cet écosystème.</p>
+            <div className="mt-9 flex flex-col items-start gap-5">
+              <TextLink onClick={() => { setForm((f) => ({ ...f, profile: 'nutrition' })); setSent(false); nameRef.current?.focus(); }}>Devenir partenaire</TextLink>
+              <TextLink onClick={() => goTo('profils')}>Participer à nos programmes</TextLink>
+            </div>
+          </div>
+
+          <form
+            className="lg:col-span-8"
+            aria-label="Formulaire d’adhésion ZOUN-MIN"
+            onSubmit={(e) => { e.preventDefault(); if (form.name.trim() && /\S+@\S+\.\S+/.test(form.email) && form.consent) setSent(true); }}
+          >
+            {sent ? (
+              <div role="status" className="bg-[#ecece8] px-6 sm:px-12 py-16 text-center">
+                <span className="mx-auto w-12 h-12 rounded-full border border-[#3c3c3b] flex items-center justify-center"><Check strokeWidth={1.25} className="w-6 h-6" /></span>
+                <h3 className={`mt-6 ${H3}`}>Merci {form.name.trim().split(' ')[0]}</h3>
+                <p className={`mt-4 max-w-md mx-auto ${BODY}`}>
+                  Votre demande « {PROFILES.find((p) => p.id === form.profile)?.cta} » a bien été enregistrée. L’équipe ZOUN-MIN vous recontactera par e-mail.
+                </p>
+                <div className="mt-8">
+                  <TextLink onClick={() => { setSent(false); setForm({ name: '', email: '', profile: 'producteur', message: '', consent: false }); }}>Envoyer une autre demande</TextLink>
+                </div>
+              </div>
+            ) : (
+              <>
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <label>
+                    <span className="sr-only">Nom complet</span>
+                    <input ref={nameRef} required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Nom complet" className="w-full h-14 px-5 bg-[#eef1ee] text-[15px] placeholder:text-[#3c3c3b]/50 outline-none focus:ring-1 focus:ring-[#3c3c3b]" />
+                  </label>
+                  <label>
+                    <span className="sr-only">Adresse e-mail</span>
+                    <input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="Saisissez votre adresse e-mail" className="w-full h-14 px-5 bg-[#eef1ee] text-[15px] placeholder:text-[#3c3c3b]/50 outline-none focus:ring-1 focus:ring-[#3c3c3b]" />
+                  </label>
+                </div>
+                <fieldset className="mt-7">
+                  <legend className="text-sm text-[#3c3c3b]/60 mb-3">Je suis</legend>
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    {PROFILES.map((p) => {
+                      const checked = form.profile === p.id;
+                      return (
+                        <label key={p.id} className={`flex items-center gap-4 min-h-14 px-5 py-3 cursor-pointer bg-[#eef1ee] text-[15px] transition-shadow has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#3c3c3b] ${checked ? 'ring-1 ring-[#3c3c3b]' : 'hover:ring-1 hover:ring-[#3c3c3b]/30'}`}>
+                          <input type="radio" name="zm-profile" value={p.id} checked={checked} onChange={() => setForm({ ...form, profile: p.id })} className="sr-only" />
+                          <span className="w-4 h-4 shrink-0 rounded-full border border-[#3c3c3b]/70 flex items-center justify-center">{checked && <span className="w-2 h-2 rounded-full bg-[#3c3c3b]" />}</span>
+                          {p.tab}
+                        </label>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+                <label className="block mt-3">
+                  <span className="sr-only">Message</span>
+                  <textarea rows={3} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Votre territoire, vos espèces, votre projet… (facultatif)" className="w-full px-5 py-4 bg-[#eef1ee] text-[15px] placeholder:text-[#3c3c3b]/50 outline-none focus:ring-1 focus:ring-[#3c3c3b] resize-none" />
+                </label>
+                <label className="mt-5 flex items-start gap-3 text-xs leading-relaxed text-[#3c3c3b]/70 cursor-pointer">
+                  <input type="checkbox" required checked={form.consent} onChange={(e) => setForm({ ...form, consent: e.target.checked })} className="mt-0.5 accent-[#3c3c3b]" />
+                  J’accepte que mes informations soient utilisées uniquement pour être recontacté(e) au sujet de ZOUN-MIN.
+                </label>
+                <button type="submit" className="group mt-6 w-full h-14 bg-[#3c3c3b] hover:bg-[#1f1f1e] text-white text-[15px] inline-flex items-center justify-center gap-4 transition-colors">
+                  Rejoindre ZOUN-MIN <Arrow />
+                </button>
+              </>
+            )}
+          </form>
+        </div>
+      </section>
+
+      <LandingFooter accent="slate" onStart={onStart} />
     </div>
   );
 }
