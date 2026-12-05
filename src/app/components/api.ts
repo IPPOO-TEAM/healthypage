@@ -1,0 +1,353 @@
+import { projectId, publicAnonKey } from "../../../utils/supabase/info";
+
+const BASE = `https://${projectId}.supabase.co/functions/v1/make-server-7cbeffac`;
+
+async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const res = await fetch(`${BASE}${path}`, {
+    ...init,
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${publicAnonKey}`,
+      ...(init.headers ?? {}),
+    },
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || json?.ok === false) {
+    const msg = json?.error ?? `HTTP ${res.status}`;
+    console.error(`API ${path} failed:`, msg, json);
+    throw new Error(msg);
+  }
+  return json.data as T;
+}
+
+export const api = {
+  health: () => request<{ status: string }>("/health"),
+
+  createPatient: (payload: any) =>
+    request<{ id: string; patient: any }>("/patients", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  getPatient: (id: string) =>
+    request<{ patient: any; emergency: any; consents: any; carnet: any }>(`/patients/${id}`),
+  updatePatient: (id: string, payload: any) =>
+    request(`/patients/${id}`, { method: "PUT", body: JSON.stringify(payload) }),
+  deletePatient: (id: string) =>
+    request<{ id: string }>(`/patients/${id}`, { method: "DELETE" }),
+
+  listRdv: (pid: string) => request<any[]>(`/patients/${pid}/rdv`),
+  createRdv: (pid: string, body: any) =>
+    request(`/patients/${pid}/rdv`, { method: "POST", body: JSON.stringify(body) }),
+  updateRdv: (pid: string, id: string, body: any) =>
+    request(`/patients/${pid}/rdv/${id}`, { method: "PUT", body: JSON.stringify(body) }),
+  deleteRdv: (pid: string, id: string) =>
+    request(`/patients/${pid}/rdv/${id}`, { method: "DELETE" }),
+
+  listOrdonnance: (pid: string) => request<any[]>(`/patients/${pid}/ordonnance`),
+  createOrdonnance: (pid: string, body: any) =>
+    request(`/patients/${pid}/ordonnance`, { method: "POST", body: JSON.stringify(body) }),
+  updateOrdonnance: (pid: string, id: string, body: any) =>
+    request<any>(`/patients/${pid}/ordonnance/${id}`, { method: "PUT", body: JSON.stringify(body) }),
+
+  listTraitement: (pid: string) => request<any[]>(`/patients/${pid}/traitement`),
+  upsertTraitement: (pid: string, id: string, body: any) =>
+    request(`/patients/${pid}/traitement/${id}`, { method: "PUT", body: JSON.stringify(body) }),
+
+  listNotification: (pid: string) => request<any[]>(`/patients/${pid}/notification`),
+  createNotification: (pid: string, body: any) =>
+    request(`/patients/${pid}/notification`, { method: "POST", body: JSON.stringify(body) }),
+  updateNotification: (pid: string, id: string, body: any) =>
+    request(`/patients/${pid}/notification/${id}`, { method: "PUT", body: JSON.stringify(body) }),
+  deleteNotification: (pid: string, id: string) =>
+    request(`/patients/${pid}/notification/${id}`, { method: "DELETE" }),
+
+  listRessenti: (pid: string) => request<any[]>(`/patients/${pid}/ressenti`),
+  saveRessenti: (pid: string, body: any) =>
+    request(`/patients/${pid}/ressenti`, { method: "POST", body: JSON.stringify(body) }),
+
+  listNote: (pid: string) => request<any[]>(`/patients/${pid}/note`),
+  createNote: (pid: string, body: any) =>
+    request(`/patients/${pid}/note`, { method: "POST", body: JSON.stringify(body) }),
+
+  listAssistance: (pid: string) => request<any[]>(`/patients/${pid}/assistance`),
+  createAssistance: (pid: string, body: any) =>
+    request<any>(`/patients/${pid}/assistance`, { method: "POST", body: JSON.stringify(body) }),
+
+  listFilleuls: (pid: string) => request<any[]>(`/patients/${pid}/filleul`),
+  createFilleul: (pid: string, body: any) =>
+    request<any>(`/patients/${pid}/filleul`, { method: "POST", body: JSON.stringify(body) }),
+  updateFilleul: (pid: string, id: string, body: any) =>
+    request(`/patients/${pid}/filleul/${id}`, { method: "PUT", body: JSON.stringify(body) }),
+  deleteFilleul: (pid: string, id: string) =>
+    request(`/patients/${pid}/filleul/${id}`, { method: "DELETE" }),
+
+  listContributions: (pid: string) => request<any[]>(`/patients/${pid}/contribution`),
+  createContribution: (pid: string, body: any) =>
+    request<any>(`/patients/${pid}/contribution`, { method: "POST", body: JSON.stringify(body) }),
+
+  listFamille: (pid: string) => request<any[]>(`/patients/${pid}/famille`),
+  createFamille: (pid: string, body: any) =>
+    request<any>(`/patients/${pid}/famille`, { method: "POST", body: JSON.stringify(body) }),
+  updateFamille: (pid: string, id: string, body: any) =>
+    request(`/patients/${pid}/famille/${id}`, { method: "PUT", body: JSON.stringify(body) }),
+  deleteFamille: (pid: string, id: string) =>
+    request(`/patients/${pid}/famille/${id}`, { method: "DELETE" }),
+
+  listGrowth: (pid: string) => request<any[]>(`/patients/${pid}/growth`),
+  createGrowth: (pid: string, body: any) =>
+    request<any>(`/patients/${pid}/growth`, { method: "POST", body: JSON.stringify(body) }),
+  deleteGrowth: (pid: string, id: string) =>
+    request(`/patients/${pid}/growth/${id}`, { method: "DELETE" }),
+
+  listMeals: (pid: string) => request<any[]>(`/patients/${pid}/meal`),
+  createMeal: (pid: string, body: any) =>
+    request<any>(`/patients/${pid}/meal`, { method: "POST", body: JSON.stringify(body) }),
+  deleteMeal: (pid: string, id: string) =>
+    request(`/patients/${pid}/meal/${id}`, { method: "DELETE" }),
+
+  listMessages: (conv: string) => request<any[]>(`/messages/${conv}`),
+  sendMessage: (conv: string, body: any) =>
+    request(`/messages/${conv}`, { method: "POST", body: JSON.stringify(body) }),
+
+  listAgendaPro: (pid: string) => request<any[]>(`/pro/${pid}/agenda`),
+  listFreeSlotsForPro: async (pid: string) => {
+    const slots = await request<any[]>(`/pro/${pid}/agenda`).catch(() => [] as any[]);
+    return (slots ?? []).filter((s: any) => s?.status === 'free' && !s?.patientId);
+  },
+  createAgendaSlot: (pid: string, body: any) =>
+    request<any>(`/pro/${pid}/agenda`, { method: "POST", body: JSON.stringify(body) }),
+  updateAgendaSlot: (pid: string, id: string, body: any) =>
+    request(`/pro/${pid}/agenda/${id}`, { method: "PUT", body: JSON.stringify(body) }),
+  deleteAgendaSlot: (pid: string, id: string) =>
+    request(`/pro/${pid}/agenda/${id}`, { method: "DELETE" }),
+
+  /**
+   * Réservation atomique d'un créneau libre par un patient.
+   * 1) marque le slot comme confirmed + lie le patientId
+   * 2) crée le RDV côté patient avec status='upcoming'
+   * En cas d'échec de l'étape 2, le slot est rollback en 'free'.
+   */
+  bookFreeSlot: async (
+    proId: string,
+    slotId: string,
+    patientId: string,
+    payload: { date: string; time: string; doctor: string; specialty: string; location: string; type: 'cabinet' | 'tele'; patientName: string; forFamille?: { id: string; name: string; relation?: string } | null }
+  ) => {
+    const labelForPro = payload.forFamille
+      ? `${payload.forFamille.name} (${payload.forFamille.relation ?? 'proche'} de ${payload.patientName})`
+      : payload.patientName;
+    await request(`/pro/${proId}/agenda/${slotId}`, {
+      method: "PUT",
+      body: JSON.stringify({
+        patientId,
+        patient: labelForPro,
+        motif: payload.specialty,
+        status: 'confirmed',
+        forFamilleId: payload.forFamille?.id ?? null,
+        forName: payload.forFamille?.name ?? null,
+        forRelation: payload.forFamille?.relation ?? null,
+      }),
+    });
+    try {
+      const rdv = await request<any>(`/patients/${patientId}/rdv`, {
+        method: "POST",
+        body: JSON.stringify({
+          doctor: payload.doctor,
+          specialty: payload.specialty,
+          date: payload.date,
+          time: payload.time,
+          location: payload.location,
+          type: payload.type,
+          status: 'upcoming',
+          proId,
+          forFamilleId: payload.forFamille?.id ?? null,
+          forName: payload.forFamille?.name ?? null,
+          forRelation: payload.forFamille?.relation ?? null,
+        }),
+      });
+      const rdvId = (rdv as any)?.id;
+      if (rdvId) {
+        await request(`/pro/${proId}/agenda/${slotId}`, {
+          method: "PUT",
+          body: JSON.stringify({ rdvId }),
+        }).catch(() => null);
+      }
+      return rdv;
+    } catch (e) {
+      await request(`/pro/${proId}/agenda/${slotId}`, {
+        method: "PUT",
+        body: JSON.stringify({ patientId: '', patient: 'Disponible', status: 'free' }),
+      }).catch(() => null);
+      throw e;
+    }
+  },
+
+  listPros: () => request<any[]>("/pro"),
+  getPro: (id: string) => request<any>(`/pro/${id}`),
+  createPro: (body: any) => request("/pro", { method: "POST", body: JSON.stringify(body) }),
+  updatePro: (id: string, body: any) =>
+    request<any>(`/pro/${id}`, { method: "PUT", body: JSON.stringify(body) }),
+  deletePro: (id: string) =>
+    request<{ id: string }>(`/pro/${id}`, { method: "DELETE" }),
+  searchPros: (filters: { q?: string; specialty?: string; city?: string; minRating?: number; hasFreeSlots?: boolean; type?: string } = {}) => {
+    const qs = new URLSearchParams();
+    if (filters.q) qs.set('q', filters.q);
+    if (filters.specialty) qs.set('specialty', filters.specialty);
+    if (filters.city) qs.set('city', filters.city);
+    if (filters.minRating) qs.set('minRating', String(filters.minRating));
+    if (filters.hasFreeSlots) qs.set('hasFreeSlots', 'true');
+    if (filters.type) qs.set('type', filters.type);
+    const s = qs.toString();
+    return request<any[]>(`/pros/search${s ? `?${s}` : ''}`);
+  },
+  listDelegates: (proId: string) => request<any[]>(`/pro/${proId}/delegates`),
+  addDelegate: (proId: string, body: { delegateProId: string; role?: 'praticien' | 'secretaire' }) =>
+    request<{ delegates: any[] }>(`/pro/${proId}/delegates`, { method: 'POST', body: JSON.stringify(body) }),
+  removeDelegate: (proId: string, delegateProId: string) =>
+    request<{ delegates: any[] }>(`/pro/${proId}/delegates/${delegateProId}`, { method: 'DELETE' }),
+  listManagedPros: (proId: string) =>
+    request<Array<{ proId: string; name: string; specialty: string; role: 'praticien' | 'secretaire' }>>(`/pros/${proId}/managed`),
+
+  generateAgendaFeedToken: (proId: string) =>
+    request<{ token: string }>(`/pro/${proId}/agenda/feed-token`, { method: 'POST' }),
+  agendaFeedUrl: (proId: string, token: string) =>
+    `${BASE}/pro/${proId}/agenda.ics?token=${encodeURIComponent(token)}`,
+
+  listWaitlistForPro: (proId: string) => request<any[]>(`/pro/${proId}/waitlist`),
+  joinWaitlist: (proId: string, body: { patientId: string; patientName?: string; patientPhone?: string; specialty?: string; desiredFrom?: string | null; desiredTo?: string | null }) =>
+    request<any>(`/pro/${proId}/waitlist`, { method: 'POST', body: JSON.stringify(body) }),
+  leaveWaitlist: (proId: string, id: string) =>
+    request(`/pro/${proId}/waitlist/${id}`, { method: 'DELETE' }),
+  listWaitlistForPatient: (pid: string) => request<any[]>(`/patients/${pid}/waitlist`),
+
+  listProReviews: (pid: string) => request<any[]>(`/pro/${pid}/reviews`),
+  createProReview: (pid: string, body: any) =>
+    request<any>(`/pro/${pid}/reviews`, { method: "POST", body: JSON.stringify(body) }),
+  deleteProReview: (pid: string, id: string) =>
+    request(`/pro/${pid}/reviews/${id}`, { method: "DELETE" }),
+
+  listCentres: () => request<any[]>("/centre"),
+  listCentreReviews: (cid: string | number) => request<any[]>(`/centre/${cid}/reviews`),
+  createCentreReview: (cid: string | number, body: any) =>
+    request<any>(`/centre/${cid}/reviews`, { method: "POST", body: JSON.stringify(body) }),
+  deleteCentreReview: (cid: string | number, id: string) =>
+    request(`/centre/${cid}/reviews/${id}`, { method: "DELETE" }),
+
+  listVault: (pid: string) =>
+    request<Array<{ id: string; name: string; category: string; notes: string; mime: string; size: number; createdAt: string }>>(`/patients/${pid}/vault`),
+  uploadVaultDoc: (pid: string, body: { name: string; dataUrl: string; category?: string; notes?: string }) =>
+    request<{ id: string; name: string; mime: string; size: number; createdAt: string }>(`/patients/${pid}/vault`, { method: 'POST', body: JSON.stringify(body) }),
+  getVaultContent: (pid: string, id: string) =>
+    request<{ name: string; mime: string; size: number; base64: string }>(`/patients/${pid}/vault/${id}/content`),
+  deleteVaultDoc: (pid: string, id: string) =>
+    request(`/patients/${pid}/vault/${id}`, { method: 'DELETE' }),
+
+  uploadPhoto: (kind: 'patient' | 'pro', ownerId: string, dataUrl: string) =>
+    request<{ path: string; url: string }>("/photos", {
+      method: "POST",
+      body: JSON.stringify({ kind, ownerId, dataUrl }),
+    }),
+
+  findPatientByPhone: (phone: string) =>
+    request<{ id: string; firstName: string | null; lastName: string | null }>(`/patients/by-phone/${encodeURIComponent(phone)}`),
+  listProPatients: (proId: string) => request<any[]>(`/pros/${proId}/patients`),
+
+  getPodcastState: (pid: string) =>
+    request<{ favs: string[]; downloads: string[]; history: { id: string; at: number; pos: number; duration?: number }[] }>(`/patients/${pid}/podcast-state`).catch(() => ({ favs: [], downloads: [], history: [] })),
+  savePodcastState: (pid: string, body: { favs: string[]; downloads: string[]; history: { id: string; at: number; pos: number; duration?: number }[] }) =>
+    request(`/patients/${pid}/podcast-state`, { method: "PUT", body: JSON.stringify(body) }).catch(() => null),
+
+  podcastFeed: (lang?: string, since = 0) => {
+    const qs = new URLSearchParams();
+    if (lang) qs.set('lang', lang);
+    qs.set('since', String(since));
+    return request<Array<{ id: string; title: string; cat: string; host: string; duration: string; cover: string; lang: string; publishedAt: number }>>(`/podcast/feed?${qs.toString()}`).catch(() => []);
+  },
+  publishEpisode: (body: any) =>
+    request(`/podcast/episodes`, { method: 'POST', body: JSON.stringify(body) }).catch(() => null),
+  getPodcastNotif: (pid: string) =>
+    request<{ enabled: boolean; lang: string; lastSeenAt: number } | null>(`/patients/${pid}/podcast-notif`).catch(() => null),
+  savePodcastNotif: (pid: string, body: { enabled: boolean; lang: string; lastSeenAt: number; endpoint?: string | null; keys?: any }) =>
+    request(`/patients/${pid}/podcast-notif`, { method: 'PUT', body: JSON.stringify(body) }).catch(() => null),
+
+  transcribeEpisode: (episodeId: string, audioUrl: string) =>
+    request<{ words: { w: string; t: number }[]; lang: string }>(`/podcast/${episodeId}/transcribe`, {
+      method: "POST",
+      body: JSON.stringify({ audioUrl }),
+    }).catch(() => null),
+
+  initiatePayment: (body: {
+    patientId: string;
+    amount: number;
+    currency?: string;
+    method: 'mtn_momo' | 'orange_money' | 'moov_money' | 'wave' | 'card' | 'bank_transfer';
+    purpose: string;
+    phone?: string;
+    bankIban?: string;
+    cardLast4?: string;
+    rdvId?: string;
+    ordonnanceId?: string;
+    proId?: string;
+    ref?: string;
+  }) => request<any>(`/payments/initiate`, { method: 'POST', body: JSON.stringify(body) }),
+
+  getPayment: (pid: string, id: string) => request<any>(`/payments/${pid}/${id}`),
+
+  listPayments: (pid: string) => request<any[]>(`/patients/${pid}/payments`).catch(() => [] as any[]),
+
+  confirmBankTransfer: (pid: string, id: string) =>
+    request<any>(`/payments/${pid}/${id}/confirm`, { method: 'POST' }),
+
+  getRdvByToken: (token: string) =>
+    request<{ rdv: any; patientName: string }>(`/rdv-action/${encodeURIComponent(token)}`),
+  rdvAction: (token: string, action: 'confirm' | 'cancel') =>
+    request<{ rdv: any }>(`/rdv-action/${encodeURIComponent(token)}/${action}`, { method: 'POST' }),
+
+  scanReminders: (pid: string, channels?: string[]) =>
+    request<{ sent: Array<{ rdvId: string; kind: 'J1' | 'H2'; smsOk?: boolean; mocked?: boolean }>; count: number }>(`/reminders/scan/${pid}`, {
+      method: "POST",
+      body: JSON.stringify({ channels: channels ?? ['sms', 'push', 'inapp'] }),
+    }).catch(() => ({ sent: [], count: 0 })),
+
+  listProfilSante: (pid: string) =>
+    request<Array<{ id: string; section: string; label: string; detail?: string; date?: string; createdAt: string }>>(`/patients/${pid}/profilsante`),
+  upsertProfilSante: (pid: string, body: { id?: string; section: string; label: string; detail?: string; date?: string }) => {
+    if (body.id) return request<any>(`/patients/${pid}/profilsante/${body.id}`, { method: "PUT", body: JSON.stringify(body) });
+    return request<any>(`/patients/${pid}/profilsante`, { method: "POST", body: JSON.stringify(body) });
+  },
+  deleteProfilSante: (pid: string, id: string) =>
+    request(`/patients/${pid}/profilsante/${id}`, { method: "DELETE" }),
+
+  scanVaccinReminders: (opts?: { withinDays?: number; channels?: string[]; token?: string }) =>
+    request<{ sent: Array<{ patientId: string; vaccinId: string; name: string; daysLeft: number; smsOk: boolean; mocked?: boolean }>; count: number; scanned: number; withinDays: number; skipped: number }>(
+      `/reminders/scan-vaccins`,
+      { method: "POST", body: JSON.stringify(opts ?? {}), headers: opts?.token ? { 'x-cron-token': opts.token } : {} },
+    ),
+
+  testReminderSms: (to: string, body?: string) =>
+    request<{ ok: boolean; mocked?: boolean; error?: string }>(`/reminders/test`, {
+      method: "POST",
+      body: JSON.stringify({ to, body: body ?? 'Healthy Page · Test rappel SMS' }),
+    }),
+
+  listVaccins: (pid: string) =>
+    request<Array<{ id: string; name: string; doseLabel?: string; doseDate: string; nextDueDate?: string | null; lot?: string; site?: string; notes?: string; createdAt: string }>>(`/patients/${pid}/vaccin`),
+  upsertVaccin: (pid: string, body: { id?: string; name: string; doseLabel?: string; doseDate: string; nextDueDate?: string | null; lot?: string; site?: string; notes?: string }) => {
+    if (body.id) {
+      return request<any>(`/patients/${pid}/vaccin/${body.id}`, { method: "PUT", body: JSON.stringify(body) });
+    }
+    return request<any>(`/patients/${pid}/vaccin`, { method: "POST", body: JSON.stringify(body) });
+  },
+  deleteVaccin: (pid: string, id: string) =>
+    request(`/patients/${pid}/vaccin/${id}`, { method: "DELETE" }),
+
+  triageAI: (body: { description: string; age?: number | string; sex?: string; context?: string }) =>
+    request<{ urgency: 'urgence' | 'conseil' | 'rdv'; specialty: string; reasoning: string; redFlags: string[]; followUpQuestions: string[]; usage: any }>(
+      `/triage/ai`,
+      { method: "POST", body: JSON.stringify(body) },
+    ),
+
+  adminPatients: () => request<any[]>("/admin/patients"),
+  adminRdvs: () => request<any[]>("/admin/rdvs"),
+  adminStats: () => request<{ patients: number; pros: number; centres: number; rdvs: number; growth: number; famille: number; diaspora: number; meals: number; contributions: number; filleuls: number; notifications: number }>("/admin/stats"),
+};
