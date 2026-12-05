@@ -270,7 +270,7 @@ export default function LandingScreen({ onStart }: Props) {
               <div className="flex -space-x-2">
                 {[IMG.entrepreneur, IMG.teenGirl, IMG.manPro, IMG.motherBaby, IMG.nurseSmile].map((u, i) => (
                   <div key={i} className="w-10 h-10 rounded-full border-2 border-white overflow-hidden bg-slate-200 shadow-sm">
-                    <ImageWithFallback src={u} alt="user" className="w-full h-full object-cover" />
+                    <ImageWithFallback src={u} alt="user" className="h-full w-full object-cover" />
                   </div>
                 ))}
               </div>
@@ -288,27 +288,27 @@ export default function LandingScreen({ onStart }: Props) {
             <div className="relative grid grid-cols-6 grid-rows-6 gap-2 sm:gap-3 aspect-[5/6] sm:aspect-[6/7]">
               {/* Main big photo */}
               <div className="col-span-4 row-span-4 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl ring-1 ring-black/5">
-                <ImageWithFallback src={IMG.heroDoctor} alt="Médecin africaine avec stéthoscope" className="absolute inset-0 w-full h-full object-cover" />
+                <ImageWithFallback src={IMG.heroDoctor} alt="Médecin africaine avec stéthoscope" className="absolute inset-0 w-full h-full object-contain bg-slate-100" />
               </div>
 
               {/* Top right photo */}
               <div className="col-span-2 row-span-2 relative rounded-2xl overflow-hidden shadow-xl ring-1 ring-black/5">
-                <ImageWithFallback src={IMG.surgeon} alt="Chirurgien africain" className="absolute inset-0 w-full h-full object-cover" />
+                <ImageWithFallback src={IMG.surgeon} alt="Chirurgien africain" className="absolute inset-0 w-full h-full object-contain bg-slate-100" />
               </div>
 
               {/* Right middle photo */}
               <div className="col-span-2 row-span-2 relative rounded-2xl overflow-hidden shadow-xl ring-1 ring-black/5">
-                <ImageWithFallback src={IMG.labWoman} alt="Laboratoire" className="absolute inset-0 w-full h-full object-cover" />
+                <ImageWithFallback src={IMG.labWoman} alt="Laboratoire" className="absolute inset-0 w-full h-full object-contain bg-slate-100" />
               </div>
 
               {/* Bottom-left photo */}
               <div className="col-span-2 row-span-2 relative rounded-2xl overflow-hidden shadow-xl ring-1 ring-black/5">
-                <ImageWithFallback src={IMG.nurseSmile} alt="Personnel soignant" className="absolute inset-0 w-full h-full object-cover" />
+                <ImageWithFallback src={IMG.nurseSmile} alt="Personnel soignant" className="absolute inset-0 w-full h-full object-contain bg-slate-100" />
               </div>
 
               {/* Bottom photo */}
               <div className="col-span-4 row-span-2 relative rounded-2xl overflow-hidden shadow-xl ring-1 ring-black/5">
-                <ImageWithFallback src={IMG.operatingRoom} alt="Bloc opératoire" className="absolute inset-0 w-full h-full object-cover" />
+                <ImageWithFallback src={IMG.operatingRoom} alt="Bloc opératoire" className="absolute inset-0 w-full h-full object-contain bg-slate-100" />
               </div>
             </div>
 
@@ -375,7 +375,7 @@ export default function LandingScreen({ onStart }: Props) {
       {/* Mission */}
       <section className="max-w-6xl mx-auto px-4 py-12 sm:py-24 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
         <div className="relative aspect-[4/3] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl">
-          <ImageWithFallback src={IMG.motherBaby} alt="Mère africaine avec son enfant" className="w-full h-full object-cover" />
+          <ImageWithFallback src={IMG.motherBaby} alt="Mère africaine avec son enfant" className="w-full h-full object-contain bg-slate-100" />
         </div>
         <div>
           <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-teal-800">Une santé digne, accessible et bienveillante pour chaque Africain.e.</h2>
@@ -444,7 +444,7 @@ export default function LandingScreen({ onStart }: Props) {
         <div className="grid grid-cols-2 sm:grid-cols-4 grid-flow-dense auto-rows-[140px] sm:auto-rows-[200px] gap-2.5 sm:gap-4">
           {GALLERY.map((g, i) => (
             <div key={i} className={`group relative rounded-2xl overflow-hidden shadow-md ring-1 ring-black/5 hover:shadow-2xl transition ${g.tall ? "row-span-2" : ""} ${g.wide ? "col-span-2" : ""}`}>
-              <ImageWithFallback src={g.src} alt={g.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+              <ImageWithFallback src={g.src} alt={g.title} className="absolute inset-0 w-full h-full object-contain bg-slate-100 group-hover:scale-105 transition duration-700" />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/20 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
                 <div className="text-[10px] uppercase tracking-[0.18em] text-rose-200 font-medium">{g.subtitle}</div>
@@ -491,7 +491,7 @@ export default function LandingScreen({ onStart }: Props) {
           </button>
         </div>
         <div className="order-1 lg:order-2 relative aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl">
-          <ImageWithFallback src={IMG.teenGirl} alt="Jeune fille africaine confiante" className="w-full h-full object-cover" />
+          <ImageWithFallback src={IMG.teenGirl} alt="Jeune fille africaine confiante" className="w-full h-full object-contain bg-slate-100" />
           <div className="absolute inset-0 bg-gradient-to-tr from-pink-600/30 to-transparent" />
         </div>
       </section>
@@ -530,7 +530,7 @@ export default function LandingScreen({ onStart }: Props) {
             <div className="lg:col-span-7">
               <div className="grid grid-cols-6 grid-rows-6 gap-3 h-[30rem] sm:h-[36rem]">
                 <div className="col-span-4 row-span-4 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl ring-1 ring-emerald-100">
-                  <ImageWithFallback src={imgNutri1} alt="Assiette équilibrée et colorée" className="w-full h-full object-cover" />
+                  <ImageWithFallback src={imgNutri1} alt="Assiette équilibrée et colorée" className="w-full h-full object-contain bg-slate-100" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/65 via-slate-900/0 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-6">
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white uppercase tracking-wide">
@@ -540,22 +540,22 @@ export default function LandingScreen({ onStart }: Props) {
                   </div>
                 </div>
                 <div className="col-span-2 row-span-3 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl ring-1 ring-emerald-100">
-                  <ImageWithFallback src={imgNutri2} alt="Mets sur mesure" className="w-full h-full object-cover" />
+                  <ImageWithFallback src={imgNutri2} alt="Mets sur mesure" className="w-full h-full object-contain bg-slate-100" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/55 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-3"><p className="text-white font-semibold text-sm">Mets sur mesure</p></div>
                 </div>
                 <div className="col-span-2 row-span-3 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl ring-1 ring-emerald-100">
-                  <ImageWithFallback src={imgNutri3} alt="Produits frais locaux" className="w-full h-full object-cover" />
+                  <ImageWithFallback src={imgNutri3} alt="Produits frais locaux" className="w-full h-full object-contain bg-slate-100" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/55 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-3"><p className="text-white font-semibold text-sm">Produits frais</p></div>
                 </div>
                 <div className="col-span-2 row-span-2 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl ring-1 ring-emerald-100">
-                  <ImageWithFallback src={imgNutri4} alt="Plan personnalisé" className="w-full h-full object-cover" />
+                  <ImageWithFallback src={imgNutri4} alt="Plan personnalisé" className="w-full h-full object-contain bg-slate-100" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/55 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-3"><p className="text-white font-semibold text-sm">Plans perso.</p></div>
                 </div>
                 <div className="col-span-2 row-span-2 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl ring-1 ring-emerald-100">
-                  <ImageWithFallback src={imgNutri5} alt="Conseils diététiques" className="w-full h-full object-cover" />
+                  <ImageWithFallback src={imgNutri5} alt="Conseils diététiques" className="w-full h-full object-contain bg-slate-100" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/55 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-3"><p className="text-white font-semibold text-sm">Conseils</p></div>
                 </div>
@@ -591,7 +591,7 @@ export default function LandingScreen({ onStart }: Props) {
           {/* Promise band */}
           <div className="mt-16 grid lg:grid-cols-12 gap-6 items-stretch">
             <div className="lg:col-span-5 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg ring-1 ring-emerald-100 aspect-[4/3] lg:aspect-auto">
-              <ImageWithFallback src={imgNutri6} alt="Cuisine saine et conviviale" className="w-full h-full object-cover" />
+              <ImageWithFallback src={imgNutri6} alt="Cuisine saine et conviviale" className="w-full h-full object-contain bg-slate-100" />
             </div>
             <div className="lg:col-span-7 rounded-2xl sm:rounded-3xl bg-white ring-1 ring-emerald-100 p-8 sm:p-10 shadow-sm">
               <h3 className="text-2xl sm:text-3xl font-bold text-teal-800 leading-tight">Une relation équilibrée avec la nourriture, un bien-être profond.</h3>
@@ -629,7 +629,7 @@ export default function LandingScreen({ onStart }: Props) {
           </button>
         </div>
         <div className="order-1 lg:order-2 relative aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl">
-          <ImageWithFallback src={IMG.yoga} alt="Femme africaine pratiquant le yoga" className="w-full h-full object-cover" />
+          <ImageWithFallback src={IMG.yoga} alt="Femme africaine pratiquant le yoga" className="w-full h-full object-contain bg-slate-100" />
         </div>
       </section>
 
@@ -692,7 +692,7 @@ export default function LandingScreen({ onStart }: Props) {
             {AUDIENCES.map((a, i) => (
               <div key={i} className="bg-white rounded-3xl border border-slate-100 overflow-hidden shadow-sm hover:shadow-lg transition">
                 <div className="relative h-40 sm:h-48">
-                  <ImageWithFallback src={a.img} alt={a.t} className="w-full h-full object-cover" />
+                  <ImageWithFallback src={a.img} alt={a.t} className="w-full h-full object-contain bg-slate-100" />
                   <div className={`absolute inset-0 bg-gradient-to-t ${a.color} opacity-60`} />
                   <div className="absolute top-4 left-4 w-12 h-12 rounded-2xl bg-white/95 backdrop-blur flex items-center justify-center text-slate-900 shadow-md">
                     <a.Icon className="w-6 h-6" />
@@ -749,7 +749,7 @@ export default function LandingScreen({ onStart }: Props) {
             <div className="lg:col-span-7">
               <div className="grid grid-cols-6 grid-rows-6 gap-3 h-[30rem] sm:h-[36rem]">
                 <div className="col-span-4 row-span-4 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl ring-1 ring-stone-200">
-                  <ImageWithFallback src={imgSenior1} alt="Sénior accompagné avec tendresse" className="w-full h-full object-cover" />
+                  <ImageWithFallback src={imgSenior1} alt="Sénior accompagné avec tendresse" className="w-full h-full object-contain bg-slate-100" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/65 via-slate-900/0 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-6">
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white uppercase tracking-wide">
@@ -759,28 +759,28 @@ export default function LandingScreen({ onStart }: Props) {
                   </div>
                 </div>
                 <div className="col-span-2 row-span-3 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl ring-1 ring-stone-200">
-                  <ImageWithFallback src={imgSenior2} alt="Suivi santé régulier" className="w-full h-full object-cover" />
+                  <ImageWithFallback src={imgSenior2} alt="Suivi santé régulier" className="w-full h-full object-contain bg-slate-100" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/55 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-3">
                     <p className="text-white font-semibold text-sm">Suivi santé</p>
                   </div>
                 </div>
                 <div className="col-span-2 row-span-3 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl ring-1 ring-stone-200">
-                  <ImageWithFallback src={imgSenior3} alt="Personne de compagnie" className="w-full h-full object-cover" />
+                  <ImageWithFallback src={imgSenior3} alt="Personne de compagnie" className="w-full h-full object-contain bg-slate-100" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/55 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-3">
                     <p className="text-white font-semibold text-sm">Compagnie</p>
                   </div>
                 </div>
                 <div className="col-span-2 row-span-2 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl ring-1 ring-stone-200">
-                  <ImageWithFallback src={imgSenior4} alt="Nutrition adaptée" className="w-full h-full object-cover" />
+                  <ImageWithFallback src={imgSenior4} alt="Nutrition adaptée" className="w-full h-full object-contain bg-slate-100" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/55 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-3">
                     <p className="text-white font-semibold text-sm">Nutrition</p>
                   </div>
                 </div>
                 <div className="col-span-2 row-span-2 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl ring-1 ring-stone-200">
-                  <ImageWithFallback src={imgSenior5} alt="Activités stimulantes" className="w-full h-full object-cover" />
+                  <ImageWithFallback src={imgSenior5} alt="Activités stimulantes" className="w-full h-full object-contain bg-slate-100" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/55 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-3">
                     <p className="text-white font-semibold text-sm">Stimulation</p>
@@ -840,14 +840,14 @@ export default function LandingScreen({ onStart }: Props) {
           <div className="mt-20 grid lg:grid-cols-12 gap-8 items-stretch">
             <div className="lg:col-span-5 grid grid-cols-2 gap-3">
               <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg ring-1 ring-stone-200 aspect-[3/4]">
-                <ImageWithFallback src={imgSenior6} alt="Présence rassurante" className="w-full h-full object-cover" />
+                <ImageWithFallback src={imgSenior6} alt="Présence rassurante" className="w-full h-full object-contain bg-slate-100" />
               </div>
               <div className="grid grid-rows-2 gap-3 aspect-[3/4]">
                 <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg ring-1 ring-stone-200 min-h-0">
-                  <ImageWithFallback src={imgSenior7} alt="Soin attentionné" className="w-full h-full object-cover" />
+                  <ImageWithFallback src={imgSenior7} alt="Soin attentionné" className="w-full h-full object-contain bg-slate-100" />
                 </div>
                 <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg ring-1 ring-stone-200 min-h-0">
-                  <ImageWithFallback src={imgSenior8} alt="Sérénité retrouvée" className="w-full h-full object-cover" />
+                  <ImageWithFallback src={imgSenior8} alt="Sérénité retrouvée" className="w-full h-full object-contain bg-slate-100" />
                 </div>
               </div>
             </div>
@@ -875,7 +875,7 @@ export default function LandingScreen({ onStart }: Props) {
           {/* 1. Étudiants */}
           <article className="group relative bg-gradient-to-br from-emerald-50 via-white to-violet-50 border border-emerald-100 rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
             <div className="relative h-52 sm:h-60 overflow-hidden">
-              <ImageWithFallback src="https://images.unsplash.com/photo-1726690330713-18c0c0efbdc0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Étudiant en pleine session de travail" className="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+              <ImageWithFallback src="https://images.unsplash.com/photo-1726690330713-18c0c0efbdc0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Étudiant en pleine session de travail" className="w-full h-full object-contain bg-slate-100 group-hover:scale-105 transition duration-700" />
               <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/60 via-emerald-900/10 to-transparent" />
               <div className="absolute bottom-3 left-4 text-white/90 text-xs font-medium">Offre 01</div>
             </div>
@@ -905,7 +905,7 @@ export default function LandingScreen({ onStart }: Props) {
           {/* 2. Maternité */}
           <article className="group relative bg-gradient-to-br from-rose-50 via-white to-pink-50 border border-rose-100 rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
             <div className="relative h-52 sm:h-60 overflow-hidden">
-              <ImageWithFallback src="https://images.unsplash.com/photo-1623669118847-9587296277e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Future maman lifestyle moderne" className="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+              <ImageWithFallback src="https://images.unsplash.com/photo-1623669118847-9587296277e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Future maman lifestyle moderne" className="w-full h-full object-contain bg-slate-100 group-hover:scale-105 transition duration-700" />
               <div className="absolute inset-0 bg-gradient-to-t from-rose-900/60 via-rose-900/10 to-transparent" />
               <div className="absolute bottom-3 left-4 text-white/90 text-xs font-medium">Offre 02</div>
             </div>
@@ -938,7 +938,7 @@ export default function LandingScreen({ onStart }: Props) {
           {/* 3. Familles */}
           <article className="group relative bg-gradient-to-br from-emerald-50 via-white to-teal-50 border border-emerald-100 rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
             <div className="relative h-52 sm:h-60 overflow-hidden">
-              <ImageWithFallback src="https://images.unsplash.com/photo-1606787364410-947e10173148?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Famille africaine partage repas équilibré" className="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+              <ImageWithFallback src="https://images.unsplash.com/photo-1606787364410-947e10173148?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Famille africaine partage repas équilibré" className="w-full h-full object-contain bg-slate-100 group-hover:scale-105 transition duration-700" />
               <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/60 via-emerald-900/10 to-transparent" />
               <div className="absolute bottom-3 left-4 text-white/90 text-xs font-medium">Offre 03</div>
             </div>
@@ -968,7 +968,7 @@ export default function LandingScreen({ onStart }: Props) {
           {/* 4. Centres / Crèches */}
           <article className="group relative bg-gradient-to-br from-amber-50 via-white to-orange-50 border border-amber-100 rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
             <div className="relative h-52 sm:h-60 overflow-hidden">
-              <ImageWithFallback src="https://images.unsplash.com/photo-1761208663763-c4d30657c910?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Enfants jouant en crèche moderne" className="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+              <ImageWithFallback src="https://images.unsplash.com/photo-1761208663763-c4d30657c910?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Enfants jouant en crèche moderne" className="w-full h-full object-contain bg-slate-100 group-hover:scale-105 transition duration-700" />
               <div className="absolute inset-0 bg-gradient-to-t from-amber-900/60 via-amber-900/10 to-transparent" />
               <div className="absolute bottom-3 left-4 text-white/90 text-xs font-medium">Offre 04</div>
             </div>
@@ -1110,7 +1110,7 @@ export default function LandingScreen({ onStart }: Props) {
               <p className="text-slate-800 italic leading-relaxed">« {t.q} »</p>
               <div className="mt-5 flex items-center gap-3 pt-4 border-t border-slate-100">
                 <div className="w-12 h-12 rounded-full overflow-hidden ring-2 ring-rose-100">
-                  <ImageWithFallback src={t.img} alt={t.name} className="w-full h-full object-cover" />
+                  <ImageWithFallback src={t.img} alt={t.name} className="w-full h-full object-contain bg-slate-100" />
                 </div>
                 <div>
                   <div className="text-sm font-semibold">{t.name}</div>
@@ -1149,16 +1149,16 @@ export default function LandingScreen({ onStart }: Props) {
           {/* Mosaïque d'images */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-14">
             <div className="aspect-square sm:aspect-[4/5] rounded-2xl overflow-hidden shadow-sm">
-              <ImageWithFallback src="https://images.unsplash.com/photo-1637219415191-6d54f6bb47e4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080&q=80" alt="Feuillage" className="w-full h-full object-cover" />
+              <ImageWithFallback src="https://images.unsplash.com/photo-1637219415191-6d54f6bb47e4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080&q=80" alt="Feuillage" className="w-full h-full object-contain bg-slate-100" />
             </div>
             <div className="aspect-square sm:aspect-[4/5] rounded-2xl overflow-hidden shadow-sm sm:translate-y-6">
-              <ImageWithFallback src="https://images.unsplash.com/photo-1759015425581-466896dc050b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080&q=80" alt="Fleurs jaunes" className="w-full h-full object-cover" />
+              <ImageWithFallback src="https://images.unsplash.com/photo-1759015425581-466896dc050b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080&q=80" alt="Fleurs jaunes" className="w-full h-full object-contain bg-slate-100" />
             </div>
             <div className="aspect-square sm:aspect-[4/5] rounded-2xl overflow-hidden shadow-sm">
-              <ImageWithFallback src="https://images.unsplash.com/photo-1770572271597-595e0041846b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080&q=80" alt="Plantes séchées" className="w-full h-full object-cover" />
+              <ImageWithFallback src="https://images.unsplash.com/photo-1770572271597-595e0041846b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080&q=80" alt="Plantes séchées" className="w-full h-full object-contain bg-slate-100" />
             </div>
             <div className="aspect-square sm:aspect-[4/5] rounded-2xl overflow-hidden shadow-sm sm:translate-y-6">
-              <ImageWithFallback src="https://images.unsplash.com/photo-1768700439764-9ec0ba31ae75?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080&q=80" alt="Mortier et ingrédients" className="w-full h-full object-cover" />
+              <ImageWithFallback src="https://images.unsplash.com/photo-1768700439764-9ec0ba31ae75?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080&q=80" alt="Mortier et ingrédients" className="w-full h-full object-contain bg-slate-100" />
             </div>
           </div>
 
@@ -1168,13 +1168,13 @@ export default function LandingScreen({ onStart }: Props) {
             <article className="rounded-2xl sm:rounded-3xl overflow-hidden bg-white border border-emerald-100 shadow-md hover:shadow-xl transition">
               <div className="grid grid-cols-2 gap-1">
                 <div className="col-span-2 aspect-[16/10] overflow-hidden">
-                  <ImageWithFallback src="https://images.unsplash.com/photo-1708667027894-6e9481ae1baf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080&q=80" alt="Botanique" className="w-full h-full object-cover" />
+                  <ImageWithFallback src="https://images.unsplash.com/photo-1708667027894-6e9481ae1baf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080&q=80" alt="Botanique" className="w-full h-full object-contain bg-slate-100" />
                 </div>
                 <div className="aspect-square overflow-hidden">
-                  <ImageWithFallback src="https://images.unsplash.com/photo-1761730249607-49256cfd8fb7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=720&q=80" alt="Fleurs violettes" className="w-full h-full object-cover" />
+                  <ImageWithFallback src="https://images.unsplash.com/photo-1761730249607-49256cfd8fb7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=720&q=80" alt="Fleurs violettes" className="w-full h-full object-contain bg-slate-100" />
                 </div>
                 <div className="aspect-square overflow-hidden">
-                  <ImageWithFallback src="https://images.unsplash.com/photo-1637219416072-d6e69459b611?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=720&q=80" alt="Plante dans la brume" className="w-full h-full object-cover" />
+                  <ImageWithFallback src="https://images.unsplash.com/photo-1637219416072-d6e69459b611?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=720&q=80" alt="Plante dans la brume" className="w-full h-full object-contain bg-slate-100" />
                 </div>
               </div>
               <div className="p-6">
@@ -1187,13 +1187,13 @@ export default function LandingScreen({ onStart }: Props) {
             <article className="rounded-2xl sm:rounded-3xl overflow-hidden bg-white border border-amber-100 shadow-md hover:shadow-xl transition">
               <div className="grid grid-cols-2 gap-1">
                 <div className="col-span-2 aspect-[16/10] overflow-hidden">
-                  <ImageWithFallback src="https://images.unsplash.com/photo-1744461988499-b62936ad047b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080&q=80" alt="Pharmacopée" className="w-full h-full object-cover" />
+                  <ImageWithFallback src="https://images.unsplash.com/photo-1744461988499-b62936ad047b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080&q=80" alt="Pharmacopée" className="w-full h-full object-contain bg-slate-100" />
                 </div>
                 <div className="aspect-square overflow-hidden">
-                  <ImageWithFallback src="https://images.unsplash.com/photo-1474904200416-6b2b7926f26f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=720&q=80" alt="Épices" className="w-full h-full object-cover" />
+                  <ImageWithFallback src="https://images.unsplash.com/photo-1474904200416-6b2b7926f26f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=720&q=80" alt="Épices" className="w-full h-full object-contain bg-slate-100" />
                 </div>
                 <div className="aspect-square overflow-hidden">
-                  <ImageWithFallback src="https://images.unsplash.com/photo-1673208126879-18094b40d9cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=720&q=80" alt="Plantes séchées" className="w-full h-full object-cover" />
+                  <ImageWithFallback src="https://images.unsplash.com/photo-1673208126879-18094b40d9cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=720&q=80" alt="Plantes séchées" className="w-full h-full object-contain bg-slate-100" />
                 </div>
               </div>
               <div className="p-6">
@@ -1206,13 +1206,13 @@ export default function LandingScreen({ onStart }: Props) {
             <article className="rounded-2xl sm:rounded-3xl overflow-hidden bg-white border border-rose-100 shadow-md hover:shadow-xl transition">
               <div className="grid grid-cols-2 gap-1">
                 <div className="col-span-2 aspect-[16/10] overflow-hidden">
-                  <ImageWithFallback src="https://images.unsplash.com/photo-1772787429360-10c9686d0204?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080&q=80" alt="Médecine ancestrale" className="w-full h-full object-cover" />
+                  <ImageWithFallback src="https://images.unsplash.com/photo-1772787429360-10c9686d0204?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080&q=80" alt="Médecine ancestrale" className="w-full h-full object-contain bg-slate-100" />
                 </div>
                 <div className="aspect-square overflow-hidden">
-                  <ImageWithFallback src="https://images.unsplash.com/photo-1672505155432-f25c16aef2a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=720&q=80" alt="Pratique traditionnelle" className="w-full h-full object-cover" />
+                  <ImageWithFallback src="https://images.unsplash.com/photo-1672505155432-f25c16aef2a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=720&q=80" alt="Pratique traditionnelle" className="w-full h-full object-contain bg-slate-100" />
                 </div>
                 <div className="aspect-square overflow-hidden">
-                  <ImageWithFallback src="https://images.unsplash.com/photo-1704597435621-ff7026f124fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=720&q=80" alt="Bols de fleurs" className="w-full h-full object-cover" />
+                  <ImageWithFallback src="https://images.unsplash.com/photo-1704597435621-ff7026f124fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=720&q=80" alt="Bols de fleurs" className="w-full h-full object-contain bg-slate-100" />
                 </div>
               </div>
               <div className="p-6">
@@ -1403,7 +1403,7 @@ export default function LandingScreen({ onStart }: Props) {
               </div>
             </div>
             <div className="hidden lg:block relative aspect-square rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl">
-              <ImageWithFallback src={IMG.family} alt="Famille africaine heureuse" className="w-full h-full object-cover" />
+              <ImageWithFallback src={IMG.family} alt="Famille africaine heureuse" className="w-full h-full object-contain bg-slate-100" />
             </div>
           </div>
         </div>

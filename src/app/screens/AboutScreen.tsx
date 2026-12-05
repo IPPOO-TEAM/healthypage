@@ -113,13 +113,13 @@ export default function AboutScreen({ onBack }: Props) {
           <div className="lg:col-span-6">
             <div className="grid grid-cols-6 grid-rows-4 gap-3 h-[24rem] sm:h-[30rem]">
               <div className="col-span-4 row-span-4 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl ring-1 ring-stone-200">
-                <ImageWithFallback src={imgHero} alt="Soignants Healthy Page" className="w-full h-full object-cover" />
+                <ImageWithFallback src={imgHero} alt="Soignants Healthy Page" className="w-full h-full object-contain bg-slate-100" />
               </div>
               <div className="col-span-2 row-span-2 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl ring-1 ring-stone-200">
-                <ImageWithFallback src={imgSenior1} alt="Présence humaine" className="w-full h-full object-cover" />
+                <ImageWithFallback src={imgSenior1} alt="Présence humaine" className="w-full h-full object-contain bg-slate-100" />
               </div>
               <div className="col-span-2 row-span-2 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl ring-1 ring-stone-200">
-                <ImageWithFallback src={imgSenior3} alt="Accompagnement" className="w-full h-full object-cover" />
+                <ImageWithFallback src={imgSenior3} alt="Accompagnement" className="w-full h-full object-contain bg-slate-100" />
               </div>
             </div>
           </div>
@@ -151,7 +151,7 @@ export default function AboutScreen({ onBack }: Props) {
       <section className="relative bg-gradient-to-b from-slate-50 to-white">
         <div className="max-w-6xl mx-auto px-4 py-12 sm:py-20 grid lg:grid-cols-2 gap-10 items-center">
           <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[4/3] shadow-xl ring-1 ring-stone-200">
-            <ImageWithFallback src={imgTeam} alt="Équipe pluridisciplinaire" className="w-full h-full object-cover" />
+            <ImageWithFallback src={imgTeam} alt="Équipe pluridisciplinaire" className="w-full h-full object-contain bg-slate-100" />
           </div>
           <div>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Une équipe pluridisciplinaire qualifiée</h2>
@@ -218,7 +218,7 @@ export default function AboutScreen({ onBack }: Props) {
             </ul>
           </div>
           <div className="order-1 lg:order-2 relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[4/3] shadow-xl ring-1 ring-stone-200">
-            <ImageWithFallback src={imgCare} alt="Accompagnement à domicile" className="w-full h-full object-cover" />
+            <ImageWithFallback src={imgCare} alt="Accompagnement à domicile" className="w-full h-full object-contain bg-slate-100" />
           </div>
         </div>
       </section>
@@ -228,7 +228,7 @@ export default function AboutScreen({ onBack }: Props) {
         <div className="max-w-6xl mx-auto px-4 py-12 sm:py-20">
           <div className="grid lg:grid-cols-12 gap-10 items-center mb-10">
             <div className="lg:col-span-5 relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[4/3] shadow-xl ring-1 ring-stone-200">
-              <ImageWithFallback src={imgTech} alt="Plateau technique" className="w-full h-full object-cover" />
+              <ImageWithFallback src={imgTech} alt="Plateau technique" className="w-full h-full object-contain bg-slate-100" />
             </div>
             <div className="lg:col-span-7">
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Des outils modernes pour une qualité maximale</h2>
