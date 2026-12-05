@@ -10,9 +10,12 @@ import { LandingFooter } from '../components/LandingFooter';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 
 /* ==========================================================================
-   ZOUN-MIN — direction artistique inspirée de cosentino.com :
-   blanc / gris chaud #ecece8 / anthracite #3c3c3b, titres capitales très fins,
-   angles vifs, boutons rectangulaires, flèches longues, onglet jaune latéral.
+   ZOUN-MIN — direction artistique inspirée de cosentino.com (titres capitales
+   très fins, angles vifs, boutons rectangulaires, flèches longues, onglet jaune)
+   habillée d'un nuancier botanique : chaque section porte sa propre teinte
+   (sauge, forêt, karité, eucalyptus, bissap, argile, mousse, indigo, baobab…).
+   Chaque section définit --paper (fond) et --ink (texte) ; tous les composants
+   (boutons, filets, carrousels) s'y adaptent automatiquement.
    Règle images : chaque photo n'apparaît qu'UNE seule fois sur la page.
    ========================================================================== */
 
@@ -268,13 +271,32 @@ const COMMITMENTS = [
 
 /* ---------- Primitives visuelles ---------- */
 
-const INK = 'text-[#3c3c3b]';
-const H2 = 'uppercase font-light text-[2rem] sm:text-[2.6rem] leading-[1.06] tracking-[-0.005em] text-[#3c3c3b]';
-const H3 = 'uppercase font-light text-[1.55rem] sm:text-[1.9rem] leading-[1.1] text-[#3c3c3b]';
-const LEAD = 'text-[17px] leading-relaxed text-[#3c3c3b]';
-const BODY = 'text-[15px] leading-relaxed text-[#3c3c3b]/80';
+/* Nuancier botanique — fond (--paper) / encre (--ink) */
+const THEME = {
+  lin: '[--paper:#f5f1e8] [--ink:#2c3a2a]',        // fibre de lin
+  sauge: '[--paper:#d7dfc8] [--ink:#253222]',      // feuille de sauge
+  foret: '[--paper:#1f3b2c] [--ink:#f0eee4]',      // sous-bois profond
+  karite: '[--paper:#eedfc2] [--ink:#3a2d1b]',     // beurre de karité
+  eucalyptus: '[--paper:#cde0d9] [--ink:#1b3631]', // feuille d’eucalyptus
+  bissap: '[--paper:#6a1d2a] [--ink:#f8ebe6]',     // calice d’hibiscus
+  lichen: '[--paper:#e5e8dc] [--ink:#29332a]',     // lichen
+  argile: '[--paper:#d6ad90] [--ink:#3a2216]',     // argile cuite
+  mousse: '[--paper:#4d5d38] [--ink:#f3f1e4]',     // mousse forestière
+  moringa: '[--paper:#e6ecd3] [--ink:#25311b]',    // poudre de moringa
+  terre: '[--paper:#efd6c3] [--ink:#3d2316]',      // terre cuite
+  indigo: '[--paper:#22324b] [--ink:#eef0f6]',     // teinture d’indigotier
+  baobab: '[--paper:#3b2e23] [--ink:#f4ede2]',     // écorce de baobab
+  menthe: '[--paper:#dfe9df] [--ink:#1e382a]',     // feuille de menthe
+} as const;
+const tone = (k: keyof typeof THEME) => `${THEME[k]} bg-[var(--paper)] text-[var(--ink)]`;
+
+const INK = 'text-[var(--ink)]';
+const H2 = 'uppercase font-light text-[2rem] sm:text-[2.6rem] leading-[1.06] tracking-[-0.005em] text-[var(--ink)]';
+const H3 = 'uppercase font-light text-[1.55rem] sm:text-[1.9rem] leading-[1.1] text-[var(--ink)]';
+const LEAD = 'text-[17px] leading-relaxed text-[var(--ink)]';
+const BODY = 'text-[15px] leading-relaxed text-[color-mix(in_srgb,var(--ink)_80%,transparent)]';
 const RAIL = 'flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
-const IMG_BG = 'bg-[#dedcd5]';
+const IMG_BG = 'bg-[color-mix(in_srgb,var(--ink)_12%,transparent)]';
 const pad = (n: number) => String(n).padStart(2, '0');
 const nf = (n: number) => n.toLocaleString('fr-FR');
 
@@ -286,11 +308,11 @@ function Arrow({ className = 'w-5 h-5' }: { className?: string }) {
   return <MoveRight strokeWidth={1.25} className={`${className} transition-transform duration-300 group-hover:translate-x-1`} aria-hidden />;
 }
 
-function BtnOutline({ children, onClick, light = false }: { children: ReactNode; onClick: () => void; light?: boolean }) {
+function BtnOutline({ children, onClick }: { children: ReactNode; onClick: () => void }) {
   return (
     <button
       onClick={onClick}
-      className={`group inline-flex items-center gap-4 border px-5 py-3 text-sm transition-colors ${light ? 'border-white text-white hover:bg-white hover:text-[#3c3c3b]' : 'border-[#3c3c3b] text-[#3c3c3b] hover:bg-[#3c3c3b] hover:text-white'}`}
+      className="group inline-flex items-center gap-4 border border-[var(--ink)] px-5 py-3 text-sm text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-colors"
     >
       {children} <Arrow />
     </button>
@@ -299,7 +321,7 @@ function BtnOutline({ children, onClick, light = false }: { children: ReactNode;
 
 function BtnDark({ children, onClick }: { children: ReactNode; onClick: () => void }) {
   return (
-    <button onClick={onClick} className="group inline-flex items-center gap-4 bg-[#3c3c3b] hover:bg-[#1f1f1e] px-5 py-3 text-sm text-white transition-colors">
+    <button onClick={onClick} className="group inline-flex items-center gap-4 bg-[var(--ink)] hover:opacity-85 px-5 py-3 text-sm text-[var(--paper)] transition-colors">
       {children} <Arrow />
     </button>
   );
@@ -307,7 +329,7 @@ function BtnDark({ children, onClick }: { children: ReactNode; onClick: () => vo
 
 function TextLink({ children, onClick }: { children: ReactNode; onClick: () => void }) {
   return (
-    <button onClick={onClick} className={`group inline-flex items-center gap-3 border-b border-[#3c3c3b] pb-1 text-sm ${INK}`}>
+    <button onClick={onClick} className={`group inline-flex items-center gap-3 border-b border-[var(--ink)] pb-1 text-sm ${INK}`}>
       {children} <Arrow className="w-4 h-4" />
     </button>
   );
@@ -365,9 +387,9 @@ function RailControls({ rail, label }: { rail: Rail; label: string }) {
   return (
     <div className={`flex items-center gap-5 sm:gap-8 ${INK}`}>
       <span className="text-sm tabular-nums w-12 shrink-0">{pad(Math.min(rail.index + 1, n))}/{pad(n)}</span>
-      <div className="relative flex-1 h-px bg-[#3c3c3b]/25">
+      <div className="relative flex-1 h-px bg-[color-mix(in_srgb,var(--ink)_25%,transparent)]">
         <span
-          className="absolute -top-px h-[3px] bg-[#3c3c3b] transition-all duration-500"
+          className="absolute -top-px h-[3px] bg-[var(--ink)] transition-all duration-500"
           style={{ width: `${100 / n}%`, left: `${(Math.min(rail.index, n - 1) * 100) / n}%` }}
         />
       </div>
@@ -398,6 +420,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
   const [libFilter, setLibFilter] = useState<LibFilter>('Toutes');
   const [form, setForm] = useState({ name: '', email: '', profile: 'producteur' as ProfileId, message: '', consent: false });
   const [sent, setSent] = useState(false);
+  const [pastForm, setPastForm] = useState(false);
 
   const forestRail = useRail();
   const resRail = useRail();
@@ -424,6 +447,26 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
     );
     SECTIONS.forEach((s) => { const el = document.getElementById(s.id); if (el) io.observe(el); });
     return () => io.disconnect();
+  }, []);
+
+  // L'onglet « Participer » se retire dès que le formulaire est visible ou dépassé
+  useEffect(() => {
+    const el = document.getElementById('rejoindre');
+    if (!el) return;
+    let raf = 0;
+    const check = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => setPastForm(el.getBoundingClientRect().top < window.innerHeight * 0.8));
+    };
+    check();
+    // capture : reçoit aussi le défilement du conteneur de la route
+    document.addEventListener('scroll', check, { capture: true, passive: true });
+    window.addEventListener('resize', check);
+    return () => {
+      cancelAnimationFrame(raf);
+      document.removeEventListener('scroll', check, { capture: true });
+      window.removeEventListener('resize', check);
+    };
   }, []);
 
   const resources = useMemo(
@@ -457,10 +500,10 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
   };
 
   const s = SLIDES[slide];
-  const atForm = active === 'rejoindre';
+  const atForm = pastForm;
 
   return (
-    <div className={`relative min-h-screen bg-white ${INK} overflow-x-clip [font-family:Urbanist,ui-sans-serif,system-ui,sans-serif] selection:bg-[#f2e56f] selection:text-[#2b2b2a]`}>
+    <div className={`relative min-h-screen ${tone('lin')} overflow-x-clip [font-family:Urbanist,ui-sans-serif,system-ui,sans-serif] selection:bg-[#f2e56f] selection:text-[#2b2b2a]`}>
       <LandingNav onStart={onStart} />
 
       {/* Onglet latéral jaune (signature Cosentino « Demandez un devis ») */}
@@ -537,14 +580,14 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* Sous-navigation */}
-      <nav aria-label="Sections ZOUN-MIN" className="sticky top-14 sm:top-16 z-20 bg-white/95 backdrop-blur border-b border-[#3c3c3b]/10">
+      <nav aria-label="Sections ZOUN-MIN" className="sticky top-14 sm:top-16 z-20 bg-[#f5f1e8]/95 backdrop-blur border-b border-[color-mix(in_srgb,var(--ink)_10%,transparent)]">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 flex gap-7 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {SECTIONS.map((sec) => (
             <button
               key={sec.id}
               onClick={() => goTo(sec.id)}
               aria-current={active === sec.id ? 'true' : undefined}
-              className={`shrink-0 py-3.5 text-[13px] border-b transition-colors ${active === sec.id ? 'border-[#3c3c3b] text-[#3c3c3b]' : 'border-transparent text-[#3c3c3b]/55 hover:text-[#3c3c3b]'}`}
+              className={`shrink-0 py-3.5 text-[13px] border-b transition-colors ${active === sec.id ? 'border-[var(--ink)] text-[var(--ink)]' : 'border-transparent text-[color-mix(in_srgb,var(--ink)_55%,transparent)] hover:text-[var(--ink)]'}`}
             >
               {sec.label}
             </button>
@@ -570,7 +613,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
           </p>
           <div className="lg:col-span-4">
             <p className={BODY}>
-              <span className="font-semibold text-[#3c3c3b]">Notre ambition :</span> faire de chaque territoire un espace de conservation, d’apprentissage, de production et de valorisation de son patrimoine naturel.
+              <span className="font-semibold text-[var(--ink)]">Notre ambition :</span> faire de chaque territoire un espace de conservation, d’apprentissage, de production et de valorisation de son patrimoine naturel.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <BtnDark onClick={() => goTo('vision')}>Découvrir l’univers ZOUN-MIN</BtnDark>
@@ -582,7 +625,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
 
       {/* ================= VISION ================= */}
       <section id="vision" className="scroll-mt-28">
-        <div className="bg-[#ecece8]">
+        <div className={tone('sauge')}>
           <div className="max-w-[1440px] mx-auto grid lg:grid-cols-2">
             <div className="px-5 sm:px-10 py-14 sm:py-20 flex flex-col justify-between gap-12">
               <div>
@@ -610,7 +653,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= FORÊTS ================= */}
-      <section id="forets" className="scroll-mt-28 border-t border-[#3c3c3b]/10">
+      <section id="forets" className={`scroll-mt-28 ${tone('foret')}`}>
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
           <div className="max-w-3xl mx-auto text-center">
             <Eyebrow center>Les forêts ZOUN-MIN</Eyebrow>
@@ -651,7 +694,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= PATRIMOINE ================= */}
-      <section id="patrimoine" className="scroll-mt-28 border-t border-[#3c3c3b]/10">
+      <section id="patrimoine" className={`scroll-mt-28 ${tone('karite')}`}>
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10">
             <div className="lg:col-span-4">
@@ -670,12 +713,12 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
 
           {/* Nuancier botanique */}
           <div className="mt-16 sm:mt-20 grid lg:grid-cols-[13rem_1fr] gap-8 lg:gap-0">
-            <aside className="lg:border-r lg:border-[#3c3c3b]/25 lg:pr-8 lg:mr-8">
-              <p className="text-sm text-[#3c3c3b]/50">Ressources</p>
+            <aside className="lg:border-r lg:border-[color-mix(in_srgb,var(--ink)_25%,transparent)] lg:pr-8 lg:mr-8">
+              <p className="text-sm text-[color-mix(in_srgb,var(--ink)_50%,transparent)]">Ressources</p>
               <ul className="mt-4 flex lg:flex-col gap-x-6 gap-y-2.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {RES_FILTERS.map((f) => (
                   <li key={f} className="shrink-0">
-                    <button onClick={() => setResFilter(f)} aria-pressed={resFilter === f} className={`text-[15px] transition-colors ${resFilter === f ? 'font-semibold text-[#3c3c3b]' : 'text-[#3c3c3b]/65 hover:text-[#3c3c3b]'}`}>
+                    <button onClick={() => setResFilter(f)} aria-pressed={resFilter === f} className={`text-[15px] transition-colors ${resFilter === f ? 'font-semibold text-[var(--ink)]' : 'text-[color-mix(in_srgb,var(--ink)_65%,transparent)] hover:text-[var(--ink)]'}`}>
                       {f}
                     </button>
                   </li>
@@ -691,7 +734,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
                     <div className={`relative aspect-[1/2] overflow-hidden ${IMG_BG}`}>
                       <ImageWithFallback src={r.img} alt={r.alt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] hover:scale-105" />
                     </div>
-                    <p className="mt-2.5 text-xs text-[#3c3c3b]/55">{r.note}</p>
+                    <p className="mt-2.5 text-xs text-[color-mix(in_srgb,var(--ink)_55%,transparent)]">{r.note}</p>
                     <div className="mt-3"><TextLink onClick={openLibrary}>Voir l’almanach</TextLink></div>
                   </figure>
                 ))}
@@ -710,8 +753,8 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
             </div>
             <ol className="lg:col-span-8 grid sm:grid-cols-2 gap-x-10">
               {HERITAGE_AXES.map((a, i) => (
-                <li key={a} className="flex gap-6 border-t border-[#3c3c3b]/15 py-5">
-                  <span className="text-sm tabular-nums text-[#3c3c3b]/45 pt-0.5">{pad(i + 1)}</span>
+                <li key={a} className="flex gap-6 border-t border-[color-mix(in_srgb,var(--ink)_15%,transparent)] py-5">
+                  <span className="text-sm tabular-nums text-[color-mix(in_srgb,var(--ink)_45%,transparent)] pt-0.5">{pad(i + 1)}</span>
                   <span className="text-[15px] leading-relaxed">{a}</span>
                 </li>
               ))}
@@ -721,7 +764,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= RECHERCHE ================= */}
-      <section id="recherche" className="scroll-mt-28 bg-[#ecece8]">
+      <section id="recherche" className={`scroll-mt-28 ${tone('eucalyptus')}`}>
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-24">
           <p className="inline-flex items-center gap-3 uppercase text-[15px] tracking-wide">
             Recherche et innovation <CornerRightDown strokeWidth={1.25} className="w-5 h-5" />
@@ -779,7 +822,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= NUTRITION ================= */}
-      <section id="nutrition" className="scroll-mt-28">
+      <section id="nutrition" className={`scroll-mt-28 ${tone('bissap')}`}>
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
             <div className="flex flex-col justify-between gap-10 lg:py-2">
@@ -804,8 +847,8 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
             <h3 className={`lg:col-span-4 ${H3}`}>Nos axes de développement</h3>
             <div className="lg:col-span-8 grid sm:grid-cols-2 gap-x-10">
               {NUTRITION.map((n, i) => (
-                <div key={n.title} className="border-t border-[#3c3c3b]/15 py-6">
-                  <p className="text-sm tabular-nums text-[#3c3c3b]/45">{pad(i + 1)}</p>
+                <div key={n.title} className="border-t border-[color-mix(in_srgb,var(--ink)_15%,transparent)] py-6">
+                  <p className="text-sm tabular-nums text-[color-mix(in_srgb,var(--ink)_45%,transparent)]">{pad(i + 1)}</p>
                   <h4 className="mt-2 text-[17px] font-medium">{n.title}</h4>
                   <p className={`mt-2 ${BODY}`}>{n.text}</p>
                 </div>
@@ -815,13 +858,13 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
 
           <div className="mt-14 grid grid-cols-3 gap-2 sm:gap-4">
             {[
-              { src: IMG.spices, alt: 'Épices en poudre', label: 'Épices et aromates' },
+              { src: IMG.spices, alt: 'Cuillères d’épices en poudre', label: 'Épices et aromates', pos: 'object-bottom' },
               { src: IMG.ginger, alt: 'Rhizomes de gingembre frais', label: 'Gingembre' },
               { src: IMG.infusion, alt: 'Infusion ambrée dans une tasse en verre', label: 'Boissons naturelles' },
             ].map((g) => (
               <figure key={g.label}>
                 <div className={`relative aspect-[3/4] overflow-hidden ${IMG_BG}`}>
-                  <ImageWithFallback src={g.src} alt={g.alt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] hover:scale-105" />
+                  <ImageWithFallback src={g.src} alt={g.alt} className={`absolute inset-0 w-full h-full object-cover ${g.pos ?? ''} transition-transform duration-[1200ms] hover:scale-105`} />
                 </div>
                 <figcaption className="mt-3 text-xs sm:text-sm">{g.label}</figcaption>
               </figure>
@@ -831,12 +874,12 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
           <p className="mt-14 max-w-3xl uppercase font-light text-xl sm:text-[1.6rem] leading-snug">
             Notre ambition est de favoriser une alimentation diversifiée, culturellement enracinée et adaptée aux ressources disponibles dans chaque environnement.
           </p>
-          <p className="mt-4 text-xs text-[#3c3c3b]/55">Toute formulation ou complément fait l’objet d’une évaluation préalable de sa sécurité, de son intérêt nutritionnel et de sa conformité réglementaire.</p>
+          <p className="mt-4 text-xs text-[color-mix(in_srgb,var(--ink)_55%,transparent)]">Toute formulation ou complément fait l’objet d’une évaluation préalable de sa sécurité, de son intérêt nutritionnel et de sa conformité réglementaire.</p>
         </div>
       </section>
 
       {/* ================= EAU, SOLS & MINÉRAUX ================= */}
-      <section id="environnement" className="scroll-mt-28 border-t border-[#3c3c3b]/10">
+      <section id="environnement" className={`scroll-mt-28 ${tone('lichen')}`}>
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10">
             <div className="lg:col-span-4">
@@ -853,7 +896,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
           </div>
 
           <div className="mt-14 grid lg:grid-cols-2">
-            <div className="bg-[#ecece8] px-6 sm:px-14 py-14 sm:py-16 flex flex-col items-center text-center">
+            <div className={`${tone('argile')} px-6 sm:px-14 py-14 sm:py-16 flex flex-col items-center text-center`}>
               <p className="uppercase tracking-[0.3em] text-base sm:text-xl font-medium">Eau · Sols · Minéraux</p>
               <div className={`mt-8 relative w-full max-w-sm aspect-[4/3] overflow-hidden ${IMG_BG}`}>
                 <ImageWithFallback src={IMG.soilHands} alt="Mains plantant un jeune semis dans la terre" className="absolute inset-0 w-full h-full object-cover" />
@@ -861,7 +904,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
               <p className={`mt-8 max-w-md ${LEAD}`}>Nos initiatives portent notamment sur :</p>
               <ul className="mt-5 w-full max-w-md text-left">
                 {ENVIRONMENT.map((e) => (
-                  <li key={e.text} className="flex gap-4 py-3 border-t border-[#3c3c3b]/15 text-[15px] leading-relaxed">
+                  <li key={e.text} className="flex gap-4 py-3 border-t border-[color-mix(in_srgb,var(--ink)_15%,transparent)] text-[15px] leading-relaxed">
                     <e.Icon strokeWidth={1.25} className="w-5 h-5 shrink-0 mt-0.5" aria-hidden />
                     {e.text}
                   </li>
@@ -877,8 +920,8 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= AGROFORESTERIE ================= */}
-      <section id="agroforesterie" className="scroll-mt-28">
-        <div className="bg-[#ecece8]">
+      <section id="agroforesterie" className={`scroll-mt-28 ${tone('moringa')}`}>
+        <div className={tone('mousse')}>
           <div className="max-w-[1440px] mx-auto grid lg:grid-cols-2">
             <div className="px-5 sm:px-10 py-14 sm:py-20 flex flex-col justify-between gap-12">
               <div>
@@ -888,7 +931,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
               <div className="max-w-lg space-y-4">
                 <p className={LEAD}>Produire, préserver et diversifier les ressources de chaque exploitation.</p>
                 <p className={BODY}>ZOUN-MIN s’intègre également au dispositif agricole AAGRO à travers un programme de développement de parcelles agroforestières et de plantations de plantes à grandes vertus. Les producteurs et membres du réseau agricole participent à la constitution progressive d’un patrimoine végétal intégré à leurs exploitations.</p>
-                <p className={BODY}>Dans le cadre de ce programme, une superficie comprise entre <span className="font-semibold text-[#3c3c3b]">5 et 10 % de la parcelle agricole</span> est consacrée aux plantations botaniques et aux espèces sélectionnées.</p>
+                <p className={BODY}>Dans le cadre de ce programme, une superficie comprise entre <span className="font-semibold text-[var(--ink)]">5 et 10 % de la parcelle agricole</span> est consacrée aux plantations botaniques et aux espèces sélectionnées.</p>
               </div>
             </div>
             <div className={`relative min-h-[380px] lg:min-h-[640px] ${IMG_BG}`}>
@@ -903,7 +946,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
               <p className="inline-flex items-center gap-3 uppercase text-[15px] tracking-wide">
                 Simulez votre parcelle botanique <CornerRightDown strokeWidth={1.25} className="w-5 h-5" />
               </p>
-              <div className="mt-8 border-t border-[#3c3c3b]/15 pt-8">
+              <div className="mt-8 border-t border-[color-mix(in_srgb,var(--ink)_15%,transparent)] pt-8">
                 <div className="flex items-end justify-between gap-4">
                   <label htmlFor="zm-ha" className="text-[15px]">Superficie de l’exploitation</label>
                   <output htmlFor="zm-ha" className="font-extralight text-5xl sm:text-6xl tabular-nums leading-none">{nf(hectares)} ha</output>
@@ -911,42 +954,42 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
                 <input
                   id="zm-ha" type="range" min={0.5} max={20} step={0.5} value={hectares}
                   onChange={(e) => setHectares(+e.target.value)}
-                  className="mt-7 w-full accent-[#3c3c3b] cursor-pointer"
+                  className="mt-7 w-full accent-[var(--ink)] cursor-pointer"
                 />
-                <div className="mt-2 flex justify-between text-xs text-[#3c3c3b]/50"><span>0,5 ha</span><span>20 ha</span></div>
+                <div className="mt-2 flex justify-between text-xs text-[color-mix(in_srgb,var(--ink)_50%,transparent)]"><span>0,5 ha</span><span>20 ha</span></div>
               </div>
-              <div className="mt-8 border-t border-[#3c3c3b]/15 pt-8 flex flex-wrap items-center justify-between gap-4">
+              <div className="mt-8 border-t border-[color-mix(in_srgb,var(--ink)_15%,transparent)] pt-8 flex flex-wrap items-center justify-between gap-4">
                 <span className="text-[15px]">Part consacrée aux plantations botaniques</span>
-                <div className="inline-flex border border-[#3c3c3b]">
+                <div className="inline-flex border border-[var(--ink)]">
                   {([5, 10] as const).map((v) => (
-                    <button key={v} onClick={() => setShare(v)} aria-pressed={share === v} className={`px-7 py-2.5 text-sm transition-colors ${share === v ? 'bg-[#3c3c3b] text-white' : 'hover:bg-[#3c3c3b]/5'}`}>{v} %</button>
+                    <button key={v} onClick={() => setShare(v)} aria-pressed={share === v} className={`px-7 py-2.5 text-sm transition-colors ${share === v ? 'bg-[var(--ink)] text-[var(--paper)]' : 'hover:bg-[color-mix(in_srgb,var(--ink)_5%,transparent)]'}`}>{v} %</button>
                   ))}
                 </div>
               </div>
-              <div className="mt-8 grid sm:grid-cols-2 border-t border-[#3c3c3b]/15">
+              <div className="mt-8 grid sm:grid-cols-2 border-t border-[color-mix(in_srgb,var(--ink)_15%,transparent)]">
                 <div className="pt-8 sm:pr-8">
-                  <p className="text-sm text-[#3c3c3b]/60">Surface botanique</p>
+                  <p className="text-sm text-[color-mix(in_srgb,var(--ink)_60%,transparent)]">Surface botanique</p>
                   <p className="mt-2 font-extralight text-5xl sm:text-6xl tabular-nums leading-none">{nf(m2)} m²</p>
-                  <p className="mt-2 text-sm text-[#3c3c3b]/60">soit {nf(m2 / 100)} ares</p>
+                  <p className="mt-2 text-sm text-[color-mix(in_srgb,var(--ink)_60%,transparent)]">soit {nf(m2 / 100)} ares</p>
                 </div>
-                <div className="pt-8 sm:pl-8 sm:border-l border-[#3c3c3b]/15">
-                  <p className="text-sm text-[#3c3c3b]/60">Fourchette du programme</p>
+                <div className="pt-8 sm:pl-8 sm:border-l border-[color-mix(in_srgb,var(--ink)_15%,transparent)]">
+                  <p className="text-sm text-[color-mix(in_srgb,var(--ink)_60%,transparent)]">Fourchette du programme</p>
                   <p className="mt-2 font-light text-2xl tabular-nums">{nf(Math.round(area * 0.05))} – {nf(Math.round(area * 0.1))} m²</p>
-                  <p className="mt-2 text-sm text-[#3c3c3b]/60">entre 5 % et 10 % de {nf(hectares)} ha</p>
+                  <p className="mt-2 text-sm text-[color-mix(in_srgb,var(--ink)_60%,transparent)]">entre 5 % et 10 % de {nf(hectares)} ha</p>
                 </div>
               </div>
-              <p className="mt-8 text-xs text-[#3c3c3b]/55">Exemple du programme : pour 2 hectares, 5 % représentent 1 000 m² et 10 % représentent 2 000 m² consacrés aux plantations botaniques.</p>
+              <p className="mt-8 text-xs text-[color-mix(in_srgb,var(--ink)_55%,transparent)]">Exemple du programme : pour 2 hectares, 5 % représentent 1 000 m² et 10 % représentent 2 000 m² consacrés aux plantations botaniques.</p>
             </div>
             <div className="lg:col-span-5">
-              <p className="text-sm text-[#3c3c3b]/60">Visualisation de la parcelle · 1 case = 1 %</p>
+              <p className="text-sm text-[color-mix(in_srgb,var(--ink)_60%,transparent)]">Visualisation de la parcelle · 1 case = 1 %</p>
               <div className="mt-4 grid grid-cols-10 gap-[3px] aspect-square" role="img" aria-label={`${share} cases sur 100 consacrées aux plantations botaniques`}>
                 {Array.from({ length: 100 }).map((_, i) => (
-                  <span key={i} className={`transition-colors duration-500 ${i < share ? 'bg-[#55633f]' : 'bg-[#ecece8]'}`} />
+                  <span key={i} className={`transition-colors duration-500 ${i < share ? 'bg-[#4d6b2f]' : 'bg-white/80'}`} />
                 ))}
               </div>
               <div className="mt-4 flex flex-wrap gap-6 text-xs">
-                <span className="inline-flex items-center gap-2"><span className="w-3 h-3 bg-[#55633f]" /> Plantations botaniques</span>
-                <span className="inline-flex items-center gap-2"><span className="w-3 h-3 bg-[#ecece8]" /> Cultures de l’exploitation</span>
+                <span className="inline-flex items-center gap-2"><span className="w-3 h-3 bg-[#4d6b2f]" /> Plantations botaniques</span>
+                <span className="inline-flex items-center gap-2"><span className="w-3 h-3 bg-white/80 ring-1 ring-[color-mix(in_srgb,var(--ink)_20%,transparent)]" /> Cultures de l’exploitation</span>
               </div>
             </div>
           </div>
@@ -959,8 +1002,8 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
               <h3 className={H3}>Les plantations envisagées peuvent notamment intégrer</h3>
               <ul className="mt-7">
                 {SPECIES.map((sp) => (
-                  <li key={sp} className="flex gap-4 border-t border-[#3c3c3b]/15 py-3.5 text-[15px]">
-                    <span className="text-[#3c3c3b]/40">—</span>{sp}
+                  <li key={sp} className="flex gap-4 border-t border-[color-mix(in_srgb,var(--ink)_15%,transparent)] py-3.5 text-[15px]">
+                    <span className="text-[color-mix(in_srgb,var(--ink)_40%,transparent)]">—</span>{sp}
                   </li>
                 ))}
               </ul>
@@ -978,13 +1021,13 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= PROFILS ================= */}
-      <section id="profils" className="scroll-mt-28 border-t border-[#3c3c3b]/10">
+      <section id="profils" className={`scroll-mt-28 ${tone('terre')}`}>
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
           <div className="max-w-2xl">
             <Eyebrow>Une approche adaptée à chaque profil</Eyebrow>
             <h2 className={`mt-4 ${H2}`}>Quelle est votre place dans ZOUN-MIN ?</h2>
           </div>
-          <div role="tablist" aria-label="Profils" className="mt-10 flex gap-8 overflow-x-auto border-b border-[#3c3c3b]/15 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div role="tablist" aria-label="Profils" className="mt-10 flex gap-8 overflow-x-auto border-b border-[color-mix(in_srgb,var(--ink)_15%,transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {PROFILES.map((p) => (
               <button
                 key={p.id}
@@ -993,7 +1036,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
                 aria-selected={profile === p.id}
                 aria-controls="profil-panel"
                 onClick={() => setProfile(p.id)}
-                className={`shrink-0 pb-3.5 -mb-px border-b text-[15px] transition-colors ${profile === p.id ? 'border-[#3c3c3b] text-[#3c3c3b]' : 'border-transparent text-[#3c3c3b]/55 hover:text-[#3c3c3b]'}`}
+                className={`shrink-0 pb-3.5 -mb-px border-b text-[15px] transition-colors ${profile === p.id ? 'border-[var(--ink)] text-[var(--ink)]' : 'border-transparent text-[color-mix(in_srgb,var(--ink)_55%,transparent)] hover:text-[var(--ink)]'}`}
               >
                 {p.tab}
               </button>
@@ -1014,7 +1057,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= BIBLIOTHÈQUE ================= */}
-      <section id="bibliotheque" className="scroll-mt-28 bg-[#ecece8]">
+      <section id="bibliotheque" className={`scroll-mt-28 ${tone('indigo')}`}>
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
             <div className="lg:col-span-6 flex flex-col justify-between gap-10">
@@ -1035,55 +1078,55 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
           </div>
 
           <div id="almanach" className="scroll-mt-32 mt-20">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#3c3c3b]/20">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[color-mix(in_srgb,var(--ink)_20%,transparent)]">
               <div className="flex gap-7 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {LIBRARY_FILTERS.map((f) => (
-                  <button key={f} onClick={() => setLibFilter(f)} aria-pressed={libFilter === f} className={`shrink-0 pb-3.5 -mb-px border-b text-[15px] transition-colors ${libFilter === f ? 'border-[#3c3c3b] text-[#3c3c3b]' : 'border-transparent text-[#3c3c3b]/55 hover:text-[#3c3c3b]'}`}>
+                  <button key={f} onClick={() => setLibFilter(f)} aria-pressed={libFilter === f} className={`shrink-0 pb-3.5 -mb-px border-b text-[15px] transition-colors ${libFilter === f ? 'border-[var(--ink)] text-[var(--ink)]' : 'border-transparent text-[color-mix(in_srgb,var(--ink)_55%,transparent)] hover:text-[var(--ink)]'}`}>
                     {f}
                   </button>
                 ))}
               </div>
-              <label className="relative lg:w-96 mb-4">
+              <label className="relative lg:w-96 mb-4 [--ink:#22324b] text-[var(--ink)]">
                 <span className="sr-only">Rechercher dans la bibliothèque botanique</span>
-                <Search strokeWidth={1.5} className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#3c3c3b]/50" />
+                <Search strokeWidth={1.5} className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[color-mix(in_srgb,var(--ink)_50%,transparent)]" />
                 <input
                   ref={searchRef}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Espèce, famille, territoire…"
-                  className="w-full h-12 pl-11 pr-4 bg-white text-[15px] placeholder:text-[#3c3c3b]/45 outline-none focus:ring-1 focus:ring-[#3c3c3b]"
+                  className="w-full h-12 pl-11 pr-4 bg-white text-[15px] placeholder:text-[color-mix(in_srgb,var(--ink)_45%,transparent)] outline-none focus:ring-1 focus:ring-[var(--ink)]"
                 />
               </label>
             </div>
             <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {fiches.map((f) => (
-                <article key={f.latin} className="bg-white p-6 flex flex-col animate-in fade-in duration-300">
+                <article key={f.latin} className="[--paper:#f8f5ee] [--ink:#22324b] bg-[var(--paper)] text-[var(--ink)] p-6 flex flex-col animate-in fade-in duration-300">
                   <div className="flex items-start justify-between gap-3">
-                    <span className="text-xs text-[#3c3c3b]/55">{f.cat}</span>
-                    <span className={`text-[11px] px-2 py-0.5 whitespace-nowrap ${f.status === 'Documentée' ? 'border border-[#3c3c3b]/30' : 'bg-[#f2e56f] text-[#2b2b2a]'}`}>
+                    <span className="text-xs text-[color-mix(in_srgb,var(--ink)_55%,transparent)]">{f.cat}</span>
+                    <span className={`text-[11px] px-2 py-0.5 whitespace-nowrap ${f.status === 'Documentée' ? 'border border-[color-mix(in_srgb,var(--ink)_30%,transparent)]' : 'bg-[#f2e56f] text-[#2b2b2a]'}`}>
                       {f.status === 'Documentée' ? 'Fiche documentée' : 'En cours de documentation'}
                     </span>
                   </div>
                   <h3 className="mt-10 uppercase font-light text-[1.7rem] leading-none">{f.name}</h3>
-                  <p className="mt-2 text-sm italic text-[#3c3c3b]/60">{f.latin}</p>
+                  <p className="mt-2 text-sm italic text-[color-mix(in_srgb,var(--ink)_60%,transparent)]">{f.latin}</p>
                   <dl className="mt-7 text-sm">
-                    <div className="flex justify-between gap-4 border-t border-[#3c3c3b]/10 py-2.5"><dt className="text-[#3c3c3b]/50">Famille</dt><dd className="text-right">{f.family}</dd></div>
-                    <div className="flex justify-between gap-4 border-t border-[#3c3c3b]/10 py-2.5"><dt className="text-[#3c3c3b]/50">Territoire</dt><dd className="text-right">{f.territory}</dd></div>
-                    <div className="border-t border-[#3c3c3b]/10 pt-2.5"><dt className="text-[#3c3c3b]/50">Usages traditionnels documentés</dt><dd className="mt-1">{f.uses}</dd></div>
+                    <div className="flex justify-between gap-4 border-t border-[color-mix(in_srgb,var(--ink)_10%,transparent)] py-2.5"><dt className="text-[color-mix(in_srgb,var(--ink)_50%,transparent)]">Famille</dt><dd className="text-right">{f.family}</dd></div>
+                    <div className="flex justify-between gap-4 border-t border-[color-mix(in_srgb,var(--ink)_10%,transparent)] py-2.5"><dt className="text-[color-mix(in_srgb,var(--ink)_50%,transparent)]">Territoire</dt><dd className="text-right">{f.territory}</dd></div>
+                    <div className="border-t border-[color-mix(in_srgb,var(--ink)_10%,transparent)] pt-2.5"><dt className="text-[color-mix(in_srgb,var(--ink)_50%,transparent)]">Usages traditionnels documentés</dt><dd className="mt-1">{f.uses}</dd></div>
                   </dl>
                 </article>
               ))}
               {fiches.length === 0 && (
-                <p className="sm:col-span-2 lg:col-span-4 py-10 text-center text-[15px] text-[#3c3c3b]/60">Aucune fiche ne correspond à votre recherche pour le moment.</p>
+                <p className="sm:col-span-2 lg:col-span-4 py-10 text-center text-[15px] text-[color-mix(in_srgb,var(--ink)_60%,transparent)]">Aucune fiche ne correspond à votre recherche pour le moment.</p>
               )}
             </div>
-            <p className="mt-6 text-xs text-[#3c3c3b]/55">Les fiches présentent des usages traditionnels documentés, à titre informatif. Elles ne constituent pas un avis médical.</p>
+            <p className="mt-6 text-xs text-[color-mix(in_srgb,var(--ink)_55%,transparent)]">Les fiches présentent des usages traditionnels documentés, à titre informatif. Elles ne constituent pas un avis médical.</p>
           </div>
         </div>
       </section>
 
       {/* ================= ENGAGEMENT ================= */}
-      <section id="engagement" className="scroll-mt-28">
+      <section id="engagement" className={`scroll-mt-28 ${tone('baobab')}`}>
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10">
             <div className="lg:col-span-4">
@@ -1128,7 +1171,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= REJOINDRE ================= */}
-      <section id="rejoindre" className="scroll-mt-28">
+      <section id="rejoindre" className={`scroll-mt-28 ${tone('menthe')}`}>
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28 grid lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-4">
             <h2 className="uppercase font-light text-[2.4rem] sm:text-[3.2rem] leading-[1.02]">Rejoignez l’univers ZOUN-MIN</h2>
@@ -1146,8 +1189,8 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
             onSubmit={(e) => { e.preventDefault(); if (form.name.trim() && /\S+@\S+\.\S+/.test(form.email) && form.consent) setSent(true); }}
           >
             {sent ? (
-              <div role="status" className="bg-[#ecece8] px-6 sm:px-12 py-16 text-center">
-                <span className="mx-auto w-12 h-12 rounded-full border border-[#3c3c3b] flex items-center justify-center"><Check strokeWidth={1.25} className="w-6 h-6" /></span>
+              <div role="status" className="bg-white/60 px-6 sm:px-12 py-16 text-center">
+                <span className="mx-auto w-12 h-12 rounded-full border border-[var(--ink)] flex items-center justify-center"><Check strokeWidth={1.25} className="w-6 h-6" /></span>
                 <h3 className={`mt-6 ${H3}`}>Merci {form.name.trim().split(' ')[0]}</h3>
                 <p className={`mt-4 max-w-md mx-auto ${BODY}`}>
                   Votre demande « {PROFILES.find((p) => p.id === form.profile)?.cta} » a bien été enregistrée. L’équipe ZOUN-MIN vous recontactera par e-mail.
@@ -1161,22 +1204,22 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
                 <div className="grid sm:grid-cols-2 gap-3">
                   <label>
                     <span className="sr-only">Nom complet</span>
-                    <input ref={nameRef} required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Nom complet" className="w-full h-14 px-5 bg-[#eef1ee] text-[15px] placeholder:text-[#3c3c3b]/50 outline-none focus:ring-1 focus:ring-[#3c3c3b]" />
+                    <input ref={nameRef} required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Nom complet" className="w-full h-14 px-5 bg-white/75 text-[15px] placeholder:text-[color-mix(in_srgb,var(--ink)_50%,transparent)] outline-none focus:ring-1 focus:ring-[var(--ink)]" />
                   </label>
                   <label>
                     <span className="sr-only">Adresse e-mail</span>
-                    <input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="Saisissez votre adresse e-mail" className="w-full h-14 px-5 bg-[#eef1ee] text-[15px] placeholder:text-[#3c3c3b]/50 outline-none focus:ring-1 focus:ring-[#3c3c3b]" />
+                    <input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="Saisissez votre adresse e-mail" className="w-full h-14 px-5 bg-white/75 text-[15px] placeholder:text-[color-mix(in_srgb,var(--ink)_50%,transparent)] outline-none focus:ring-1 focus:ring-[var(--ink)]" />
                   </label>
                 </div>
                 <fieldset className="mt-7">
-                  <legend className="text-sm text-[#3c3c3b]/60 mb-3">Je suis</legend>
+                  <legend className="text-sm text-[color-mix(in_srgb,var(--ink)_60%,transparent)] mb-3">Je suis</legend>
                   <div className="grid sm:grid-cols-2 gap-3">
                     {PROFILES.map((p) => {
                       const checked = form.profile === p.id;
                       return (
-                        <label key={p.id} className={`flex items-center gap-4 min-h-14 px-5 py-3 cursor-pointer bg-[#eef1ee] text-[15px] transition-shadow has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#3c3c3b] ${checked ? 'ring-1 ring-[#3c3c3b]' : 'hover:ring-1 hover:ring-[#3c3c3b]/30'}`}>
+                        <label key={p.id} className={`flex items-center gap-4 min-h-14 px-5 py-3 cursor-pointer bg-white/75 text-[15px] transition-shadow has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--ink)] ${checked ? 'ring-1 ring-[var(--ink)]' : 'hover:ring-1 hover:ring-[color-mix(in_srgb,var(--ink)_30%,transparent)]'}`}>
                           <input type="radio" name="zm-profile" value={p.id} checked={checked} onChange={() => setForm({ ...form, profile: p.id })} className="sr-only" />
-                          <span className="w-4 h-4 shrink-0 rounded-full border border-[#3c3c3b]/70 flex items-center justify-center">{checked && <span className="w-2 h-2 rounded-full bg-[#3c3c3b]" />}</span>
+                          <span className="w-4 h-4 shrink-0 rounded-full border border-[color-mix(in_srgb,var(--ink)_70%,transparent)] flex items-center justify-center">{checked && <span className="w-2 h-2 rounded-full bg-[var(--ink)]" />}</span>
                           {p.tab}
                         </label>
                       );
@@ -1185,13 +1228,13 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
                 </fieldset>
                 <label className="block mt-3">
                   <span className="sr-only">Message</span>
-                  <textarea rows={3} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Votre territoire, vos espèces, votre projet… (facultatif)" className="w-full px-5 py-4 bg-[#eef1ee] text-[15px] placeholder:text-[#3c3c3b]/50 outline-none focus:ring-1 focus:ring-[#3c3c3b] resize-none" />
+                  <textarea rows={3} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Votre territoire, vos espèces, votre projet… (facultatif)" className="w-full px-5 py-4 bg-white/75 text-[15px] placeholder:text-[color-mix(in_srgb,var(--ink)_50%,transparent)] outline-none focus:ring-1 focus:ring-[var(--ink)] resize-none" />
                 </label>
-                <label className="mt-5 flex items-start gap-3 text-xs leading-relaxed text-[#3c3c3b]/70 cursor-pointer">
-                  <input type="checkbox" required checked={form.consent} onChange={(e) => setForm({ ...form, consent: e.target.checked })} className="mt-0.5 accent-[#3c3c3b]" />
+                <label className="mt-5 flex items-start gap-3 text-xs leading-relaxed text-[color-mix(in_srgb,var(--ink)_70%,transparent)] cursor-pointer">
+                  <input type="checkbox" required checked={form.consent} onChange={(e) => setForm({ ...form, consent: e.target.checked })} className="mt-0.5 accent-[var(--ink)]" />
                   J’accepte que mes informations soient utilisées uniquement pour être recontacté(e) au sujet de ZOUN-MIN.
                 </label>
-                <button type="submit" className="group mt-6 w-full h-14 bg-[#3c3c3b] hover:bg-[#1f1f1e] text-white text-[15px] inline-flex items-center justify-center gap-4 transition-colors">
+                <button type="submit" className="group mt-6 w-full h-14 bg-[var(--ink)] hover:opacity-85 text-[var(--paper)] text-[15px] inline-flex items-center justify-center gap-4 transition-colors">
                   Rejoindre ZOUN-MIN <Arrow />
                 </button>
               </>
