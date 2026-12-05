@@ -88,7 +88,7 @@
     "jsdom": "^29.1.1",
     "tailwindcss": "4.1.12",
     "typescript": "^6.0.3",
-    "vite": "6.3.5",
+    "vite": "6.4.6",
     "vitest": "^4.1.8",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
@@ -109,7 +109,7 @@
   },
   "pnpm": {
     "overrides": {
-      "vite": "6.3.5"
+      "vite": "6.4.6"
     }
   }
 }

@@ -21,6 +21,21 @@ out/
 *.key
 secrets.json
 
+# Local credentials / personal notes (never commit tokens)
+fiche.txt
+*.token
+.github-token
+credentials*.json
+.npmrc.local
+
+# Deployment tooling (local state)
+.wrangler/
+.dev.vars
+.vercel/
+.netlify/
+supabase/.env
+supabase/functions/.env
+
 # Logs
 logs/
 *.log
@@ -53,11 +68,14 @@ supabase/.branches/
 supabase/.temp/
 
 .env*
+!.env.example
 vite.config.*.timestamp-*
 *-debug.log*
 .claude-replay.*
 .tmp-*
 /.figma/design-context/
+# Agent hook decisions (ephemeral, not project source)
+/.tool-decisions/
 # Platform-managed agentplat state, not project source. In the
 # client-initiated single-repo workspace layout (make's `Path: "."` spec) the
 # repo root IS the workspace root, so these land inside this repo rather than
