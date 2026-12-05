@@ -188,12 +188,6 @@ const PARTNERS = [
   "Tony Elumelu", "UN Women", "Orange Health", "MTN MoMo", "AFD", "Girl Effect",
 ];
 
-const PRICING = [
-  { name: "Essentiel", price: "1 500 FCFA / mois", desc: "Pour découvrir et prendre soin de vous au quotidien.", features: ["Carnet santé personnel", "Suivi cycles & nutrition", "Bibliothèque conseils", "Carte des centres", "Bouton SOS", "1 téléconsult/mois incluse"], cta: "Démarrer", featured: false },
-  { name: "Premium", price: "2 500 FCFA / mois", desc: "Le quotidien santé d'un foyer entier, sans limite.", features: ["Tout l'Essentiel, sans pub", "Téléconsultations illimitées", "Carnet familial (5 membres)", "Box alimentaire -20%", "Pharmacie à domicile", "Suivi pédiatrique avancé", "Support prioritaire"], cta: "Démarrer 14 jours offerts", featured: true },
-  { name: "Diaspora", price: "9,90 € / mois", desc: "Protégez vos proches au pays, où que vous soyez.", features: ["Suivi 3 proches au pays", "Paiement mobile money intégré", "Alertes urgences SMS", "Téléconsult. illimitées proches", "Dashboard de suivi familial", "Conciergerie médicale dédiée"], cta: "Protéger ma famille", featured: false },
-];
-
 const FAQ = [
   { q: "Healthy Page est-elle vraiment gratuite ?", a: "Oui. La majorité des fonctions essentielles, carnet santé, suivi des cycles, nutrition, conseils, carte des centres, bouton SOS, première téléconsultation mensuelle, sont 100% gratuites. Les téléconsultations supplémentaires, médicaments et services premium sont payants à des tarifs locaux accessibles (à partir de 1 500 FCFA)." },
   { q: "Mes données médicales sont-elles vraiment protégées ?", a: "Oui. Toutes les données sont chiffrées en AES-256, hébergées dans des centres de données situés en Afrique conformes aux réglementations locales (Loi 2017-20 Bénin, Loi 2013-450 Côte d'Ivoire) ainsi qu'au RGPD. Votre carnet santé reste sur votre appareil par défaut. Aucune donnée n'est partagée sans votre consentement explicite. Vous pouvez exporter ou supprimer toutes vos données à tout moment." },
@@ -523,8 +517,8 @@ export default function LandingScreen({ onStart }: Props) {
                 <button onClick={onStart} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-lime-500 hover:from-emerald-700 hover:to-lime-600 text-white font-semibold px-6 py-3 shadow-lg shadow-emerald-500/30 transition">
                   Voir les plans nutrition <ArrowRight className="w-4 h-4" />
                 </button>
-                <a href="#tarifs" className="inline-flex items-center gap-2 rounded-full bg-white ring-1 ring-emerald-300 hover:bg-emerald-50 text-emerald-800 font-semibold px-6 py-3 transition">
-                  Forfaits diététique
+                <a href="#offres-dediees" className="inline-flex items-center gap-2 rounded-full bg-white ring-1 ring-emerald-300 hover:bg-emerald-50 text-emerald-800 font-semibold px-6 py-3 transition">
+                  Nos offres dédiées
                 </a>
               </div>
             </div>
@@ -745,8 +739,8 @@ export default function LandingScreen({ onStart }: Props) {
                 <a href="#modules" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-rose-600 to-orange-500 hover:from-rose-700 hover:to-orange-600 text-white font-semibold px-6 py-3 shadow-lg shadow-rose-500/30 transition">
                   Découvrir le programme <ArrowRight className="w-4 h-4" />
                 </a>
-                <a href="#tarifs" className="inline-flex items-center gap-2 rounded-full bg-white ring-1 ring-stone-300 hover:bg-stone-50 text-slate-800 font-semibold px-6 py-3 transition">
-                  Forfaits famille
+                <a href="#offres-dediees" className="inline-flex items-center gap-2 rounded-full bg-white ring-1 ring-stone-300 hover:bg-stone-50 text-slate-800 font-semibold px-6 py-3 transition">
+                  Nos offres dédiées
                 </a>
               </div>
             </div>
@@ -1068,32 +1062,6 @@ export default function LandingScreen({ onStart }: Props) {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Pricing */}
-      <section id="tarifs" className="max-w-6xl mx-auto px-4 py-12 sm:py-24">
-        <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-12">
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-fuchsia-700">Des prix justes, africains, sans surprise.</h2>
-          <p className="mt-3 text-slate-600">Sans engagement. Annulable à tout moment.</p>
-        </div>
-        <div className="grid md:grid-cols-3 gap-5">
-          {PRICING.map((p, i) => (
-            <div key={i} className={`relative bg-white rounded-3xl p-7 border ${p.featured ? "border-rose-300 shadow-2xl shadow-rose-200/50 ring-2 ring-rose-200" : "border-slate-300 shadow-sm"}`}>
-              {p.featured && <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-gradient-to-r from-rose-600 to-fuchsia-600 text-white text-xs font-medium rounded-full shadow">Le plus populaire</div>}
-              <div className="text-sm font-semibold text-rose-700">{p.name}</div>
-              <div className="mt-2 text-3xl font-bold tracking-tight">{p.price}</div>
-              <p className="text-sm text-slate-500 mt-1.5">{p.desc}</p>
-              <ul className="mt-5 space-y-2 text-sm">
-                {p.features.map((f, j) => (
-                  <li key={j} className="flex gap-2 text-slate-700"><CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />{f}</li>
-                ))}
-              </ul>
-              <button onClick={onStart} className={`mt-7 w-full py-3 rounded-full font-medium text-sm transition ${p.featured ? "bg-rose-600 hover:bg-rose-700 text-white shadow-md" : "bg-slate-900 hover:bg-slate-800 text-white"}`}>
-                {p.cta}
-              </button>
-            </div>
-          ))}
         </div>
       </section>
 

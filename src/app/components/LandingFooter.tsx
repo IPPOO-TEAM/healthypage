@@ -75,7 +75,6 @@ export function LandingFooter({ accent = 'rose', onStart }: Props) {
           <ul className="space-y-2 text-sm">
             <li><a href="/landing#modules" className="hover:text-white">Modules</a></li>
             <li><a href="/landing#qui" className="hover:text-white">Pour qui</a></li>
-            <li><a href="/landing#tarifs" className="hover:text-white">Tarifs</a></li>
             <li><a href="/landing#avis" className="hover:text-white">Témoignages</a></li>
             <li><a href="/landing#faq" className="hover:text-white">FAQ</a></li>
           </ul>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   ArrowRight, Menu, X, Sparkles, Users, HeartHandshake, Leaf,
-  GraduationCap, Baby, Wallet, Star, Smartphone, BookOpen, FolderHeart,
+  GraduationCap, Baby, Star, Smartphone, BookOpen, FolderHeart,
   Headphones, Dumbbell, Plane, Siren, Gamepad2, Scale,
 } from "lucide-react";
 import logo from "../../imports/1.png";
@@ -25,7 +25,6 @@ const NAV_LINKS = [
   { href: "/urgences-publiques", label: "Urgences" },
   { href: "/jeux-bien-etre", label: "Jeux" },
   { href: "/assistance-juridique", label: "Assistance juridique" },
-  { href: "/landing#tarifs", label: "Tarifs" },
   { href: "/landing#avis", label: "Témoignages" },
   { href: "/landing#telecharger", label: "Télécharger" },
   { href: "/landing#faq", label: "FAQ" },
@@ -49,7 +48,6 @@ const DRAWER_LINKS = [
   { href: "/urgences-publiques", label: "Urgences (Pompiers, Police, Ambulances)", Icon: Siren },
   { href: "/jeux-bien-etre", label: "Jeux & Bien-être", Icon: Gamepad2 },
   { href: "/assistance-juridique", label: "Assistance juridique", Icon: Scale },
-  { href: "/landing#tarifs", label: "Tarifs & forfaits", Icon: Wallet },
   { href: "/landing#avis", label: "Témoignages", Icon: Star },
   { href: "/landing#telecharger", label: "Télécharger l'app", Icon: Smartphone },
   { href: "/landing#faq", label: "Questions fréquentes", Icon: BookOpen },
