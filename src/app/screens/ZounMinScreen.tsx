@@ -3,6 +3,9 @@ import type { ReactNode } from 'react';
 import {
   MoveRight, MoveLeft, CornerRightDown, Plus, Minus, Mouse, ChevronRight, Search,
   Droplets, Sprout, Recycle, Gem, Waves, Sun, Check,
+  Leaf, Flower, Flower2, Clover, LeafyGreen, TreeDeciduous, TreePine, Trees, TreePalm, Bird,
+  Bean, Nut, ScrollText, FlaskConical, Microscope, Atom, Droplet, Wheat, Cherry, Citrus, Carrot,
+  Mountain, CloudRain, Shovel, Shrub, HandHeart, BookOpen, Feather, Archive, Sunrise, Handshake,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { LandingNav } from '../components/LandingNav';
@@ -339,6 +342,132 @@ function Eyebrow({ children, center = false }: { children: ReactNode; center?: b
   return <p className={`text-sm ${INK} ${center ? 'text-center' : ''}`}>{children}</p>;
 }
 
+/* ---------- Icônes botaniques en filigrane, dans chaque section ----------
+   Dessins au trait (épaisseur constante grâce à vector-effect), teinte = encre
+   de la section, transparence ~22 %, lente oscillation (coupée si l’utilisateur
+   préfère réduire les animations). Le parent doit être `relative isolate` :
+   le filigrane passe sous le texte, les images et les boutons. */
+type Mark = { I: LucideIcon; c: string; mobile?: boolean };
+const FLOAT_VARS = [
+  '[--zm-d:26s] [--zm-delay:0s]',
+  '[--zm-d:32s] [--zm-delay:-9s]',
+  '[--zm-d:22s] [--zm-delay:-15s]',
+  '[--zm-d:29s] [--zm-delay:-5s]',
+  '[--zm-d:35s] [--zm-delay:-21s]',
+  '[--zm-d:24s] [--zm-delay:-12s]',
+];
+const FLOAT_CSS = `@keyframes zm-float{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(0,-16px,0) rotate(4deg)}}
+.zm-float{animation:zm-float var(--zm-d,26s) ease-in-out var(--zm-delay,0s) infinite;will-change:transform}
+@media (prefers-reduced-motion: reduce){.zm-float{animation:none}}`;
+
+function Watermarks({ marks }: { marks: Mark[] }) {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden text-[var(--ink)] opacity-[0.22]">
+      {marks.map((m, i) => (
+        <m.I
+          key={i}
+          strokeWidth={1.75}
+          className={`absolute zm-float [&_*]:[vector-effect:non-scaling-stroke] ${FLOAT_VARS[i % FLOAT_VARS.length]} ${m.mobile ? '' : 'hidden md:block'} ${m.c}`}
+        />
+      ))}
+    </div>
+  );
+}
+
+const MARKS: Record<string, Mark[]> = {
+  intro: [
+    { I: Leaf, c: '-top-8 -right-10 w-[20rem] h-[20rem] rotate-[24deg]', mobile: true },
+    { I: Sprout, c: 'bottom-6 -left-8 w-[13rem] h-[13rem] -rotate-6', mobile: true },
+    { I: Flower2, c: 'top-[38%] left-[34%] w-24 h-24 rotate-12' },
+    { I: Clover, c: 'top-12 left-[8%] w-20 h-20 -rotate-12' },
+    { I: LeafyGreen, c: 'bottom-10 right-[30%] w-32 h-32 rotate-6' },
+  ],
+  vision: [
+    { I: TreeDeciduous, c: '-bottom-16 -left-10 w-[19rem] h-[19rem]', mobile: true },
+    { I: Sun, c: 'top-10 right-[8%] lg:right-[54%] w-24 h-24', mobile: true },
+    { I: Bird, c: 'top-[42%] left-[30%] w-20 h-20 -rotate-12' },
+    { I: Sprout, c: 'bottom-10 left-[38%] w-28 h-28 rotate-6' },
+  ],
+  forets: [
+    { I: TreePine, c: '-top-10 -left-14 w-[22rem] h-[22rem] -rotate-6', mobile: true },
+    { I: Trees, c: 'top-24 -right-16 w-[24rem] h-[24rem] rotate-3', mobile: true },
+    { I: Bird, c: 'top-[10%] right-[32%] w-20 h-20 -rotate-12' },
+    { I: TreeDeciduous, c: '-bottom-20 left-[32%] w-[20rem] h-[20rem]' },
+    { I: Leaf, c: 'top-[46%] left-[5%] w-24 h-24 rotate-45' },
+    { I: Sprout, c: 'bottom-24 right-[8%] w-28 h-28 rotate-12' },
+  ],
+  patrimoine: [
+    { I: Leaf, c: '-top-12 right-[6%] w-[18rem] h-[18rem] rotate-45', mobile: true },
+    { I: Bean, c: 'top-[36%] -left-12 w-[14rem] h-[14rem] -rotate-12', mobile: true },
+    { I: Flower, c: 'bottom-10 -right-10 w-[16rem] h-[16rem] rotate-12' },
+    { I: Nut, c: 'bottom-[6%] left-[40%] w-24 h-24 rotate-6' },
+    { I: ScrollText, c: 'top-[14%] left-[42%] w-20 h-20 -rotate-6' },
+  ],
+  recherche: [
+    { I: FlaskConical, c: '-top-6 right-[8%] w-[16rem] h-[16rem] rotate-12', mobile: true },
+    { I: Microscope, c: 'bottom-10 -left-8 w-[15rem] h-[15rem] -rotate-6', mobile: true },
+    { I: Atom, c: 'top-[14%] left-[46%] w-24 h-24' },
+    { I: Leaf, c: '-bottom-12 -right-6 w-[14rem] h-[14rem] -rotate-[30deg]' },
+    { I: Droplet, c: 'top-[50%] left-[4%] w-16 h-16' },
+  ],
+  nutrition: [
+    { I: Flower2, c: '-top-14 -left-14 w-[20rem] h-[20rem] rotate-12', mobile: true },
+    { I: Wheat, c: 'top-[42%] -right-10 w-[18rem] h-[18rem] -rotate-12', mobile: true },
+    { I: Cherry, c: 'bottom-24 left-[36%] w-28 h-28 rotate-6' },
+    { I: Bean, c: '-bottom-8 -left-6 w-[12rem] h-[12rem] rotate-45' },
+    { I: Citrus, c: 'top-[18%] left-[48%] w-20 h-20' },
+    { I: Carrot, c: 'bottom-[32%] right-[30%] w-24 h-24 -rotate-12' },
+  ],
+  environnement: [
+    { I: Droplets, c: '-top-8 right-[10%] w-[16rem] h-[16rem]', mobile: true },
+    { I: Mountain, c: '-bottom-10 -left-14 w-[20rem] h-[20rem]', mobile: true },
+    { I: Waves, c: 'top-[26%] left-[42%] w-28 h-28' },
+    { I: Sun, c: 'top-12 left-[6%] w-20 h-20' },
+    { I: CloudRain, c: 'bottom-[22%] right-[4%] w-24 h-24' },
+  ],
+  argile: [
+    { I: Gem, c: '-top-6 -left-6 w-36 h-36 -rotate-12', mobile: true },
+    { I: Sprout, c: '-bottom-8 -right-8 w-48 h-48 rotate-12', mobile: true },
+    { I: Recycle, c: 'top-[46%] right-6 w-16 h-16' },
+  ],
+  mousse: [
+    { I: TreePalm, c: '-bottom-12 -left-8 w-[18rem] h-[18rem]', mobile: true },
+    { I: Sun, c: 'top-10 right-[8%] lg:right-[54%] w-24 h-24', mobile: true },
+    { I: Wheat, c: 'top-[40%] left-[34%] w-24 h-24 -rotate-6' },
+  ],
+  moringa: [
+    { I: Shovel, c: 'bottom-10 -right-8 w-[14rem] h-[14rem] rotate-12', mobile: true },
+    { I: Sprout, c: 'bottom-[36%] -left-10 w-[16rem] h-[16rem] -rotate-6', mobile: true },
+    { I: LeafyGreen, c: 'bottom-[14%] left-[46%] w-24 h-24' },
+    { I: Droplets, c: 'bottom-[52%] right-[6%] w-20 h-20' },
+  ],
+  profils: [
+    { I: Shrub, c: '-top-10 -right-10 w-[18rem] h-[18rem]', mobile: true },
+    { I: Sprout, c: '-bottom-14 left-[6%] w-[16rem] h-[16rem] rotate-6', mobile: true },
+    { I: Clover, c: 'top-[14%] left-[46%] w-20 h-20 -rotate-12' },
+    { I: HandHeart, c: 'bottom-[20%] right-[6%] w-24 h-24' },
+  ],
+  bibliotheque: [
+    { I: BookOpen, c: '-top-8 -left-10 w-[18rem] h-[18rem] -rotate-6', mobile: true },
+    { I: Feather, c: 'top-[40%] -right-10 w-[16rem] h-[16rem] rotate-12', mobile: true },
+    { I: ScrollText, c: '-bottom-10 left-[40%] w-[14rem] h-[14rem]' },
+    { I: Leaf, c: 'bottom-[30%] -left-8 w-32 h-32 rotate-45' },
+    { I: Archive, c: 'top-[16%] left-[46%] w-20 h-20' },
+  ],
+  engagement: [
+    { I: TreeDeciduous, c: '-top-16 -right-16 w-[26rem] h-[26rem]', mobile: true },
+    { I: Recycle, c: '-bottom-8 -left-8 w-[14rem] h-[14rem] rotate-12', mobile: true },
+    { I: Sunrise, c: 'bottom-12 right-[30%] w-28 h-28' },
+    { I: Handshake, c: 'top-[14%] left-[44%] w-20 h-20' },
+  ],
+  rejoindre: [
+    { I: LeafyGreen, c: '-top-10 left-[30%] w-[16rem] h-[16rem] -rotate-12', mobile: true },
+    { I: Sprout, c: '-bottom-10 -left-10 w-[18rem] h-[18rem]', mobile: true },
+    { I: Clover, c: 'top-[20%] -right-8 w-[12rem] h-[12rem] rotate-12' },
+    { I: Handshake, c: 'bottom-[12%] right-[30%] w-24 h-24' },
+  ],
+};
+
 /* Carrousel horizontal façon Cosentino : compteur 01/06, piste, flèches. */
 function useRail() {
   const ref = useRef<HTMLDivElement>(null);
@@ -504,6 +633,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
 
   return (
     <div className={`relative min-h-screen ${tone('lin')} overflow-x-clip [font-family:Urbanist,ui-sans-serif,system-ui,sans-serif] selection:bg-[#f2e56f] selection:text-[#2b2b2a]`}>
+      <style>{FLOAT_CSS}</style>
       <LandingNav onStart={onStart} />
 
       {/* Onglet latéral jaune (signature Cosentino « Demandez un devis ») */}
@@ -596,7 +726,8 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </nav>
 
       {/* ================= INTRODUCTION ================= */}
-      <section id="introduction" className="scroll-mt-28 max-w-[1440px] mx-auto px-5 sm:px-10 pt-16 sm:pt-24 pb-20 sm:pb-28">
+      <section id="introduction" className="relative isolate scroll-mt-28 max-w-[1440px] mx-auto px-5 sm:px-10 pt-16 sm:pt-24 pb-20 sm:pb-28">
+        <Watermarks marks={MARKS.intro} />
         <div className="max-w-3xl mx-auto text-center">
           <Eyebrow center>ZOUN-MIN · Healthy Page</Eyebrow>
           <h1 className="mt-5 uppercase font-light text-[2.2rem] sm:text-[2.9rem] leading-[1.05]">Retrouver l’essentiel au cœur de la nature</h1>
@@ -625,7 +756,8 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
 
       {/* ================= VISION ================= */}
       <section id="vision" className="scroll-mt-28">
-        <div className={tone('sauge')}>
+        <div className={`relative isolate ${tone('sauge')}`}>
+          <Watermarks marks={MARKS.vision} />
           <div className="max-w-[1440px] mx-auto grid lg:grid-cols-2">
             <div className="px-5 sm:px-10 py-14 sm:py-20 flex flex-col justify-between gap-12">
               <div>
@@ -653,7 +785,8 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= FORÊTS ================= */}
-      <section id="forets" className={`scroll-mt-28 ${tone('foret')}`}>
+      <section id="forets" className={`relative isolate scroll-mt-28 ${tone('foret')}`}>
+        <Watermarks marks={MARKS.forets} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
           <div className="max-w-3xl mx-auto text-center">
             <Eyebrow center>Les forêts ZOUN-MIN</Eyebrow>
@@ -694,7 +827,8 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= PATRIMOINE ================= */}
-      <section id="patrimoine" className={`scroll-mt-28 ${tone('karite')}`}>
+      <section id="patrimoine" className={`relative isolate scroll-mt-28 ${tone('karite')}`}>
+        <Watermarks marks={MARKS.patrimoine} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10">
             <div className="lg:col-span-4">
@@ -764,7 +898,8 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= RECHERCHE ================= */}
-      <section id="recherche" className={`scroll-mt-28 ${tone('eucalyptus')}`}>
+      <section id="recherche" className={`relative isolate scroll-mt-28 ${tone('eucalyptus')}`}>
+        <Watermarks marks={MARKS.recherche} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-24">
           <p className="inline-flex items-center gap-3 uppercase text-[15px] tracking-wide">
             Recherche et innovation <CornerRightDown strokeWidth={1.25} className="w-5 h-5" />
@@ -822,7 +957,8 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= NUTRITION ================= */}
-      <section id="nutrition" className={`scroll-mt-28 ${tone('bissap')}`}>
+      <section id="nutrition" className={`relative isolate scroll-mt-28 ${tone('bissap')}`}>
+        <Watermarks marks={MARKS.nutrition} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
             <div className="flex flex-col justify-between gap-10 lg:py-2">
@@ -879,7 +1015,8 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= EAU, SOLS & MINÉRAUX ================= */}
-      <section id="environnement" className={`scroll-mt-28 ${tone('lichen')}`}>
+      <section id="environnement" className={`relative isolate scroll-mt-28 ${tone('lichen')}`}>
+        <Watermarks marks={MARKS.environnement} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10">
             <div className="lg:col-span-4">
@@ -896,7 +1033,8 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
           </div>
 
           <div className="mt-14 grid lg:grid-cols-2">
-            <div className={`${tone('argile')} px-6 sm:px-14 py-14 sm:py-16 flex flex-col items-center text-center`}>
+            <div className={`relative isolate ${tone('argile')} px-6 sm:px-14 py-14 sm:py-16 flex flex-col items-center text-center`}>
+              <Watermarks marks={MARKS.argile} />
               <p className="uppercase tracking-[0.3em] text-base sm:text-xl font-medium">Eau · Sols · Minéraux</p>
               <div className={`mt-8 relative w-full max-w-sm aspect-[4/3] overflow-hidden ${IMG_BG}`}>
                 <ImageWithFallback src={IMG.soilHands} alt="Mains plantant un jeune semis dans la terre" className="absolute inset-0 w-full h-full object-cover" />
@@ -920,8 +1058,10 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= AGROFORESTERIE ================= */}
-      <section id="agroforesterie" className={`scroll-mt-28 ${tone('moringa')}`}>
-        <div className={tone('mousse')}>
+      <section id="agroforesterie" className={`relative isolate scroll-mt-28 ${tone('moringa')}`}>
+        <Watermarks marks={MARKS.moringa} />
+        <div className={`relative isolate ${tone('mousse')}`}>
+          <Watermarks marks={MARKS.mousse} />
           <div className="max-w-[1440px] mx-auto grid lg:grid-cols-2">
             <div className="px-5 sm:px-10 py-14 sm:py-20 flex flex-col justify-between gap-12">
               <div>
@@ -1021,7 +1161,8 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= PROFILS ================= */}
-      <section id="profils" className={`scroll-mt-28 ${tone('terre')}`}>
+      <section id="profils" className={`relative isolate scroll-mt-28 ${tone('terre')}`}>
+        <Watermarks marks={MARKS.profils} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
           <div className="max-w-2xl">
             <Eyebrow>Une approche adaptée à chaque profil</Eyebrow>
@@ -1057,7 +1198,8 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= BIBLIOTHÈQUE ================= */}
-      <section id="bibliotheque" className={`scroll-mt-28 ${tone('indigo')}`}>
+      <section id="bibliotheque" className={`relative isolate scroll-mt-28 ${tone('indigo')}`}>
+        <Watermarks marks={MARKS.bibliotheque} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
             <div className="lg:col-span-6 flex flex-col justify-between gap-10">
@@ -1126,7 +1268,8 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= ENGAGEMENT ================= */}
-      <section id="engagement" className={`scroll-mt-28 ${tone('baobab')}`}>
+      <section id="engagement" className={`relative isolate scroll-mt-28 ${tone('baobab')}`}>
+        <Watermarks marks={MARKS.engagement} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10">
             <div className="lg:col-span-4">
@@ -1171,7 +1314,8 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= REJOINDRE ================= */}
-      <section id="rejoindre" className={`scroll-mt-28 ${tone('menthe')}`}>
+      <section id="rejoindre" className={`relative isolate scroll-mt-28 ${tone('menthe')}`}>
+        <Watermarks marks={MARKS.rejoindre} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28 grid lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-4">
             <h2 className="uppercase font-light text-[2.4rem] sm:text-[3.2rem] leading-[1.02]">Rejoignez l’univers ZOUN-MIN</h2>
