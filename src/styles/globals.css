@@ -75,3 +75,12 @@ img {
   content-visibility: auto;
   contain-intrinsic-size: 1px 200px;
 }
+
+/* ---------- Skeleton shimmer ---------- */
+@keyframes hp-skeleton-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.hp-skeleton-shimmer {
+  animation: hp-skeleton-shimmer 1.4s ease-in-out infinite;
+}
