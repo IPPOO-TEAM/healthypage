@@ -11,7 +11,7 @@ export default function LiveFavoritesScreen() {
   return (
     <div className="px-4 pt-4 space-y-5">
       <div>
-        <h1 className="font-black text-2xl inline-flex items-center gap-2"><Heart className="w-5 h-5 fill-rose-500 text-rose-500" /> Mes favoris</h1>
+        <h1 className="text-3xl sm:text-4xl inline-flex items-center gap-2"><Heart className="w-5 h-5 fill-rose-500 text-rose-500" /> Mes favoris</h1>
         <p className="text-white text-sm">{radios.length} radios · {tvs.length} chaînes TV</p>
       </div>
 
@@ -24,7 +24,7 @@ export default function LiveFavoritesScreen() {
 
       {radios.length > 0 && (
         <section>
-          <h2 className="font-black text-base mb-2 inline-flex items-center gap-2"><RadioIcon className="w-4 h-4 text-rose-400" /> Radios</h2>
+          <h2 className="text-[1.3rem] sm:text-[1.5rem] mb-4 pb-3 border-b border-current/15 flex items-center gap-2.5 [&>svg]:stroke-[1.25]"><RadioIcon className="w-4 h-4 text-rose-400" /> Radios</h2>
           <div className="space-y-2">
             {radios.map((s) => (
               <div key={s.id} className="flex items-center gap-3 p-2.5 rounded-2xl bg-white/5 ring-1 ring-white/10">
@@ -47,7 +47,7 @@ export default function LiveFavoritesScreen() {
 
       {tvs.length > 0 && (
         <section>
-          <h2 className="font-black text-base mb-2 inline-flex items-center gap-2"><Tv className="w-4 h-4 text-rose-400" /> Chaînes TV</h2>
+          <h2 className="text-[1.3rem] sm:text-[1.5rem] mb-4 pb-3 border-b border-current/15 flex items-center gap-2.5 [&>svg]:stroke-[1.25]"><Tv className="w-4 h-4 text-rose-400" /> Chaînes TV</h2>
           <div className="grid grid-cols-2 gap-3">
             {tvs.map((c) => (
               <div key={c.id} className="rounded-2xl overflow-hidden bg-white/5 ring-1 ring-white/10">

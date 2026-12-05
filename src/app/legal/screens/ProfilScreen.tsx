@@ -44,7 +44,7 @@ export default function ProfilScreen() {
       </section>
 
       <section className="px-5 mt-7">
-        <h2 className="text-base font-bold text-stone-900">Confidentialité</h2>
+        <h2 className="text-[1.3rem] sm:text-[1.5rem] text-stone-900">Confidentialité</h2>
         <div className="mt-3 bg-white rounded-3xl border border-stone-100 overflow-hidden divide-y divide-stone-100">
           <Toggle label="Mode anonyme" Icon={Shield} value={anonymous} onChange={setAnonymous} />
           <Toggle label="Notifications discrètes" Icon={Bell} value={notif} onChange={setNotif} />
@@ -54,7 +54,7 @@ export default function ProfilScreen() {
       </section>
 
       <section className="px-5 mt-7">
-        <h2 className="text-base font-bold text-stone-900">Numéros d'urgence</h2>
+        <h2 className="text-[1.3rem] sm:text-[1.5rem] text-stone-900">Numéros d'urgence</h2>
         <div className="mt-3 grid grid-cols-3 gap-2">
           {[
             { num: '7028', label: 'Justice' },

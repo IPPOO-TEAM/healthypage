@@ -72,12 +72,12 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
       <LandingNav onStart={onStart} />
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#1E5BFF] via-[#3a6dff] to-[#12C76F]">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#22324b] via-[#4e5f87] to-[#5a7a48]">
         <div className="absolute inset-0 opacity-25">
           <ImageWithFallback src={IMG.hero} alt="Studio podcast santé" className="w-full h-full object-cover" />
         </div>
-        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#FFD400]/30 blur-3xl" />
-        <div className="absolute -bottom-32 -left-20 w-96 h-96 rounded-full bg-[#FF4D8D]/30 blur-3xl" />
+        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#dfb56f]/30 blur-3xl" />
+        <div className="absolute -bottom-32 -left-20 w-96 h-96 rounded-full bg-[#b8543a]/30 blur-3xl" />
 
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-20 sm:pb-24">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 backdrop-blur-md ring-1 ring-white/30 text-white">
@@ -86,14 +86,14 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
           </div>
           <h1 className="mt-6 text-white font-black leading-[0.95]" style={{ fontSize: 'clamp(2.5rem, 7vw, 4.75rem)' }}>
             La santé africaine,<br />
-            <span className="text-[#FFD400]">à hauteur d’oreille.</span>
+            <span className="text-[#dfb56f]">à hauteur d’oreille.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-white text-lg leading-relaxed">
             Un podcast 100 % africain, gratuit et accessible depuis votre téléphone, qui réunit médecins, sages-femmes, nutritionnistes, psychologues et tradipraticiens autour d’une même table. Ensemble, ils décryptent en français clair, sans jargon ni tabou, les grandes questions de santé qui traversent nos familles, nos quartiers et notre continent : prévention, maternité, alimentation, santé mentale, traditions thérapeutiques et urgences du quotidien. Un épisode, c’est un voyage court, vivant et utile, conçu pour vous accompagner sur le trajet du marché, dans la cuisine, à la salle d’attente ou avant de dormir.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <button onClick={onStart} className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#FFD400] text-[#0B1220] font-bold shadow-lg hover:scale-[1.02] transition">
+            <button onClick={onStart} className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#dfb56f] text-[#1f3b2c] font-bold shadow-lg hover:scale-[1.02] transition">
               <Play className="w-5 h-5 fill-current" /> Écouter maintenant
             </button>
             <a href="#categories" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/15 ring-1 ring-white/40 text-white font-semibold backdrop-blur-md hover:bg-white/25 transition">
@@ -115,7 +115,7 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
       {/* INTRO PARAGRAPHE */}
       <section className="relative overflow-hidden bg-gradient-to-br from-violet-200 via-purple-100 to-fuchsia-200 border-y border-violet-300">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#1E5BFF]/10 text-[#1E5BFF] font-semibold text-sm">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#22324b]/10 text-[#22324b] font-semibold text-sm">
           <Sparkles className="w-4 h-4" /> Pourquoi un podcast santé
         </div>
         <h2 className="mt-3 text-4xl sm:text-5xl font-black leading-tight text-violet-700">
@@ -140,7 +140,7 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#12C76F]/10 text-[#12C76F] font-semibold text-sm">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#5a7a48]/10 text-[#5a7a48] font-semibold text-sm">
                 <ListMusic className="w-4 h-4" /> Six rubriques pour toute la famille
               </div>
               <h2 className="mt-3 text-3xl sm:text-4xl font-black text-emerald-700">Choisissez votre voyage d’écoute.</h2>
@@ -167,7 +167,7 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
                 </div>
                 <div className="p-5">
                   <p className="text-slate-700 leading-relaxed">{desc}</p>
-                  <button className="mt-4 inline-flex items-center gap-1.5 text-[#1E5BFF] font-semibold hover:gap-2 transition-all">
+                  <button className="mt-4 inline-flex items-center gap-1.5 text-[#22324b] font-semibold hover:gap-2 transition-all">
                     Voir les épisodes <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -182,12 +182,12 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FF8A00]/10 text-[#FF8A00] font-semibold text-sm">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#cf9a4a]/10 text-[#cf9a4a] font-semibold text-sm">
               <Sparkles className="w-4 h-4" /> Cette semaine
             </div>
             <h2 className="mt-3 text-3xl sm:text-4xl font-black text-orange-700">Tendances et nouveautés.</h2>
           </div>
-          <a href="#" className="text-[#1E5BFF] font-semibold inline-flex items-center gap-1 hover:gap-2 transition-all">Tout voir <ChevronRight className="w-4 h-4" /></a>
+          <a href="#" className="text-[#22324b] font-semibold inline-flex items-center gap-1 hover:gap-2 transition-all">Tout voir <ChevronRight className="w-4 h-4" /></a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -196,7 +196,7 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
               <div className="relative sm:w-48 h-44 sm:h-auto shrink-0 overflow-hidden">
                 <ImageWithFallback src={e.cover} alt={e.title} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                 <span className={`absolute top-3 left-3 px-2 py-0.5 rounded-full text-[11px] font-bold text-white ${e.tag}`}>{e.cat}</span>
-                <button className="absolute bottom-3 right-3 w-12 h-12 rounded-full bg-white text-[#0B1220] grid place-items-center shadow-lg group-hover:scale-110 transition">
+                <button className="absolute bottom-3 right-3 w-12 h-12 rounded-full bg-white text-[#1f3b2c] grid place-items-center shadow-lg group-hover:scale-110 transition">
                   <Play className="w-5 h-5 fill-current ml-0.5" />
                 </button>
               </div>
@@ -224,7 +224,7 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
       </section>
 
       {/* CARROUSEL PUBLICITAIRE */}
-      <section className="bg-gradient-to-r from-[#FFD400] via-[#FF8A00] to-[#FF4D8D]">
+      <section className="bg-gradient-to-r from-[#dfb56f] via-[#cf9a4a] to-[#b8543a]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
           <div className="rounded-3xl bg-white/95 backdrop-blur-md p-5 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-center shadow-xl">
             <div className="md:col-span-1 rounded-2xl overflow-hidden h-44 md:h-56">
@@ -238,7 +238,7 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
               <p className="mt-2 text-slate-700 leading-relaxed">
                 Notre partenaire laboratoire HEALTHY PAGE prélève chez vous, livre les résultats sur votre carnet numérique et vous met directement en contact avec un médecin pour interpréter les chiffres. Une offre découverte est réservée aux auditeurs du podcast pendant tout le mois.
               </p>
-              <button className="mt-4 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#1E5BFF] text-white font-bold shadow hover:bg-[#1745c4] transition">
+              <button className="mt-4 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#22324b] text-white font-bold shadow hover:bg-[#2e3c5b] transition">
                 Profiter de l’offre <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -249,7 +249,7 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
       {/* INTERVENANTS */}
       <section className="relative overflow-hidden bg-gradient-to-br from-sky-200 via-cyan-100 to-blue-200 border-y border-sky-300">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FF4D8D]/10 text-[#FF4D8D] font-semibold text-sm">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#b8543a]/10 text-[#b8543a] font-semibold text-sm">
           <Users className="w-4 h-4" /> Voix expertes
         </div>
         <h2 className="mt-3 text-3xl sm:text-4xl font-black text-sky-700">Des médecins, des thérapeutes, des voix de confiance.</h2>
@@ -266,7 +266,7 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
               <div className="p-4">
                 <div className="font-bold leading-tight">{h.name}</div>
                 <div className="text-xs text-slate-500 mt-0.5">{h.role}</div>
-                <div className="mt-2 inline-flex items-center gap-1 text-xs text-[#1E5BFF] font-semibold">
+                <div className="mt-2 inline-flex items-center gap-1 text-xs text-[#22324b] font-semibold">
                   <Mic className="w-3.5 h-3.5" /> {h.episodes} épisodes
                 </div>
               </div>
@@ -279,14 +279,14 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
       {/* SERIES */}
       <section className="relative overflow-hidden bg-gradient-to-b from-teal-200 via-cyan-100 to-teal-100 border-y border-teal-300">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#1E5BFF]/10 text-[#1E5BFF] font-semibold text-sm">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#22324b]/10 text-[#22324b] font-semibold text-sm">
             <Radio className="w-4 h-4" /> Nos formats signature
           </div>
           <h2 className="mt-3 text-3xl sm:text-4xl font-black text-teal-700">Quatre rendez-vous pour rythmer votre semaine.</h2>
 
           <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
             {SERIES.map(({ Icon, title, desc }, i) => {
-              const colors = ['bg-[#1E5BFF]', 'bg-[#12C76F]', 'bg-[#FF4D8D]', 'bg-[#FF8A00]'];
+              const colors = ['bg-[#22324b]', 'bg-[#5a7a48]', 'bg-[#b8543a]', 'bg-[#cf9a4a]'];
               return (
                 <article key={title} className="rounded-3xl bg-white border border-teal-300 shadow-sm p-6 hover:shadow-lg transition">
                   <div className={`w-12 h-12 rounded-2xl ${colors[i]} text-white grid place-items-center shadow-md`}>
@@ -309,7 +309,7 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
             <ImageWithFallback src={IMG.community} alt="Communauté HEALTHY PAGE" className="w-full h-full object-cover" />
           </div>
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#12C76F]/10 text-[#12C76F] font-semibold text-sm">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#5a7a48]/10 text-[#5a7a48] font-semibold text-sm">
               <MessageCircle className="w-4 h-4" /> Une communauté qui répond
             </div>
             <h2 className="mt-3 text-3xl sm:text-4xl font-black text-rose-700">Vos questions deviennent les prochains épisodes.</h2>
@@ -317,16 +317,16 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
               Le podcast HEALTHY PAGE n’est pas une diffusion à sens unique. Chaque auditeur peut poser sa question par message vocal, dans sa propre langue, depuis l’application : nos équipes éditoriales sélectionnent chaque semaine les sujets les plus partagés et les confient à un expert. Ainsi, les contenus collent toujours aux préoccupations réelles des familles, des soignants et des jeunes du continent.
             </p>
             <div className="mt-5 flex items-center gap-3">
-              <Quote className="w-8 h-8 text-[#FFD400]" />
+              <Quote className="w-8 h-8 text-[#dfb56f]" />
               <p className="italic text-slate-600">
                 « J’ai posé une question sur l’allaitement à 22h, j’ai eu la réponse dans l’épisode du dimanche matin. C’est comme si la communauté me tenait la main. » — <span className="not-italic font-semibold">Aminata, Cotonou</span>
               </p>
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
-              <button onClick={onStart} className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#1E5BFF] text-white font-bold shadow hover:bg-[#1745c4] transition">
+              <button onClick={onStart} className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#22324b] text-white font-bold shadow hover:bg-[#2e3c5b] transition">
                 <Mic className="w-4 h-4" /> Poser une question
               </button>
-              <button onClick={onStart} className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white ring-2 ring-[#1E5BFF] text-[#1E5BFF] font-bold hover:bg-blue-50 transition">
+              <button onClick={onStart} className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white ring-2 ring-[#22324b] text-[#22324b] font-bold hover:bg-blue-50 transition">
                 <Bell className="w-4 h-4" /> S’abonner aux notifications
               </button>
             </div>
@@ -336,11 +336,11 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
       </section>
 
       {/* CTA FINAL */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0B1220] via-[#1E5BFF] to-[#12C76F]">
-        <div className="absolute -top-20 right-0 w-96 h-96 rounded-full bg-[#FFD400]/20 blur-3xl" />
-        <div className="absolute bottom-0 -left-20 w-96 h-96 rounded-full bg-[#FF4D8D]/30 blur-3xl" />
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#1f3b2c] via-[#22324b] to-[#5a7a48]">
+        <div className="absolute -top-20 right-0 w-96 h-96 rounded-full bg-[#dfb56f]/20 blur-3xl" />
+        <div className="absolute bottom-0 -left-20 w-96 h-96 rounded-full bg-[#b8543a]/30 blur-3xl" />
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center text-white">
-          <Headphones className="w-12 h-12 mx-auto text-[#FFD400]" />
+          <Headphones className="w-12 h-12 mx-auto text-[#dfb56f]" />
           <h2 className="mt-4 font-black leading-tight" style={{ fontSize: 'clamp(2rem, 5vw, 3.25rem)' }}>
             Mettez vos écouteurs.<br />Et prenez soin de vous, ensemble.
           </h2>
@@ -348,7 +348,7 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
             Le podcast HEALTHY PAGE est gratuit, disponible hors ligne sur l’application, traduit dans plusieurs langues africaines et conçu pour s’écouter partout, à n’importe quelle heure. Rejoignez les milliers d’auditeurs qui ont déjà fait du soin de soi un nouveau réflexe quotidien.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <button onClick={onStart} className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#FFD400] text-[#0B1220] font-bold shadow-xl hover:scale-[1.02] transition">
+            <button onClick={onStart} className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#dfb56f] text-[#1f3b2c] font-bold shadow-xl hover:scale-[1.02] transition">
               <Play className="w-5 h-5 fill-current" /> Lancer le premier épisode
             </button>
             <button onClick={onStart} className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-white/15 ring-1 ring-white/40 text-white font-bold backdrop-blur-md hover:bg-white/25 transition">

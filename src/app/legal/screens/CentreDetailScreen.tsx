@@ -28,7 +28,7 @@ export default function CentreDetailScreen() {
             </span>
             {c.free && <span className="px-2.5 py-1 rounded-full bg-emerald-500 text-white text-[11px] font-bold">GRATUIT</span>}
           </div>
-          <h1 className="mt-3 text-2xl font-bold tracking-tight leading-tight">{c.name}</h1>
+          <h1 className="mt-3 text-3xl sm:text-4xl">{c.name}</h1>
         </div>
       </section>
 
@@ -41,7 +41,7 @@ export default function CentreDetailScreen() {
       </section>
 
       <section className="px-5 mt-6">
-        <h2 className="text-base font-bold text-stone-900">Services proposés</h2>
+        <h2 className="text-[1.3rem] sm:text-[1.5rem] text-stone-900">Services proposés</h2>
         <div className="mt-3 bg-white rounded-3xl border border-stone-100 overflow-hidden divide-y divide-stone-100">
           {[
             'Information juridique',

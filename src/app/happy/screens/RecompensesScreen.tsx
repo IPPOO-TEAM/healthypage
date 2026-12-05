@@ -54,7 +54,7 @@ export default function RecompensesScreen() {
       {/* Médailles */}
       <section className="px-5 mt-7">
         <div className="flex items-baseline justify-between">
-          <h2 className="text-base font-bold text-stone-900">Médailles</h2>
+          <h2 className="text-[1.3rem] sm:text-[1.5rem] text-stone-900">Médailles</h2>
           <span className="text-xs text-stone-500">{MEDALS.filter((m) => m.unlocked).length}/{MEDALS.length}</span>
         </div>
         <div className="mt-3 grid grid-cols-3 gap-3">
@@ -86,7 +86,7 @@ export default function RecompensesScreen() {
 
       {/* Thèmes */}
       <section className="px-5 mt-8">
-        <h2 className="text-base font-bold text-stone-900">Thèmes à débloquer</h2>
+        <h2 className="text-[1.3rem] sm:text-[1.5rem] text-stone-900">Thèmes à débloquer</h2>
         <p className="text-xs text-stone-500 mt-0.5">Personnalise l'ambiance visuelle des jeux.</p>
         <div className="mt-3 grid grid-cols-2 gap-3">
           {THEMES.map((t) => (
@@ -116,7 +116,7 @@ export default function RecompensesScreen() {
 
       {/* Classement */}
       <section className="px-5 mt-8">
-        <h2 className="text-base font-bold text-stone-900">Classement amical</h2>
+        <h2 className="text-[1.3rem] sm:text-[1.5rem] text-stone-900">Classement amical</h2>
         <p className="text-xs text-stone-500 mt-0.5">Tes amis Happy de la semaine.</p>
         <div className="mt-3 bg-white rounded-3xl border border-stone-100 overflow-hidden divide-y divide-stone-100">
           {LEADERBOARD.map((p) => (

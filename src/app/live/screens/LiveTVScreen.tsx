@@ -59,7 +59,7 @@ export default function LiveTVScreen() {
   return (
     <div className="px-4 pt-4 space-y-4">
       <div>
-        <h1 className="font-black text-2xl">Chaînes TV en direct</h1>
+        <h1 className="text-3xl sm:text-4xl">Chaînes TV en direct</h1>
         <p className="text-white text-sm">{TV_CHANNELS.length} chaînes · santé, fitness, documentaires</p>
       </div>
 

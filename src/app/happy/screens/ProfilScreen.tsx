@@ -51,7 +51,7 @@ export default function ProfilScreen() {
 
       {/* Settings */}
       <section className="px-5 mt-7">
-        <h2 className="text-base font-bold text-stone-900">Préférences</h2>
+        <h2 className="text-[1.3rem] sm:text-[1.5rem] text-stone-900">Préférences</h2>
         <div className="mt-3 bg-white rounded-3xl border border-stone-100 overflow-hidden divide-y divide-stone-100">
           <Toggle label="Sons et ambiance" Icon={Volume2} value={sound} onChange={setSound} />
           <Toggle label="Notifications douces" Icon={Bell} value={notif} onChange={setNotif} />

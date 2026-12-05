@@ -22,7 +22,7 @@ export default function LiveHomeScreen() {
         </div>
         <div className="absolute bottom-0 inset-x-0 p-4">
           <div className="text-[11px] font-bold text-rose-400 tracking-widest">{featuredTV.name}</div>
-          <h1 className="font-black text-2xl mt-1">{featuredTV.nowPlaying.title}</h1>
+          <h1 className="text-3xl sm:text-4xl mt-1">{featuredTV.nowPlaying.title}</h1>
           <p className="text-white text-sm">{featuredTV.tagline}</p>
           <button className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-black font-bold text-sm">
             <Play className="w-4 h-4 fill-current" /> Regarder maintenant
@@ -32,7 +32,7 @@ export default function LiveHomeScreen() {
 
       {history.length > 0 && (
         <section>
-          <h2 className="font-black text-base mb-2 inline-flex items-center gap-2"><Clock className="w-4 h-4 text-rose-400" /> Repris récemment</h2>
+          <h2 className="text-[1.3rem] sm:text-[1.5rem] mb-4 pb-3 border-b border-current/15 flex items-center gap-2.5 [&>svg]:stroke-[1.25]"><Clock className="w-4 h-4 text-rose-400" /> Repris récemment</h2>
           <div className="flex gap-3 overflow-x-auto -mx-4 px-4 pb-2">
             {history.slice(0, 8).map((h) => {
               const item = h.kind === 'radio' ? RADIO_STATIONS.find((s) => s.id === h.id) : TV_CHANNELS.find((c) => c.id === h.id);
@@ -55,7 +55,7 @@ export default function LiveHomeScreen() {
 
       <section>
         <div className="flex items-center justify-between mb-2">
-          <h2 className="font-black text-base inline-flex items-center gap-2"><Flame className="w-4 h-4 text-orange-400" /> Radios tendance</h2>
+          <h2 className="text-[1.3rem] sm:text-[1.5rem] inline-flex items-center gap-2.5 [&>svg]:stroke-[1.25]"><Flame className="w-4 h-4 text-orange-400" /> Radios tendance</h2>
         </div>
         <div className="grid grid-cols-2 gap-3">
           {trendingRadios.map((s) => (
@@ -81,7 +81,7 @@ export default function LiveHomeScreen() {
       </section>
 
       <section>
-        <h2 className="font-black text-base mb-2 inline-flex items-center gap-2"><Sparkles className="w-4 h-4 text-rose-400" /> Univers en direct</h2>
+        <h2 className="text-[1.3rem] sm:text-[1.5rem] mb-4 pb-3 border-b border-current/15 flex items-center gap-2.5 [&>svg]:stroke-[1.25]"><Sparkles className="w-4 h-4 text-rose-400" /> Univers en direct</h2>
         <div className="grid grid-cols-2 gap-3">
           {[
             { id: 'sante', label: 'Santé & Prévention', sub: 'tension, diabète, vaccins', img: LIVE_IMAGES.bp, tint: 'from-rose-600/80', icon: HeartIcon },
@@ -110,7 +110,7 @@ export default function LiveHomeScreen() {
         <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent" />
         <div className="relative p-5 max-w-sm">
           <div className="text-[11px] font-bold tracking-widest text-emerald-300">DOSSIER DU JOUR</div>
-          <h2 className="font-black text-2xl mt-1">Mangez vos médicaments</h2>
+          <h2 className="text-3xl sm:text-4xl mt-2">Mangez vos médicaments</h2>
           <p className="text-white text-sm mt-1">Suivez le grand direct nutrition de Nutri Life TV — un corps, ce qu'on lui donne.</p>
           <button onClick={() => playTV(TV_CHANNELS.find((c) => c.id === 'nutri-life')!)}
             className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-400 text-black font-bold text-sm">
@@ -120,7 +120,7 @@ export default function LiveHomeScreen() {
       </section>
 
       <section>
-        <h2 className="font-black text-base mb-2 inline-flex items-center gap-2"><Tv className="w-4 h-4 text-rose-400" /> Chaînes TV en direct</h2>
+        <h2 className="text-[1.3rem] sm:text-[1.5rem] mb-4 pb-3 border-b border-current/15 flex items-center gap-2.5 [&>svg]:stroke-[1.25]"><Tv className="w-4 h-4 text-rose-400" /> Chaînes TV en direct</h2>
         <div className="flex gap-3 overflow-x-auto -mx-4 px-4 pb-2">
           {trendingTV.map((c) => (
             <button key={c.id} onClick={() => playTV(c)} className="shrink-0 w-64 rounded-2xl overflow-hidden bg-white/5 ring-1 ring-white/10 text-left">
@@ -152,7 +152,7 @@ export default function LiveHomeScreen() {
         </div>
         <div className="absolute bottom-0 inset-x-0 p-4">
           <div className="text-[11px] font-bold tracking-widest text-rose-300">SOURIRES DE FEMMES</div>
-          <h2 className="font-black text-xl mt-1">Cercle de parole — sororité & santé mentale</h2>
+          <h2 className="text-2xl sm:text-3xl mt-2">Cercle de parole — sororité & santé mentale</h2>
           <button onClick={() => playRadio(RADIO_STATIONS.find((s) => s.id === 'sourires-femmes')!)}
             className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-black font-bold text-sm">
             <Headphones className="w-4 h-4" /> Écouter la station
@@ -161,7 +161,7 @@ export default function LiveHomeScreen() {
       </section>
 
       <section>
-        <h2 className="font-black text-base mb-2 inline-flex items-center gap-2"><RadioIcon className="w-4 h-4 text-rose-400" /> Toutes les radios</h2>
+        <h2 className="text-[1.3rem] sm:text-[1.5rem] mb-4 pb-3 border-b border-current/15 flex items-center gap-2.5 [&>svg]:stroke-[1.25]"><RadioIcon className="w-4 h-4 text-rose-400" /> Toutes les radios</h2>
         <div className="space-y-2">
           {RADIO_STATIONS.map((s) => (
             <button key={s.id} onClick={() => playRadio(s)} className="w-full flex items-center gap-3 p-2 rounded-xl bg-white/5 ring-1 ring-white/10 hover:ring-rose-400/50 transition text-left">

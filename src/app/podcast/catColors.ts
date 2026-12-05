@@ -1,10 +1,10 @@
 export const CAT_COLORS: Record<string, { fg: string; bg: string; ring: string; solid: string; label: string }> = {
-  nutrition:  { fg: 'text-[#0F8A4F]', bg: 'bg-[#E6F8EE]', ring: 'ring-[#BFEAD2]', solid: 'bg-[#12C76F]', label: 'Nutrition' },
-  sport:      { fg: 'text-[#A85800]', bg: 'bg-[#FFEFD9]', ring: 'ring-[#FFD9A3]', solid: 'bg-[#FF8A00]', label: 'Sport' },
-  maternite:  { fg: 'text-[#B0285E]', bg: 'bg-[#FFE0EC]', ring: 'ring-[#FFC2D8]', solid: 'bg-[#FF4D8D]', label: 'Maternité' },
-  mental:     { fg: 'text-[#3046C7]', bg: 'bg-[#E4E8FF]', ring: 'ring-[#C7D0FF]', solid: 'bg-[#5B6BFF]', label: 'Santé mentale' },
-  prevention: { fg: 'text-[#1240C7]', bg: 'bg-[#E2ECFF]', ring: 'ring-[#B8CDFF]', solid: 'bg-[#1E5BFF]', label: 'Prévention' },
-  tradition:  { fg: 'text-[#8A6A00]', bg: 'bg-[#FFF6CC]', ring: 'ring-[#FFE88A]', solid: 'bg-[#FFD400]', label: 'Tradition' },
+  nutrition:  { fg: 'text-[#3a5130]', bg: 'bg-[#e1ead6]', ring: 'ring-[#c9d8b9]', solid: 'bg-[#5a7a48]', label: 'Nutrition' },
+  sport:      { fg: 'text-[#7a4d1f]', bg: 'bg-[#f6dccd]', ring: 'ring-[#ecb9a0]', solid: 'bg-[#cf9a4a]', label: 'Sport' },
+  maternite:  { fg: 'text-[#84293a]', bg: 'bg-[#f5dfdb]', ring: 'ring-[#ebbfb8]', solid: 'bg-[#b8543a]', label: 'Maternité' },
+  mental:     { fg: 'text-[#22324b]', bg: 'bg-[#dfe3ee]', ring: 'ring-[#c0c8dc]', solid: 'bg-[#4e5f87]', label: 'Santé mentale' },
+  prevention: { fg: 'text-[#2e3c5b]', bg: 'bg-[#dfe3ee]', ring: 'ring-[#c0c8dc]', solid: 'bg-[#22324b]', label: 'Prévention' },
+  tradition:  { fg: 'text-[#5c3a19]', bg: 'bg-[#f4e8cb]', ring: 'ring-[#ead09c]', solid: 'bg-[#dfb56f]', label: 'Tradition' },
 };
 
 export const cat = (id: string) => CAT_COLORS[id] ?? CAT_COLORS.prevention;

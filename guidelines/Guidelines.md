@@ -71,3 +71,15 @@ or initiating processes. They communicate interactivity and should have clear, a
   * Visual Style : Text-only with no border, using primary color
   * Usage : For actions that should be available but not emphasized
 -->
+
+# ZOUN-MIN — direction artistique de référence (rubriques publiques et sous-apps)
+
+Toutes les pages hors landing `/`, Voyage, Fitness et l'app principale (`/patient`, `/pro`, `/admin`) portent la DA ZOUN-MIN (inspirée de cosentino.com).
+
+- **Scope :** ajouter la classe `zm` sur la racine de la page ou du shell (`zm zm-dark` pour un fond sous-bois #1f3b2c). Le scope, défini dans `src/styles/subapps.css`, remappe la palette Tailwind vers le nuancier botanique (neutres → lin/encre, rose → bissap, amber → karité, orange → kola, red → rooibos, emerald → forêt, teal → eucalyptus, lime → moringa, blue/indigo/sky → indigotier, violet → aubergine), met tous les rayons à 0, supprime les ombres et passe en Urbanist.
+- **Titres :** h1/h2 automatiquement en capitales très fines (300). Ajouter `zm-keep` pour y échapper.
+- **Boutons :** rectangulaires, flèche longue `MoveRight` (strokeWidth 1.25). Les pastilles décoratives restent rondes (`zm-round` pour forcer un bouton rond).
+- **Chrome des sous-apps :** `src/app/components/zm/ZmChrome.tsx` — `ZmTopBar` (flèche retour, nom en capitales espacées, carré de teinte), `ZmTabBar` (filet de 2 px de la teinte active), `ZmLegal` (pied de page légal), `ZmSectionTitle` (index 01, titre fin, filet).
+- **Teintes :** Justice → Indigotier #22324b · Happy → Noix de kola #b8543a · Podcast → Bissap #6a1d2a · Live → Sous-bois (fond #1f3b2c).
+- **Pied de page :** uniquement « © 2026 HEALTHY PAGE. Édité par IPPOO · APTDC-Z-UP.2. Tous droits réservés. »
+- **Textes :** toujours à 100 % d'opacité (couleurs pleines, jamais `/70` sur du texte).

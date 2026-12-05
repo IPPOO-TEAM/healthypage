@@ -33,7 +33,7 @@ export default function CatalogueScreen() {
   return (
     <div className="px-5 pt-5">
       <div>
-        <h1 className="text-2xl font-bold text-stone-900 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl text-stone-900">
           {collection ? collection.label : 'Catalogue Happy'}
         </h1>
         <p className="text-sm text-stone-500 mt-1">

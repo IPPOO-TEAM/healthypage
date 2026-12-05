@@ -48,19 +48,19 @@ export const ED_IMG = {
 
 export type Series = { id: string; title: string; subtitle: string; img: string; episodes: number; days: number; tone: string };
 export const SERIES: Series[] = [
-  { id: 'sr-7j-mental', title: '7 jours pour apaiser le mental', subtitle: 'Programme guidé jour par jour', img: ED_IMG.meditation2, episodes: 7, days: 7, tone: 'from-[#3046C7] to-[#5B6BFF]' },
-  { id: 'sr-21-bouger', title: '21 jours pour bouger', subtitle: 'Routines courtes, sans matériel', img: ED_IMG.pinkAthlete, episodes: 21, days: 21, tone: 'from-[#A85800] to-[#FF8A00]' },
-  { id: 'sr-marche', title: '14 jours marché malin', subtitle: 'Bien manger sans se ruiner', img: ED_IMG.marketWoman, episodes: 14, days: 14, tone: 'from-[#0F8A4F] to-[#12C76F]' },
-  { id: 'sr-tension', title: '10 jours tension stable', subtitle: 'Habitudes & dépistage', img: ED_IMG.bp, episodes: 10, days: 10, tone: 'from-[#1240C7] to-[#1E5BFF]' },
-  { id: 'sr-mater', title: '9 mois sereins', subtitle: 'Grossesse, semaine après semaine', img: ED_IMG.pregnantHat, episodes: 36, days: 270, tone: 'from-[#B0285E] to-[#FF4D8D]' },
+  { id: 'sr-7j-mental', title: '7 jours pour apaiser le mental', subtitle: 'Programme guidé jour par jour', img: ED_IMG.meditation2, episodes: 7, days: 7, tone: 'from-[#22324b] to-[#4e5f87]' },
+  { id: 'sr-21-bouger', title: '21 jours pour bouger', subtitle: 'Routines courtes, sans matériel', img: ED_IMG.pinkAthlete, episodes: 21, days: 21, tone: 'from-[#7a4d1f] to-[#cf9a4a]' },
+  { id: 'sr-marche', title: '14 jours marché malin', subtitle: 'Bien manger sans se ruiner', img: ED_IMG.marketWoman, episodes: 14, days: 14, tone: 'from-[#3a5130] to-[#5a7a48]' },
+  { id: 'sr-tension', title: '10 jours tension stable', subtitle: 'Habitudes & dépistage', img: ED_IMG.bp, episodes: 10, days: 10, tone: 'from-[#2e3c5b] to-[#22324b]' },
+  { id: 'sr-mater', title: '9 mois sereins', subtitle: 'Grossesse, semaine après semaine', img: ED_IMG.pregnantHat, episodes: 36, days: 270, tone: 'from-[#84293a] to-[#b8543a]' },
 ];
 
 export type Circle = { id: string; title: string; subtitle: string; img: string; members: number; tint: string };
 export const CIRCLES: Circle[] = [
-  { id: 'c-mamans', title: 'Cercle des mamans', subtitle: '1 248 auditrices • live mardi', img: ED_IMG.pregnantField, members: 1248, tint: 'from-[#B0285E]/85' },
-  { id: 'c-tension', title: 'Vivre avec l\'hypertension', subtitle: '892 auditeurs • dépistage groupe', img: ED_IMG.drTalk, members: 892, tint: 'from-[#1240C7]/85' },
-  { id: 'c-zen', title: 'Pause mentale', subtitle: '2 134 auditeurs • méditation lundi', img: ED_IMG.meditation, members: 2134, tint: 'from-[#3046C7]/85' },
-  { id: 'c-amies', title: 'Entre amies', subtitle: '3 471 auditrices • discussions libres', img: ED_IMG.groupPose, members: 3471, tint: 'from-[#FF4D8D]/85' },
+  { id: 'c-mamans', title: 'Cercle des mamans', subtitle: '1 248 auditrices • live mardi', img: ED_IMG.pregnantField, members: 1248, tint: 'from-[#84293a]/85' },
+  { id: 'c-tension', title: 'Vivre avec l\'hypertension', subtitle: '892 auditeurs • dépistage groupe', img: ED_IMG.drTalk, members: 892, tint: 'from-[#2e3c5b]/85' },
+  { id: 'c-zen', title: 'Pause mentale', subtitle: '2 134 auditeurs • méditation lundi', img: ED_IMG.meditation, members: 2134, tint: 'from-[#22324b]/85' },
+  { id: 'c-amies', title: 'Entre amies', subtitle: '3 471 auditrices • discussions libres', img: ED_IMG.groupPose, members: 3471, tint: 'from-[#b8543a]/85' },
 ];
 
 export type Short = { id: string; title: string; img: string; min: number; cat: string };
@@ -82,10 +82,10 @@ export const LIVES: Live[] = [
 
 export type AgeGroup = { id: string; label: string; subtitle: string; img: string; tint: string };
 export const AGE_GROUPS: AgeGroup[] = [
-  { id: 'ado', label: 'Ados (12–17)', subtitle: 'Corps, émotions, identité', img: ED_IMG.womenColor, tint: 'from-[#5B6BFF]/85' },
-  { id: 'jeunes', label: 'Jeunes adultes', subtitle: 'Stress, sommeil, sport', img: ED_IMG.groupPose, tint: 'from-[#1E5BFF]/85' },
-  { id: 'parents', label: 'Parents', subtitle: 'Famille, charge mentale', img: ED_IMG.pregnantHat, tint: 'from-[#B0285E]/85' },
-  { id: 'seniors', label: 'Seniors', subtitle: 'Mobilité, prévention', img: ED_IMG.nurseDance, tint: 'from-[#0F8A4F]/85' },
+  { id: 'ado', label: 'Ados (12–17)', subtitle: 'Corps, émotions, identité', img: ED_IMG.womenColor, tint: 'from-[#4e5f87]/85' },
+  { id: 'jeunes', label: 'Jeunes adultes', subtitle: 'Stress, sommeil, sport', img: ED_IMG.groupPose, tint: 'from-[#22324b]/85' },
+  { id: 'parents', label: 'Parents', subtitle: 'Famille, charge mentale', img: ED_IMG.pregnantHat, tint: 'from-[#84293a]/85' },
+  { id: 'seniors', label: 'Seniors', subtitle: 'Mobilité, prévention', img: ED_IMG.nurseDance, tint: 'from-[#3a5130]/85' },
 ];
 
 export type QuoteCard = { id: string; quote: string; author: string; img: string };
@@ -97,24 +97,24 @@ export const QUOTES: QuoteCard[] = [
 
 export type Tip = { id: string; title: string; subtitle: string; img: string; tint: string };
 export const TIPS: Tip[] = [
-  { id: 't1', title: 'Buvez 1 verre d\'eau au réveil', subtitle: 'Hydratation • 30 sec', img: ED_IMG.fruitsTable, tint: 'from-[#0F8A4F]/80' },
-  { id: 't2', title: 'Marchez 5 min après le repas', subtitle: 'Glycémie • 5 min', img: ED_IMG.runnerSunset, tint: 'from-[#A85800]/80' },
-  { id: 't3', title: 'Respirez 4-7-8 avant de dormir', subtitle: 'Sommeil • 2 min', img: ED_IMG.meditation, tint: 'from-[#3046C7]/80' },
-  { id: 't4', title: 'Prenez votre tension chaque dimanche', subtitle: 'Prévention • 1 min', img: ED_IMG.bp, tint: 'from-[#1240C7]/80' },
+  { id: 't1', title: 'Buvez 1 verre d\'eau au réveil', subtitle: 'Hydratation • 30 sec', img: ED_IMG.fruitsTable, tint: 'from-[#3a5130]/80' },
+  { id: 't2', title: 'Marchez 5 min après le repas', subtitle: 'Glycémie • 5 min', img: ED_IMG.runnerSunset, tint: 'from-[#7a4d1f]/80' },
+  { id: 't3', title: 'Respirez 4-7-8 avant de dormir', subtitle: 'Sommeil • 2 min', img: ED_IMG.meditation, tint: 'from-[#22324b]/80' },
+  { id: 't4', title: 'Prenez votre tension chaque dimanche', subtitle: 'Prévention • 1 min', img: ED_IMG.bp, tint: 'from-[#2e3c5b]/80' },
 ];
 
 export type Collection = { id: string; title: string; subtitle: string; img: string; episodes: number; tone: string };
 
 export const COLLECTIONS: Collection[] = [
-  { id: 'col-marche', title: 'Manger sain au marché', subtitle: 'Choix, budget, conservation', img: ED_IMG.marketWoman2, episodes: 6, tone: 'from-[#0F8A4F] to-[#12C76F]' },
-  { id: 'col-anxiete', title: 'Apaiser le mental', subtitle: 'Stress, anxiété, sommeil', img: ED_IMG.meditation, episodes: 8, tone: 'from-[#3046C7] to-[#5B6BFF]' },
-  { id: 'col-mater', title: 'Maternité sereine', subtitle: 'Grossesse, premiers mois', img: ED_IMG.pregnant, episodes: 5, tone: 'from-[#B0285E] to-[#FF4D8D]' },
-  { id: 'col-tension', title: 'Tension sous contrôle', subtitle: 'Prévenir & dépister', img: ED_IMG.bp, episodes: 4, tone: 'from-[#1240C7] to-[#1E5BFF]' },
-  { id: 'col-bouger', title: 'Bouger 15 min/jour', subtitle: 'À la maison, sans matériel', img: ED_IMG.fitnessMan, episodes: 7, tone: 'from-[#A85800] to-[#FF8A00]' },
-  { id: 'col-tradi', title: 'Pharmacopée locale', subtitle: 'Plantes, racines, écorces', img: ED_IMG.veggiesMix, episodes: 5, tone: 'from-[#8A6A00] to-[#FFD400]' },
-  { id: 'col-amies', title: 'Discussions entre amies', subtitle: 'Sujets intimes sans tabou', img: ED_IMG.groupPose, episodes: 9, tone: 'from-[#FF4D8D] to-[#FFD400]' },
-  { id: 'col-aines', title: 'Vieillir en pleine forme', subtitle: 'Prévention pour aînés', img: ED_IMG.nurseDance, episodes: 6, tone: 'from-[#1240C7] to-[#5B6BFF]' },
-  { id: 'col-cuisine', title: 'Cuisine maison équilibrée', subtitle: 'Recettes du quotidien', img: ED_IMG.fruitsTable, episodes: 12, tone: 'from-[#0F8A4F] to-[#FFD400]' },
+  { id: 'col-marche', title: 'Manger sain au marché', subtitle: 'Choix, budget, conservation', img: ED_IMG.marketWoman2, episodes: 6, tone: 'from-[#3a5130] to-[#5a7a48]' },
+  { id: 'col-anxiete', title: 'Apaiser le mental', subtitle: 'Stress, anxiété, sommeil', img: ED_IMG.meditation, episodes: 8, tone: 'from-[#22324b] to-[#4e5f87]' },
+  { id: 'col-mater', title: 'Maternité sereine', subtitle: 'Grossesse, premiers mois', img: ED_IMG.pregnant, episodes: 5, tone: 'from-[#84293a] to-[#b8543a]' },
+  { id: 'col-tension', title: 'Tension sous contrôle', subtitle: 'Prévenir & dépister', img: ED_IMG.bp, episodes: 4, tone: 'from-[#2e3c5b] to-[#22324b]' },
+  { id: 'col-bouger', title: 'Bouger 15 min/jour', subtitle: 'À la maison, sans matériel', img: ED_IMG.fitnessMan, episodes: 7, tone: 'from-[#7a4d1f] to-[#cf9a4a]' },
+  { id: 'col-tradi', title: 'Pharmacopée locale', subtitle: 'Plantes, racines, écorces', img: ED_IMG.veggiesMix, episodes: 5, tone: 'from-[#5c3a19] to-[#dfb56f]' },
+  { id: 'col-amies', title: 'Discussions entre amies', subtitle: 'Sujets intimes sans tabou', img: ED_IMG.groupPose, episodes: 9, tone: 'from-[#b8543a] to-[#dfb56f]' },
+  { id: 'col-aines', title: 'Vieillir en pleine forme', subtitle: 'Prévention pour aînés', img: ED_IMG.nurseDance, episodes: 6, tone: 'from-[#2e3c5b] to-[#4e5f87]' },
+  { id: 'col-cuisine', title: 'Cuisine maison équilibrée', subtitle: 'Recettes du quotidien', img: ED_IMG.fruitsTable, episodes: 12, tone: 'from-[#3a5130] to-[#dfb56f]' },
 ];
 
 export type Story = { id: string; name: string; age: number; quote: string; img: string; cat: string };
@@ -144,29 +144,29 @@ export const EXPERTS: Expert[] = [
 export type Mood = { id: string; title: string; subtitle: string; img: string; tint: string };
 
 export const MOODS: Mood[] = [
-  { id: 'm1', title: 'Matin énergique', subtitle: 'Boost & motivation', img: ED_IMG.running, tint: 'from-[#FF8A00] to-[#FFD400]' },
-  { id: 'm2', title: 'Pause sieste', subtitle: 'Souffle & calme', img: ED_IMG.meditation2, tint: 'from-[#3046C7] to-[#5B6BFF]' },
-  { id: 'm3', title: 'Soir détente', subtitle: 'Sommeil profond', img: ED_IMG.scarfWoman, tint: 'from-[#1A0B3D] to-[#3046C7]' },
-  { id: 'm4', title: 'Entre amies', subtitle: 'Discussions intimes', img: ED_IMG.friends, tint: 'from-[#B0285E] to-[#FF4D8D]' },
+  { id: 'm1', title: 'Matin énergique', subtitle: 'Boost & motivation', img: ED_IMG.running, tint: 'from-[#cf9a4a] to-[#dfb56f]' },
+  { id: 'm2', title: 'Pause sieste', subtitle: 'Souffle & calme', img: ED_IMG.meditation2, tint: 'from-[#22324b] to-[#4e5f87]' },
+  { id: 'm3', title: 'Soir détente', subtitle: 'Sommeil profond', img: ED_IMG.scarfWoman, tint: 'from-[#2c3a2a] to-[#22324b]' },
+  { id: 'm4', title: 'Entre amies', subtitle: 'Discussions intimes', img: ED_IMG.friends, tint: 'from-[#84293a] to-[#b8543a]' },
 ];
 
 export type DailyMix = { id: string; title: string; img: string; tint: string };
 
 export const DAILY_MIXES: DailyMix[] = [
-  { id: 'd1', title: 'Mix Nutrition', img: ED_IMG.foodFlatlay, tint: 'from-[#0F8A4F] to-[#12C76F]' },
-  { id: 'd2', title: 'Mix Mental', img: ED_IMG.meditation, tint: 'from-[#3046C7] to-[#5B6BFF]' },
-  { id: 'd3', title: 'Mix Maternité', img: ED_IMG.pregnant, tint: 'from-[#B0285E] to-[#FF4D8D]' },
-  { id: 'd4', title: 'Mix Sport', img: ED_IMG.running, tint: 'from-[#A85800] to-[#FF8A00]' },
-  { id: 'd5', title: 'Mix Prévention', img: ED_IMG.doctorPatient, tint: 'from-[#1240C7] to-[#1E5BFF]' },
+  { id: 'd1', title: 'Mix Nutrition', img: ED_IMG.foodFlatlay, tint: 'from-[#3a5130] to-[#5a7a48]' },
+  { id: 'd2', title: 'Mix Mental', img: ED_IMG.meditation, tint: 'from-[#22324b] to-[#4e5f87]' },
+  { id: 'd3', title: 'Mix Maternité', img: ED_IMG.pregnant, tint: 'from-[#84293a] to-[#b8543a]' },
+  { id: 'd4', title: 'Mix Sport', img: ED_IMG.running, tint: 'from-[#7a4d1f] to-[#cf9a4a]' },
+  { id: 'd5', title: 'Mix Prévention', img: ED_IMG.doctorPatient, tint: 'from-[#2e3c5b] to-[#22324b]' },
 ];
 
 export type CatBanner = { id: string; label: string; img: string; tint: string };
 
 export const CAT_BANNERS: CatBanner[] = [
-  { id: 'nutrition', label: 'Nutrition', img: ED_IMG.vegetables, tint: 'from-[#0F8A4F]/80' },
-  { id: 'mental', label: 'Santé mentale', img: ED_IMG.meditation, tint: 'from-[#3046C7]/80' },
-  { id: 'maternite', label: 'Maternité', img: ED_IMG.pregnant, tint: 'from-[#B0285E]/80' },
-  { id: 'sport', label: 'Sport', img: ED_IMG.fitnessMan, tint: 'from-[#A85800]/80' },
-  { id: 'prevention', label: 'Prévention', img: ED_IMG.bp, tint: 'from-[#1240C7]/80' },
-  { id: 'tradition', label: 'Pharmacopée', img: ED_IMG.veggiesMix, tint: 'from-[#8A6A00]/80' },
+  { id: 'nutrition', label: 'Nutrition', img: ED_IMG.vegetables, tint: 'from-[#3a5130]/80' },
+  { id: 'mental', label: 'Santé mentale', img: ED_IMG.meditation, tint: 'from-[#22324b]/80' },
+  { id: 'maternite', label: 'Maternité', img: ED_IMG.pregnant, tint: 'from-[#84293a]/80' },
+  { id: 'sport', label: 'Sport', img: ED_IMG.fitnessMan, tint: 'from-[#7a4d1f]/80' },
+  { id: 'prevention', label: 'Prévention', img: ED_IMG.bp, tint: 'from-[#2e3c5b]/80' },
+  { id: 'tradition', label: 'Pharmacopée', img: ED_IMG.veggiesMix, tint: 'from-[#5c3a19]/80' },
 ];

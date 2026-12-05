@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router';
-import { Phone, ArrowRight, Sparkles, Scale, Clock, Shield, MapPin } from 'lucide-react';
+import { Phone, ArrowRight, Scale, Clock, Shield, MapPin, MoveRight } from 'lucide-react';
+import { ZmSectionTitle } from '../../components/zm/ZmChrome';
 import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
 import { LEGAL } from '../images';
 import { DOMAINS, HOTLINES, CENTERS } from '../data';
@@ -12,34 +13,33 @@ export default function AccueilScreen() {
 
   return (
     <div>
-      {/* Hero */}
-      <section className="relative h-[54vh] min-h-[420px] overflow-hidden">
+      {/* Hero — capitales très fines, boutons rectangulaires à flèche longue */}
+      <section className="relative h-[58vh] min-h-[440px] overflow-hidden">
         <ImageWithFallback src={LEGAL.scaleEagle} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-br from-amber-700/65 via-stone-900/75 to-blue-950/90" />
-        <div className="absolute inset-0 px-5 pb-7 flex flex-col justify-end text-white">
-          <p className="inline-flex items-center gap-2 self-start text-xs text-white font-medium uppercase tracking-wide">
-            <Sparkles className="w-3.5 h-3.5 text-amber-200" /> Assistance juridique gratuite
-          </p>
-          <h1 className="mt-3 text-3xl sm:text-4xl font-bold leading-tight tracking-tight">
-            Tes droits.<br />Expliqués simplement.
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10" />
+        <div className="absolute inset-0 bg-[#22324b]/35 mix-blend-multiply" />
+        <div className="absolute inset-0 max-w-5xl mx-auto px-5 sm:px-6 pb-8 flex flex-col justify-end text-white">
+          <p className="text-[11px] tracking-[0.45em] uppercase">Assistance juridique gratuite</p>
+          <h1 className="mt-4 text-[2.6rem] sm:text-6xl leading-[0.98]">
+            Tes droits.<br /><span className="font-extralight">Expliqués simplement.</span>
           </h1>
-          <p className="mt-2 text-sm text-white max-w-md">Information juridique, mise en relation avec un avocat partenaire et orientation vers la Maison de la Justice.</p>
-          <div className="mt-5 flex items-center gap-3">
+          <p className="mt-4 text-[15px] leading-snug max-w-md">Information juridique, mise en relation avec un avocat partenaire et orientation vers la Maison de la Justice.</p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <button
               onClick={() => navigate('/assistance-juridique/domaines')}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-stone-900 font-semibold hover:bg-amber-50"
+              className="group inline-flex items-center gap-4 bg-white text-[#22324b] px-5 py-3 text-sm hover:bg-[#f5f1e8] transition-colors"
             >
-              Décrire ma situation <ArrowRight className="w-4 h-4" />
+              Décrire ma situation <MoveRight strokeWidth={1.25} className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
             </button>
-            <a href="tel:7028" className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-white/15 backdrop-blur border border-white/30 text-white text-sm font-semibold">
-              <Phone className="w-4 h-4" /> 7028
+            <a href="tel:7028" className="inline-flex items-center gap-3 border border-white px-5 py-3 text-sm text-white hover:bg-white hover:text-[#22324b] transition-colors">
+              <Phone strokeWidth={1.5} className="w-4 h-4" /> 7028
             </a>
           </div>
         </div>
       </section>
 
       {/* Hotlines */}
-      <Section title="Numéros utiles" subtitle="Gratuits depuis tout opérateur béninois.">
+      <Section title="Numéros utiles" subtitle="Gratuits depuis tout opérateur béninois." index={1}>
         <div className="grid grid-cols-3 gap-2">
           {HOTLINES.map((h) => (
             <a key={h.id} href={`tel:${h.number}`} className={`relative rounded-3xl overflow-hidden p-3 text-white bg-gradient-to-br ${h.tone}`}>
@@ -52,7 +52,7 @@ export default function AccueilScreen() {
       </Section>
 
       {/* À la une */}
-      <Section title="À la une" subtitle="Les sujets les plus consultés cette semaine.">
+      <Section title="À la une" subtitle="Les sujets les plus consultés cette semaine." index={2}>
         <div className="flex gap-3 overflow-x-auto -mx-5 px-5 snap-x scroll-smooth pb-1">
           {featured.map((d) => (
             <button
@@ -82,7 +82,7 @@ export default function AccueilScreen() {
       </Section>
 
       {/* Domaines populaires */}
-      <Section title="Domaines populaires" subtitle="Choisis le sujet qui te concerne.">
+      <Section title="Domaines populaires" subtitle="Choisis le sujet qui te concerne." index={3}>
         <div className="grid grid-cols-2 gap-3">
           {popular.map((d) => (
             <button
@@ -107,7 +107,7 @@ export default function AccueilScreen() {
       </Section>
 
       {/* Centres proches */}
-      <Section title="Centres près de toi" subtitle="Maisons de la Justice et cliniques juridiques.">
+      <Section title="Centres près de toi" subtitle="Maisons de la Justice et cliniques juridiques." index={4}>
         <div className="space-y-3">
           {nearby.map((c) => (
             <button
@@ -133,7 +133,7 @@ export default function AccueilScreen() {
       </Section>
 
       {/* Confidentiel */}
-      <section className="px-5 mt-8">
+      <section className="px-5 sm:px-6 mt-12 max-w-5xl mx-auto">
         <div className="relative rounded-3xl overflow-hidden p-5 text-white">
           <ImageWithFallback src={LEGAL.signingDoc} alt="" className="absolute inset-0 w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-br from-blue-900/95 to-stone-950/90" />
@@ -150,13 +150,10 @@ export default function AccueilScreen() {
   );
 }
 
-function Section({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
+function Section({ title, subtitle, children, index }: { title: string; subtitle?: string; children: React.ReactNode; index?: number }) {
   return (
-    <section className="mt-8 px-5">
-      <div className="mb-3">
-        <h2 className="text-base font-bold text-stone-900">{title}</h2>
-        {subtitle && <p className="text-xs text-stone-500 mt-0.5">{subtitle}</p>}
-      </div>
+    <section className="mt-12 px-5 sm:px-6 max-w-5xl mx-auto">
+      <ZmSectionTitle index={index} title={title} subtitle={subtitle} />
       {children}
     </section>
   );

@@ -31,9 +31,9 @@ export default function PodcastProfileScreen() {
 
   return (
     <div className="px-4 pt-5 space-y-5">
-      <header className="rounded-3xl bg-[#2E1065] text-white p-5">
+      <header className="rounded-3xl bg-[#42111c] text-white p-5">
         <Headphones className="w-7 h-7" />
-        <h1 className="font-black text-2xl mt-2">Profil podcast</h1>
+        <h1 className="text-3xl sm:text-4xl mt-2">Profil podcast</h1>
         <p className="text-white text-sm mt-1">Préférences d'écoute, hors-ligne et historique.</p>
       </header>
 
@@ -41,7 +41,7 @@ export default function PodcastProfileScreen() {
         <div className="flex flex-wrap gap-2">
           {[0.75, 1, 1.25, 1.5, 2].map((r) => (
             <button key={r} onClick={() => setPrefs({ rate: r })}
-              className={`px-3 py-1.5 rounded-full text-sm font-bold ring-1 ${prefs.rate === r ? 'bg-[#6C4BFF] text-white ring-transparent' : 'bg-white text-slate-700 ring-slate-200'}`}>
+              className={`px-3 py-1.5 rounded-full text-sm font-bold ring-1 ${prefs.rate === r ? 'bg-[#6a1d2a] text-white ring-transparent' : 'bg-white text-slate-700 ring-slate-200'}`}>
               ×{r}
             </button>
           ))}
@@ -53,7 +53,7 @@ export default function PodcastProfileScreen() {
           {LOCALES.map((l) => (
             <button key={l.id} onClick={() => { setLocale(l.id as any); setPrefs({ lang: l.id as any }); }}
               className={`flex items-center gap-2 px-3 py-2.5 rounded-2xl ring-1 text-left text-sm transition ${
-                l.id === locale ? 'bg-[#6C4BFF] text-white ring-transparent shadow-sm' : 'bg-white text-slate-700 ring-[#E8E0FF]'
+                l.id === locale ? 'bg-[#6a1d2a] text-white ring-transparent shadow-sm' : 'bg-white text-slate-700 ring-[#e9e3d4]'
               }`}>
               <span className="text-base">{l.flag}</span>
               <div className="flex-1 min-w-0">
@@ -67,7 +67,7 @@ export default function PodcastProfileScreen() {
         <div className="flex flex-wrap gap-2">
           {LANGS.map((l) => (
             <button key={l.id} onClick={() => setPrefs({ lang: l.id })}
-              className={`px-3 py-1.5 rounded-full text-sm font-bold ring-1 ${prefs.lang === l.id ? 'bg-[#6C4BFF] text-white ring-transparent' : 'bg-white text-slate-700 ring-slate-200'}`}>
+              className={`px-3 py-1.5 rounded-full text-sm font-bold ring-1 ${prefs.lang === l.id ? 'bg-[#6a1d2a] text-white ring-transparent' : 'bg-white text-slate-700 ring-slate-200'}`}>
               {l.label}
             </button>
           ))}
@@ -82,7 +82,7 @@ export default function PodcastProfileScreen() {
         <div className="flex flex-wrap gap-2">
           {[null, 10, 20, 30, 60].map((m) => (
             <button key={String(m)} onClick={() => setPrefs({ sleepMin: m })}
-              className={`px-3 py-1.5 rounded-full text-sm font-bold ring-1 ${prefs.sleepMin === m ? 'bg-[#6C4BFF] text-white ring-transparent' : 'bg-white text-slate-700 ring-slate-200'}`}>
+              className={`px-3 py-1.5 rounded-full text-sm font-bold ring-1 ${prefs.sleepMin === m ? 'bg-[#6a1d2a] text-white ring-transparent' : 'bg-white text-slate-700 ring-slate-200'}`}>
               {m === null ? 'Désactivé' : `${m} min`}
             </button>
           ))}
@@ -105,7 +105,7 @@ export default function PodcastProfileScreen() {
                 Vérifier maintenant
               </button>
               <button onClick={notif.sendTest} disabled={!notif.prefs.enabled}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-[#6C4BFF] text-white disabled:opacity-50">
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-[#6a1d2a] text-white disabled:opacity-50">
                 <Send className="w-3 h-3" /> Notification test
               </button>
             </div>
@@ -144,7 +144,7 @@ function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boolean) =
   return (
     <button onClick={() => onChange(!on)} className="w-full flex items-center justify-between">
       <span className="text-sm">{label}</span>
-      <span className={`w-11 h-6 rounded-full transition relative ${on ? 'bg-[#6C4BFF]' : 'bg-slate-300'}`}>
+      <span className={`w-11 h-6 rounded-full transition relative ${on ? 'bg-[#6a1d2a]' : 'bg-slate-300'}`}>
         <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-white transition ${on ? 'left-5' : 'left-0.5'}`} />
       </span>
     </button>

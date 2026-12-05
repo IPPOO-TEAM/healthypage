@@ -10,7 +10,7 @@ export default function LiveScheduleScreen() {
   return (
     <div className="px-4 pt-4 space-y-4">
       <div>
-        <h1 className="font-black text-2xl">Grille des programmes</h1>
+        <h1 className="text-3xl sm:text-4xl">Grille des programmes</h1>
         <p className="text-white text-sm">Découvrez ce qui passe aujourd'hui</p>
       </div>
 

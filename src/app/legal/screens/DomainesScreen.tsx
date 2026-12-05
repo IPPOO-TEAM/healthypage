@@ -18,7 +18,7 @@ export default function DomainesScreen() {
   return (
     <div className="px-5 pt-5">
       <div>
-        <h1 className="text-2xl font-bold text-stone-900 tracking-tight">Domaines juridiques</h1>
+        <h1 className="text-3xl sm:text-4xl text-stone-900">Domaines juridiques</h1>
         <p className="text-sm text-stone-500 mt-1">8 domaines couvrant le droit béninois.</p>
       </div>
 

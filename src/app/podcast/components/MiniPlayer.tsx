@@ -15,9 +15,9 @@ export default function MiniPlayer() {
         <motion.div initial={{ y: 100 }} animate={{ y: 0 }} exit={{ y: 100 }}
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
           className="fixed bottom-14 left-2 right-2 z-30">
-          <div onClick={() => setExpanded(true)} className="rounded-2xl bg-[#3B1E8A] text-white shadow-2xl ring-1 ring-white/10 overflow-hidden cursor-pointer">
+          <div onClick={() => setExpanded(true)} className="rounded-2xl bg-[#561724] text-white shadow-2xl ring-1 ring-white/10 overflow-hidden cursor-pointer">
             <div className="h-1 bg-white/10">
-              <div className="h-full bg-[#FFD24C]" style={{ width: `${(time / (duration || 1)) * 100}%` }} />
+              <div className="h-full bg-[#ead09c]" style={{ width: `${(time / (duration || 1)) * 100}%` }} />
             </div>
             <div className="flex items-center gap-3 p-3">
               <ImageWithFallback src={current.cover} alt="" className="w-11 h-11 rounded-lg object-cover" />
@@ -25,7 +25,7 @@ export default function MiniPlayer() {
                 <div className="font-bold text-sm truncate">{title}</div>
                 <div className="text-[11px] text-white truncate">{host} • {fmtTime(time)} / {fmtTime(duration)}</div>
               </div>
-              <button onClick={(e) => { e.stopPropagation(); toggle(); }} className="w-10 h-10 rounded-full bg-[#FFD24C] text-[#1A0B3D] grid place-items-center shadow">
+              <button onClick={(e) => { e.stopPropagation(); toggle(); }} className="w-10 h-10 rounded-full bg-[#ead09c] text-[#2c3a2a] grid place-items-center shadow">
                 {playing ? <Pause className="w-5 h-5 fill-current" /> : <Play className="w-5 h-5 fill-current ml-0.5" />}
               </button>
               <button onClick={(e) => { e.stopPropagation(); stop(); }} aria-label="Fermer" className="p-1.5 rounded-full hover:bg-white/10">

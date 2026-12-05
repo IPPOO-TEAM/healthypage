@@ -24,7 +24,7 @@ export default function DomainDetailScreen() {
               <dom.icon className="w-3.5 h-3.5" strokeWidth={2} /> Guide juridique
             </span>
           </div>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight">{dom.label}</h1>
+          <h1 className="mt-3 text-4xl sm:text-5xl">{dom.label}</h1>
           <p className="text-sm text-white mt-1">{dom.tagline}</p>
         </div>
       </section>
@@ -34,7 +34,7 @@ export default function DomainDetailScreen() {
       </section>
 
       <section className="px-5 mt-6">
-        <h2 className="text-base font-bold text-stone-900">Sujets traités</h2>
+        <h2 className="text-[1.3rem] sm:text-[1.5rem] text-stone-900">Sujets traités</h2>
         <div className="mt-3 grid grid-cols-2 gap-2">
           {dom.topics.map((t) => (
             <div key={t} className="bg-white rounded-2xl border border-stone-100 px-3 py-2.5 flex items-center gap-2">
@@ -46,7 +46,7 @@ export default function DomainDetailScreen() {
       </section>
 
       <section className="px-5 mt-6">
-        <h2 className="text-base font-bold text-stone-900">Textes de référence</h2>
+        <h2 className="text-[1.3rem] sm:text-[1.5rem] text-stone-900">Textes de référence</h2>
         <div className="mt-3 bg-white rounded-3xl border border-stone-100 overflow-hidden divide-y divide-stone-100">
           {dom.laws.map((law) => (
             <div key={law} className="flex items-start gap-3 px-4 py-3">
@@ -58,7 +58,7 @@ export default function DomainDetailScreen() {
       </section>
 
       <section className="px-5 mt-6">
-        <h2 className="text-base font-bold text-stone-900">Centres recommandés</h2>
+        <h2 className="text-[1.3rem] sm:text-[1.5rem] text-stone-900">Centres recommandés</h2>
         <div className="mt-3 space-y-2">
           {recommended.map((c) => (
             <button

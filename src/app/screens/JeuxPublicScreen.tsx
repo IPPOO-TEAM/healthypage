@@ -29,7 +29,7 @@ const BENEFITS = [
 export default function JeuxPublicScreen({ onBack, onStart }: Props) {
   const start = onStart ?? (() => { window.location.href = '/auth?from=Jeux'; });
   return (
-    <div className="h-screen overflow-y-auto bg-slate-100 text-slate-900">
+    <div className="zm h-screen overflow-y-auto bg-slate-100 text-slate-900">
       <LandingNav onStart={start} />
 
       <section className="relative overflow-hidden bg-gradient-to-br from-violet-200 via-fuchsia-100 to-purple-200 border-y border-violet-300">

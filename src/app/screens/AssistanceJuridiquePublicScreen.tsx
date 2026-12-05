@@ -156,7 +156,7 @@ const FAQ = [
 export default function AssistanceJuridiquePublicScreen({ onBack, onStart }: Props) {
   const start = onStart ?? (() => { window.location.href = '/auth?from=Juridique'; });
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900">
+    <div className="zm min-h-screen bg-slate-100 text-slate-900">
       <LandingNav onStart={start} />
 
       {/* HERO */}

@@ -24,7 +24,7 @@ function Waveform({ progress, onSeek }: { progress: number; onSeek: (pct: number
         const active = i / bars <= progress;
         return (
           <span key={i} style={{ height: `${h}px` }}
-            className={`flex-1 rounded-full ${active ? 'bg-[#6C4BFF]' : 'bg-[#D9CFFF]'}`} />
+            className={`flex-1 rounded-full ${active ? 'bg-[#6a1d2a]' : 'bg-[#d4bccb]'}`} />
         );
       })}
     </div>
@@ -63,15 +63,15 @@ export default function FullPlayer() {
       {current && expanded && (
         <motion.div initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }}
           transition={{ type: 'spring', stiffness: 280, damping: 32 }}
-          className="fixed inset-0 z-40 bg-[#F4F0FF] text-[#1A0B3D]">
+          className="fixed inset-0 z-40 bg-[#f5f1e8] text-[#2c3a2a]">
           <div className="h-full overflow-y-auto px-5 pt-5 pb-10 flex flex-col">
             <div className="flex items-center justify-between">
-              <button onClick={() => setExpanded(false)} className="p-2 rounded-full bg-white shadow-sm ring-1 ring-[#E8E0FF]"><ArrowLeft className="w-5 h-5" /></button>
+              <button onClick={() => setExpanded(false)} className="p-2 rounded-full bg-white shadow-sm ring-1 ring-[#e9e3d4]"><ArrowLeft className="w-5 h-5" /></button>
               <span className="text-sm font-bold">Lecteur podcast</span>
-              <button className="p-2 rounded-full bg-white shadow-sm ring-1 ring-[#E8E0FF]"><MoreHorizontal className="w-5 h-5" /></button>
+              <button className="p-2 rounded-full bg-white shadow-sm ring-1 ring-[#e9e3d4]"><MoreHorizontal className="w-5 h-5" /></button>
             </div>
 
-            <div className="mt-6 mx-auto w-full max-w-sm aspect-square rounded-3xl overflow-hidden shadow-2xl relative bg-[#6C4BFF]">
+            <div className="mt-6 mx-auto w-full max-w-sm aspect-square rounded-3xl overflow-hidden shadow-2xl relative bg-[#6a1d2a]">
               <PodcastCharacter className="absolute inset-0 w-full h-full" />
               <div className="absolute inset-0 flex flex-col justify-between p-5 text-white pointer-events-none">
                 <div className="text-[10px] font-black tracking-[0.3em]">PODCAST</div>
@@ -96,16 +96,16 @@ export default function FullPlayer() {
 
             <div className="mt-3 flex items-center justify-center gap-5">
               <button onClick={() => setPrefs({ shuffle: !prefs.shuffle })} aria-label="Aléatoire"
-                className={`p-2.5 rounded-full ${prefs.shuffle ? 'text-[#6C4BFF] bg-[#E8E0FF]' : 'text-slate-500'}`}>
+                className={`p-2.5 rounded-full ${prefs.shuffle ? 'text-[#6a1d2a] bg-[#e9e3d4]' : 'text-slate-500'}`}>
                 <Shuffle className="w-5 h-5" />
               </button>
-              <button onClick={() => seek(-15)} className="p-3 text-[#1A0B3D]"><SkipBack className="w-7 h-7 fill-current" /></button>
-              <button onClick={toggle} className="w-16 h-16 rounded-full bg-[#6C4BFF] text-white grid place-items-center shadow-xl shadow-[#6C4BFF]/40 active:scale-95 transition">
+              <button onClick={() => seek(-15)} className="p-3 text-[#2c3a2a]"><SkipBack className="w-7 h-7 fill-current" /></button>
+              <button onClick={toggle} className="w-16 h-16 rounded-full bg-[#6a1d2a] text-white grid place-items-center shadow-xl shadow-[#6a1d2a]/40 active:scale-95 transition">
                 {playing ? <Pause className="w-7 h-7 fill-current" /> : <Play className="w-7 h-7 fill-current ml-1" />}
               </button>
-              <button onClick={() => seek(15)} className="p-3 text-[#1A0B3D]"><SkipForward className="w-7 h-7 fill-current" /></button>
+              <button onClick={() => seek(15)} className="p-3 text-[#2c3a2a]"><SkipForward className="w-7 h-7 fill-current" /></button>
               <button onClick={() => setPrefs({ repeat: !prefs.repeat })} aria-label="Répéter"
-                className={`p-2.5 rounded-full ${prefs.repeat ? 'text-[#6C4BFF] bg-[#E8E0FF]' : 'text-slate-500'}`}>
+                className={`p-2.5 rounded-full ${prefs.repeat ? 'text-[#6a1d2a] bg-[#e9e3d4]' : 'text-slate-500'}`}>
                 <Repeat className="w-5 h-5" />
               </button>
             </div>
@@ -113,42 +113,42 @@ export default function FullPlayer() {
             <div className="mt-5 flex items-center justify-center gap-2 flex-wrap">
               {[0.75, 1, 1.25, 1.5, 2].map((r) => (
                 <button key={r} onClick={() => setPrefs({ rate: r })}
-                  className={`px-3 py-1 rounded-full text-xs font-bold ring-1 ${prefs.rate === r ? 'bg-[#6C4BFF] text-white ring-transparent' : 'bg-white text-slate-700 ring-[#E8E0FF]'}`}>
+                  className={`px-3 py-1 rounded-full text-xs font-bold ring-1 ${prefs.rate === r ? 'bg-[#6a1d2a] text-white ring-transparent' : 'bg-white text-slate-700 ring-[#e9e3d4]'}`}>
                   ×{r}
                 </button>
               ))}
             </div>
 
             <div className="mt-5 flex items-center justify-center gap-2 flex-wrap">
-              <button onClick={() => toggleFav(current.id)} className={`px-4 py-2 rounded-full text-sm font-bold ring-1 ${isFav(current.id) ? 'bg-rose-500 text-white ring-transparent' : 'bg-white text-slate-700 ring-[#E8E0FF]'}`}>
+              <button onClick={() => toggleFav(current.id)} className={`px-4 py-2 rounded-full text-sm font-bold ring-1 ${isFav(current.id) ? 'bg-rose-500 text-white ring-transparent' : 'bg-white text-slate-700 ring-[#e9e3d4]'}`}>
                 <Heart className={`w-4 h-4 inline mr-1 ${isFav(current.id) ? 'fill-current' : ''}`} /> Favori
               </button>
               <button onClick={() => toggleDownload(current)} disabled={downloadingId === current.id}
-                className={`px-4 py-2 rounded-full text-sm font-bold ring-1 disabled:opacity-60 ${isDownloaded(current.id) ? 'bg-emerald-500 text-white ring-transparent' : 'bg-white text-slate-700 ring-[#E8E0FF]'}`}>
+                className={`px-4 py-2 rounded-full text-sm font-bold ring-1 disabled:opacity-60 ${isDownloaded(current.id) ? 'bg-emerald-500 text-white ring-transparent' : 'bg-white text-slate-700 ring-[#e9e3d4]'}`}>
                 {downloadingId === current.id
                   ? <><Loader2 className="w-4 h-4 inline mr-1 animate-spin" /> {downloadPct}%</>
                   : <><Download className={`w-4 h-4 inline mr-1 ${isDownloaded(current.id) ? 'fill-current' : ''}`} /> {isDownloaded(current.id) ? 'Hors-ligne' : 'Télécharger'}</>}
               </button>
-              <button className="px-4 py-2 rounded-full text-sm font-bold bg-white text-slate-700 ring-1 ring-[#E8E0FF]"><Share2 className="w-4 h-4 inline mr-1" /> Partager</button>
+              <button className="px-4 py-2 rounded-full text-sm font-bold bg-white text-slate-700 ring-1 ring-[#e9e3d4]"><Share2 className="w-4 h-4 inline mr-1" /> Partager</button>
             </div>
 
-            <div className="mt-6 rounded-2xl bg-white ring-1 ring-[#E8E0FF] p-4">
+            <div className="mt-6 rounded-2xl bg-white ring-1 ring-[#e9e3d4] p-4">
               <div className="font-black text-sm mb-1">À propos de l'épisode</div>
               <p className="text-sm text-slate-600 leading-relaxed">{tDesc}</p>
             </div>
 
-            <button onClick={() => setShowTranscript((v) => !v)} className="mt-4 w-full inline-flex items-center justify-between px-4 py-3 rounded-2xl bg-white ring-1 ring-[#E8E0FF]">
+            <button onClick={() => setShowTranscript((v) => !v)} className="mt-4 w-full inline-flex items-center justify-between px-4 py-3 rounded-2xl bg-white ring-1 ring-[#e9e3d4]">
               <span className="font-bold text-sm">Transcription cherchable</span>
               <span className="text-xs text-slate-500">{showTranscript ? 'Masquer' : 'Afficher'}</span>
             </button>
 
             {showTranscript && (
-              <div className="mt-3 rounded-2xl bg-white ring-1 ring-[#E8E0FF] p-4">
+              <div className="mt-3 rounded-2xl bg-white ring-1 ring-[#e9e3d4] p-4">
                 <div className="relative mb-3">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                   <input value={tQuery} onChange={(e) => setTQuery(e.target.value)}
                     placeholder="Chercher un mot dans la transcription…"
-                    className="w-full pl-10 pr-4 py-2 rounded-full bg-[#F4F0FF] ring-1 ring-[#E8E0FF] text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6C4BFF]" />
+                    className="w-full pl-10 pr-4 py-2 rounded-full bg-[#f5f1e8] ring-1 ring-[#e9e3d4] text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6a1d2a]" />
                 </div>
                 {transcriptLoading && (
                   <div className="flex items-center gap-2 text-sm text-slate-500 py-2">
@@ -168,9 +168,9 @@ export default function FullPlayer() {
                         return (
                           <button key={i} onClick={() => seekTo(tw.t)} title={fmtTime(tw.t)}
                             className={`px-0.5 rounded transition ${
-                              isActive ? 'bg-[#6C4BFF] text-white font-bold' :
-                              isHit ? 'bg-[#E8E0FF] text-[#3B1E8A] font-bold' :
-                              'text-slate-700 hover:bg-[#F4F0FF]'
+                              isActive ? 'bg-[#6a1d2a] text-white font-bold' :
+                              isHit ? 'bg-[#e9e3d4] text-[#561724] font-bold' :
+                              'text-slate-700 hover:bg-[#f5f1e8]'
                             }`}>
                             {tw.w}{' '}
                           </button>

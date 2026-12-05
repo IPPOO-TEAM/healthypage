@@ -56,7 +56,7 @@ export default function LiveRadioScreen() {
   return (
     <div className="px-4 pt-4 space-y-4">
       <div>
-        <h1 className="font-black text-2xl">Radio en direct</h1>
+        <h1 className="text-3xl sm:text-4xl">Radio en direct</h1>
         <p className="text-white text-sm">{RADIO_STATIONS.length} stations · santé, bien-être et famille</p>
       </div>
 

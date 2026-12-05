@@ -773,7 +773,7 @@ function AdminRoute() {
 function AboutRoute() {
   const navigate = useNavigate();
   return (
-    <div className="h-screen overflow-y-auto">
+    <div className="zm h-screen overflow-y-auto bg-[#f5f1e8]">
       <SafeSuspense fallback={<ScreenFallback />}>
         <AboutScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} />
       </SafeSuspense>
@@ -783,7 +783,7 @@ function AboutRoute() {
 function PrivacyRoute() {
   const navigate = useNavigate();
   return (
-    <div className="h-screen overflow-y-auto">
+    <div className="zm h-screen overflow-y-auto bg-[#f5f1e8]">
       <SafeSuspense fallback={<ScreenFallback />}>
         <PrivacyScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} />
       </SafeSuspense>
@@ -793,7 +793,7 @@ function PrivacyRoute() {
 function TermsRoute() {
   const navigate = useNavigate();
   return (
-    <div className="h-screen overflow-y-auto">
+    <div className="zm h-screen overflow-y-auto bg-[#f5f1e8]">
       <SafeSuspense fallback={<ScreenFallback />}>
         <TermsScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} />
       </SafeSuspense>
@@ -803,7 +803,7 @@ function TermsRoute() {
 function SpecialitesRoute() {
   const navigate = useNavigate();
   return (
-    <div className="h-screen overflow-y-auto">
+    <div className="zm h-screen overflow-y-auto bg-[#f5f1e8]">
       <SafeSuspense fallback={<ScreenFallback />}>
         <SpecialitesScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} />
       </SafeSuspense>
@@ -813,7 +813,7 @@ function SpecialitesRoute() {
 function KitGrossesseRoute() {
   const navigate = useNavigate();
   return (
-    <div className="h-screen overflow-y-auto">
+    <div className="zm h-screen overflow-y-auto bg-[#f5f1e8]">
       <SafeSuspense fallback={<ScreenFallback />}>
         <KitGrossesseScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} onStart={() => navigate('/')} />
       </SafeSuspense>
@@ -823,7 +823,7 @@ function KitGrossesseRoute() {
 function CarnetSantePresentationRoute() {
   const navigate = useNavigate();
   return (
-    <div className="h-screen overflow-y-auto">
+    <div className="zm h-screen overflow-y-auto bg-[#f5f1e8]">
       <SafeSuspense fallback={<ScreenFallback />}>
         <CarnetSantePresentationScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} onStart={() => navigate('/')} />
       </SafeSuspense>
@@ -833,7 +833,7 @@ function CarnetSantePresentationRoute() {
 function PodcastSanteRoute() {
   const navigate = useNavigate();
   return (
-    <div className="h-screen overflow-y-auto">
+    <div className="zm h-screen overflow-y-auto bg-[#f5f1e8]">
       <SafeSuspense fallback={<ScreenFallback />}>
         <PodcastSanteScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} onStart={() => navigate('/')} />
       </SafeSuspense>
@@ -843,7 +843,7 @@ function PodcastSanteRoute() {
 function ScarificationRoute() {
   const navigate = useNavigate();
   return (
-    <div className="h-screen overflow-y-auto">
+    <div className="zm h-screen overflow-y-auto bg-[#f5f1e8]">
       <SafeSuspense fallback={<ScreenFallback />}>
         <ScarificationScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} onStart={() => navigate('/')} />
       </SafeSuspense>
@@ -853,7 +853,7 @@ function ScarificationRoute() {
 function ZounMinRoute() {
   const navigate = useNavigate();
   return (
-    <div className="h-screen overflow-y-auto">
+    <div className="zm h-screen overflow-y-auto bg-[#f5f1e8]">
       <SafeSuspense fallback={<ScreenFallback />}>
         <ZounMinScreen onStart={() => navigate('/')} />
       </SafeSuspense>
@@ -863,7 +863,7 @@ function ZounMinRoute() {
 function ZounMinPlantesRoute() {
   const navigate = useNavigate();
   return (
-    <div className="h-screen overflow-y-auto">
+    <div className="zm h-screen overflow-y-auto bg-[#f5f1e8]">
       <SafeSuspense fallback={<ScreenFallback />}>
         <ZounMinPlantesScreen onStart={() => navigate('/')} />
       </SafeSuspense>
@@ -874,7 +874,7 @@ function ZounMinPlanteRoute() {
   const navigate = useNavigate();
   const { slug = '' } = useParams();
   return (
-    <div className="h-screen overflow-y-auto">
+    <div className="zm h-screen overflow-y-auto bg-[#f5f1e8]">
       <SafeSuspense fallback={<ScreenFallback />}>
         <ZounMinPlanteScreen slug={slug} onStart={() => navigate('/')} />
       </SafeSuspense>

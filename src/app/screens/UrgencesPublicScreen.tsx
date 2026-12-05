@@ -141,7 +141,7 @@ const REGIONS = [
 export default function UrgencesPublicScreen({ onBack, onStart }: Props) {
   const start = onStart ?? (() => { window.location.href = '/auth?from=Urgences'; });
   return (
-    <div className="h-screen overflow-y-auto bg-slate-100 text-slate-900">
+    <div className="zm h-screen overflow-y-auto bg-slate-100 text-slate-900">
       <LandingNav onStart={start} />
 
       {/* HERO ÉDITORIAL avec image plein cadre */}

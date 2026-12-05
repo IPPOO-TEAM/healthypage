@@ -28,7 +28,7 @@ export default function GameDetailScreen() {
             </span>
             <span className="inline-flex items-center gap-1 text-white"><Clock className="w-3 h-3" /> {game.duration}</span>
           </div>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight">{game.name}</h1>
+          <h1 className="mt-3 text-4xl sm:text-5xl">{game.name}</h1>
           <p className="text-sm text-white mt-1">{game.tagline}</p>
         </div>
       </section>

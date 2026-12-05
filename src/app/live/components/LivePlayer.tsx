@@ -12,7 +12,7 @@ export function LiveMiniPlayer() {
 
   return (
     <div className="fixed bottom-16 inset-x-0 z-30 px-3">
-      <div className="mx-auto max-w-xl rounded-2xl bg-white ring-1 ring-[#E6EAF2] shadow-lg p-2 flex items-center gap-3">
+      <div className="mx-auto max-w-xl rounded-2xl bg-white ring-1 ring-[#e9e3d4] shadow-lg p-2 flex items-center gap-3">
         <div className="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 bg-slate-100">
           <img src={item.cover} alt="" className="w-full h-full object-cover" />
           <div className="absolute top-0.5 left-0.5 px-1 rounded bg-rose-500 text-white text-[8px] font-black">LIVE</div>
@@ -33,7 +33,7 @@ export function LiveMiniPlayer() {
         <button
           onClick={status === 'error' ? retry : toggle}
           aria-label={status === 'error' ? 'Réessayer' : playing ? 'Pause' : 'Lecture'}
-          className={`w-10 h-10 rounded-full text-white flex items-center justify-center ${status === 'error' ? 'bg-amber-500' : 'bg-[#1E5BFF]'}`}
+          className={`w-10 h-10 rounded-full text-white flex items-center justify-center ${status === 'error' ? 'bg-amber-500' : 'bg-[#22324b]'}`}
         >
           {status === 'loading' ? <Loader2 className="w-4 h-4 animate-spin" />
             : status === 'error' ? <RotateCw className="w-4 h-4" />
@@ -73,7 +73,7 @@ export function LiveFullPlayer() {
             </div>
             <div className="mt-6 text-center text-white">
               <div className="text-xs font-bold tracking-widest text-rose-400">RADIO</div>
-              <h2 className="font-black text-2xl mt-1">{item.name}</h2>
+              <h2 className="text-3xl sm:text-4xl mt-2">{item.name}</h2>
               <p className="text-white text-sm mt-1">{(item as any).tagline}</p>
               <p className="text-white text-xs mt-2">{(item as any).city} · {(item as any).country}</p>
               {status === 'loading' && (
@@ -109,7 +109,7 @@ export function LiveFullPlayer() {
             </div>
             <div className="mt-4 text-white">
               <div className="text-xs font-bold tracking-widest text-rose-400">TV · EN DIRECT</div>
-              <h2 className="font-black text-xl mt-1">{item.name}</h2>
+              <h2 className="text-2xl sm:text-3xl mt-2">{item.name}</h2>
               <p className="text-white text-sm">{(item as any).nowPlaying?.title}</p>
             </div>
           </div>
