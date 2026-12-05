@@ -138,8 +138,34 @@
 .gg-details > summary::-webkit-details-marker { display: none; }
 .gg-details[open] .gg-chevron { transform: rotate(180deg); }
 
-/* Menu public : la quarantaine de liens ne tient pas en ligne sur desktop
-   (logo et boutons étaient poussés hors écran) → tiroir à toutes les tailles. */
-.zm .hp-nav-links { display: none; }
-.zm .hp-nav-burger { display: inline-flex; }
-.zm .hp-nav-drawer { display: block; }
+/* Header public (LandingNav) — rubriques en méga-menu à partir de xl, menu plein écran en dessous. */
+@layer components {
+  .hp-header { font-family: Urbanist, ui-sans-serif, system-ui, sans-serif; }
+  .hp-mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .hp-eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+  .hp-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-bottom: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 1px;
+    transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hp-link:hover { background-size: 0% 1px; background-position: 100% 100%; }
+  .hp-link svg { width: 0.9rem; height: 0.9rem; }
+  .hp-img-zoom { transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1); }
+  .group:hover .hp-img-zoom { transform: scale(1.045); }
+}
