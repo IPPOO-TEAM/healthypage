@@ -72,14 +72,25 @@ const SPECIALITES: Specialite[] = [
   { name: 'Tattoo-Thérapie', desc: "Approche psychocorporelle permettant l'expression de soi, la reconstruction identitaire, la valorisation personnelle et l'art-thérapie.", Icon: PenTool, img: 'https://images.unsplash.com/photo-1629223025308-e6e28a259984?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080&q=80', grad: 'from-rose-500 to-fuchsia-600', secondary: true },
 ];
 
+const CARD_THEMES = [
+  { border: 'border-rose-300', title: 'text-rose-700' },
+  { border: 'border-amber-300', title: 'text-amber-700' },
+  { border: 'border-emerald-300', title: 'text-emerald-700' },
+  { border: 'border-sky-300', title: 'text-sky-700' },
+  { border: 'border-violet-300', title: 'text-violet-700' },
+  { border: 'border-orange-300', title: 'text-orange-700' },
+  { border: 'border-cyan-300', title: 'text-cyan-700' },
+  { border: 'border-fuchsia-300', title: 'text-fuchsia-700' },
+];
+
 interface Props { onBack?: () => void }
 
 export default function SpecialitesScreen({ onBack }: Props) {
   return (
-    <div className="min-h-full bg-white">
+    <div className="min-h-full bg-slate-100 text-slate-900">
       <LandingNav onStart={() => { window.location.href = '/'; }} />
 
-      <section className="relative overflow-hidden bg-gradient-to-b from-rose-50/60 via-white to-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-rose-200 via-pink-100 to-fuchsia-200 border-y border-rose-300">
         <div className="absolute -top-20 -right-20 w-[28rem] h-[28rem] bg-rose-200/50 blur-3xl rounded-full pointer-events-none" />
         <div className="absolute -bottom-20 -left-20 w-[28rem] h-[28rem] bg-fuchsia-200/40 blur-3xl rounded-full pointer-events-none" />
         <div className="relative max-w-6xl mx-auto px-4 py-14 sm:py-20 text-center">
@@ -105,10 +116,11 @@ export default function SpecialitesScreen({ onBack }: Props) {
           {SPECIALITES.filter(s => !s.secondary).map((s, i) => {
             const { Icon } = s;
             const reverse = i % 2 === 1;
+            const t = CARD_THEMES[i % CARD_THEMES.length];
             return (
               <article
                 key={s.name}
-                className="group grid lg:grid-cols-12 gap-6 lg:gap-10 items-stretch rounded-3xl overflow-hidden bg-white ring-1 ring-slate-100 shadow-sm hover:shadow-md transition"
+                className={`group grid lg:grid-cols-12 gap-6 lg:gap-10 items-stretch rounded-3xl overflow-hidden bg-white border ${t.border} shadow-sm hover:shadow-md transition`}
               >
                 <div className={`lg:col-span-7 relative ${reverse ? 'lg:order-2' : ''}`}>
                   <ImageWithFallback
@@ -125,7 +137,7 @@ export default function SpecialitesScreen({ onBack }: Props) {
                       <Icon className="w-5 h-5 text-white" />
                     </div>
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 leading-tight">{s.name}</h2>
+                  <h2 className={`text-2xl sm:text-3xl font-bold ${t.title} leading-tight`}>{s.name}</h2>
                   <p className="mt-3 text-slate-600 leading-relaxed">{s.desc}</p>
                 </div>
               </article>
@@ -134,8 +146,8 @@ export default function SpecialitesScreen({ onBack }: Props) {
         </div>
 
         <div className="mt-20 mb-10 text-center">
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">
-            Autres <span className="bg-gradient-to-br from-rose-600 via-fuchsia-600 to-amber-500 bg-clip-text text-transparent">Spécialités</span>
+          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-violet-700">
+            Autres <span className="bg-gradient-to-br from-violet-600 via-fuchsia-600 to-cyan-500 bg-clip-text text-transparent">Spécialités</span>
           </h2>
           <p className="mt-3 text-slate-600 max-w-2xl mx-auto">Approches innovantes et thérapies complémentaires pour un bien-être global.</p>
         </div>
@@ -144,10 +156,11 @@ export default function SpecialitesScreen({ onBack }: Props) {
           {SPECIALITES.filter(s => s.secondary).map((s, i) => {
             const { Icon } = s;
             const reverse = i % 2 === 1;
+            const t = CARD_THEMES[(i + 3) % CARD_THEMES.length];
             return (
               <article
                 key={s.name}
-                className="group grid lg:grid-cols-12 gap-6 lg:gap-10 items-stretch rounded-3xl overflow-hidden bg-white ring-1 ring-slate-100 shadow-sm hover:shadow-md transition"
+                className={`group grid lg:grid-cols-12 gap-6 lg:gap-10 items-stretch rounded-3xl overflow-hidden bg-white border ${t.border} shadow-sm hover:shadow-md transition`}
               >
                 <div className={`lg:col-span-7 relative ${reverse ? 'lg:order-2' : ''}`}>
                   <ImageWithFallback
@@ -164,7 +177,7 @@ export default function SpecialitesScreen({ onBack }: Props) {
                       <Icon className="w-5 h-5 text-white" />
                     </div>
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 leading-tight">{s.name}</h2>
+                  <h2 className={`text-2xl sm:text-3xl font-bold ${t.title} leading-tight`}>{s.name}</h2>
                   <p className="mt-3 text-slate-600 leading-relaxed">{s.desc}</p>
                 </div>
               </article>

@@ -29,22 +29,23 @@ const BENEFITS = [
 export default function JeuxPublicScreen({ onBack, onStart }: Props) {
   const start = onStart ?? (() => { window.location.href = '/auth?from=Jeux'; });
   return (
-    <div className="h-screen overflow-y-auto bg-white">
+    <div className="h-screen overflow-y-auto bg-slate-100 text-slate-900">
       <LandingNav onStart={start} />
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-violet-50 via-white to-fuchsia-50/40">
-        <div className="absolute -top-32 -right-32 w-[28rem] h-[28rem] bg-violet-200/40 blur-3xl rounded-full" />
-        <div className="absolute -bottom-24 -left-24 w-[24rem] h-[24rem] bg-fuchsia-200/40 blur-3xl rounded-full" />
+      <section className="relative overflow-hidden bg-gradient-to-br from-violet-200 via-fuchsia-100 to-purple-200 border-y border-violet-300">
+        <div className="absolute -top-32 -right-32 w-[28rem] h-[28rem] bg-violet-300/40 blur-3xl rounded-full" />
+        <div className="absolute -bottom-24 -left-24 w-[24rem] h-[24rem] bg-fuchsia-300/40 blur-3xl rounded-full" />
         <div className="relative max-w-6xl mx-auto px-4 py-16 sm:py-24 grid lg:grid-cols-2 gap-10 items-center">
           <div>
             <p className="inline-flex items-center gap-2 text-xs text-violet-800 font-medium uppercase tracking-wide">
               <Gamepad2 className="w-3.5 h-3.5" /> Jeux & Bien-être
             </p>
             <h1 className="mt-5 text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
-              Jouer pour mieux comprendre, mieux vivre.
+              Jouer pour mieux comprendre,{' '}
+              <span className="bg-gradient-to-r from-violet-600 via-fuchsia-500 to-rose-500 bg-clip-text text-transparent">mieux vivre.</span>
             </h1>
             <p className="mt-5 text-slate-700 leading-relaxed text-[15px] sm:text-base">
-              La rubrique <strong>Jeux</strong> de HEALTHY PAGE transforme la prévention en moments de plaisir.
+              La rubrique <strong className="text-violet-700">Jeux</strong> de HEALTHY PAGE transforme la prévention en moments de plaisir.
               Quiz, puzzles, défis multijoueurs et mini-jeux pédagogiques&nbsp;: chaque partie renforce
               votre culture santé tout en stimulant votre cerveau.
             </p>
@@ -74,14 +75,15 @@ export default function JeuxPublicScreen({ onBack, onStart }: Props) {
         </div>
       </section>
 
-      <section id="jeux" className="max-w-6xl mx-auto px-4 py-14 sm:py-20">
+      <section id="jeux" className="relative overflow-hidden bg-gradient-to-br from-sky-200 via-cyan-100 to-blue-200 border-y border-sky-300">
+        <div className="relative max-w-6xl mx-auto px-4 py-14 sm:py-20">
         <div className="text-center mb-10">
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight">Six jeux pour apprendre en s'amusant</h2>
-          <p className="mt-3 text-slate-600">Du quiz éclair au défi familial, il y en a pour tous les âges.</p>
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-sky-700">Six jeux pour apprendre en s'amusant</h2>
+          <p className="mt-3 text-slate-700">Du quiz éclair au défi familial, il y en a pour tous les âges.</p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {GAMES.map(({ Icon, title, desc, tone, minutes }) => (
-            <div key={title} className="group bg-white rounded-2xl p-6 border border-slate-200 hover:shadow-xl hover:border-violet-300 transition">
+            <div key={title} className="group bg-white rounded-2xl p-6 border border-sky-300 shadow-sm hover:shadow-xl hover:border-sky-400 transition">
               <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${tone} text-white flex items-center justify-center shadow-md`}>
                 <Icon className="w-6 h-6" />
               </div>
@@ -90,21 +92,22 @@ export default function JeuxPublicScreen({ onBack, onStart }: Props) {
                 <span className="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">{minutes}</span>
               </div>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">{desc}</p>
-              <button onClick={start} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-violet-700 hover:text-violet-900">
+              <button onClick={start} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-sky-700 hover:text-sky-900">
                 Jouer <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           ))}
         </div>
+        </div>
       </section>
 
-      <section className="bg-gradient-to-br from-slate-50 to-violet-50/30 border-y border-slate-100">
+      <section className="relative overflow-hidden bg-gradient-to-br from-emerald-200 via-lime-100 to-green-200 border-y border-emerald-300">
         <div className="max-w-6xl mx-auto px-4 py-14 sm:py-20 grid lg:grid-cols-2 gap-10 items-center">
           <div>
             <p className="inline-flex items-center gap-2 text-xs text-emerald-800 font-medium uppercase tracking-wide">
               <Star className="w-3.5 h-3.5" /> Pourquoi jouer&nbsp;?
             </p>
-            <h2 className="mt-4 text-2xl sm:text-4xl font-bold tracking-tight">Le jeu, un allié de santé.</h2>
+            <h2 className="mt-4 text-2xl sm:text-4xl font-bold tracking-tight text-emerald-700">Le jeu, un allié de santé.</h2>
             <p className="mt-4 text-slate-700 leading-relaxed">
               Nos jeux ne sont pas que divertissants&nbsp;: ils s'appuient sur des protocoles d'éducation à la santé
               et participent au programme fidélité HEALTHY PAGE. Chaque victoire compte.
@@ -112,31 +115,31 @@ export default function JeuxPublicScreen({ onBack, onStart }: Props) {
             <ul className="mt-6 space-y-3">
               {BENEFITS.map((b) => (
                 <li key={b} className="flex items-start gap-3 text-slate-700">
-                  <CheckCircle2 className="w-5 h-5 text-violet-500 mt-0.5 flex-shrink-0" /> {b}
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" /> {b}
                 </li>
               ))}
             </ul>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+            <div className="bg-white rounded-2xl p-5 border border-amber-300 shadow-sm">
               <Trophy className="w-7 h-7 text-amber-500" />
-              <div className="mt-3 text-3xl font-bold">128</div>
-              <div className="text-xs text-slate-500">badges à débloquer</div>
+              <div className="mt-3 text-3xl font-bold text-amber-700">128</div>
+              <div className="text-xs text-slate-600">badges à débloquer</div>
             </div>
-            <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm mt-6">
+            <div className="bg-white rounded-2xl p-5 border border-sky-300 shadow-sm mt-6">
               <Users className="w-7 h-7 text-sky-500" />
-              <div className="mt-3 text-3xl font-bold">+12 000</div>
-              <div className="text-xs text-slate-500">parties par mois</div>
+              <div className="mt-3 text-3xl font-bold text-sky-700">+12 000</div>
+              <div className="text-xs text-slate-600">parties par mois</div>
             </div>
-            <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+            <div className="bg-white rounded-2xl p-5 border border-violet-300 shadow-sm">
               <Brain className="w-7 h-7 text-violet-500" />
-              <div className="mt-3 text-3xl font-bold">6</div>
-              <div className="text-xs text-slate-500">univers de jeu</div>
+              <div className="mt-3 text-3xl font-bold text-violet-700">6</div>
+              <div className="text-xs text-slate-600">univers de jeu</div>
             </div>
-            <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm mt-6">
+            <div className="bg-white rounded-2xl p-5 border border-rose-300 shadow-sm mt-6">
               <Sparkles className="w-7 h-7 text-rose-500" />
-              <div className="mt-3 text-3xl font-bold">100%</div>
-              <div className="text-xs text-slate-500">santé positive</div>
+              <div className="mt-3 text-3xl font-bold text-rose-700">100%</div>
+              <div className="text-xs text-slate-600">santé positive</div>
             </div>
           </div>
         </div>

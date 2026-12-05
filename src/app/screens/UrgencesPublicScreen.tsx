@@ -141,7 +141,7 @@ const REGIONS = [
 export default function UrgencesPublicScreen({ onBack, onStart }: Props) {
   const start = onStart ?? (() => { window.location.href = '/auth?from=Urgences'; });
   return (
-    <div className="h-screen overflow-y-auto bg-stone-50">
+    <div className="h-screen overflow-y-auto bg-slate-100 text-slate-900">
       <LandingNav onStart={start} />
 
       {/* HERO ÉDITORIAL avec image plein cadre */}
@@ -187,7 +187,7 @@ export default function UrgencesPublicScreen({ onBack, onStart }: Props) {
             <a
               key={title}
               href={tel}
-              className="group relative bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-xl hover:shadow-2xl transition"
+              className="group relative bg-white rounded-3xl overflow-hidden border border-rose-300 shadow-xl hover:shadow-2xl transition"
             >
               <div className="relative h-44 overflow-hidden">
                 <ImageWithFallback src={image} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
@@ -221,19 +221,20 @@ export default function UrgencesPublicScreen({ onBack, onStart }: Props) {
       </section>
 
       {/* RÉFLEXES — 4 ÉTAPES IMAGÉES */}
-      <section className="max-w-7xl mx-auto px-4 mt-24">
+      <section className="relative overflow-hidden bg-gradient-to-br from-amber-200 via-yellow-100 to-orange-200 border-y border-orange-300 mt-24">
+        <div className="relative max-w-7xl mx-auto px-4 py-16">
         <div className="flex items-end justify-between gap-6 mb-8">
           <div>
-            <p className="inline-flex items-center gap-2 text-xs text-rose-700 font-medium uppercase tracking-wide">
+            <p className="inline-flex items-center gap-2 text-xs text-orange-700 font-medium uppercase tracking-wide">
               <Sparkles className="w-3.5 h-3.5" /> Les bons réflexes
             </p>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">Quatre gestes qui sauvent.</h2>
-            <p className="mt-2 text-stone-600 max-w-xl">Une marche à suivre claire, du premier appel à l'arrivée des secours.</p>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-orange-700">Quatre gestes qui sauvent.</h2>
+            <p className="mt-2 text-slate-700 max-w-xl">Une marche à suivre claire, du premier appel à l'arrivée des secours.</p>
           </div>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {STEPS.map(({ Icon, title, desc, image }, i) => (
-            <article key={title} className="group relative bg-white rounded-3xl overflow-hidden border border-stone-200 hover:shadow-xl transition">
+            <article key={title} className="group relative bg-white rounded-3xl overflow-hidden border border-orange-300 shadow-sm hover:shadow-xl transition">
               <div className="relative h-40 overflow-hidden">
                 <ImageWithFallback src={image} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                 <div className="absolute inset-0 bg-gradient-to-t from-stone-900/60 via-stone-900/10 to-transparent" />
@@ -245,26 +246,28 @@ export default function UrgencesPublicScreen({ onBack, onStart }: Props) {
                 </div>
               </div>
               <div className="p-5">
-                <div className="font-bold text-stone-900">{title}</div>
-                <p className="mt-1.5 text-sm text-stone-600 leading-relaxed">{desc}</p>
+                <div className="font-bold text-orange-700">{title}</div>
+                <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{desc}</p>
               </div>
             </article>
           ))}
         </div>
+        </div>
       </section>
 
       {/* HÔPITAUX DE RÉFÉRENCE */}
-      <section className="max-w-7xl mx-auto px-4 mt-24">
+      <section className="relative overflow-hidden bg-gradient-to-br from-sky-200 via-blue-100 to-cyan-200 border-y border-sky-300">
+        <div className="relative max-w-7xl mx-auto px-4 py-16">
         <div className="text-center mb-10 max-w-2xl mx-auto">
-          <p className="inline-flex items-center gap-2 text-xs text-emerald-700 font-medium uppercase tracking-wide">
+          <p className="inline-flex items-center gap-2 text-xs text-sky-700 font-medium uppercase tracking-wide">
             <Hospital className="w-3.5 h-3.5" /> Hôpitaux de référence du Bénin
           </p>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">Le bon hôpital, dans le bon département.</h2>
-          <p className="mt-2 text-stone-600">Numéros et plateaux techniques pour orienter vos urgences au plus vite.</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-sky-700">Le bon hôpital, dans le bon département.</h2>
+          <p className="mt-2 text-slate-700">Numéros et plateaux techniques pour orienter vos urgences au plus vite.</p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {HOSPITALS.map(({ name, role, city, phone, image, Icon, accent }) => (
-            <article key={name} className="relative rounded-3xl overflow-hidden border border-stone-200 bg-white shadow-sm hover:shadow-lg transition">
+            <article key={name} className="relative rounded-3xl overflow-hidden border border-sky-300 bg-white shadow-sm hover:shadow-lg transition">
               <div className="relative h-44">
                 <ImageWithFallback src={image} alt={name} className="absolute inset-0 w-full h-full object-cover" />
                 <div className={`absolute inset-0 bg-gradient-to-br ${accent} opacity-80 mix-blend-multiply`} />
@@ -280,14 +283,15 @@ export default function UrgencesPublicScreen({ onBack, onStart }: Props) {
                 </div>
               </div>
               <div className="p-4">
-                <div className="text-[11px] uppercase tracking-wider text-stone-500">{role}</div>
-                <a href={`tel:${phone.replace(/\s/g, '')}`} className="mt-2 flex items-center justify-between text-sm font-semibold text-stone-900 hover:text-rose-700">
+                <div className="text-[11px] uppercase tracking-wider text-slate-500">{role}</div>
+                <a href={`tel:${phone.replace(/\s/g, '')}`} className="mt-2 flex items-center justify-between text-sm font-semibold text-slate-900 hover:text-sky-700">
                   <span className="inline-flex items-center gap-1.5"><Phone className="w-4 h-4" /> {phone}</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
             </article>
           ))}
+        </div>
         </div>
       </section>
 
@@ -306,7 +310,7 @@ export default function UrgencesPublicScreen({ onBack, onStart }: Props) {
             <p className="inline-flex items-center gap-2 text-xs text-white/90 font-medium uppercase tracking-wide">
               <Radio className="w-3.5 h-3.5" /> Protocole de secours
             </p>
-            <h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight">Avant l'arrivée des secours.</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-rose-300">Avant l'arrivée des secours.</h2>
             <p className="mt-3 text-white/80 leading-relaxed max-w-xl">
               Quelques gestes bien exécutés peuvent stabiliser une situation critique. Gardez ces réflexes en tête.
             </p>
@@ -323,14 +327,15 @@ export default function UrgencesPublicScreen({ onBack, onStart }: Props) {
       </section>
 
       {/* COUVERTURE TERRITORIALE */}
-      <section className="max-w-7xl mx-auto px-4 mt-24">
+      <section className="relative overflow-hidden bg-gradient-to-br from-emerald-200 via-lime-100 to-teal-200 border-y border-emerald-300 mt-24">
+        <div className="relative max-w-7xl mx-auto px-4 py-16">
         <div className="flex items-end justify-between gap-6 mb-8 flex-wrap">
           <div>
-            <p className="inline-flex items-center gap-2 text-xs text-amber-800 font-medium uppercase tracking-wide">
+            <p className="inline-flex items-center gap-2 text-xs text-emerald-800 font-medium uppercase tracking-wide">
               <MapPin className="w-3.5 h-3.5" /> Couverture territoriale
             </p>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">Du Littoral au Borgou.</h2>
-            <p className="mt-2 text-stone-600 max-w-xl">Les mêmes numéros partout au Bénin, des relais hospitaliers dans chaque département.</p>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-emerald-700">Du Littoral au Borgou.</h2>
+            <p className="mt-2 text-slate-700 max-w-xl">Les mêmes numéros partout au Bénin, des relais hospitaliers dans chaque département.</p>
           </div>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -348,6 +353,7 @@ export default function UrgencesPublicScreen({ onBack, onStart }: Props) {
               </div>
             </article>
           ))}
+        </div>
         </div>
       </section>
 

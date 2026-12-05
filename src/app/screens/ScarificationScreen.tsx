@@ -129,19 +129,19 @@ const ADDITIONNELLE = [
 export default function ScarificationScreen({ onStart }: Props) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   return (
-    <div className="min-h-screen bg-stone-50 text-slate-900">
+    <div className="min-h-screen bg-slate-100 text-slate-900">
       <LandingNav onStart={onStart ?? (() => {})} />
 
       {/* Hero éditorial */}
-      <section className="relative">
+      <section className="relative overflow-hidden bg-gradient-to-br from-amber-200 via-orange-100 to-yellow-200 border-b border-amber-300">
         <div className="max-w-6xl mx-auto px-5 pt-10 pb-12 sm:pt-16 sm:pb-20">
           <div className="grid lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7">
               <motion.h1 {...fadeUp} className="mt-4 text-[2rem] sm:text-5xl lg:text-6xl tracking-tight leading-[1.05]">
-                Scarification, Tattoo-thérapie<br />
-                <span className="italic font-serif text-amber-800">& médecine</span> traditionnelle.
+                <span className="bg-gradient-to-r from-orange-600 via-amber-500 to-red-500 bg-clip-text text-transparent">Scarification, Tattoo-thérapie</span><br />
+                <span className="italic font-serif text-amber-700">& médecine</span> traditionnelle.
               </motion.h1>
-              <p className="mt-6 text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
+              <p className="mt-6 text-base sm:text-lg text-slate-700 max-w-xl leading-relaxed">
                 Un dialogue entre savoirs ancestraux africains et science moderne, au service d'une prise en charge globale, sécurisée et profondément humaine.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -173,16 +173,16 @@ export default function ScarificationScreen({ onStart }: Props) {
       </section>
 
       {/* Concept band */}
-      <section id="approches" className="border-y border-stone-200 bg-white">
+      <section id="approches" className="relative overflow-hidden border-y border-rose-300 bg-gradient-to-br from-rose-200 via-pink-100 to-fuchsia-200">
         <div className="max-w-6xl mx-auto px-5 py-10 sm:py-14 grid sm:grid-cols-3 gap-8">
           {[
             { n: '01', t: 'Scarification thérapeutique', d: 'Micro-stimulation cutanée encadrée et hygiénique.' },
             { n: '02', t: 'Tattoo-thérapie', d: 'Reconstruction identitaire et émotionnelle par le geste.' },
             { n: '03', t: 'Médecine traditionnelle', d: 'Plantes, rituels et lecture holistique du soin.' },
           ].map((b) => (
-            <div key={b.n}>
-              <div className="text-amber-800 font-serif italic">{b.n}</div>
-              <div className="mt-2 text-lg tracking-tight">{b.t}</div>
+            <div key={b.n} className="bg-white rounded-2xl border border-rose-300 shadow-sm p-5">
+              <div className="text-rose-700 font-serif italic">{b.n}</div>
+              <div className="mt-2 text-lg tracking-tight text-rose-700">{b.t}</div>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">{b.d}</p>
             </div>
           ))}
@@ -190,11 +190,11 @@ export default function ScarificationScreen({ onStart }: Props) {
       </section>
 
       {/* Parcours patient */}
-      <section className="bg-white border-b border-stone-200">
+      <section className="relative overflow-hidden bg-gradient-to-b from-emerald-200 via-lime-100 to-green-100 border-b border-emerald-300">
         <div className="max-w-6xl mx-auto px-5 py-16 sm:py-20">
           <div className="max-w-2xl">
-            <h2 className="mt-3 text-3xl sm:text-4xl tracking-tight leading-tight">
-              Quatre étapes, une <span className="italic font-serif text-amber-800">attention</span> constante.
+            <h2 className="mt-3 text-3xl sm:text-4xl tracking-tight leading-tight text-emerald-700">
+              Quatre étapes, une <span className="italic font-serif text-lime-700">attention</span> constante.
             </h2>
           </div>
           <ol className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -205,14 +205,14 @@ export default function ScarificationScreen({ onStart }: Props) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="relative pt-6"
+                className="relative pt-6 bg-white rounded-2xl border border-emerald-300 shadow-sm p-5"
               >
-                <div className="absolute top-0 left-0 right-0 h-px bg-stone-200">
-                  <div className="absolute top-0 left-0 h-px bg-amber-700" style={{ width: `${(i + 1) * 25}%` }} />
+                <div className="absolute top-0 left-0 right-0 h-px bg-emerald-200">
+                  <div className="absolute top-0 left-0 h-px bg-emerald-700" style={{ width: `${(i + 1) * 25}%` }} />
                 </div>
-                <div className="font-serif italic text-amber-800">{n}</div>
-                <Icon className="w-7 h-7 text-slate-900 mt-3" strokeWidth={1.5} />
-                <div className="mt-3 text-lg tracking-tight">{t}</div>
+                <div className="font-serif italic text-emerald-700">{n}</div>
+                <Icon className="w-7 h-7 text-emerald-600 mt-3" strokeWidth={1.5} />
+                <div className="mt-3 text-lg tracking-tight text-emerald-700">{t}</div>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">{d}</p>
               </motion.li>
             ))}
@@ -221,11 +221,11 @@ export default function ScarificationScreen({ onStart }: Props) {
       </section>
 
       {/* Galerie horizontale immersive */}
-      <section className="py-12 sm:py-16 bg-stone-50">
+      <section className="relative overflow-hidden py-12 sm:py-16 bg-gradient-to-br from-violet-200 via-purple-100 to-fuchsia-200 border-y border-violet-300">
         <div className="max-w-6xl mx-auto px-5 mb-6 flex items-end justify-between gap-4">
           <div>
-            <h3 className="mt-2 text-2xl sm:text-3xl tracking-tight">
-              Savoir-faire & <span className="italic font-serif text-amber-800">références</span>.
+            <h3 className="mt-2 text-2xl sm:text-3xl tracking-tight text-violet-700">
+              Savoir-faire & <span className="italic font-serif text-fuchsia-700">références</span>.
             </h3>
           </div>
           <div className="text-xs text-slate-500 hidden sm:block">← faire défiler →</div>
@@ -265,8 +265,8 @@ export default function ScarificationScreen({ onStart }: Props) {
       </section>
 
       {/* Approche 01 — Scarification */}
-      <section className="max-w-6xl mx-auto px-5 py-14 sm:py-20">
-        <div className="grid lg:grid-cols-12 gap-10 items-start">
+      <section className="relative overflow-hidden bg-gradient-to-br from-teal-200 via-cyan-100 to-sky-200 border-y border-teal-300">
+        <div className="max-w-6xl mx-auto px-5 py-14 sm:py-20 grid lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5">
             <div className="aspect-[4/5] rounded-2xl overflow-hidden">
               <ImageWithFallback src={IMG.scari} alt="Soin cutané rituel" className="w-full h-full object-cover" />
@@ -281,11 +281,11 @@ export default function ScarificationScreen({ onStart }: Props) {
             </div>
           </div>
           <div className="lg:col-span-7">
-            <div className="font-serif italic text-amber-800 text-2xl">01</div>
-            <h2 className="mt-2 text-3xl sm:text-4xl tracking-tight leading-tight">
-              La <span className="italic font-serif">scarification</span> thérapeutique.
+            <div className="font-serif italic text-teal-700 text-2xl">01</div>
+            <h2 className="mt-2 text-3xl sm:text-4xl tracking-tight leading-tight text-teal-700">
+              La <span className="italic font-serif text-cyan-700">scarification</span> thérapeutique.
             </h2>
-            <p className="mt-3 text-amber-800">Entre héritage ancestral et science moderne</p>
+            <p className="mt-3 text-cyan-700">Entre héritage ancestral et science moderne</p>
             <p className="mt-6 text-slate-700 leading-relaxed">
               Utilisée depuis des siècles dans de nombreuses cultures africaines, la scarification est une technique <span className="italic">symbolique, curative et identitaire</span>. Elle servait à traiter des douleurs, évacuer des congestions, faire pénétrer des plantes médicinales, ou marquer une étape spirituelle.
             </p>
@@ -294,8 +294,8 @@ export default function ScarificationScreen({ onStart }: Props) {
             </p>
             <ul className="mt-7 space-y-3">
               {SCARI_BENEFITS.map(({ Icon, t }) => (
-                <li key={t} className="flex items-start gap-3 border-b border-stone-200 pb-3">
-                  <Icon className="w-5 h-5 text-amber-700 flex-shrink-0 mt-0.5" />
+                <li key={t} className="flex items-start gap-3 border-b border-teal-200 pb-3">
+                  <Icon className="w-5 h-5 text-teal-600 flex-shrink-0 mt-0.5" />
                   <span className="text-slate-700 leading-relaxed">{t}</span>
                 </li>
               ))}
@@ -309,7 +309,6 @@ export default function ScarificationScreen({ onStart }: Props) {
           </div>
         </div>
       </section>
-
       {/* Approche 02 — Tattoo-thérapie (full-bleed dark) */}
       <section className="relative bg-slate-950 text-white overflow-hidden">
         <div className="absolute inset-0 opacity-40">
@@ -344,14 +343,14 @@ export default function ScarificationScreen({ onStart }: Props) {
       </section>
 
       {/* Approche 03 — Médecine traditionnelle */}
-      <section className="max-w-6xl mx-auto px-5 py-14 sm:py-20">
-        <div className="grid lg:grid-cols-12 gap-10">
+      <section className="relative overflow-hidden bg-gradient-to-br from-orange-200 via-amber-100 to-red-200 border-y border-orange-300">
+        <div className="max-w-6xl mx-auto px-5 py-14 sm:py-20 grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5">
-            <div className="font-serif italic text-emerald-800 text-2xl">03</div>
-            <h2 className="mt-2 text-3xl sm:text-4xl tracking-tight leading-tight">
-              La médecine <span className="italic font-serif text-emerald-800">traditionnelle</span> & ancestrale.
+            <div className="font-serif italic text-orange-700 text-2xl">03</div>
+            <h2 className="mt-2 text-3xl sm:text-4xl tracking-tight leading-tight text-orange-700">
+              La médecine <span className="italic font-serif text-red-700">traditionnelle</span> & ancestrale.
             </h2>
-            <p className="mt-3 text-slate-600">Un trésor complémentaire, transmis de génération en génération.</p>
+            <p className="mt-3 text-slate-700">Un trésor complémentaire, transmis de génération en génération.</p>
             <div className="mt-6 aspect-[4/5] rounded-2xl overflow-hidden">
               <ImageWithFallback src={IMG.trad} alt="Médecine traditionnelle" className="w-full h-full object-cover" />
             </div>
@@ -424,11 +423,12 @@ export default function ScarificationScreen({ onStart }: Props) {
       </section>
 
       {/* Praticiens vedettes */}
-      <section className="max-w-6xl mx-auto px-5 py-16 sm:py-20">
+      <section className="relative overflow-hidden bg-gradient-to-br from-sky-200 via-blue-100 to-cyan-200 border-y border-sky-300">
+        <div className="max-w-6xl mx-auto px-5 py-16 sm:py-20">
         <div className="flex items-end justify-between gap-4 mb-10">
           <div className="max-w-xl">
-            <h2 className="mt-3 text-3xl sm:text-4xl tracking-tight leading-tight">
-              Des thérapeutes <span className="italic font-serif text-amber-800">formés</span>, près de chez vous.
+            <h2 className="mt-3 text-3xl sm:text-4xl tracking-tight leading-tight text-sky-700">
+              Des thérapeutes <span className="italic font-serif text-blue-700">formés</span>, près de chez vous.
             </h2>
           </div>
           <a href="#" className="hidden sm:inline-flex items-center gap-2 text-sm tracking-tight underline underline-offset-4">
@@ -443,13 +443,13 @@ export default function ScarificationScreen({ onStart }: Props) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="group"
+              className="group bg-white rounded-2xl border border-sky-300 shadow-sm p-3"
             >
               <div className="aspect-[4/5] rounded-2xl overflow-hidden mb-4">
                 <ImageWithFallback src={p.img} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               </div>
-              <div className="text-xs text-amber-800 tracking-[0.2em] uppercase">{p.spec}</div>
-              <div className="mt-2 text-lg tracking-tight">{p.name}</div>
+              <div className="text-xs text-sky-700 tracking-[0.2em] uppercase">{p.spec}</div>
+              <div className="mt-2 text-lg tracking-tight text-blue-700">{p.name}</div>
               <div className="mt-1 text-sm text-slate-500 inline-flex items-center gap-1">
                 <MapPin className="w-3.5 h-3.5" /> {p.city}
               </div>
@@ -460,20 +460,21 @@ export default function ScarificationScreen({ onStart }: Props) {
           <div className="text-xs text-slate-500 tracking-[0.2em] uppercase mb-4">Centres partenaires</div>
           <div className="flex flex-wrap gap-2">
             {CENTERS.map((c) => (
-              <span key={c} className="px-4 py-2 border border-stone-300 rounded-full text-sm inline-flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-amber-700" /> {c}
+              <span key={c} className="px-4 py-2 bg-white border border-sky-300 rounded-full text-sm inline-flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-sky-700" /> {c}
               </span>
             ))}
           </div>
         </div>
+        </div>
       </section>
 
       {/* Témoignages */}
-      <section className="bg-white border-y border-stone-200">
+      <section className="relative overflow-hidden bg-gradient-to-b from-fuchsia-200 via-pink-100 to-rose-100 border-y border-fuchsia-300">
         <div className="max-w-6xl mx-auto px-5 py-16 sm:py-20">
           <div className="max-w-2xl">
-            <h2 className="mt-3 text-3xl sm:text-4xl tracking-tight leading-tight">
-              Ils ont <span className="italic font-serif text-amber-800">vécu</span> l'expérience.
+            <h2 className="mt-3 text-3xl sm:text-4xl tracking-tight leading-tight text-fuchsia-700">
+              Ils ont <span className="italic font-serif text-rose-700">vécu</span> l'expérience.
             </h2>
           </div>
           <div className="mt-10 grid md:grid-cols-3 gap-6">
@@ -484,9 +485,9 @@ export default function ScarificationScreen({ onStart }: Props) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.1 }}
-                className="bg-stone-50 rounded-2xl p-6 border border-stone-200"
+                className="bg-white rounded-2xl p-6 border border-fuchsia-300 shadow-sm"
               >
-                <Quote className="w-6 h-6 text-amber-700" />
+                <Quote className="w-6 h-6 text-fuchsia-700" />
                 <blockquote className="mt-4 text-slate-700 leading-relaxed italic">
                   « {t.q} »
                 </blockquote>
@@ -501,11 +502,12 @@ export default function ScarificationScreen({ onStart }: Props) {
       </section>
 
       {/* Carnets éditoriaux */}
-      <section className="max-w-6xl mx-auto px-5 py-16 sm:py-20">
+      <section className="relative overflow-hidden bg-gradient-to-br from-yellow-200 via-amber-100 to-orange-200 border-y border-amber-300">
+        <div className="max-w-6xl mx-auto px-5 py-16 sm:py-20">
         <div className="flex items-end justify-between gap-4 mb-10">
           <div className="max-w-xl">
-            <h2 className="mt-3 text-3xl sm:text-4xl tracking-tight leading-tight">
-              Lectures pour <span className="italic font-serif text-amber-800">prolonger</span> la rencontre.
+            <h2 className="mt-3 text-3xl sm:text-4xl tracking-tight leading-tight text-amber-700">
+              Lectures pour <span className="italic font-serif text-orange-700">prolonger</span> la rencontre.
             </h2>
           </div>
           <a href="#" className="hidden sm:inline-flex items-center gap-2 text-sm tracking-tight underline underline-offset-4">
@@ -520,34 +522,36 @@ export default function ScarificationScreen({ onStart }: Props) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="group cursor-pointer"
+              className="group cursor-pointer bg-white rounded-2xl border border-amber-300 shadow-sm p-3"
             >
               <div className="aspect-[4/3] rounded-2xl overflow-hidden mb-5">
                 <ImageWithFallback src={a.img} alt={a.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               </div>
               <div className="flex items-center gap-3 text-xs">
-                <span className="px-3 py-1 border border-stone-300 rounded-full tracking-[0.15em] uppercase">{a.tag}</span>
+                <span className="px-3 py-1 border border-amber-300 rounded-full tracking-[0.15em] uppercase text-amber-700">{a.tag}</span>
                 <span className="text-slate-500 inline-flex items-center gap-1"><BookOpen className="w-3.5 h-3.5" /> {a.read}</span>
               </div>
-              <h3 className="mt-4 text-lg sm:text-xl tracking-tight leading-snug group-hover:text-amber-800 transition-colors">
+              <h3 className="mt-4 text-lg sm:text-xl tracking-tight leading-snug text-amber-700 group-hover:text-orange-700 transition-colors">
                 {a.title}
               </h3>
-              <div className="mt-3 inline-flex items-center gap-1 text-sm text-amber-800">
+              <div className="mt-3 inline-flex items-center gap-1 text-sm text-orange-700">
                 Lire <ArrowRight className="w-4 h-4" />
               </div>
             </motion.article>
           ))}
         </div>
+        </div>
       </section>
 
       {/* FAQ */}
-      <section className="max-w-3xl mx-auto px-5 py-16 sm:py-24">
+      <section className="relative overflow-hidden bg-gradient-to-b from-violet-200 via-purple-100 to-indigo-100 border-y border-violet-300">
+        <div className="max-w-3xl mx-auto px-5 py-16 sm:py-24">
         <div className="text-center max-w-2xl mx-auto">
-          <h2 className="mt-3 text-3xl sm:text-4xl tracking-tight leading-tight">
-            Questions <span className="italic font-serif text-amber-800">fréquentes</span>.
+          <h2 className="mt-3 text-3xl sm:text-4xl tracking-tight leading-tight text-violet-700">
+            Questions <span className="italic font-serif text-purple-700">fréquentes</span>.
           </h2>
         </div>
-        <div className="mt-10 divide-y divide-stone-200 border-y border-stone-200">
+        <div className="mt-10 divide-y divide-violet-200 border-y border-violet-300 bg-white rounded-2xl px-5">
           {FAQ.map((item, i) => {
             const isOpen = openFaq === i;
             return (
@@ -557,7 +561,7 @@ export default function ScarificationScreen({ onStart }: Props) {
                   className="w-full py-5 flex items-start justify-between gap-4 text-left"
                 >
                   <span className="tracking-tight pr-4">{item.q}</span>
-                  {isOpen ? <Minus className="w-5 h-5 text-amber-700 flex-shrink-0 mt-1" /> : <Plus className="w-5 h-5 text-slate-400 flex-shrink-0 mt-1" />}
+                  {isOpen ? <Minus className="w-5 h-5 text-violet-700 flex-shrink-0 mt-1" /> : <Plus className="w-5 h-5 text-violet-400 flex-shrink-0 mt-1" />}
                 </button>
                 {isOpen && (
                   <motion.div
@@ -572,6 +576,7 @@ export default function ScarificationScreen({ onStart }: Props) {
               </div>
             );
           })}
+        </div>
         </div>
       </section>
 

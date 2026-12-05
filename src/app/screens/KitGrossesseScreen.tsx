@@ -85,11 +85,11 @@ const OBJECTIFS = [
 export default function KitGrossesseScreen({ onStart }: Props) {
   const start = onStart ?? (() => {});
   return (
-    <div className="min-h-screen bg-stone-50 text-slate-900">
+    <div className="min-h-screen bg-slate-100 text-slate-900">
       <LandingNav onStart={start} />
 
       {/* Hero — éditorial mobile-first */}
-      <section className="relative">
+      <section className="relative overflow-hidden bg-gradient-to-br from-amber-200 via-yellow-100 to-orange-200 border-y border-amber-300">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-12 pb-10 sm:pb-16">
           <div className="grid lg:grid-cols-12 gap-6 sm:gap-10 items-center">
             <div className="lg:col-span-6 order-2 lg:order-1">
@@ -146,19 +146,19 @@ export default function KitGrossesseScreen({ onStart }: Props) {
       </section>
 
       {/* Concept — bande premium */}
-      <section className="bg-white border-y border-slate-100">
+      <section className="relative overflow-hidden bg-gradient-to-br from-rose-200 via-pink-100 to-fuchsia-200 border-y border-rose-300">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 grid sm:grid-cols-3 gap-6 sm:gap-10">
           {[
             { Icon: Sparkles, t: 'Concept', d: 'Une prévoyance familiale qui transforme l\'angoisse en sérénité, mois après mois.' },
             { Icon: Wallet, t: 'Accessible', d: 'Paiement échelonné. Chaque élément devient progressivement disponible.' },
             { Icon: Heart, t: 'Humain', d: 'Un accompagnement HEALTHY PAGE de bout en bout : conseils, suivi, urgence.' },
           ].map(({ Icon, t, d }) => (
-            <div key={t} className="flex gap-4">
+            <div key={t} className="flex gap-4 bg-white rounded-2xl p-5 border border-rose-300 shadow-sm">
               <div className="w-11 h-11 rounded-2xl bg-rose-50 text-rose-700 flex items-center justify-center flex-shrink-0">
                 <Icon className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-semibold tracking-tight">{t}</h3>
+                <h3 className="font-semibold tracking-tight text-rose-700">{t}</h3>
                 <p className="mt-1 text-sm text-slate-600 leading-relaxed">{d}</p>
               </div>
             </div>
@@ -183,22 +183,23 @@ export default function KitGrossesseScreen({ onStart }: Props) {
       </section>
 
       {/* Contenu du kit — éditorial */}
-      <section id="contenu" className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+      <section id="contenu" className="relative overflow-hidden bg-gradient-to-br from-emerald-200 via-lime-100 to-green-200 border-y border-emerald-300">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
         <div className="max-w-2xl mb-10 sm:mb-14">
-          <h2 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight">Six catégories. <span className="italic font-serif text-rose-700">Zéro oubli.</span></h2>
+          <h2 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight text-emerald-700">Six catégories. <span className="italic font-serif text-lime-700">Zéro oubli.</span></h2>
           <p className="mt-4 text-slate-600 leading-relaxed">Chaque essentiel, du bain au sommeil, pour la maman comme pour bébé, pensé pour la réalité africaine.</p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-5 sm:gap-6">
           {CATEGORIES.map(({ Icon, n, title, items, img }) => (
-            <article key={title} className="group bg-white rounded-3xl overflow-hidden border border-slate-100 hover:shadow-xl hover:-translate-y-0.5 transition flex flex-col">
+            <article key={title} className="group bg-white rounded-3xl overflow-hidden border border-emerald-300 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition flex flex-col">
               <div className="relative aspect-[16/10] overflow-hidden">
                 <ImageWithFallback src={img} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
               </div>
               <div className="p-6 sm:p-7 flex-1">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center"><Icon className="w-5 h-5" /></div>
-                  <h3 className="text-lg sm:text-xl font-bold tracking-tight">{title}</h3>
+                  <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center"><Icon className="w-5 h-5" /></div>
+                  <h3 className="text-lg sm:text-xl font-bold tracking-tight text-emerald-700">{title}</h3>
                 </div>
                 <ul className="mt-4 space-y-2 text-sm">
                   {items.map((it) => (
@@ -211,6 +212,7 @@ export default function KitGrossesseScreen({ onStart }: Props) {
               </div>
             </article>
           ))}
+        </div>
         </div>
       </section>
 
@@ -270,24 +272,26 @@ export default function KitGrossesseScreen({ onStart }: Props) {
       </section>
 
       {/* Objectif social */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+      <section className="relative overflow-hidden bg-gradient-to-br from-sky-200 via-blue-100 to-cyan-200 border-y border-sky-300">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
         <div className="grid lg:grid-cols-12 gap-8 sm:gap-12 items-start">
           <div className="lg:col-span-5">
-            <h2 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight">Un objectif <span className="italic font-serif text-emerald-700">social,</span> pas commercial.</h2>
+            <h2 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight text-sky-700">Un objectif <span className="italic font-serif text-violet-700">social,</span> pas commercial.</h2>
             <p className="mt-4 text-slate-600 leading-relaxed">
               Notre ambition : que <span className="font-medium text-slate-900">l'arrivée d'un enfant</span> ne soit jamais un événement de stress matériel, surtout pour les foyers les plus modestes.
             </p>
           </div>
           <ul className="lg:col-span-7 grid sm:grid-cols-2 gap-3 sm:gap-4">
             {OBJECTIFS.map(({ Icon, t }) => (
-              <li key={t} className="flex items-start gap-3 bg-white border border-slate-100 rounded-2xl p-4 sm:p-5">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0">
+              <li key={t} className="flex items-start gap-3 bg-white border border-sky-300 shadow-sm rounded-2xl p-4 sm:p-5">
+                <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center flex-shrink-0">
                   <Icon className="w-5 h-5" />
                 </div>
                 <span className="text-sm text-slate-700 leading-relaxed mt-1">{t}</span>
               </li>
             ))}
           </ul>
+        </div>
         </div>
       </section>
 

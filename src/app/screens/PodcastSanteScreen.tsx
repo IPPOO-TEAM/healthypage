@@ -68,7 +68,7 @@ const STATS = [
 
 export default function PodcastSanteScreen({ onStart = () => { window.location.href = '/'; } }: Props) {
   return (
-    <div className="min-h-screen bg-[#F7F9FF] text-[#0B1220]">
+    <div className="min-h-screen bg-slate-100 text-slate-900">
       <LandingNav onStart={onStart} />
 
       {/* HERO */}
@@ -113,11 +113,12 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
       </section>
 
       {/* INTRO PARAGRAPHE */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <section className="relative overflow-hidden bg-gradient-to-br from-violet-200 via-purple-100 to-fuchsia-200 border-y border-violet-300">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#1E5BFF]/10 text-[#1E5BFF] font-semibold text-sm">
           <Sparkles className="w-4 h-4" /> Pourquoi un podcast santé
         </div>
-        <h2 className="mt-3 text-4xl sm:text-5xl font-black leading-tight">
+        <h2 className="mt-3 text-4xl sm:text-5xl font-black leading-tight text-violet-700">
           La voix qui rapproche le soin de chaque foyer.
         </h2>
         <div className="mt-6 space-y-5 text-lg leading-relaxed text-slate-700">
@@ -131,17 +132,18 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
             Le podcast s’intègre nativement à l’application HEALTHY PAGE et à la plateforme web : un seul clic sépare l’écoute d’un épisode de la prise de rendez-vous avec un spécialiste, de la consultation de votre carnet de santé, ou de la commande d’un kit de prévention. La connaissance n’est plus un long chemin séparé du soin : elle devient le premier pas du parcours.
           </p>
         </div>
+        </div>
       </section>
 
       {/* CATEGORIES */}
-      <section id="categories" className="bg-white border-y border-slate-100">
+      <section id="categories" className="relative overflow-hidden bg-gradient-to-br from-emerald-200 via-lime-100 to-green-200 border-y border-emerald-300">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#12C76F]/10 text-[#12C76F] font-semibold text-sm">
                 <ListMusic className="w-4 h-4" /> Six rubriques pour toute la famille
               </div>
-              <h2 className="mt-3 text-3xl sm:text-4xl font-black">Choisissez votre voyage d’écoute.</h2>
+              <h2 className="mt-3 text-3xl sm:text-4xl font-black text-emerald-700">Choisissez votre voyage d’écoute.</h2>
               <p className="mt-3 max-w-2xl text-slate-600 leading-relaxed">
                 Le podcast est organisé en six grandes rubriques colorées qui couvrent l’essentiel du bien-être au quotidien. Chaque rubrique propose des séries thématiques, des épisodes courts pour aller à l’essentiel et des grands entretiens pour creuser un sujet en profondeur.
               </p>
@@ -150,7 +152,7 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {CATEGORIES.map(({ Icon, title, desc, color, tag, img }) => (
-              <article key={title} className="group rounded-3xl overflow-hidden bg-white ring-1 ring-slate-100 shadow-sm hover:shadow-xl transition">
+              <article key={title} className="group rounded-3xl overflow-hidden bg-white border border-emerald-300 shadow-sm hover:shadow-xl transition">
                 <div className="relative h-44 overflow-hidden">
                   <ImageWithFallback src={img} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                   <div className={`absolute inset-0 bg-gradient-to-t ${color} opacity-70`} />
@@ -176,20 +178,21 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
       </section>
 
       {/* TENDANCES / EPISODES */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <section className="relative overflow-hidden bg-gradient-to-br from-orange-200 via-amber-100 to-yellow-200 border-y border-orange-300">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FF8A00]/10 text-[#FF8A00] font-semibold text-sm">
               <Sparkles className="w-4 h-4" /> Cette semaine
             </div>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-black">Tendances et nouveautés.</h2>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-black text-orange-700">Tendances et nouveautés.</h2>
           </div>
           <a href="#" className="text-[#1E5BFF] font-semibold inline-flex items-center gap-1 hover:gap-2 transition-all">Tout voir <ChevronRight className="w-4 h-4" /></a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {EPISODES.map((e) => (
-            <article key={e.title} className="group rounded-3xl bg-white ring-1 ring-slate-100 shadow-sm hover:shadow-xl transition overflow-hidden flex flex-col sm:flex-row">
+            <article key={e.title} className="group rounded-3xl bg-white border border-orange-300 shadow-sm hover:shadow-xl transition overflow-hidden flex flex-col sm:flex-row">
               <div className="relative sm:w-48 h-44 sm:h-auto shrink-0 overflow-hidden">
                 <ImageWithFallback src={e.cover} alt={e.title} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                 <span className={`absolute top-3 left-3 px-2 py-0.5 rounded-full text-[11px] font-bold text-white ${e.tag}`}>{e.cat}</span>
@@ -217,6 +220,7 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
             </article>
           ))}
         </div>
+        </div>
       </section>
 
       {/* CARROUSEL PUBLICITAIRE */}
@@ -243,18 +247,19 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
       </section>
 
       {/* INTERVENANTS */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <section className="relative overflow-hidden bg-gradient-to-br from-sky-200 via-cyan-100 to-blue-200 border-y border-sky-300">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FF4D8D]/10 text-[#FF4D8D] font-semibold text-sm">
           <Users className="w-4 h-4" /> Voix expertes
         </div>
-        <h2 className="mt-3 text-3xl sm:text-4xl font-black">Des médecins, des thérapeutes, des voix de confiance.</h2>
+        <h2 className="mt-3 text-3xl sm:text-4xl font-black text-sky-700">Des médecins, des thérapeutes, des voix de confiance.</h2>
         <p className="mt-3 max-w-3xl text-slate-700 leading-relaxed">
           Tous nos intervenants sont sélectionnés pour leur expertise reconnue, leur ancrage africain et leur capacité à parler simplement. Nous mêlons médecins hospitaliers, chercheurs, sages-femmes communautaires, psychologues et détenteurs de savoirs traditionnels, dans un dialogue respectueux qui croise rigueur scientifique et héritage culturel.
         </p>
 
         <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
           {HOSTS.map((h) => (
-            <article key={h.name} className="rounded-3xl bg-white ring-1 ring-slate-100 shadow-sm hover:shadow-lg transition overflow-hidden">
+            <article key={h.name} className="rounded-3xl bg-white border border-sky-300 shadow-sm hover:shadow-lg transition overflow-hidden">
               <div className="aspect-square overflow-hidden">
                 <ImageWithFallback src={h.photo} alt={h.name} className="w-full h-full object-cover" />
               </div>
@@ -268,21 +273,22 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
             </article>
           ))}
         </div>
+        </div>
       </section>
 
       {/* SERIES */}
-      <section className="bg-gradient-to-b from-white to-[#F7F9FF] border-y border-slate-100">
+      <section className="relative overflow-hidden bg-gradient-to-b from-teal-200 via-cyan-100 to-teal-100 border-y border-teal-300">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#1E5BFF]/10 text-[#1E5BFF] font-semibold text-sm">
             <Radio className="w-4 h-4" /> Nos formats signature
           </div>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-black">Quatre rendez-vous pour rythmer votre semaine.</h2>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-black text-teal-700">Quatre rendez-vous pour rythmer votre semaine.</h2>
 
           <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
             {SERIES.map(({ Icon, title, desc }, i) => {
               const colors = ['bg-[#1E5BFF]', 'bg-[#12C76F]', 'bg-[#FF4D8D]', 'bg-[#FF8A00]'];
               return (
-                <article key={title} className="rounded-3xl bg-white ring-1 ring-slate-100 p-6 hover:shadow-lg transition">
+                <article key={title} className="rounded-3xl bg-white border border-teal-300 shadow-sm p-6 hover:shadow-lg transition">
                   <div className={`w-12 h-12 rounded-2xl ${colors[i]} text-white grid place-items-center shadow-md`}>
                     <Icon className="w-6 h-6" />
                   </div>
@@ -296,7 +302,8 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
       </section>
 
       {/* COMMUNAUTÉ */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <section className="relative overflow-hidden bg-gradient-to-br from-rose-200 via-pink-100 to-fuchsia-200 border-y border-rose-300">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           <div className="rounded-3xl overflow-hidden h-72 sm:h-96 shadow-xl">
             <ImageWithFallback src={IMG.community} alt="Communauté HEALTHY PAGE" className="w-full h-full object-cover" />
@@ -305,7 +312,7 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#12C76F]/10 text-[#12C76F] font-semibold text-sm">
               <MessageCircle className="w-4 h-4" /> Une communauté qui répond
             </div>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-black">Vos questions deviennent les prochains épisodes.</h2>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-black text-rose-700">Vos questions deviennent les prochains épisodes.</h2>
             <p className="mt-4 text-slate-700 leading-relaxed text-lg">
               Le podcast HEALTHY PAGE n’est pas une diffusion à sens unique. Chaque auditeur peut poser sa question par message vocal, dans sa propre langue, depuis l’application : nos équipes éditoriales sélectionnent chaque semaine les sujets les plus partagés et les confient à un expert. Ainsi, les contenus collent toujours aux préoccupations réelles des familles, des soignants et des jeunes du continent.
             </p>
@@ -324,6 +331,7 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
               </button>
             </div>
           </div>
+        </div>
         </div>
       </section>
 

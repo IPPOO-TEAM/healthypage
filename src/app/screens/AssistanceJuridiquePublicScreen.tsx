@@ -156,7 +156,7 @@ const FAQ = [
 export default function AssistanceJuridiquePublicScreen({ onBack, onStart }: Props) {
   const start = onStart ?? (() => { window.location.href = '/auth?from=Juridique'; });
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-900">
+    <div className="min-h-screen bg-slate-100 text-slate-900">
       <LandingNav onStart={start} />
 
       {/* HERO */}
@@ -200,27 +200,28 @@ export default function AssistanceJuridiquePublicScreen({ onBack, onStart }: Pro
       </section>
 
       {/* STATS */}
-      <section className="bg-white border-b border-stone-200">
+      <section className="relative overflow-hidden bg-gradient-to-br from-amber-200 via-yellow-100 to-orange-200 border-y border-amber-300">
         <div className="max-w-6xl mx-auto px-6 lg:px-10 py-10 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
           {STATS.map((s) => (
             <div key={s.l}>
               <div className="text-3xl sm:text-4xl font-bold text-amber-700">{s.n}</div>
-              <div className="mt-1 text-xs uppercase tracking-wide text-stone-600">{s.l}</div>
+              <div className="mt-1 text-xs uppercase tracking-wide text-slate-600">{s.l}</div>
             </div>
           ))}
         </div>
       </section>
 
       {/* HOTLINES */}
-      <section className="max-w-6xl mx-auto px-6 lg:px-10 py-16">
+      <section className="relative overflow-hidden bg-gradient-to-b from-rose-200 via-pink-100 to-fuchsia-100 border-b border-rose-300">
+       <div className="max-w-6xl mx-auto px-6 lg:px-10 py-16">
         <div className="max-w-2xl">
-          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-700">Lignes d'écoute santé</div>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">3 numéros pour une urgence santé.</h2>
-          <p className="mt-3 text-stone-600">Gratuits, accessibles depuis tout opérateur, en français et en langues locales.</p>
+          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-rose-700">Lignes d'écoute santé</div>
+          <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-rose-700">3 numéros pour une urgence santé.</h2>
+          <p className="mt-3 text-slate-700">Gratuits, accessibles depuis tout opérateur, en français et en langues locales.</p>
         </div>
         <div className="mt-9 grid lg:grid-cols-3 gap-5">
           {HOTLINES.map(({ Icon, title, number, short, desc, tone, badge, image, tel }) => (
-            <a key={number} href={tel} className="group relative rounded-3xl overflow-hidden bg-white border border-stone-200 hover:shadow-2xl hover:-translate-y-1 transition">
+            <a key={number} href={tel} className="group relative rounded-3xl overflow-hidden bg-white border border-rose-300 hover:shadow-2xl hover:-translate-y-1 transition">
               <div className="relative h-44 overflow-hidden">
                 <ImageWithFallback src={image} alt={title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
                 <div className={`absolute inset-0 bg-gradient-to-br ${tone} opacity-80 mix-blend-multiply`} />
@@ -235,24 +236,25 @@ export default function AssistanceJuridiquePublicScreen({ onBack, onStart }: Pro
               </div>
               <div className="p-5">
                 <div className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full border ${badge}`}>{title}</div>
-                <p className="mt-3 text-sm text-stone-600 leading-relaxed">{desc}</p>
-                <div className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-stone-900">
+                <p className="mt-3 text-sm text-slate-600 leading-relaxed">{desc}</p>
+                <div className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-rose-700">
                   Composer maintenant <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
                 </div>
               </div>
             </a>
           ))}
         </div>
+       </div>
       </section>
 
       {/* DOMAINES — uniquement santé */}
-      <section className="bg-white border-y border-stone-200">
+      <section className="relative overflow-hidden bg-gradient-to-br from-emerald-200 via-lime-100 to-green-200 border-y border-emerald-300">
         <div className="max-w-6xl mx-auto px-6 lg:px-10 py-16">
           <div className="flex items-end justify-between flex-wrap gap-4">
             <div className="max-w-2xl">
               <div className="text-xs font-semibold uppercase tracking-[0.18em] text-fuchsia-700">Sinistres santé pris en charge</div>
-              <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Quel litige santé vous concerne ?</h2>
-              <p className="mt-3 text-stone-600">Notre périmètre couvre exclusivement les litiges liés à la santé, au corps médical et aux assurances de soins.</p>
+              <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-emerald-700">Quel litige santé vous concerne ?</h2>
+              <p className="mt-3 text-slate-700">Notre périmètre couvre exclusivement les litiges liés à la santé, au corps médical et aux assurances de soins.</p>
             </div>
             <button onClick={start} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-stone-900 text-white text-sm font-semibold hover:bg-stone-800 transition">
               Demander une évaluation <ArrowRight className="w-4 h-4" />
@@ -281,15 +283,16 @@ export default function AssistanceJuridiquePublicScreen({ onBack, onStart }: Pro
       </section>
 
       {/* COMMENT ÇA MARCHE */}
-      <section className="max-w-6xl mx-auto px-6 lg:px-10 py-16">
+      <section className="relative overflow-hidden bg-gradient-to-b from-sky-200 via-blue-100 to-cyan-100 border-b border-sky-300">
+       <div className="max-w-6xl mx-auto px-6 lg:px-10 py-16">
         <div className="max-w-2xl">
-          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">Comment ça marche</div>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">4 étapes pour faire valoir vos droits.</h2>
-          <p className="mt-3 text-stone-600">Aucune connaissance juridique requise — on traduit le médico-légal en mots simples.</p>
+          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-700">Comment ça marche</div>
+          <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-sky-700">4 étapes pour faire valoir vos droits.</h2>
+          <p className="mt-3 text-slate-700">Aucune connaissance juridique requise — on traduit le médico-légal en mots simples.</p>
         </div>
         <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {STEPS.map(({ Icon, title, desc, img }, i) => (
-            <div key={title} className="rounded-3xl overflow-hidden bg-white border border-stone-200 shadow-sm hover:shadow-lg transition">
+            <div key={title} className="rounded-3xl overflow-hidden bg-white border border-sky-300 shadow-sm hover:shadow-lg transition">
               <div className="relative h-36">
                 <ImageWithFallback src={img} alt={title} className="absolute inset-0 w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 to-transparent" />
@@ -301,8 +304,8 @@ export default function AssistanceJuridiquePublicScreen({ onBack, onStart }: Pro
                 </div>
               </div>
               <div className="p-5">
-                <div className="font-bold tracking-tight">{title}</div>
-                <p className="mt-1.5 text-sm text-stone-600 leading-relaxed">{desc}</p>
+                <div className="font-bold tracking-tight text-sky-700">{title}</div>
+                <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{desc}</p>
               </div>
             </div>
           ))}
@@ -315,19 +318,20 @@ export default function AssistanceJuridiquePublicScreen({ onBack, onStart }: Pro
             <UserCheck className="w-4 h-4" /> Se faire accompagner par nos experts
           </button>
         </div>
+       </div>
       </section>
 
       {/* SOUSCRIRE — PLANS */}
-      <section id="souscrire" className="bg-gradient-to-br from-amber-50 via-white to-rose-50/30 border-y border-amber-100">
+      <section id="souscrire" className="relative overflow-hidden bg-gradient-to-br from-violet-200 via-purple-100 to-fuchsia-200 border-y border-violet-300">
         <div className="max-w-6xl mx-auto px-6 lg:px-10 py-16">
           <div className="text-center max-w-2xl mx-auto">
-            <div className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-700">Couverture juridique santé</div>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Souscrire à la couverture qui vous protège.</h2>
-            <p className="mt-3 text-stone-600">Trois formules pensées pour les particuliers, les familles et les patients chroniques.</p>
+            <div className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-700">Couverture juridique santé</div>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-violet-700">Souscrire à la couverture qui vous protège.</h2>
+            <p className="mt-3 text-slate-700">Trois formules pensées pour les particuliers, les familles et les patients chroniques.</p>
           </div>
           <div className="mt-10 grid lg:grid-cols-3 gap-5">
             {PLANS.map((p) => (
-              <article key={p.name} className={`relative rounded-3xl bg-white border ${p.badge ? 'border-amber-300 shadow-2xl scale-[1.02]' : 'border-stone-200 shadow-sm'} overflow-hidden flex flex-col`}>
+              <article key={p.name} className={`relative rounded-3xl bg-white border ${p.badge ? 'border-amber-300 shadow-2xl scale-[1.02]' : 'border-violet-300 shadow-sm'} overflow-hidden flex flex-col`}>
                 {p.badge && (
                   <div className="absolute top-4 right-4 bg-gradient-to-r from-amber-500 to-orange-600 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md">
                     {p.badge}
@@ -335,7 +339,7 @@ export default function AssistanceJuridiquePublicScreen({ onBack, onStart }: Pro
                 )}
                 <div className={`h-2 bg-gradient-to-r ${p.color}`} />
                 <div className="p-6 flex-1 flex flex-col">
-                  <div className="font-bold text-xl">{p.name}</div>
+                  <div className="font-bold text-xl text-violet-700">{p.name}</div>
                   <div className="mt-3 flex items-baseline gap-1">
                     <span className="text-4xl font-bold tracking-tight">{p.price}</span>
                     <span className="text-sm text-stone-500">FCFA{p.period}</span>
@@ -355,7 +359,7 @@ export default function AssistanceJuridiquePublicScreen({ onBack, onStart }: Pro
               </article>
             ))}
           </div>
-          <p className="mt-6 text-center text-xs text-stone-500">Sans engagement · Résiliable à tout moment · Paiement Mobile Money</p>
+          <p className="mt-6 text-center text-xs text-slate-500">Sans engagement · Résiliable à tout moment · Paiement Mobile Money</p>
         </div>
       </section>
 
@@ -364,8 +368,8 @@ export default function AssistanceJuridiquePublicScreen({ onBack, onStart }: Pro
         <div className="max-w-6xl mx-auto px-6 lg:px-10 py-16">
           <div className="max-w-2xl">
             <div className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">Réseau partenaire santé</div>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Cabinets & experts médico-légaux.</h2>
-            <p className="mt-3 text-white/70">Avocats, médecins-conseils et structures officielles spécialisés en droit de la santé.</p>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-teal-300">Cabinets & experts médico-légaux.</h2>
+            <p className="mt-3 text-slate-200">Avocats, médecins-conseils et structures officielles spécialisés en droit de la santé.</p>
           </div>
           <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {CABINETS.map(({ name, role, city, phone, image, Icon, accent }) => (
@@ -395,7 +399,8 @@ export default function AssistanceJuridiquePublicScreen({ onBack, onStart }: Pro
       </section>
 
       {/* TÉMOIGNAGE + RÉFÉRENCES */}
-      <section className="max-w-6xl mx-auto px-6 lg:px-10 py-16">
+      <section className="relative overflow-hidden bg-gradient-to-br from-teal-200 via-cyan-100 to-sky-200 border-y border-teal-300">
+       <div className="max-w-6xl mx-auto px-6 lg:px-10 py-16">
         <div className="grid lg:grid-cols-2 gap-10 items-stretch">
           <div className="rounded-3xl overflow-hidden bg-gradient-to-br from-amber-600 via-orange-600 to-rose-700 text-white p-8 flex flex-col justify-between shadow-xl">
             <div>
@@ -415,7 +420,7 @@ export default function AssistanceJuridiquePublicScreen({ onBack, onStart }: Pro
               </div>
             </div>
           </div>
-          <div className="rounded-3xl overflow-hidden bg-white border border-stone-200 shadow-sm">
+          <div className="rounded-3xl overflow-hidden bg-white border border-teal-300 shadow-sm">
             <div className="relative h-40">
               <ImageWithFallback src={IMG.lawBook} alt="Textes de loi santé" className="absolute inset-0 w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-stone-950/75 to-stone-950/10" />
@@ -426,33 +431,36 @@ export default function AssistanceJuridiquePublicScreen({ onBack, onStart }: Pro
             </div>
             <ul className="p-5 space-y-3">
               {REFS.map((r) => (
-                <li key={r} className="flex items-start gap-3 text-sm text-stone-700">
-                  <BookOpen className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
+                <li key={r} className="flex items-start gap-3 text-sm text-slate-700">
+                  <BookOpen className="w-4 h-4 text-teal-600 mt-0.5 flex-shrink-0" />
                   {r}
                 </li>
               ))}
             </ul>
           </div>
         </div>
+       </div>
       </section>
 
       {/* FAQ */}
-      <section className="max-w-4xl mx-auto px-6 lg:px-10 pb-16">
+      <section className="relative overflow-hidden bg-gradient-to-b from-orange-200 via-amber-100 to-red-100 border-y border-orange-300">
+       <div className="max-w-4xl mx-auto px-6 lg:px-10 py-16">
         <div className="text-center mb-8">
-          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-700">Questions fréquentes</div>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">On répond à vos doutes.</h2>
+          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-700">Questions fréquentes</div>
+          <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-orange-700">On répond à vos doutes.</h2>
         </div>
         <div className="space-y-3">
           {FAQ.map((f, i) => (
-            <details key={i} className="group bg-white rounded-2xl border border-stone-200 hover:border-amber-300 transition p-5">
-              <summary className="flex items-center justify-between cursor-pointer font-semibold text-stone-900 list-none">
+            <details key={i} className="group bg-white rounded-2xl border border-orange-300 hover:border-orange-400 transition p-5">
+              <summary className="flex items-center justify-between cursor-pointer font-semibold text-slate-900 list-none">
                 <span>{f.q}</span>
-                <ArrowRight className="w-4 h-4 text-stone-400 group-open:rotate-90 transition" />
+                <ArrowRight className="w-4 h-4 text-slate-400 group-open:rotate-90 transition" />
               </summary>
-              <p className="mt-3 text-sm text-stone-600 leading-relaxed">{f.a}</p>
+              <p className="mt-3 text-sm text-slate-600 leading-relaxed">{f.a}</p>
             </details>
           ))}
         </div>
+       </div>
       </section>
 
       {/* CTA FINAL */}

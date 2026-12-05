@@ -89,7 +89,7 @@ const ECOSYSTEM = [
 
 export default function AboutScreen({ onBack }: Props) {
   return (
-    <div className="min-h-full bg-gradient-to-b from-stone-50 via-white to-rose-50/40 overflow-x-hidden">
+    <div className="min-h-full bg-slate-100 text-slate-900 overflow-x-hidden">
       <LandingNav onStart={() => { window.location.href = '/'; }} />
 
       {/* Hero */}
@@ -127,19 +127,19 @@ export default function AboutScreen({ onBack }: Props) {
       </section>
 
       {/* Valeurs */}
-      <section className="relative bg-white border-y border-slate-100">
+      <section className="relative overflow-hidden bg-gradient-to-br from-amber-200 via-yellow-100 to-orange-200 border-y border-amber-300">
         <div className="max-w-6xl mx-auto px-4 py-12 sm:py-20">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Nos valeurs et notre engagement</h2>
-            <p className="mt-3 text-slate-600">Une approche chaleureuse et profondément humaine, au service du bien-être global.</p>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-amber-700">Nos valeurs et notre engagement</h2>
+            <p className="mt-3 text-slate-700">Une approche chaleureuse et profondément humaine, au service du bien-être global.</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {VALUES.map(({ Icon, title, desc, grad }) => (
-              <div key={title} className="relative rounded-2xl sm:rounded-3xl bg-white ring-1 ring-stone-200 p-6 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition">
+              <div key={title} className="relative rounded-2xl sm:rounded-3xl bg-white border border-amber-300 p-6 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition">
                 <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} text-white flex items-center justify-center shadow-lg mb-4`}>
                   <Icon className="w-6 h-6" />
                 </div>
-                <h3 className="font-bold text-slate-900 text-lg">{title}</h3>
+                <h3 className="font-bold text-orange-700 text-lg">{title}</h3>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">{desc}</p>
               </div>
             ))}
@@ -148,19 +148,19 @@ export default function AboutScreen({ onBack }: Props) {
       </section>
 
       {/* Compétences */}
-      <section className="relative bg-gradient-to-b from-slate-50 to-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-emerald-200 via-lime-100 to-green-200 border-y border-emerald-300">
         <div className="max-w-6xl mx-auto px-4 py-12 sm:py-20 grid lg:grid-cols-2 gap-10 items-center">
-          <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[4/3] shadow-xl ring-1 ring-stone-200">
+          <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[4/3] shadow-xl ring-1 ring-emerald-300">
             <ImageWithFallback src={imgTeam} alt="Équipe pluridisciplinaire" className="w-full h-full object-cover" />
           </div>
           <div>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Une équipe pluridisciplinaire qualifiée</h2>
-            <p className="mt-4 text-slate-600 leading-relaxed">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-emerald-700">Une équipe pluridisciplinaire qualifiée</h2>
+            <p className="mt-4 text-slate-700 leading-relaxed">
               Nos professionnels couvrent le suivi médical, la nutrition, la prévention, l'accompagnement social et le bien-être physique et mental. Maîtrise des outils digitaux, connaissance des pathologies chroniques et protocoles éprouvés : une prise en charge rigoureuse, fiable et adaptée.
             </p>
             <div className="mt-6 grid sm:grid-cols-2 gap-2.5">
               {COMPETENCES.map(({ Icon, label }) => (
-                <div key={label} className="flex items-center gap-3 rounded-xl bg-white ring-1 ring-stone-200 px-3 py-2.5 shadow-sm">
+                <div key={label} className="flex items-center gap-3 rounded-xl bg-white border border-emerald-300 px-3 py-2.5 shadow-sm">
                   <div className="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0">
                     <Icon className="w-4 h-4" />
                   </div>
@@ -201,11 +201,11 @@ export default function AboutScreen({ onBack }: Props) {
       </section>
 
       {/* Capacités */}
-      <section className="relative bg-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-sky-200 via-blue-100 to-cyan-200 border-y border-sky-300">
         <div className="max-w-6xl mx-auto px-4 py-12 sm:py-20 grid lg:grid-cols-2 gap-10 items-center">
           <div className="order-2 lg:order-1">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Accueil, accompagnement et prise en charge</h2>
-            <p className="mt-4 text-slate-600 leading-relaxed">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-sky-700">Accueil, accompagnement et prise en charge</h2>
+            <p className="mt-4 text-slate-700 leading-relaxed">
               Nos capacités solides nous permettent d'accueillir un large public, des enfants aux séniors en passant par les personnes vulnérables. Une présence humaine quotidienne, une réactivité permanente et un service fluide, structuré et hautement professionnel.
             </p>
             <ul className="mt-6 grid sm:grid-cols-2 gap-2">
@@ -217,33 +217,33 @@ export default function AboutScreen({ onBack }: Props) {
               ))}
             </ul>
           </div>
-          <div className="order-1 lg:order-2 relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[4/3] shadow-xl ring-1 ring-stone-200">
+          <div className="order-1 lg:order-2 relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[4/3] shadow-xl ring-1 ring-sky-300">
             <ImageWithFallback src={imgCare} alt="Accompagnement à domicile" className="w-full h-full object-cover" />
           </div>
         </div>
       </section>
 
       {/* Plateau technique */}
-      <section className="relative bg-gradient-to-b from-slate-50 to-white border-t border-slate-100">
+      <section className="relative overflow-hidden bg-gradient-to-br from-teal-200 via-cyan-100 to-sky-200 border-y border-teal-300">
         <div className="max-w-6xl mx-auto px-4 py-12 sm:py-20">
           <div className="grid lg:grid-cols-12 gap-10 items-center mb-10">
-            <div className="lg:col-span-5 relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[4/3] shadow-xl ring-1 ring-stone-200">
+            <div className="lg:col-span-5 relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[4/3] shadow-xl ring-1 ring-teal-300">
               <ImageWithFallback src={imgTech} alt="Plateau technique" className="w-full h-full object-cover" />
             </div>
             <div className="lg:col-span-7">
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Des outils modernes pour une qualité maximale</h2>
-              <p className="mt-4 text-slate-600 leading-relaxed">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-teal-700">Des outils modernes pour une qualité maximale</h2>
+              <p className="mt-4 text-slate-700 leading-relaxed">
                 Un ensemble d'outils numériques et de protocoles standardisés pour offrir une prise en charge précise, organisée, sécurisée et conforme aux standards modernes de qualité.
               </p>
             </div>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {PLATEAU.map(({ Icon, title, desc }) => (
-              <div key={title} className="rounded-2xl sm:rounded-3xl bg-white ring-1 ring-slate-200 p-6 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition">
+              <div key={title} className="rounded-2xl sm:rounded-3xl bg-white border border-teal-300 p-6 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-cyan-500 text-white flex items-center justify-center shadow-md mb-4">
                   <Icon className="w-6 h-6" />
                 </div>
-                <h3 className="font-bold text-slate-900">{title}</h3>
+                <h3 className="font-bold text-cyan-700">{title}</h3>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">{desc}</p>
               </div>
             ))}
@@ -252,27 +252,27 @@ export default function AboutScreen({ onBack }: Props) {
       </section>
 
       {/* Éditeur & écosystème */}
-      <section className="relative bg-gradient-to-b from-violet-50 via-white to-fuchsia-50/40 border-y border-violet-100">
+      <section className="relative overflow-hidden bg-gradient-to-br from-violet-200 via-purple-100 to-fuchsia-200 border-y border-violet-300">
         <div className="max-w-6xl mx-auto px-4 py-12 sm:py-20">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-100 text-violet-800 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
               <Layers className="w-3.5 h-3.5" /> Édité par
             </span>
-            <h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-              <HealthyPage /> est éditée par <span className="text-violet-700">IPPOO</span>
+            <h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-violet-700">
+              <HealthyPage /> est éditée par <span className="text-fuchsia-700">IPPOO</span>
             </h2>
-            <p className="mt-3 text-slate-600 leading-relaxed">
-              Une plateforme conçue par <strong>IPPOO</strong> (APTDC · Z-UP.2), sous la direction créative de <strong>TDO — Tchaou Design Office</strong>. Z-UP.2 rassemble dans un même environnement des compétences, des expériences et des capacités d'intervention issues de différents secteurs, en reliant les savoir-faire disponibles aux besoins réels des utilisateurs.
+            <p className="mt-3 text-slate-700 leading-relaxed">
+              Une plateforme conçue par <strong className="text-violet-700">IPPOO</strong> (APTDC · Z-UP.2), sous la direction créative de <strong className="text-fuchsia-700">TDO — Tchaou Design Office</strong>. Z-UP.2 rassemble dans un même environnement des compétences, des expériences et des capacités d'intervention issues de différents secteurs, en reliant les savoir-faire disponibles aux besoins réels des utilisateurs.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-5">
             {ECOSYSTEM.map(({ Icon, tag, title, desc, grad }) => (
-              <div key={tag} className="relative rounded-2xl sm:rounded-3xl bg-white ring-1 ring-violet-100 p-6 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition">
+              <div key={tag} className="relative rounded-2xl sm:rounded-3xl bg-white border border-violet-300 p-6 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition">
                 <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} text-white flex items-center justify-center shadow-lg mb-4`}>
                   <Icon className="w-6 h-6" />
                 </div>
                 <div className="text-xs font-bold uppercase tracking-[0.18em] text-violet-600">{tag}</div>
-                <h3 className="mt-1 font-bold text-slate-900 leading-snug">{title}</h3>
+                <h3 className="mt-1 font-bold text-fuchsia-700 leading-snug">{title}</h3>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">{desc}</p>
               </div>
             ))}

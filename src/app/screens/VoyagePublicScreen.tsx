@@ -113,11 +113,11 @@ const TRUSTED = [
 export default function VoyagePublicScreen({ onBack, onStart }: Props) {
   const start = onStart ?? (() => { window.location.href = '/auth?from=Voyage'; });
   return (
-    <div className="h-screen overflow-y-auto bg-white">
+    <div className="h-screen overflow-y-auto bg-slate-100 text-slate-900">
       <LandingNav onStart={start} />
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-sky-50 via-white to-amber-50/40">
+      <section className="relative overflow-hidden bg-gradient-to-b from-sky-200 via-cyan-100 to-amber-100 border-b border-sky-300">
         <div className="absolute -top-32 -right-32 w-[28rem] h-[28rem] bg-sky-200/40 blur-3xl rounded-full" />
         <div className="absolute -bottom-24 -left-24 w-[24rem] h-[24rem] bg-amber-200/40 blur-3xl rounded-full" />
         <div className="relative max-w-6xl mx-auto px-4 py-16 sm:py-24 grid lg:grid-cols-2 gap-10 items-center">
@@ -125,11 +125,11 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
             <p className="inline-flex items-center gap-2 text-xs text-sky-800 font-medium uppercase tracking-wide">
               <Plane className="w-3.5 h-3.5" /> Voyage & Loisirs HEALTHY PAGE
             </p>
-            <h1 className="mt-5 text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
-              Voyager léger, revenir en pleine santé.
+            <h1 className="mt-5 text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-sky-700">
+              Voyager léger, <span className="bg-gradient-to-r from-sky-600 via-cyan-500 to-emerald-500 bg-clip-text text-transparent">revenir en pleine santé.</span>
             </h1>
             <p className="mt-5 text-slate-700 leading-relaxed text-[15px] sm:text-base">
-              Notre rubrique <strong>Voyage & Loisirs</strong> imagine des séjours pensés autour du bien-être&nbsp;:
+              Notre rubrique <strong className="text-sky-700">Voyage & Loisirs</strong> imagine des séjours pensés autour du bien-être&nbsp;:
               destinations africaines authentiques, hôtels partenaires, activités douces et accompagnement médical
               continu. Avant, pendant et après votre voyage, votre santé reste suivie depuis l'application.
             </p>
@@ -184,7 +184,7 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
           <div className="absolute inset-0 bg-gradient-to-r from-stone-950/80 via-stone-900/40 to-transparent" />
           <div className="relative h-full max-w-6xl mx-auto px-4 flex flex-col justify-center text-white">
             <p className="text-xs uppercase tracking-[0.2em] text-amber-200">Retraites bien-être</p>
-            <h2 className="mt-4 text-3xl sm:text-5xl font-bold tracking-tight max-w-2xl leading-tight">
+            <h2 className="mt-4 text-3xl sm:text-5xl font-bold tracking-tight max-w-2xl leading-tight text-amber-300">
               Le voyage qui répare le corps et l'esprit.
             </h2>
             <p className="mt-4 max-w-xl text-white/90 leading-relaxed">
@@ -201,21 +201,22 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
       </section>
 
       {/* FORMULES */}
-      <section id="formules" className="max-w-6xl mx-auto px-4 py-14 sm:py-20">
+      <section id="formules" className="relative overflow-hidden bg-gradient-to-br from-rose-200 via-pink-100 to-fuchsia-200 border-y border-rose-300">
+       <div className="max-w-6xl mx-auto px-4 py-14 sm:py-20">
         <div className="text-center mb-10">
-          <p className="inline-flex items-center gap-2 text-xs text-sky-800 font-medium uppercase tracking-wide">
+          <p className="inline-flex items-center gap-2 text-xs text-rose-800 font-medium uppercase tracking-wide">
             <Briefcase className="w-3.5 h-3.5" /> Quatre formules
           </p>
-          <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight">Quatre façons de voyager avec nous</h2>
-          <p className="mt-3 text-slate-600">Chaque formule combine soin, plaisir et sécurité médicale.</p>
+          <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-rose-700">Quatre façons de voyager avec nous</h2>
+          <p className="mt-3 text-slate-700">Chaque formule combine soin, plaisir et sécurité médicale.</p>
         </div>
         <div className="grid sm:grid-cols-2 gap-5">
           {FORMULES.map(({ Icon, title, desc, price, tone }) => (
-            <div key={title} className="bg-white rounded-2xl p-6 border border-slate-200 hover:border-sky-300 hover:shadow-md transition">
+            <div key={title} className="bg-white rounded-2xl p-6 border border-rose-300 hover:border-rose-400 hover:shadow-md transition">
               <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${tone} text-white flex items-center justify-center`}>
                 <Icon className="w-5 h-5" />
               </div>
-              <div className="mt-4 font-semibold text-slate-900">{title}</div>
+              <div className="mt-4 font-semibold text-rose-700">{title}</div>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">{desc}</p>
               <div className="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
                 <span className="text-sm font-bold text-slate-900">{price}</span>
@@ -226,10 +227,11 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
             </div>
           ))}
         </div>
+       </div>
       </section>
 
       {/* PRÉPARATION MÉDICALE — split avec photo_3 */}
-      <section className="bg-gradient-to-br from-emerald-50 via-white to-teal-50/40 border-y border-emerald-100">
+      <section className="relative overflow-hidden bg-gradient-to-br from-emerald-200 via-lime-100 to-teal-200 border-y border-emerald-300">
         <div className="max-w-6xl mx-auto px-4 py-14 sm:py-20 grid lg:grid-cols-2 gap-10 items-center">
           <div className="relative">
             <ImageWithFallback src={imgGlobeStetho} alt="Globe et stéthoscope — santé internationale" className="w-full h-80 sm:h-[26rem] object-cover rounded-3xl shadow-xl" />
@@ -244,7 +246,7 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
             <p className="inline-flex items-center gap-2 text-xs text-emerald-800 font-medium uppercase tracking-wide">
               <Stethoscope className="w-3.5 h-3.5" /> Préparation médicale
             </p>
-            <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight">Voyager en pleine santé, ça se prépare.</h2>
+            <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-emerald-700">Voyager en pleine santé, ça se prépare.</h2>
             <p className="mt-4 text-slate-700 leading-relaxed">
               Notre équipe de médecins du voyage vous accompagne avant, pendant et après le séjour. Bilan complet,
               recommandations vaccinales, plan de traitement adapté à votre destination — vous partez tranquille.
@@ -256,7 +258,7 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
                 { Icon: Phone, label: 'Téléconsult. 24/7' },
                 { Icon: Heart, label: 'Suivi post-retour' },
               ].map(({ Icon, label }) => (
-                <div key={label} className="flex items-center gap-3 bg-white rounded-2xl p-3 border border-emerald-100">
+                <div key={label} className="flex items-center gap-3 bg-white rounded-2xl p-3 border border-emerald-300">
                   <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
                     <Icon className="w-4 h-4" />
                   </div>
@@ -269,17 +271,18 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
       </section>
 
       {/* DESTINATIONS — 9 cartes avec image */}
-      <section className="max-w-6xl mx-auto px-4 py-14 sm:py-20">
+      <section className="relative overflow-hidden bg-gradient-to-b from-violet-200 via-purple-100 to-fuchsia-100 border-y border-violet-300">
+       <div className="max-w-6xl mx-auto px-4 py-14 sm:py-20">
         <div className="text-center mb-10">
-          <p className="inline-flex items-center gap-2 text-xs text-amber-800 font-medium uppercase tracking-wide">
+          <p className="inline-flex items-center gap-2 text-xs text-violet-800 font-medium uppercase tracking-wide">
             <Sun className="w-3.5 h-3.5" /> Destinations
           </p>
-          <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight">Neuf escales bien-être en Afrique de l'Ouest</h2>
-          <p className="mt-3 text-slate-600 max-w-2xl mx-auto">Du Sénégal au Bénin — patrimoine, plages, désert, montagne. Chaque destination est validée par nos référents santé.</p>
+          <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-violet-700">Neuf escales bien-être en Afrique de l'Ouest</h2>
+          <p className="mt-3 text-slate-700 max-w-2xl mx-auto">Du Sénégal au Bénin — patrimoine, plages, désert, montagne. Chaque destination est validée par nos référents santé.</p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {DESTINATIONS.map((d) => (
-            <article key={d.name} className="group bg-white rounded-3xl overflow-hidden border border-slate-200 hover:border-sky-300 hover:shadow-xl transition flex flex-col">
+            <article key={d.name} className="group bg-white rounded-3xl overflow-hidden border border-violet-300 hover:border-violet-400 hover:shadow-xl transition flex flex-col">
               <div className="relative h-44 overflow-hidden">
                 <ImageWithFallback src={d.img} alt={d.name} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                 <div className="absolute top-3 left-3 bg-white/95 backdrop-blur px-2.5 py-1 rounded-full text-[11px] font-semibold text-sky-700 inline-flex items-center gap-1">
@@ -287,25 +290,26 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
                 </div>
               </div>
               <div className="p-5 flex-1 flex flex-col">
-                <div className="font-bold text-slate-900">{d.name}</div>
+                <div className="font-bold text-violet-700">{d.name}</div>
                 <p className="mt-1.5 text-sm text-slate-600 leading-relaxed flex-1">{d.desc}</p>
-                <button onClick={start} className="mt-4 self-start text-sm font-semibold text-sky-700 hover:text-sky-900 inline-flex items-center gap-1">
+                <button onClick={start} className="mt-4 self-start text-sm font-semibold text-violet-700 hover:text-violet-900 inline-flex items-center gap-1">
                   Découvrir <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
             </article>
           ))}
         </div>
+       </div>
       </section>
 
       {/* RETRAITES IMMERSIVES — 3 cartes éditoriales */}
-      <section className="bg-gradient-to-br from-amber-50/60 via-white to-rose-50/40 border-y border-amber-100">
+      <section className="relative overflow-hidden bg-gradient-to-br from-amber-200 via-yellow-100 to-orange-200 border-y border-amber-300">
         <div className="max-w-6xl mx-auto px-4 py-14 sm:py-20">
           <div className="text-center mb-10">
-            <p className="inline-flex items-center gap-2 text-xs text-rose-800 font-medium uppercase tracking-wide">
+            <p className="inline-flex items-center gap-2 text-xs text-amber-800 font-medium uppercase tracking-wide">
               <Sparkles className="w-3.5 h-3.5" /> Retraites signature
             </p>
-            <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight">Trois expériences qui transforment.</h2>
+            <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-amber-700">Trois expériences qui transforment.</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-5">
             {RETREATS.map((r) => (
@@ -332,17 +336,18 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
       </section>
 
       {/* FICHES SÉJOUR */}
-      <section className="max-w-6xl mx-auto px-4 py-14 sm:py-20">
+      <section className="relative overflow-hidden bg-gradient-to-b from-teal-200 via-cyan-100 to-sky-100 border-y border-teal-300">
+       <div className="max-w-6xl mx-auto px-4 py-14 sm:py-20">
         <div className="text-center mb-10">
-          <p className="inline-flex items-center gap-2 text-xs text-sky-800 font-medium uppercase tracking-wide">
+          <p className="inline-flex items-center gap-2 text-xs text-teal-800 font-medium uppercase tracking-wide">
             <Hotel className="w-3.5 h-3.5" /> Fiches Séjour
           </p>
-          <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight">Choisissez votre séjour santé</h2>
-          <p className="mt-3 text-slate-600">Programme jour par jour, calendrier de réservation, suivi médical inclus.</p>
+          <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-teal-700">Choisissez votre séjour santé</h2>
+          <p className="mt-3 text-slate-700">Programme jour par jour, calendrier de réservation, suivi médical inclus.</p>
         </div>
         <div className="grid sm:grid-cols-2 gap-5">
           {SEJOUR_LIST.map((s) => (
-            <a key={s.id} href={`/sejour/${s.id}`} className="group bg-white rounded-3xl overflow-hidden border border-slate-200 hover:border-sky-300 hover:shadow-xl transition flex flex-col">
+            <a key={s.id} href={`/sejour/${s.id}`} className="group bg-white rounded-3xl overflow-hidden border border-teal-300 hover:border-teal-400 hover:shadow-xl transition flex flex-col">
               <div className="relative h-48 overflow-hidden">
                 <ImageWithFallback src={s.hero} alt={s.name} className="w-full h-full object-cover group-hover:scale-105 transition" />
                 <div className="absolute top-3 right-3 bg-white/95 backdrop-blur px-3 py-1 rounded-full text-xs font-semibold text-slate-900 inline-flex items-center gap-1">
@@ -350,17 +355,17 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
                 </div>
               </div>
               <div className="p-5 flex-1 flex flex-col">
-                <div className="flex items-center gap-1 text-xs text-sky-700">
+                <div className="flex items-center gap-1 text-xs text-teal-700">
                   <MapPin className="w-3.5 h-3.5" /> {s.region}
                 </div>
-                <div className="mt-2 font-bold text-slate-900">{s.name}</div>
+                <div className="mt-2 font-bold text-teal-700">{s.name}</div>
                 <p className="mt-1.5 text-sm text-slate-600 leading-relaxed flex-1">{s.pitch}</p>
                 <div className="mt-4 flex items-center justify-between">
                   <div className="text-sm">
                     <span className="font-bold text-slate-900">{s.pricePerNight.toLocaleString('fr-FR')}</span>
                     <span className="text-slate-500"> FCFA / nuit</span>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-sky-700 group-hover:text-sky-900">
+                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-teal-700 group-hover:text-teal-900">
                     Voir la fiche <ArrowRight className="w-4 h-4" />
                   </span>
                 </div>
@@ -368,15 +373,17 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
             </a>
           ))}
         </div>
+       </div>
       </section>
 
       {/* INCLUS — split avec mosaïque */}
-      <section className="max-w-6xl mx-auto px-4 py-14 sm:py-20 grid lg:grid-cols-2 gap-10 items-center">
+      <section className="relative overflow-hidden bg-gradient-to-br from-lime-200 via-emerald-100 to-green-200 border-y border-lime-300">
+       <div className="max-w-6xl mx-auto px-4 py-14 sm:py-20 grid lg:grid-cols-2 gap-10 items-center">
         <div>
-          <p className="inline-flex items-center gap-2 text-xs text-emerald-800 font-medium uppercase tracking-wide">
+          <p className="inline-flex items-center gap-2 text-xs text-lime-800 font-medium uppercase tracking-wide">
             <ShieldCheck className="w-3.5 h-3.5" /> Inclus dans chaque séjour
           </p>
-          <h2 className="mt-4 text-2xl sm:text-4xl font-bold tracking-tight">Tout ce qu'il faut, rien à organiser.</h2>
+          <h2 className="mt-4 text-2xl sm:text-4xl font-bold tracking-tight text-lime-700">Tout ce qu'il faut, rien à organiser.</h2>
           <ul className="mt-6 space-y-3">
             {INCLUDED.map((i) => (
               <li key={i} className="flex items-start gap-3 text-slate-700">
@@ -394,27 +401,28 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
           <ImageWithFallback src={imgWomenCircle} alt="Cercle de femmes au coucher du soleil" className="w-full h-44 object-cover rounded-2xl" />
           <ImageWithFallback src={imgTravelInsurance} alt="Assurance voyage et avion" className="w-full h-44 object-cover rounded-2xl mt-6" />
         </div>
+       </div>
       </section>
 
       {/* COMMENT ÇA MARCHE */}
-      <section className="bg-gradient-to-br from-sky-50 via-white to-cyan-50/40 border-y border-sky-100">
+      <section className="relative overflow-hidden bg-gradient-to-b from-sky-200 via-blue-100 to-cyan-100 border-y border-sky-300">
         <div className="max-w-6xl mx-auto px-4 py-14 sm:py-20">
           <div className="text-center mb-10">
             <p className="inline-flex items-center gap-2 text-xs text-sky-800 font-medium uppercase tracking-wide">
               <Compass className="w-3.5 h-3.5" /> Comment ça marche
             </p>
-            <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight">De la réservation au retour, en 4 étapes.</h2>
+            <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-sky-700">De la réservation au retour, en 4 étapes.</h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {STEPS.map(({ Icon, title, desc }, i) => (
-              <div key={title} className="relative bg-white rounded-2xl p-6 border border-sky-100 shadow-sm">
+              <div key={title} className="relative bg-white rounded-2xl p-6 border border-sky-300 shadow-sm">
                 <div className="absolute -top-4 left-6 w-9 h-9 rounded-full bg-gradient-to-br from-sky-500 to-cyan-500 text-white font-bold text-sm flex items-center justify-center shadow-md">
                   {i + 1}
                 </div>
                 <div className="mt-3 w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
                   <Icon className="w-5 h-5" />
                 </div>
-                <div className="mt-4 font-semibold text-slate-900">{title}</div>
+                <div className="mt-4 font-semibold text-sky-700">{title}</div>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">{desc}</p>
               </div>
             ))}
@@ -423,40 +431,42 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
       </section>
 
       {/* ACTIVITÉS — 8 mini cartes */}
-      <section className="max-w-6xl mx-auto px-4 py-14 sm:py-20">
+      <section className="relative overflow-hidden bg-gradient-to-br from-rose-200 via-pink-100 to-red-100 border-y border-rose-300">
+       <div className="max-w-6xl mx-auto px-4 py-14 sm:py-20">
         <div className="text-center mb-10">
           <p className="inline-flex items-center gap-2 text-xs text-rose-800 font-medium uppercase tracking-wide">
             <Heart className="w-3.5 h-3.5" /> Activités proposées
           </p>
-          <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight">Huit pratiques, mille bienfaits.</h2>
+          <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-rose-700">Huit pratiques, mille bienfaits.</h2>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {ACTIVITIES.map(({ Icon, name, desc }) => (
-            <div key={name} className="bg-white rounded-2xl p-5 border border-slate-200 hover:border-rose-300 hover:shadow-md transition">
+            <div key={name} className="bg-white rounded-2xl p-5 border border-rose-300 hover:border-rose-400 hover:shadow-md transition">
               <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center">
                 <Icon className="w-5 h-5" />
               </div>
-              <div className="mt-3 font-semibold text-slate-900">{name}</div>
+              <div className="mt-3 font-semibold text-rose-700">{name}</div>
               <p className="mt-1 text-xs text-slate-600">{desc}</p>
             </div>
           ))}
         </div>
+       </div>
       </section>
 
       {/* TIMELINE */}
-      <section className="bg-stone-50 border-y border-stone-200">
+      <section className="relative overflow-hidden bg-gradient-to-b from-indigo-200 via-violet-100 to-purple-100 border-y border-indigo-300">
         <div className="max-w-5xl mx-auto px-4 py-14 sm:py-20">
           <div className="text-center mb-10">
-            <p className="inline-flex items-center gap-2 text-xs text-stone-700 font-medium uppercase tracking-wide">
+            <p className="inline-flex items-center gap-2 text-xs text-indigo-700 font-medium uppercase tracking-wide">
               <Calendar className="w-3.5 h-3.5" /> Itinéraire-type
             </p>
-            <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight">Un mois pour préparer, sept jours pour transformer.</h2>
+            <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-indigo-700">Un mois pour préparer, sept jours pour transformer.</h2>
           </div>
-          <ol className="relative border-l-2 border-stone-300 ml-3 space-y-8">
+          <ol className="relative border-l-2 border-indigo-300 ml-3 space-y-8">
             {TIMELINE.map((t) => (
               <li key={t.day} className="pl-8 relative">
-                <span className="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-gradient-to-br from-sky-500 to-cyan-500 border-4 border-stone-50" />
-                <div className="text-xs uppercase tracking-[0.2em] text-sky-700 font-semibold">{t.day}</div>
+                <span className="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 border-4 border-indigo-100" />
+                <div className="text-xs uppercase tracking-[0.2em] text-indigo-700 font-semibold">{t.day}</div>
                 <div className="mt-1 font-bold text-slate-900">{t.title}</div>
                 <p className="mt-1 text-sm text-slate-600 leading-relaxed">{t.desc}</p>
               </li>
@@ -466,16 +476,17 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
       </section>
 
       {/* TÉMOIGNAGES */}
-      <section className="max-w-6xl mx-auto px-4 py-14 sm:py-20">
+      <section className="relative overflow-hidden bg-gradient-to-br from-orange-200 via-amber-100 to-yellow-200 border-y border-orange-300">
+       <div className="max-w-6xl mx-auto px-4 py-14 sm:py-20">
         <div className="text-center mb-10">
-          <p className="inline-flex items-center gap-2 text-xs text-amber-800 font-medium uppercase tracking-wide">
+          <p className="inline-flex items-center gap-2 text-xs text-orange-800 font-medium uppercase tracking-wide">
             <Quote className="w-3.5 h-3.5" /> Ils ont voyagé avec nous
           </p>
-          <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight">Des retours qui parlent d'eux-mêmes.</h2>
+          <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-orange-700">Des retours qui parlent d'eux-mêmes.</h2>
         </div>
         <div className="grid md:grid-cols-3 gap-5">
           {TESTIMONIALS.map((t) => (
-            <article key={t.name} className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <article key={t.name} className="bg-white rounded-2xl p-6 border border-orange-300 shadow-sm">
               <div className="flex gap-1 mb-3">
                 {Array.from({ length: t.rating }).map((_, i) => (
                   <Star key={i} className="w-4 h-4 text-amber-500 fill-amber-500" />
@@ -485,13 +496,14 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
               <div className="mt-5 flex items-center gap-3">
                 <ImageWithFallback src={t.img} alt={t.name} className="w-11 h-11 rounded-full object-cover" />
                 <div>
-                  <div className="font-semibold text-slate-900 text-sm">{t.name}</div>
+                  <div className="font-semibold text-orange-700 text-sm">{t.name}</div>
                   <div className="text-xs text-slate-500">{t.loc}</div>
                 </div>
               </div>
             </article>
           ))}
         </div>
+       </div>
       </section>
 
       {/* ASSURANCE — split avec photo_6 */}
@@ -501,7 +513,7 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
             <p className="inline-flex items-center gap-2 text-xs text-sky-300 font-medium uppercase tracking-wide">
               <ShieldCheck className="w-3.5 h-3.5" /> Assurance voyage incluse
             </p>
-            <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight">L'assurance qui couvre vraiment.</h2>
+            <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-sky-300">L'assurance qui couvre vraiment.</h2>
             <p className="mt-4 text-white/85 leading-relaxed">
               Frais médicaux à l'étranger, rapatriement, perte de bagages, retard de vol, annulation. Tout est couvert
               dès la réservation, sans démarche supplémentaire.
@@ -532,16 +544,17 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
       </section>
 
       {/* FAQ */}
-      <section className="max-w-4xl mx-auto px-4 py-14 sm:py-20">
+      <section className="relative overflow-hidden bg-gradient-to-b from-emerald-200 via-teal-100 to-cyan-100 border-y border-emerald-300">
+       <div className="max-w-4xl mx-auto px-4 py-14 sm:py-20">
         <div className="text-center mb-10">
-          <p className="inline-flex items-center gap-2 text-xs text-sky-800 font-medium uppercase tracking-wide">
+          <p className="inline-flex items-center gap-2 text-xs text-emerald-800 font-medium uppercase tracking-wide">
             <MessageCircle className="w-3.5 h-3.5" /> Questions fréquentes
           </p>
-          <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight">Vos questions, nos réponses.</h2>
+          <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-emerald-700">Vos questions, nos réponses.</h2>
         </div>
         <div className="space-y-3">
           {FAQ.map((f, i) => (
-            <details key={i} className="group bg-white rounded-2xl border border-slate-200 hover:border-sky-300 transition p-5">
+            <details key={i} className="group bg-white rounded-2xl border border-emerald-300 hover:border-emerald-400 transition p-5">
               <summary className="flex items-center justify-between cursor-pointer font-semibold text-slate-900 list-none">
                 <span>{f.q}</span>
                 <ArrowRight className="w-4 h-4 text-slate-400 group-open:rotate-90 transition" />
@@ -550,10 +563,11 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
             </details>
           ))}
         </div>
+       </div>
       </section>
 
       {/* STATS */}
-      <section className="bg-gradient-to-br from-sky-50 via-white to-amber-50 border-y border-sky-100">
+      <section className="relative overflow-hidden bg-gradient-to-br from-fuchsia-200 via-pink-100 to-rose-200 border-y border-fuchsia-300">
         <div className="max-w-6xl mx-auto px-4 py-12 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
           {[
             { n: '1 200+', l: 'Voyageurs' },
@@ -562,7 +576,7 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
             { n: '24/7', l: 'Assistance' },
           ].map((s) => (
             <div key={s.l}>
-              <div className="text-3xl sm:text-4xl font-bold text-sky-700">{s.n}</div>
+              <div className="text-3xl sm:text-4xl font-bold text-fuchsia-700">{s.n}</div>
               <div className="mt-1 text-xs uppercase tracking-wide text-slate-600">{s.l}</div>
             </div>
           ))}
