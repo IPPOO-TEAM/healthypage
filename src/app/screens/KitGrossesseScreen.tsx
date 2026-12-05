@@ -19,14 +19,14 @@ const U = (id: string, w: number) =>
   `https://images.unsplash.com/${id}?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=${w}`;
 
 const IMG = {
-  // Héro — futures mamans & bébés africains (4 images = grille paire)
-  hero: U('photo-1729174969691-2e72eabb4b36', 1400),
-  heroSecondary: U('photo-1741885179909-d5fbda5e9b1d', 900),
-  heroThird: U('photo-1649028489371-6e3c36f12ee7', 900),
-  heroFourth: U('photo-1766107349403-673a73ad5cb3', 900),
+  // Héro — jolies futures mamans & bébés mignons (4 images = grille paire)
+  hero: U('photo-1623669118847-9587296277e6', 1400),
+  heroSecondary: U('photo-1623259669885-a5ba5a58fefe', 900),
+  heroThird: U('photo-1662464101594-7c3af4e4d97c', 900),
+  heroFourth: U('photo-1782478976984-f1c4e67d6ef4', 900),
   // Bandeau & CTA
-  babyMother: U('photo-1504888060547-83cbe78ccfe0', 1600),
-  finalCta: U('photo-1487546331507-fcf8a5d27ab3', 1200),
+  babyMother: U('photo-1689452790885-7a5156bbe265', 1600),
+  finalCta: U('photo-1782478972004-886a427aa51a', 1200),
   // Catégories — bébés & mamans africains
   cat1: U('photo-1655682597146-eb8412ca7d1c', 1080),
   cat2: U('photo-1555093279-99bf405fe600', 1080),
@@ -35,10 +35,10 @@ const IMG = {
   cat5: U('photo-1640563166755-ade9414bbc3c', 1080),
   cat6: U('photo-1737648987004-2f724d30e6b7', 1080),
   // Galerie tendresse africaine (4 images = grille paire)
-  gal1: U('photo-1746766414005-ee349f5f12bf', 900),
-  gal2: U('photo-1667422233599-eec3cd543f79', 900),
-  gal3: U('photo-1681934518600-537956d6efee', 900),
-  gal4: U('photo-1604156533258-f95f61df71bb', 900),
+  gal1: U('photo-1662464101531-43ad33c66f92', 900),
+  gal2: U('photo-1549069786-641f4cb652c7', 900),
+  gal3: U('photo-1586489250207-b9e590d5d219', 900),
+  gal4: U('photo-1580804733865-4a1985aa9557', 900),
   // Fonds des sections colorées
   bgConcept: U('flagged/photo-1551457457-699ff7c5d5f5', 1600),
   bgContenu: U('photo-1548101019-ec4610f40906', 1600),
@@ -104,7 +104,7 @@ type Kit = {
 const fcfa = (n: number) => n.toLocaleString('fr-FR') + ' FCFA';
 
 const KITS: Kit[] = [
-  { n: '01', title: 'Kit Naissance Essentiel', tagline: 'Le strict nécessaire pour accueillir bébé sereinement.', price: 45000, tone: 'rose', badge: 'Le plus choisi', img: U('photo-1547082722-ebad0c0cb815', 1080), items: [
+  { n: '01', title: 'Kit Naissance Essentiel', tagline: 'Le strict nécessaire pour accueillir bébé sereinement.', price: 45000, tone: 'rose', badge: 'Le plus choisi', img: U('photo-1580685333984-a2a813fe9887', 1080), items: [
     '6 bodies naissance (0–3 mois)', '4 pyjamas coton doux', 'Lot de langes multifonctions', 'Bonnet, chaussettes & gants', 'Couverture légère', 'Trousse de premiers soins' ] },
   { n: '02', title: 'Kit Valise Maternité', tagline: 'Tout prêt pour le jour J, maman et bébé.', price: 55000, tone: 'violet', img: U('photo-1710897873816-6b304a644437', 1080), items: [
     'Tenue d’hôpital confortable', '2 chemises de nuit d’allaitement', 'Serviettes & culottes post-partum', 'Nécessaire de toilette maman', 'Première tenue de bébé', 'Documents & pochette santé' ] },
@@ -132,9 +132,9 @@ const KITS: Kit[] = [
     '12 bodies (×2 bébés)', '8 pyjamas assortis', 'Coussin d’allaitement double', '6 biberons', '2 nids de sommeil', 'Sac à langer double compartiment' ] },
   { n: '14', title: 'Kit Sortie de Maternité', tagline: 'Une première tenue et un retour en douceur.', price: 39000, tone: 'rose', img: U('photo-1547226846-000337daf073', 1080), items: [
     'Tenue de sortie complète', 'Nid d’ange / combi-pilote léger', 'Couverture d’accueil', 'Bonnet & moufles', 'Lange souvenir brodé', 'Trousse change express' ] },
-  { n: '15', title: 'Kit 1er Trimestre', tagline: 'Bien démarrer la grossesse.', price: 30000, tone: 'sky', img: U('photo-1716263361859-06e0db15fa02', 1080), items: [
+  { n: '15', title: 'Kit 1er Trimestre', tagline: 'Bien démarrer la grossesse.', price: 30000, tone: 'sky', img: U('photo-1644099791405-12be0ba8dde4', 1080), items: [
     'Acide folique & vitamines (sur avis)', 'Journal de grossesse', 'Tisanes anti-nausées', 'Guide nutrition 1er trimestre', 'Coussin de repos', 'Accès suivi HEALTHY PAGE' ] },
-  { n: '16', title: 'Kit 2e Trimestre', tagline: 'Accompagner le ventre qui s’arrondit.', price: 34000, tone: 'amber', img: U('photo-1729863974777-1e50a94adbd8', 1080), items: [
+  { n: '16', title: 'Kit 2e Trimestre', tagline: 'Accompagner le ventre qui s’arrondit.', price: 34000, tone: 'amber', img: U('photo-1580804729548-1ea460324947', 1080), items: [
     'Vêtements de grossesse (2 pièces)', 'Crème anti-vergetures', 'Coussin de maternité', 'Bas de contention', 'Guide exercices doux', 'Playlist & fiches bien-être' ] },
   { n: '17', title: 'Kit 3e Trimestre', tagline: 'La dernière ligne droite, prête.', price: 40000, tone: 'violet', img: U('photo-1716263768545-0597f82fd7e8', 1080), items: [
     'Coussin d’allaitement précoce', 'Ceinture de soutien lombaire', 'Check-list valise maternité', 'Guide signes du travail', 'Contacts d’urgence pré-remplis', 'Séance de préparation à l’accouchement' ] },
