@@ -1,6 +1,39 @@
-import { ArrowRight, Heart, Phone, Mail, Globe, MapPin } from 'lucide-react';
+import { ArrowRight, Heart, Phone, Mail, Globe, MapPin, Facebook, Instagram, Linkedin } from 'lucide-react';
 import { HealthyPage } from './Brand';
+import { CONTACTS, SOCIALS } from './contacts';
 import logo from '../../imports/1.png';
+
+// Icônes de marque absentes de lucide-react.
+function WhatsAppIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M17.5 14.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2z" />
+    </svg>
+  );
+}
+function TikTokIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M16.6 5.82a4.28 4.28 0 0 1-1.06-2.82h-3.1v12.4a2.52 2.52 0 1 1-2.52-2.52c.26 0 .5.04.74.11V9.8a5.62 5.62 0 1 0 4.88 5.57V9.01a7.3 7.3 0 0 0 4.06 1.23V7.14a4.28 4.28 0 0 1-3-1.32z" />
+    </svg>
+  );
+}
+function XIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M18.9 2h3.3l-7.2 8.24L23.5 22h-6.6l-5.17-6.77L5.8 22H2.5l7.7-8.8L2 2h6.77l4.67 6.18L18.9 2zm-1.16 18h1.83L7.34 3.9H5.38l12.36 16.1z" />
+    </svg>
+  );
+}
+
+const SOCIAL_LINKS = [
+  { key: 'whatsapp', label: 'WhatsApp', href: SOCIALS.whatsapp, Icon: WhatsAppIcon, hover: 'hover:bg-green-500' },
+  { key: 'facebook', label: 'Facebook', href: SOCIALS.facebook, Icon: Facebook, hover: 'hover:bg-blue-600' },
+  { key: 'tiktok', label: 'TikTok', href: SOCIALS.tiktok, Icon: TikTokIcon, hover: 'hover:bg-slate-950' },
+  { key: 'instagram', label: 'Instagram', href: SOCIALS.instagram, Icon: Instagram, hover: 'hover:bg-pink-600' },
+  { key: 'linkedin', label: 'LinkedIn', href: SOCIALS.linkedin, Icon: Linkedin, hover: 'hover:bg-sky-700' },
+  { key: 'x', label: 'X', href: SOCIALS.x, Icon: XIcon, hover: 'hover:bg-slate-950' },
+].filter((s) => s.href);
 
 export type FooterAccent = 'rose' | 'emerald' | 'amber' | 'cyan' | 'violet' | 'slate';
 
@@ -60,11 +93,32 @@ export function LandingFooter({ accent = 'rose', onStart }: Props) {
         <div>
           <div className="text-white font-semibold mb-3 text-sm">Contact</div>
           <ul className="space-y-2 text-sm">
-            <li className="flex items-center gap-2"><Phone className="w-3.5 h-3.5 shrink-0" /> +229 21 30 11 11</li>
-            <li className="flex items-center gap-2"><Mail className="w-3.5 h-3.5 shrink-0" /> hello@healthypage.africa</li>
+            <li><a href={`tel:${CONTACTS.supportPhoneIntl}`} className="flex items-center gap-2 hover:text-white"><Phone className="w-3.5 h-3.5 shrink-0" /> {CONTACTS.supportPhone}</a></li>
+            <li><a href={`mailto:${CONTACTS.enterpriseEmail}`} className="flex items-center gap-2 hover:text-white break-all"><Mail className="w-3.5 h-3.5 shrink-0" /> {CONTACTS.enterpriseEmail}</a></li>
+            <li className="flex items-center gap-2"><MapPin className="w-3.5 h-3.5 shrink-0" /> {CONTACTS.location}</li>
             <li className="flex items-center gap-2"><Globe className="w-3.5 h-3.5 shrink-0" /> healthypage.africa</li>
-            <li className="flex items-center gap-2"><MapPin className="w-3.5 h-3.5 shrink-0" /> 12 pays · Diaspora mondiale</li>
           </ul>
+
+          {/* Réseaux sociaux */}
+          <div className="mt-5">
+            <div className="text-white font-semibold mb-2.5 text-sm">Suivez-nous</div>
+            <div className="flex flex-wrap items-center gap-2">
+              {SOCIAL_LINKS.map(({ key, label, href, Icon, hover }) => (
+                <a
+                  key={key}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className={`w-9 h-9 rounded-full bg-white/10 text-slate-200 flex items-center justify-center transition ${hover} hover:text-white`}
+                >
+                  <Icon className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
+          </div>
+
           {onStart && (
             <button
               onClick={onStart}
@@ -82,10 +136,9 @@ export function LandingFooter({ accent = 'rose', onStart }: Props) {
             <Heart className={`inline w-3 h-3 ${a.icon}`} /> à Cotonou, Abidjan & Dakar.
           </div>
           <div className="flex items-center gap-4">
-            <a href="#" className="hover:text-white">Twitter</a>
-            <a href="#" className="hover:text-white">Instagram</a>
-            <a href="#" className="hover:text-white">LinkedIn</a>
-            <a href="#" className="hover:text-white">YouTube</a>
+            {SOCIAL_LINKS.map(({ key, label, href }) => (
+              <a key={key} href={href} target="_blank" rel="noopener noreferrer" className="hover:text-white">{label}</a>
+            ))}
           </div>
         </div>
       </div>
