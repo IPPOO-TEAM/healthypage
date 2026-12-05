@@ -9,6 +9,8 @@ import {
   setCurrentAccount,
   getCurrentAccount,
   logoutAccount,
+  touchSession,
+  isSessionExpired,
 } from '../components/accounts';
 import { COUNTRIES, Country } from './countries';
 import { QRCode } from './QRCode';
@@ -232,6 +234,37 @@ export function UniversalAuthProvider({ children }: { children: ReactNode }) {
       window.removeEventListener('focus', refresh);
     };
   }, []);
+
+  // Session expiration: rafraîchit l'activité sur interaction et déconnecte
+  // automatiquement après inactivité (30 min) ou délai absolu (7 jours).
+  useEffect(() => {
+    if (!user) return;
+    let throttle = 0;
+    const onActivity = () => {
+      const now = Date.now();
+      if (now - throttle < 30_000) return;
+      throttle = now;
+      touchSession();
+    };
+    const events: (keyof WindowEventMap)[] = ['mousedown', 'keydown', 'touchstart', 'scroll', 'focus'];
+    events.forEach((e) => window.addEventListener(e, onActivity, { passive: true }));
+
+    const check = () => {
+      if (isSessionExpired()) {
+        logoutAccount();
+        setUser(null);
+      }
+    };
+    const interval = window.setInterval(check, 60_000);
+    const onVisible = () => { if (document.visibilityState === 'visible') check(); };
+    document.addEventListener('visibilitychange', onVisible);
+
+    return () => {
+      events.forEach((e) => window.removeEventListener(e, onActivity));
+      window.clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [user]);
 
   useEffect(() => {
     try {

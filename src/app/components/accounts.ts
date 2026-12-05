@@ -29,6 +29,35 @@ export type PatientAccount = {
 
 const ACCOUNTS_KEY = 'healthy-page:accounts';
 const CURRENT_KEY = 'healthy-page:current-account-id';
+const SESSION_KEY = 'healthy-page:session';
+
+// Inactivity: 30 min sans interaction → déconnexion.
+// Absolute: 7 jours max après la connexion, même si l'utilisateur reste actif.
+export const SESSION_INACTIVITY_MS = 30 * 60 * 1000;
+export const SESSION_ABSOLUTE_MS = 7 * 24 * 60 * 60 * 1000;
+
+type SessionMeta = { loginAt: number; lastActivityAt: number };
+
+function readSession(): SessionMeta | null {
+  try { const raw = ls.get(SESSION_KEY); return raw ? JSON.parse(raw) as SessionMeta : null; } catch { return null; }
+}
+function writeSession(s: SessionMeta) { ls.set(SESSION_KEY, JSON.stringify(s)); }
+
+export function isSessionExpired(now: number = Date.now()): boolean {
+  const s = readSession();
+  if (!s) return false;
+  if (now - s.loginAt > SESSION_ABSOLUTE_MS) return true;
+  if (now - s.lastActivityAt > SESSION_INACTIVITY_MS) return true;
+  return false;
+}
+
+export function touchSession() {
+  const s = readSession();
+  if (!s) return;
+  writeSession({ ...s, lastActivityAt: Date.now() });
+}
+
+export function getSessionMeta(): SessionMeta | null { return readSession(); }
 
 const ls = {
   get: (k: string) => { try { return window.localStorage.getItem(k); } catch { return null; } },
@@ -118,6 +147,8 @@ export function setCurrentAccount(id: string) {
   const acc = getAccount(id);
   ls.set('healthy-page:patientId', acc?.backendId || id);
   ls.set('healthy-page:role', 'patient');
+  const now = Date.now();
+  writeSession({ loginAt: now, lastActivityAt: now });
 }
 
 export function updateAccount(id: string, patch: Partial<PatientAccount>) {
@@ -174,11 +205,13 @@ export async function ensureBackendPatient(id: string): Promise<string | null> {
 export function getCurrentAccount(): PatientAccount | null {
   const id = ls.get(CURRENT_KEY);
   if (!id) return null;
+  if (isSessionExpired()) { logoutAccount(); return null; }
   return getAccount(id) ?? null;
 }
 
 export function logoutAccount() {
   ls.del(CURRENT_KEY);
+  ls.del(SESSION_KEY);
 }
 
 // Demo Beninese user seed
