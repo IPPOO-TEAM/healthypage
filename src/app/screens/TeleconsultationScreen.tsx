@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Mic, MicOff, Video, VideoOff, PhoneOff, MessageSquare, ScreenShare, X, Send, FileText, Pill, Calendar, Download, Wifi, Copy, Check } from 'lucide-react';
+import { ArrowLeft, Mic, MicOff, Video, VideoOff, PhoneOff, MessageSquare, ScreenShare, X, Send, FileText, Pill, Calendar, Download, Wifi, Copy, Check, Phone } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import JitsiVideoCall from '../components/JitsiVideoCall';
 import { getPatientId } from '../components/usePatientId';
+import { getCurrentAccount, isDemoAccount } from '../components/accounts';
 
 interface Props {
   onBack: () => void;
@@ -10,36 +11,45 @@ interface Props {
 }
 
 interface Msg { id: string; from: 'me' | 'doc'; text: string; time: string }
+type CallMode = 'audio' | 'video';
 
-const DOC_NOTES = [
+// Données médicales de démonstration : n'apparaissent QUE pour le compte démo.
+const DEMO_DOC_NOTES = [
   'Auscultation : ras',
   'Tension : 125/80, normale',
   'Symptômes compatibles avec rhinopharyngite virale',
 ];
 
-const PRESCRIPTION = [
+const DEMO_PRESCRIPTION = [
   { name: 'Paracétamol 1g', dose: '1 cp x 3/jour si fièvre', duration: '5 jours' },
   { name: 'Sérum physiologique', dose: 'Lavage nasal matin/soir', duration: '7 jours' },
 ];
 
-const getRoomFromUrl = (): string | null => {
+const readParams = () => {
   try {
     const sp = new URLSearchParams(window.location.search);
-    const r = sp.get('room');
-    if (r && r.trim()) return r.trim();
-  } catch {}
-  return null;
+    return {
+      room: (sp.get('room') || '').trim() || null,
+      mode: (sp.get('mode') as CallMode) || 'video',
+      withName: (sp.get('with') || '').trim() || null,
+      asName: (sp.get('as') || '').trim() || null,
+    };
+  } catch {
+    return { room: null, mode: 'video' as CallMode, withName: null, asName: null };
+  }
 };
 
-const computeRoomName = (): string => {
-  const fromUrl = getRoomFromUrl();
+const computeRoomName = (fromUrl: string | null): string => {
   if (fromUrl) return fromUrl;
   const pid = getPatientId() ?? 'guest';
   const day = new Date().toISOString().slice(0, 10).replace(/-/g, '');
   return `healthypage-${pid}-${day}`;
 };
 
-const getDisplayName = (): string => {
+const localDisplayName = (asName: string | null): string => {
+  if (asName) return asName;
+  const acc = getCurrentAccount();
+  if (acc?.firstName) return `${acc.firstName}${acc.lastName ? ' ' + acc.lastName : ''}`.trim();
   try {
     const raw = window.localStorage.getItem('healthy-page:patient-name');
     if (raw) return raw;
@@ -48,17 +58,21 @@ const getDisplayName = (): string => {
 };
 
 export default function TeleconsultationScreen({ onBack, onNavigate }: Props) {
-  const room = useMemo(computeRoomName, []);
-  const displayName = useMemo(getDisplayName, []);
+  const params = useMemo(readParams, []);
+  const room = useMemo(() => computeRoomName(params.room), [params.room]);
+  const displayName = useMemo(() => localDisplayName(params.asName), [params.asName]);
+  const isVideoCall = params.mode !== 'audio';
+  const peerName = params.withName || 'Praticien';
+  const demo = useMemo(isDemoAccount, []);
 
   const [mic, setMic] = useState(true);
-  const [cam, setCam] = useState(true);
+  const [cam, setCam] = useState(isVideoCall);
   const [duration, setDuration] = useState(0);
   const [showChat, setShowChat] = useState(false);
   const [showSummary, setShowSummary] = useState(false);
-  const [messages, setMessages] = useState<Msg[]>([
-    { id: 'm1', from: 'doc', text: 'Bonjour, je vous écoute. Pouvez-vous décrire vos symptômes ?', time: '10:31' },
-  ]);
+  const [messages, setMessages] = useState<Msg[]>(
+    demo ? [{ id: 'm1', from: 'doc', text: 'Bonjour, je vous écoute. Pouvez-vous décrire vos symptômes ?', time: '10:31' }] : [],
+  );
   const [input, setInput] = useState('');
   const [quality, setQuality] = useState<'good' | 'ok' | 'poor'>('good');
   const [participants, setParticipants] = useState(0);
@@ -67,15 +81,10 @@ export default function TeleconsultationScreen({ onBack, onNavigate }: Props) {
   const apiRef = useRef<any>(null);
   const chatEndRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => { const t = setInterval(() => setDuration((d) => d + 1), 1000); return () => clearInterval(t); }, []);
+  const docNotes = demo ? DEMO_DOC_NOTES : [];
+  const prescription = demo ? DEMO_PRESCRIPTION : [];
 
-  useEffect(() => {
-    const t = setInterval(() => {
-      const r = Math.random();
-      setQuality(r > 0.85 ? 'poor' : r > 0.65 ? 'ok' : 'good');
-    }, 8000);
-    return () => clearInterval(t);
-  }, []);
+  useEffect(() => { const t = setInterval(() => setDuration((d) => d + 1), 1000); return () => clearInterval(t); }, []);
 
   useEffect(() => { chatEndRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages, showChat]);
 
@@ -89,10 +98,29 @@ export default function TeleconsultationScreen({ onBack, onNavigate }: Props) {
     try { apiRef.current?.executeCommand('sendChatMessage', v); } catch {}
   };
 
+  // Branche les événements Jitsi : chat entrant + qualité réseau réelle.
+  const wireApi = (api: any) => {
+    apiRef.current = api;
+    try {
+      api.addListener('incomingMessage', (e: any) => {
+        const text = e?.message; if (!text) return;
+        const now = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        setMessages((m) => [...m, { id: `in-${Date.now()}`, from: 'doc', text, time: now }]);
+        setShowChat((s) => s);
+      });
+      api.addListener('audioMuteStatusChanged', (e: any) => setMic(!e?.muted));
+      api.addListener('videoMuteStatusChanged', (e: any) => setCam(!e?.muted));
+      api.addListener('connectionQualityChanged', (e: any) => {
+        const pct = typeof e?.quality === 'number' ? e.quality : 100;
+        setQuality(pct >= 70 ? 'good' : pct >= 35 ? 'ok' : 'poor');
+      });
+    } catch {}
+  };
+
   const downloadOrdonnance = () => {
-    const txt = `ORDONNANCE - Healthy Page\nDr. Aïcha Diop · ${new Date().toLocaleDateString('fr-FR')}\n\n` +
-      PRESCRIPTION.map((p) => `- ${p.name} : ${p.dose} (${p.duration})`).join('\n') +
-      `\n\nNotes :\n${DOC_NOTES.map((n) => `• ${n}`).join('\n')}`;
+    const txt = `ORDONNANCE - Healthy Page\n${peerName} · ${new Date().toLocaleDateString('fr-FR')}\n\n` +
+      prescription.map((p) => `- ${p.name} : ${p.dose} (${p.duration})`).join('\n') +
+      `\n\nNotes :\n${docNotes.map((n) => `• ${n}`).join('\n')}`;
     const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -136,24 +164,38 @@ export default function TeleconsultationScreen({ onBack, onNavigate }: Props) {
           <span className={`inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full ${quality === 'good' ? 'bg-green-100 text-green-700' : quality === 'ok' ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-red-700'}`}>
             <Wifi className="w-3 h-3" /> {quality === 'good' ? 'HD' : quality === 'ok' ? 'Stable' : 'Faible'}
           </span>
-          <span className="text-sm text-gray-500">Téléconsult • {fmt(duration)}</span>
+          <span className="text-sm text-gray-500 inline-flex items-center gap-1">
+            {isVideoCall ? <Video className="w-3.5 h-3.5" /> : <Phone className="w-3.5 h-3.5" />}
+            {isVideoCall ? 'Téléconsult' : 'Appel audio'} • {fmt(duration)}
+          </span>
           {participants > 0 && (
             <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">{participants + 1} en ligne</span>
           )}
         </div>
       </div>
 
-      <div className="relative rounded-3xl overflow-hidden bg-slate-900 aspect-[9/14] sm:aspect-video shadow-2xl">
+      <div className="text-sm text-slate-600">Avec <span className="font-semibold text-slate-900">{peerName}</span></div>
+
+      <div className={`relative rounded-3xl overflow-hidden bg-slate-900 shadow-2xl ${isVideoCall ? 'aspect-[9/14] sm:aspect-video' : 'aspect-[16/7]'}`}>
         <JitsiVideoCall
           room={room}
           displayName={displayName}
           startWithAudioMuted={!mic}
-          startWithVideoMuted={!cam}
-          onApiReady={(api) => { apiRef.current = api; }}
+          startWithVideoMuted={!isVideoCall || !cam}
+          onApiReady={wireApi}
           onParticipantJoined={() => setParticipants((n) => n + 1)}
           onParticipantLeft={() => setParticipants((n) => Math.max(0, n - 1))}
           onHangup={() => setShowSummary(true)}
         />
+
+        {!isVideoCall && (
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-white/90 gap-3">
+            <div className="w-20 h-20 rounded-full bg-teal-600/30 flex items-center justify-center">
+              <Phone className="w-9 h-9" />
+            </div>
+            <p className="text-sm">Appel audio en cours · {fmt(duration)}</p>
+          </div>
+        )}
 
         <AnimatePresence>
           {showChat && (
@@ -166,6 +208,9 @@ export default function TeleconsultationScreen({ onBack, onNavigate }: Props) {
                 <button onClick={() => setShowChat(false)} className="text-gray-500"><X className="w-4 h-4" /></button>
               </div>
               <div className="flex-1 overflow-y-auto p-3 space-y-2">
+                {messages.length === 0 && (
+                  <p className="text-xs text-gray-400 text-center mt-4">Aucun message. Écrivez pour démarrer la conversation.</p>
+                )}
                 {messages.map((m) => (
                   <div key={m.id} className={`flex ${m.from === 'me' ? 'justify-end' : 'justify-start'}`}>
                     <div className={`max-w-[80%] px-3 py-2 rounded-2xl text-sm ${m.from === 'me' ? 'bg-teal-600 text-white' : 'bg-gray-100 text-gray-900'}`}>
@@ -196,24 +241,30 @@ export default function TeleconsultationScreen({ onBack, onNavigate }: Props) {
         </button>
       </div>
 
-      <div className="bg-white rounded-2xl p-4 shadow-sm">
-        <h3 className="text-sm font-semibold text-gray-900 mb-2 flex items-center gap-2"><FileText className="w-4 h-4 text-teal-600" /> Notes en temps réel</h3>
-        <ul className="text-sm text-gray-700 space-y-1">
-          {DOC_NOTES.map((n, i) => <li key={i} className="flex gap-2"><span className="text-teal-600">•</span>{n}</li>)}
-        </ul>
-      </div>
+      {docNotes.length > 0 && (
+        <div className="bg-white rounded-2xl p-4 shadow-sm">
+          <h3 className="text-sm font-semibold text-gray-900 mb-2 flex items-center gap-2"><FileText className="w-4 h-4 text-teal-600" /> Notes en temps réel</h3>
+          <ul className="text-sm text-gray-700 space-y-1">
+            {docNotes.map((n, i) => <li key={i} className="flex gap-2"><span className="text-teal-600">•</span>{n}</li>)}
+          </ul>
+        </div>
+      )}
 
       <div className="bg-white rounded-2xl p-4 shadow-sm">
         <div className="flex items-center justify-around">
           <button onClick={toggleMic} className={`p-4 rounded-2xl transition ${mic ? 'bg-gray-100 text-gray-700' : 'bg-red-100 text-red-700'}`}>
             {mic ? <Mic className="w-6 h-6" /> : <MicOff className="w-6 h-6" />}
           </button>
-          <button onClick={toggleCam} className={`p-4 rounded-2xl transition ${cam ? 'bg-gray-100 text-gray-700' : 'bg-red-100 text-red-700'}`}>
-            {cam ? <Video className="w-6 h-6" /> : <VideoOff className="w-6 h-6" />}
-          </button>
-          <button onClick={shareScreen} className="p-4 rounded-2xl bg-gray-100 text-gray-700 hover:bg-gray-200">
-            <ScreenShare className="w-6 h-6" />
-          </button>
+          {isVideoCall && (
+            <button onClick={toggleCam} className={`p-4 rounded-2xl transition ${cam ? 'bg-gray-100 text-gray-700' : 'bg-red-100 text-red-700'}`}>
+              {cam ? <Video className="w-6 h-6" /> : <VideoOff className="w-6 h-6" />}
+            </button>
+          )}
+          {isVideoCall && (
+            <button onClick={shareScreen} className="p-4 rounded-2xl bg-gray-100 text-gray-700 hover:bg-gray-200">
+              <ScreenShare className="w-6 h-6" />
+            </button>
+          )}
           <button onClick={() => setShowChat((s) => !s)} className={`p-4 rounded-2xl ${showChat ? 'bg-teal-600 text-white' : 'bg-gray-100 text-gray-700'} relative`}>
             <MessageSquare className="w-6 h-6" />
           </button>
@@ -234,28 +285,37 @@ export default function TeleconsultationScreen({ onBack, onNavigate }: Props) {
                 <button onClick={onBack} className="p-1.5 hover:bg-white/20 rounded-full"><X className="w-4 h-4" /></button>
               </div>
               <div className="p-5 space-y-4">
-                <section>
-                  <h4 className="font-semibold text-gray-900 mb-2 flex items-center gap-2"><Pill className="w-4 h-4 text-teal-600" /> Ordonnance</h4>
-                  <ul className="space-y-1.5">
-                    {PRESCRIPTION.map((p, i) => (
-                      <li key={i} className="p-2 bg-teal-50 rounded-lg text-sm">
-                        <div className="font-medium text-teal-900">{p.name}</div>
-                        <div className="text-xs text-teal-800">{p.dose} · {p.duration}</div>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-                <section>
-                  <h4 className="font-semibold text-gray-900 mb-2 flex items-center gap-2"><FileText className="w-4 h-4 text-teal-600" /> Notes</h4>
-                  <ul className="text-sm text-gray-700 space-y-1">
-                    {DOC_NOTES.map((n, i) => <li key={i} className="flex gap-2"><span className="text-teal-600">•</span>{n}</li>)}
-                  </ul>
-                </section>
+                {prescription.length > 0 && (
+                  <section>
+                    <h4 className="font-semibold text-gray-900 mb-2 flex items-center gap-2"><Pill className="w-4 h-4 text-teal-600" /> Ordonnance</h4>
+                    <ul className="space-y-1.5">
+                      {prescription.map((p, i) => (
+                        <li key={i} className="p-2 bg-teal-50 rounded-lg text-sm">
+                          <div className="font-medium text-teal-900">{p.name}</div>
+                          <div className="text-xs text-teal-800">{p.dose} · {p.duration}</div>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+                {docNotes.length > 0 && (
+                  <section>
+                    <h4 className="font-semibold text-gray-900 mb-2 flex items-center gap-2"><FileText className="w-4 h-4 text-teal-600" /> Notes</h4>
+                    <ul className="text-sm text-gray-700 space-y-1">
+                      {docNotes.map((n, i) => <li key={i} className="flex gap-2"><span className="text-teal-600">•</span>{n}</li>)}
+                    </ul>
+                  </section>
+                )}
+                {prescription.length === 0 && docNotes.length === 0 && (
+                  <p className="text-sm text-gray-500">Le compte rendu et l'ordonnance seront transmis par votre praticien après la séance.</p>
+                )}
                 <div className="grid grid-cols-2 gap-2 pt-2">
-                  <button onClick={downloadOrdonnance} className="py-2.5 bg-teal-600 text-white rounded-xl text-sm font-medium inline-flex items-center justify-center gap-2">
-                    <Download className="w-4 h-4" /> Ordonnance
-                  </button>
-                  <button onClick={() => onNavigate?.('rdv')} className="py-2.5 bg-white border-2 border-teal-600 text-teal-700 rounded-xl text-sm font-medium inline-flex items-center justify-center gap-2">
+                  {prescription.length > 0 && (
+                    <button onClick={downloadOrdonnance} className="py-2.5 bg-teal-600 text-white rounded-xl text-sm font-medium inline-flex items-center justify-center gap-2">
+                      <Download className="w-4 h-4" /> Ordonnance
+                    </button>
+                  )}
+                  <button onClick={() => onNavigate?.('rdv')} className={`py-2.5 bg-white border-2 border-teal-600 text-teal-700 rounded-xl text-sm font-medium inline-flex items-center justify-center gap-2 ${prescription.length === 0 ? 'col-span-2' : ''}`}>
                     <Calendar className="w-4 h-4" /> RDV de suivi
                   </button>
                 </div>

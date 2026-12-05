@@ -213,6 +213,8 @@ const TOP_TABS = new Set(['home', 'profile', 'favorites', 'rdv', 'examens', 'med
 function usePatientNavigate() {
   const navigate = useNavigate();
   return (screen: string) => {
+    // Chemin brut (avec éventuels query params, ex. téléconsultation) → tel quel.
+    if (screen.startsWith('/')) { navigate(screen); return; }
     const path = PATIENT_PATHS[screen];
     if (path) navigate(path);
     else console.warn('Unknown patient screen id:', screen);
@@ -585,7 +587,11 @@ function ProShell() {
     return <Navigate to="/pro/login" replace />;
   }
 
-  if (location.pathname.startsWith('/pro/login') || location.pathname.startsWith('/pro/patient/')) {
+  if (
+    location.pathname.startsWith('/pro/login') ||
+    location.pathname.startsWith('/pro/patient/') ||
+    location.pathname.startsWith('/pro/teleconsultation')
+  ) {
     return <Outlet />;
   }
 
@@ -686,6 +692,23 @@ function ProDossierRoute() {
     <div className="h-full overflow-y-auto">
       <SafeSuspense fallback={<ScreenFallback />}>
         <DossierPatientScreen patientId={id!} onBack={() => navigate(-1)} />
+      </SafeSuspense>
+    </div>
+  );
+}
+
+// Téléconsultation côté praticien : même écran/salle Jitsi que le patient.
+function ProTeleconsultRoute() {
+  const navigate = useNavigate();
+  const onNav = (screen: string) => {
+    if (screen.startsWith('/')) { navigate(screen); return; }
+    if (screen === 'rdv') { navigate('/pro/agenda'); return; }
+    navigate(`/pro/${screen}`);
+  };
+  return (
+    <div className="h-full overflow-y-auto p-4">
+      <SafeSuspense fallback={<ScreenFallback />}>
+        <TeleconsultationScreen onBack={() => navigate('/pro/agenda')} onNavigate={onNav} />
       </SafeSuspense>
     </div>
   );
@@ -1078,6 +1101,7 @@ export const router = createBrowserRouter([
       { path: 'patients', Component: ProPatientsRoute },
       { path: 'messages', Component: ProMessagesRoute },
       { path: 'profil',   Component: ProProfilRoute },
+      { path: 'teleconsultation', Component: ProTeleconsultRoute },
       { path: 'patient/:id', Component: ProDossierRoute }
     ]
   },

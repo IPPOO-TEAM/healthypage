@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { motion } from 'motion/react';
 import { Calendar, ChevronLeft, ChevronRight, Plus, Clock, Video, MapPin, X, Link2, Copy, RefreshCw, Check } from 'lucide-react';
 import { api } from '../../components/api';
+import { roomForRdv, teleconsultPath } from '../../components/teleconsult';
 import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
 import { projectId, publicAnonKey } from '../../../../utils/supabase/info';
 
@@ -27,6 +28,7 @@ interface Props {
 }
 
 export default function AgendaProScreen({ proId }: Props) {
+  const navigate = useNavigate();
   const [weekOffset, setWeekOffset] = useState(0);
   const [slots, setSlots] = useState<Slot[]>([]);
   const [selected, setSelected] = useState<Slot | null>(null);
@@ -371,7 +373,22 @@ export default function AgendaProScreen({ proId }: Props) {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="grid grid-cols-2 gap-2 mt-5">
+            {selected.type === 'tele' && selected.status !== 'free' && (
+              <button
+                onClick={() => {
+                  const room = roomForRdv(selected.rdvId || selected.id);
+                  navigate(teleconsultPath('/pro/teleconsultation', {
+                    room,
+                    mode: 'video',
+                    withName: selected.patient,
+                  }));
+                }}
+                className="w-full mt-5 bg-teal-600 hover:bg-teal-700 text-white py-3 rounded-xl font-semibold inline-flex items-center justify-center gap-2"
+              >
+                <Video className="w-5 h-5" /> Rejoindre la téléconsultation
+              </button>
+            )}
+            <div className="grid grid-cols-2 gap-2 mt-3">
               {selected.status === 'free' ? (
                 <>
                   <button onClick={() => setSelected(null)} className="bg-gray-100 text-gray-700 py-3 rounded-xl font-medium">Fermer</button>

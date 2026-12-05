@@ -7,6 +7,7 @@ import { isDemoPatient } from '../components/demo';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import RdvReminderBanner from '../components/RdvReminderBanner';
 import { usePatientPreferences } from '../components/useStoredState';
+import { roomForRdv, teleconsultPath, type CallMode } from '../components/teleconsult';
 import PostRdvRatingModal, { isRdvRated } from '../components/PostRdvRatingModal';
 import PreRdvQuestionnaireModal from '../components/PreRdvQuestionnaireModal';
 
@@ -104,6 +105,17 @@ export default function MesRdvScreen({ onBack, onNavigate }: Props) {
   const [preRdv, setPreRdv] = useState<Rdv | null>(null);
   const [patientName, setPatientName] = useState<string>('');
   const { prefs } = usePatientPreferences();
+
+  // Rejoint la salle de téléconsultation liée au RDV (même salle que le praticien).
+  const joinCall = (r: Rdv, mode: CallMode) => {
+    const path = teleconsultPath('/patient/teleconsultation', {
+      room: roomForRdv(r.id),
+      mode,
+      withName: r.doctor || 'Praticien',
+      asName: patientName || undefined,
+    });
+    onNavigate?.(path);
+  };
 
   const refresh = async () => {
     const pid = getPatientId();
@@ -234,10 +246,20 @@ export default function MesRdvScreen({ onBack, onNavigate }: Props) {
                   </h3>
                   <p className="text-xs text-emerald-900/80 mt-1">{next?.specialty ?? 'Aucun rendez-vous prévu'}</p>
                   <div className="flex gap-1.5 mt-4">
-                    <button className="w-9 h-9 rounded-full bg-white/70 backdrop-blur flex items-center justify-center text-emerald-800">
+                    <button
+                      onClick={() => next && joinCall(next, 'audio')}
+                      disabled={!next}
+                      aria-label="Appel audio"
+                      className="w-9 h-9 rounded-full bg-white/70 backdrop-blur flex items-center justify-center text-emerald-800 disabled:opacity-40"
+                    >
                       <Phone className="w-4 h-4" />
                     </button>
-                    <button onClick={() => onNavigate?.('teleconsultation')} className="w-9 h-9 rounded-full bg-white/70 backdrop-blur flex items-center justify-center text-emerald-800">
+                    <button
+                      onClick={() => next && joinCall(next, 'video')}
+                      disabled={!next}
+                      aria-label="Appel vidéo"
+                      className="w-9 h-9 rounded-full bg-white/70 backdrop-blur flex items-center justify-center text-emerald-800 disabled:opacity-40"
+                    >
                       <Video className="w-4 h-4" />
                     </button>
                   </div>
@@ -372,7 +394,7 @@ export default function MesRdvScreen({ onBack, onNavigate }: Props) {
                 <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t border-gray-100">
                   {r.type === 'tele' && (
                     <button
-                      onClick={() => onNavigate?.('teleconsultation')}
+                      onClick={() => joinCall(r, 'video')}
                       className="flex-1 min-w-[120px] bg-blue-600 text-white py-2.5 rounded-xl font-medium text-sm inline-flex items-center justify-center gap-2"
                     >
                       <Video className="w-4 h-4" /> Rejoindre

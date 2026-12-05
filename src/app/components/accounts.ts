@@ -255,6 +255,12 @@ export function logoutAccount() {
   ls.del(SESSION_KEY);
 }
 
+// Le compte de démonstration est le seul autorisé à afficher des données
+// médicales pré-remplies (notes, ordonnance). Les vrais comptes partent vide.
+export function isDemoAccount(): boolean {
+  return ls.get(CURRENT_KEY) === DEMO_ID;
+}
+
 // Demo Beninese user seed
 const DEMO_ID = 'acc_demo_aicha_adjovi';
 export const DEMO_CREDENTIALS = {
