@@ -469,7 +469,7 @@ export function UniversalAuthScreen({
 
             <div className="px-5 pb-6 pt-2">
               {error && (
-                <div className="mb-3 px-3 py-2 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold">{error}</div>
+                <div role="alert" aria-live="assertive" className="mb-3 px-3 py-2 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold">{error}</div>
               )}
               {method === 'email' && <EmailPanel onError={setError} onSuccess={(a) => handlePanelSuccess(a)} />}
               {method === 'google' && <GooglePanel onError={setError} onSuccess={(a) => handlePanelSuccess(a)} />}

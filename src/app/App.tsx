@@ -8,9 +8,12 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 export default function App() {
   return (
     <ErrorBoundary>
+      <a href="#hp-main" className="hp-skip-link">Aller au contenu principal</a>
       <LocaleProvider>
         <UniversalAuthProvider>
-          <AppRouter />
+          <div id="hp-main" tabIndex={-1}>
+            <AppRouter />
+          </div>
           <AIAssistant />
           <GlobalTranslator />
         </UniversalAuthProvider>

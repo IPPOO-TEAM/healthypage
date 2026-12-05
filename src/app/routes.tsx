@@ -25,8 +25,9 @@ import ProLayout, { ProTab } from './screens/pro/ProLayout';
 // ── Lazy screen fallback ──────────────────────────────────────────────────────
 function ScreenFallback() {
   return (
-    <div className="flex items-center justify-center min-h-[40vh]">
-      <div className="w-7 h-7 border-2 border-teal-500 border-t-transparent rounded-full animate-spin" />
+    <div role="status" aria-live="polite" aria-busy="true" className="flex items-center justify-center min-h-[40vh]">
+      <span className="sr-only">Chargement…</span>
+      <div className="w-7 h-7 border-2 border-teal-500 border-t-transparent rounded-full animate-spin" aria-hidden="true" />
     </div>
   );
 }
