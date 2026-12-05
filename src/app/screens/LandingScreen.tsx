@@ -879,8 +879,8 @@ export default function LandingScreen({ onStart }: Props) {
         <div className="grid md:grid-cols-2 gap-5 sm:gap-6">
           {/* 1. Étudiants */}
           <article className="group relative bg-gradient-to-br from-emerald-50 via-white to-violet-50 border border-emerald-300 rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
-            <div className="relative h-52 sm:h-60 overflow-hidden">
-              <ImageWithFallback src="https://images.unsplash.com/photo-1726690330713-18c0c0efbdc0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Étudiant en pleine session de travail" className="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+            <div className="relative overflow-hidden">
+              <ImageWithFallback src="https://images.unsplash.com/photo-1726690330713-18c0c0efbdc0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Étudiant en pleine session de travail" className="block w-full h-auto group-hover:scale-105 transition duration-700" />
               <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/60 via-emerald-900/10 to-transparent" />
               <div className="absolute bottom-3 left-4 text-white text-xs font-medium">Offre 01</div>
             </div>
@@ -909,8 +909,8 @@ export default function LandingScreen({ onStart }: Props) {
 
           {/* 2. Maternité */}
           <article className="group relative bg-gradient-to-br from-rose-50 via-white to-pink-50 border border-rose-300 rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
-            <div className="relative h-52 sm:h-60 overflow-hidden">
-              <ImageWithFallback src="https://images.unsplash.com/photo-1623669118847-9587296277e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Future maman lifestyle moderne" className="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+            <div className="relative overflow-hidden">
+              <ImageWithFallback src="https://images.unsplash.com/photo-1623669118847-9587296277e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Future maman lifestyle moderne" className="block w-full h-auto group-hover:scale-105 transition duration-700" />
               <div className="absolute inset-0 bg-gradient-to-t from-rose-900/60 via-rose-900/10 to-transparent" />
               <div className="absolute bottom-3 left-4 text-white text-xs font-medium">Offre 02</div>
             </div>
@@ -942,8 +942,8 @@ export default function LandingScreen({ onStart }: Props) {
 
           {/* 3. Familles */}
           <article className="group relative bg-gradient-to-br from-emerald-50 via-white to-teal-50 border border-emerald-300 rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
-            <div className="relative h-52 sm:h-60 overflow-hidden">
-              <ImageWithFallback src="https://images.unsplash.com/photo-1606787364410-947e10173148?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Famille africaine partage repas équilibré" className="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+            <div className="relative overflow-hidden">
+              <ImageWithFallback src="https://images.unsplash.com/photo-1606787364410-947e10173148?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Famille africaine partage repas équilibré" className="block w-full h-auto group-hover:scale-105 transition duration-700" />
               <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/60 via-emerald-900/10 to-transparent" />
               <div className="absolute bottom-3 left-4 text-white text-xs font-medium">Offre 03</div>
             </div>
@@ -972,8 +972,8 @@ export default function LandingScreen({ onStart }: Props) {
 
           {/* 4. Centres / Crèches */}
           <article className="group relative bg-gradient-to-br from-amber-50 via-white to-orange-50 border border-amber-300 rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
-            <div className="relative h-52 sm:h-60 overflow-hidden">
-              <ImageWithFallback src="https://images.unsplash.com/photo-1761208663763-c4d30657c910?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Enfants jouant en crèche moderne" className="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+            <div className="relative overflow-hidden">
+              <ImageWithFallback src="https://images.unsplash.com/photo-1761208663763-c4d30657c910?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Enfants jouant en crèche moderne" className="block w-full h-auto group-hover:scale-105 transition duration-700" />
               <div className="absolute inset-0 bg-gradient-to-t from-amber-900/60 via-amber-900/10 to-transparent" />
               <div className="absolute bottom-3 left-4 text-white text-xs font-medium">Offre 04</div>
             </div>
