@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import {
-  MoveRight, CornerRightDown, Plus, Minus, Mouse, ChevronRight, Search,
+  MoveRight, ArrowUpRight, CornerRightDown, Plus, Minus, Mouse, ChevronRight, Search,
   Droplets, Sprout, Recycle, Gem, Waves, Sun, Check,
   Leaf, Flower, Flower2, Clover, LeafyGreen, TreeDeciduous, TreePine, Trees, TreePalm, Bird,
   Bean, Nut, ScrollText, FlaskConical, Microscope, Atom, Droplet, Wheat, Cherry, Citrus, Carrot,
@@ -32,11 +32,11 @@ import { MED_PLANTS, th, cc } from './zounmin/medicinales';
 const u = (id: string, w = 1400) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 
 const IMG = {
-  // Héros (diaporama)
-  heroForest: u('1526749837599-b4eba9fd855e', 2000),
+  // Héros (diaporama) : uniquement des plantes médicinales de la bibliothèque
+  heroBaobab: th('3/3c', 'Adansonia_digitata%2C_Popenguine%2C_S%C3%A9n%C3%A9gal.jpg', 1920),
   heroMoringa: th('3/39', '%C3%81rbol_de_Moringa.jpg', 1920),
-  heroGrinding: u('1768729340804-dd94f6dd612e', 2000),
-  heroBaobab: u('1651999739984-0dc2a15dcd66', 2000),
+  heroKinkeliba: th('d/d6', 'Combretum_micranthum_MS4291.JPG', 1920),
+  heroAloe: th('6/66', 'Flowering_aloes_%289258479469%29.jpg', 1920),
   // Vision
   vision: u('1570742544137-3a469196c32b', 1600),
   // Forêts
@@ -92,7 +92,10 @@ const IMG = {
 
 /* Photos botaniques Wikimedia Commons : espèce vérifiée par la catégorie Commons,
    crédit auteur + licence affiché sous l’image (exigence CC BY / CC BY-SA). */
-const CREDIT: Record<'heroMoringa' | 'aromatic' | 'food' | 'hibiscus', Credit> = {
+const CREDIT: Record<'heroBaobab' | 'heroMoringa' | 'heroKinkeliba' | 'heroAloe' | 'aromatic' | 'food' | 'hibiscus', Credit> = {
+  heroBaobab: cc('Nickos', 'CC BY-SA 4.0', 'Adansonia_digitata%2C_Popenguine%2C_S%C3%A9n%C3%A9gal.jpg'),
+  heroKinkeliba: cc('Marco Schmidt', 'CC BY-SA 2.5', 'Combretum_micranthum_MS4291.JPG'),
+  heroAloe: cc('South African Tourism', 'CC BY 2.0', 'Flowering_aloes_%289258479469%29.jpg'),
   heroMoringa: cc('EEIM', 'CC BY-SA 4.0', '%C3%81rbol_de_Moringa.jpg'),
   aromatic: cc('Adoscam', 'CC BY-SA 4.0', 'Plante_citronnelle_au_B%C3%A9nin.jpg'),
   food: cc('Micha089', 'CC BY-SA 4.0', 'Sanleaf_Moringa.jpg'),
@@ -101,12 +104,17 @@ const CREDIT: Record<'heroMoringa' | 'aromatic' | 'food' | 'hibiscus', Credit> =
 
 /* ---------- Contenus ---------- */
 
+/* Chaque diapositive met en scène une plante médicinale de la bibliothèque et
+   renvoie vers sa fiche (nom et nom latin repris de MED_PLANTS). */
 const SLIDES = [
-  { word: 'Forêts', img: IMG.heroForest, alt: 'Forêt baignée de lumière au lever du jour', caption: 'Forêts de vie', sub: 'Espaces de conservation' },
-  { word: 'Plantes', img: IMG.heroMoringa, alt: 'Rameaux de moringa en fleurs sous un ciel bleu', caption: 'Moringa oleifera', sub: 'Plantes de grandes vertus', credit: CREDIT.heroMoringa },
-  { word: 'Savoirs', img: IMG.heroGrinding, alt: 'Mains préparant des épices au mortier', caption: 'Savoirs ancestraux', sub: 'Transmission' },
-  { word: 'Territoires', img: IMG.heroBaobab, alt: 'Baobab dans la savane', caption: 'Adansonia digitata', sub: 'Patrimoine des savanes' },
-];
+  { word: 'Forêts', slug: 'baobab', img: IMG.heroBaobab, alt: 'Baobab au feuillage dense en saison des pluies, Popenguine, Sénégal', sub: 'L’arbre de vie des savanes', credit: CREDIT.heroBaobab },
+  { word: 'Plantes', slug: 'moringa', img: IMG.heroMoringa, alt: 'Rameaux de moringa en fleurs sous un ciel bleu', sub: 'Plante de grandes vertus', credit: CREDIT.heroMoringa },
+  { word: 'Savoirs', slug: 'kinkeliba', img: IMG.heroKinkeliba, alt: 'Feuillage de kinkéliba portant ses fruits ailés', sub: 'La tisane des savoirs ancestraux', credit: CREDIT.heroKinkeliba },
+  { word: 'Territoires', slug: 'aloes-du-cap', img: IMG.heroAloe, alt: 'Colline couverte d’aloès du Cap en fleurs', sub: 'Emblème des collines d’Afrique australe', credit: CREDIT.heroAloe },
+].map((sl) => {
+  const plant = MED_PLANTS.find((p) => p.slug === sl.slug)!;
+  return { ...sl, name: plant.name, latin: plant.latin, href: `/zoun-min/plantes-medicinales/${plant.slug}` };
+});
 
 const SECTIONS = [
   { id: 'vision', label: 'Vision' },
@@ -565,15 +573,29 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
           </ul>
         </div>
 
-        <div className="absolute bottom-6 right-5 sm:right-10 hidden sm:flex items-center gap-6 text-xs text-white">
-          <span className="font-semibold">{s.caption}</span>
-          <span className="text-white/75">{s.sub}</span>
-          {s.credit && <PhotoCredit credit={s.credit} className="text-white/60 hover:text-white" />}
-          <span className="flex gap-1.5" aria-hidden>
+        {/* Plante affichée : lien vers sa fiche + crédit photo */}
+        <div className="absolute bottom-6 right-5 sm:right-28 hidden sm:flex flex-col items-end gap-2.5 text-right text-white max-w-[min(26rem,40vw)]">
+          <Link to={s.href} className="group/fiche inline-flex items-baseline gap-2 text-sm">
+            <span className="font-semibold underline-offset-4 group-hover/fiche:underline">{s.name}</span>
+            <em className="text-white/75">{s.latin}</em>
+            <ArrowUpRight strokeWidth={1.5} className="self-center w-4 h-4 transition-transform duration-300 group-hover/fiche:-translate-y-0.5 group-hover/fiche:translate-x-0.5" aria-hidden />
+          </Link>
+          <span className="text-xs text-white/75">{s.sub}</span>
+          <PhotoCredit credit={s.credit} className="!text-[10px] text-white/55 hover:text-white" />
+          <span className="mt-1 flex gap-1.5" aria-hidden>
             {SLIDES.map((sl, i) => <span key={sl.word} className={`h-px transition-all duration-500 ${i === slide ? 'w-8 bg-white' : 'w-4 bg-white/40'}`} />)}
           </span>
         </div>
-        <button onClick={() => goTo('introduction')} aria-label="Faire défiler vers le contenu" className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden sm:block text-white/80 hover:text-white">
+        <div className="sm:hidden absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/50 to-transparent pointer-events-none" />
+        <div className="sm:hidden absolute top-4 right-5 left-5 flex flex-col items-end gap-1 text-right text-white">
+          <Link to={s.href} className="inline-flex items-baseline gap-1.5 text-[13px]">
+            <span className="font-semibold">{s.name}</span>
+            <em className="text-white/75">{s.latin}</em>
+            <ArrowUpRight strokeWidth={1.5} className="self-center w-3.5 h-3.5" aria-hidden />
+          </Link>
+          <PhotoCredit credit={s.credit} className="!text-[10px] text-white/60" />
+        </div>
+        <button onClick={() => goTo('introduction')} aria-label="Faire défiler vers le contenu" className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden lg:block text-white/80 hover:text-white">
           <Mouse strokeWidth={1.1} className="w-7 h-7 animate-bounce [animation-duration:2.4s]" />
         </button>
       </section>
