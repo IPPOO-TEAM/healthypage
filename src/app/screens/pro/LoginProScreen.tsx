@@ -114,6 +114,10 @@ export default function LoginProScreen({ onComplete, onBack }: Props) {
   const signin = async () => {
     setSigninBusy(true); setSigninError(null);
     try {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        setSigninError("Vous êtes hors ligne. Reconnectez-vous à Internet pour vous identifier.");
+        return;
+      }
       const list = await api.listPros();
       const target = normalize(signinPhone);
       const match = (list ?? []).find((p: any) => {
@@ -121,7 +125,11 @@ export default function LoginProScreen({ onComplete, onBack }: Props) {
         return candidates.some((c) => c === target);
       });
       if (!match) {
-        setSigninError("Aucun compte trouvé pour ce numéro ou cette licence.");
+        if (!list || list.length === 0) {
+          setSigninError("Service temporairement indisponible. Réessayez dans un instant ou utilisez le mode démo.");
+        } else {
+          setSigninError("Aucun compte trouvé pour ce numéro ou cette licence.");
+        }
         return;
       }
       if (match.disabled) {
@@ -288,6 +296,23 @@ export default function LoginProScreen({ onComplete, onBack }: Props) {
         >
           Pas encore de compte ? Créer un compte
         </button>
+        <button
+          onClick={() => {
+            try {
+              let demoId = window.localStorage.getItem('healthy-page:demo-proId');
+              if (!demoId) {
+                demoId = `demo-pro-${Date.now().toString(36)}`;
+                window.localStorage.setItem('healthy-page:demo-proId', demoId);
+              }
+              window.localStorage.setItem('healthy-page:proId', demoId);
+              window.localStorage.setItem('healthy-page:demo-pro', 'true');
+              onComplete(demoId);
+            } catch {}
+          }}
+          className="w-full mt-2 text-xs text-blue-700 underline py-2"
+        >
+          Continuer en mode démo (sans serveur)
+        </button>
       </Wrapper>
     );
   }
@@ -367,7 +392,7 @@ export default function LoginProScreen({ onComplete, onBack }: Props) {
     <div className="min-h-[80vh] max-w-md mx-auto px-4 py-6 space-y-5">
       <div className="flex items-center gap-3">
         {step > 0 ? (
-          <button onClick={() => setStep((s) => s, 1)} className="p-2 rounded-xl bg-gray-100 hover:bg-gray-200">
+          <button onClick={() => setStep((s) => Math.max(0, s - 1))} className="p-2 rounded-xl bg-gray-100 hover:bg-gray-200">
             <ArrowLeft className="w-5 h-5" />
           </button>
         ) : (

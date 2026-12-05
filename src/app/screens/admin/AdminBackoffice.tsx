@@ -288,9 +288,72 @@ function AdminBackofficeInner({ onLogout }: Props) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 pb-12 relative">
+    <div className="min-h-screen bg-slate-100 pb-12 relative lg:flex">
       <AdminSOSPanel />
-      <header className="bg-gradient-to-br from-slate-900 to-slate-700 text-white px-5 py-6 rounded-b-3xl shadow-lg">
+
+      {/* Sidebar (desktop) */}
+      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 lg:min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 text-white shadow-xl">
+        <div className="px-5 py-6 border-b border-white/10">
+          <div className="flex items-center gap-3">
+            <div className="bg-white/20 p-2.5 rounded-2xl"><Shield className="w-6 h-6" /></div>
+            <div>
+              <p className="text-xs text-white/80 uppercase tracking-widest">Back-office</p>
+              <h1 className="font-bold text-lg">Healthy Page</h1>
+            </div>
+          </div>
+          <div className="mt-3 text-xs text-white/70 truncate" title={adminEmail}>{adminEmail}</div>
+          <div className="mt-1 inline-flex items-center gap-1.5 text-[11px] text-white/60">
+            <Clock className="w-3 h-3" />
+            <span>MAJ {lastRefresh.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span>
+          </div>
+          {sosPending > 0 && (
+            <div className="mt-3 inline-flex items-center gap-1 bg-rose-500/90 text-white px-2 py-1 rounded-full text-[11px] font-semibold animate-pulse">
+              <Activity className="w-3 h-3" /> {sosPending} SOS en attente
+            </div>
+          )}
+        </div>
+        <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+          {TABS.map((t) => {
+            const Icon = t.icon;
+            const active = tab === t.id;
+            return (
+              <button
+                key={t.id}
+                onClick={() => setTab(t.id)}
+                className={`w-full px-3 py-2.5 rounded-xl text-sm font-medium inline-flex items-center gap-2.5 transition ${
+                  active ? 'bg-white text-slate-900 shadow-sm' : 'text-white/85 hover:bg-white/10'
+                }`}
+              >
+                <Icon className="w-4 h-4 shrink-0" />
+                <span className="flex-1 text-left">{t.label}</span>
+                {t.badge ? (
+                  <span className={`inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[10px] font-semibold ${
+                    active ? 'bg-slate-900 text-white' : 'bg-rose-500 text-white'
+                  }`}>{t.badge}</span>
+                ) : null}
+              </button>
+            );
+          })}
+        </nav>
+        <div className="px-3 py-4 border-t border-white/10 space-y-1">
+          <button
+            onClick={() => loadAll(false)}
+            disabled={refreshing}
+            className="w-full bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm inline-flex items-center gap-2 disabled:opacity-50"
+            title={`Dernier rafraîchissement : ${lastRefresh.toLocaleTimeString('fr-FR')}`}
+          >
+            <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} />
+            Rafraîchir
+          </button>
+          <button onClick={handleLogout} className="w-full bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm inline-flex items-center gap-2">
+            <LogOut className="w-4 h-4" />
+            Se déconnecter
+          </button>
+        </div>
+      </aside>
+
+      {/* Mobile header + tabs */}
+      <header className="lg:hidden bg-gradient-to-br from-slate-900 to-slate-700 text-white px-5 py-6 rounded-b-3xl shadow-lg">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="bg-white/20 p-2.5 rounded-2xl"><Shield className="w-6 h-6" /></div>
@@ -326,7 +389,6 @@ function AdminBackofficeInner({ onLogout }: Props) {
           )}
         </div>
 
-        {/* Tabs */}
         <div className="flex gap-1 mt-5 bg-white/10 p-1 rounded-2xl overflow-x-auto">
           {TABS.map((t) => {
             const Icon = t.icon;
@@ -351,7 +413,7 @@ function AdminBackofficeInner({ onLogout }: Props) {
         </div>
       </header>
 
-      <main className="px-5 mt-5 space-y-5">
+      <main className="flex-1 min-w-0 px-5 mt-5 lg:mt-8 lg:pr-8 space-y-5">
         {tab === 'overview' && (
           <>
             <div className="grid grid-cols-2 gap-3">
