@@ -212,6 +212,18 @@ const TIMELINE = [
   { year: "2026", t: "Continent", d: "12 pays · 850 pros · 120 000 utilisateurs · IA santé." },
 ];
 
+// Palette vive et variée pour les cartes — jaune, rouge, vert, bleu, rose, violet, orange, cyan.
+const VIVID = [
+  { bg: "bg-amber-50",   border: "border-amber-200",   hover: "hover:border-amber-400 hover:shadow-amber-200/50",   icon: "from-amber-400 to-yellow-500",   badge: "bg-amber-100 text-amber-800",   arrow: "group-hover:text-amber-600",   text: "text-amber-600" },
+  { bg: "bg-red-50",     border: "border-red-200",     hover: "hover:border-red-400 hover:shadow-red-200/50",       icon: "from-red-500 to-rose-600",       badge: "bg-red-100 text-red-800",       arrow: "group-hover:text-red-600",     text: "text-red-600" },
+  { bg: "bg-emerald-50", border: "border-emerald-200", hover: "hover:border-emerald-400 hover:shadow-emerald-200/50", icon: "from-emerald-500 to-green-600",  badge: "bg-emerald-100 text-emerald-800", arrow: "group-hover:text-emerald-600", text: "text-emerald-600" },
+  { bg: "bg-sky-50",     border: "border-sky-200",     hover: "hover:border-sky-400 hover:shadow-sky-200/50",       icon: "from-sky-500 to-blue-600",       badge: "bg-sky-100 text-sky-800",       arrow: "group-hover:text-sky-600",     text: "text-sky-600" },
+  { bg: "bg-pink-50",    border: "border-pink-200",    hover: "hover:border-pink-400 hover:shadow-pink-200/50",     icon: "from-pink-500 to-fuchsia-600",   badge: "bg-pink-100 text-pink-800",     arrow: "group-hover:text-pink-600",    text: "text-pink-600" },
+  { bg: "bg-violet-50",  border: "border-violet-200",  hover: "hover:border-violet-400 hover:shadow-violet-200/50", icon: "from-violet-500 to-purple-600",  badge: "bg-violet-100 text-violet-800", arrow: "group-hover:text-violet-600",  text: "text-violet-600" },
+  { bg: "bg-orange-50",  border: "border-orange-200",  hover: "hover:border-orange-400 hover:shadow-orange-200/50", icon: "from-orange-500 to-amber-600",   badge: "bg-orange-100 text-orange-800", arrow: "group-hover:text-orange-600",  text: "text-orange-600" },
+  { bg: "bg-cyan-50",    border: "border-cyan-200",    hover: "hover:border-cyan-400 hover:shadow-cyan-200/50",     icon: "from-cyan-500 to-teal-600",      badge: "bg-cyan-100 text-cyan-800",     arrow: "group-hover:text-cyan-600",    text: "text-cyan-600" },
+];
+
 export default function LandingScreen({ onStart }: Props) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -341,8 +353,8 @@ export default function LandingScreen({ onStart }: Props) {
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
             {STATS.map((s, i) => (
-              <div key={i} className="relative bg-white/5 backdrop-blur border border-white/10 rounded-2xl p-5 sm:p-6 hover:bg-white/10 transition">
-                <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${s.color} flex items-center justify-center shadow-lg mb-3`}>
+              <div key={i} className={`relative bg-gradient-to-br ${s.color} bg-opacity-10 backdrop-blur border border-white/15 rounded-2xl p-5 sm:p-6 hover:brightness-110 transition shadow-lg`}>
+                <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${s.color} flex items-center justify-center shadow-lg mb-3 ring-2 ring-white/20`}>
                   <s.Icon className="w-5 h-5 text-white" />
                 </div>
                 <div className="text-2xl sm:text-4xl font-bold tracking-tight">
@@ -397,19 +409,22 @@ export default function LandingScreen({ onStart }: Props) {
             <p className="mt-3 text-slate-600">De la première consultation à la pharmacie à domicile : 15 modules pensés pour vos vies réelles.</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {MODULES.map((m, i) => (
-              <div key={i} className="group relative bg-white rounded-2xl border border-slate-100 p-5 hover:shadow-lg hover:border-rose-200 transition cursor-pointer">
-                <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${m.grad} text-white flex items-center justify-center mb-3 shadow-sm`}>
+            {MODULES.map((m, i) => {
+              const c = VIVID[i % VIVID.length];
+              return (
+              <div key={i} className={`group relative ${c.bg} rounded-2xl border ${c.border} ${c.hover} p-5 hover:shadow-lg transition cursor-pointer`}>
+                <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${c.icon} text-white flex items-center justify-center mb-3 shadow-sm`}>
                   <m.Icon className="w-5 h-5" />
                 </div>
-                <div className="flex items-center gap-2 mb-1.5">
-                  <div className="font-semibold">{m.title}</div>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-medium">{m.badge}</span>
+                <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+                  <div className="font-semibold text-teal-800">{m.title}</div>
+                  <span className={`text-[10px] px-2 py-0.5 rounded-full ${c.badge} font-medium`}>{m.badge}</span>
                 </div>
                 <p className="text-sm text-slate-600 leading-relaxed">{m.desc}</p>
-                <ArrowRight className="absolute top-5 right-5 w-4 h-4 text-slate-300 group-hover:text-rose-500 group-hover:translate-x-0.5 transition" />
+                <ArrowRight className={`absolute top-5 right-5 w-4 h-4 text-slate-300 ${c.arrow} group-hover:translate-x-0.5 transition`} />
               </div>
-            ))}
+              );
+            })}
           </div>
           <div className="text-center mt-10">
             <button onClick={onStart} className="px-6 py-3 bg-rose-600 hover:bg-rose-700 text-white rounded-full font-medium inline-flex items-center gap-2 shadow-md">
@@ -625,17 +640,20 @@ export default function LandingScreen({ onStart }: Props) {
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-teal-800">Pensée pour les réalités africaines</h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {FEATURES_DEEP.map((f, i) => (
-              <div key={i} className="bg-white rounded-2xl p-5 border border-slate-100 flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center flex-shrink-0">
+            {FEATURES_DEEP.map((f, i) => {
+              const c = VIVID[i % VIVID.length];
+              return (
+              <div key={i} className={`${c.bg} rounded-2xl p-5 border ${c.border} ${c.hover} hover:shadow-lg transition flex items-start gap-3`}>
+                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${c.icon} text-white flex items-center justify-center flex-shrink-0 shadow-sm`}>
                   <f.Icon className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="font-semibold text-sm">{f.t}</div>
+                  <div className="font-semibold text-sm text-teal-800">{f.t}</div>
                   <p className="text-sm text-slate-600 mt-0.5">{f.d}</p>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -647,16 +665,19 @@ export default function LandingScreen({ onStart }: Props) {
           <p className="mt-3 text-slate-600">Quatre étapes simples pour reprendre votre santé en main.</p>
         </div>
         <div className="grid md:grid-cols-2 gap-6">
-          {STEPS.map((s, i) => (
-            <div key={i} className="relative bg-white rounded-3xl p-7 border border-slate-100 shadow-sm hover:shadow-md transition">
-              <div className="absolute -top-4 left-7 w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-600 to-fuchsia-600 text-white text-sm font-bold flex items-center justify-center shadow-md">
+          {STEPS.map((s, i) => {
+            const c = VIVID[i % VIVID.length];
+            return (
+            <div key={i} className={`relative ${c.bg} rounded-3xl p-7 border ${c.border} ${c.hover} shadow-sm hover:shadow-lg transition`}>
+              <div className={`absolute -top-4 left-7 w-10 h-10 rounded-2xl bg-gradient-to-br ${c.icon} text-white text-sm font-bold flex items-center justify-center shadow-md`}>
                 {i + 1}
               </div>
-              <s.Icon className="w-7 h-7 text-rose-600 mb-3 mt-3" />
-              <div className="font-semibold text-lg">{s.t}</div>
+              <s.Icon className={`w-7 h-7 mb-3 mt-3 ${c.text}`} />
+              <div className="font-semibold text-lg text-teal-800">{s.t}</div>
               <p className="text-sm text-slate-600 mt-2 leading-relaxed">{s.d}</p>
             </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
