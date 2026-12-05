@@ -898,6 +898,7 @@ function RouteError() {
 export const router = createBrowserRouter([
  {
   errorElement: <RouteError />,
+  HydrateFallback: ScreenFallback,
   children: [
   {
     path: '/',
