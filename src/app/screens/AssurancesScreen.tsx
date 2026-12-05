@@ -187,7 +187,7 @@ export default function AssurancesScreen({ onBack }: Props) {
   const exportCsv = () => {
     const header = 'Date;Type;Catégorie;Prestataire;Montant FCFA;Remboursé FCFA;Statut\n';
     const rows = list.map((d) => [d.date, d.type, d.category, d.provider || '', Math.round(d.amountCents / 100), Math.round((d.reimbursedCents || 0) / 100), STATUS_META[d.status].label].join(';')).join('\n');
-    const blob = new Blob([header + rows], { type: 'text/csv' });
+    const blob = new Blob(['﻿' + header + rows], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url; a.download = 'demandes-assurance.csv'; a.click();

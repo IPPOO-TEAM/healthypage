@@ -99,7 +99,7 @@ export default function ExamensScreen() {
     if (!e.results || e.results.length === 0) return;
     const header = 'Paramètre,Valeur,Référence,Statut';
     const rows = e.results.map(r => `${r.name},${r.value},${r.range},${checkNormal(r.value, r.range) === false ? 'Anormal' : 'Normal'}`).join('\n');
-    const blob = new Blob([header + '\n' + rows], { type: 'text/csv;charset=utf-8' });
+    const blob = new Blob(['﻿' + header + '\n' + rows], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob); const a = document.createElement('a');
     a.href = url; a.download = `examen-${e.id}.csv`; a.click(); URL.revokeObjectURL(url);
   };
