@@ -9,13 +9,21 @@ const fnName     = import.meta.env.VITE_SUPABASE_FN_NAME     || "make-server-7cb
 
 const BASE = `https://${projectId}.supabase.co/functions/v1/${fnName}`;
 
+/** Réponse enveloppe renvoyée par toutes les Edge Functions Healthy Page. */
+interface ApiEnvelope {
+  ok?: boolean;
+  data?: unknown;
+  error?: string;
+  [k: string]: unknown;
+}
+
 /** Erreur API normalisée : code HTTP, payload, et flag réseau. */
 export class ApiError extends Error {
   status: number;
-  payload: any;
+  payload: unknown;
   isNetwork: boolean;
   isTimeout: boolean;
-  constructor(message: string, opts: { status?: number; payload?: any; isNetwork?: boolean; isTimeout?: boolean } = {}) {
+  constructor(message: string, opts: { status?: number; payload?: unknown; isNetwork?: boolean; isTimeout?: boolean } = {}) {
     super(message);
     this.name = 'ApiError';
     this.status = opts.status ?? 0;
@@ -72,9 +80,10 @@ async function request<T>(path: string, init: RequestInit & { timeoutMs?: number
           ...(rest.headers ?? {}),
         },
       });
-    } catch (e: any) {
+    } catch (e: unknown) {
       clearTimeout(timer);
-      const isTimeout = e?.name === 'AbortError';
+      const name = e instanceof Error ? e.name : undefined;
+      const isTimeout = name === 'AbortError';
       lastErr = new ApiError(
         isTimeout ? `Délai dépassé pour ${path}` : `Réseau indisponible (${path})`,
         { isNetwork: true, isTimeout },
@@ -83,17 +92,17 @@ async function request<T>(path: string, init: RequestInit & { timeoutMs?: number
         await new Promise((r) => setTimeout(r, backoffDelay(attempt)));
         continue;
       }
-      log.error(`API network error`, { path, name: e?.name });
+      log.error(`API network error`, { path, name });
       throw lastErr;
     }
     clearTimeout(timer);
 
-    const json = await res.json().catch(() => ({}));
-    if (res.ok && json?.ok !== false) {
+    const json: ApiEnvelope = await res.json().catch(() => ({} as ApiEnvelope));
+    if (res.ok && json.ok !== false) {
       return json.data as T;
     }
 
-    const msg = json?.error ?? `HTTP ${res.status}`;
+    const msg = typeof json.error === 'string' ? json.error : `HTTP ${res.status}`;
     lastErr = new ApiError(msg, { status: res.status, payload: json });
 
     const retriable = RETRYABLE_STATUS.has(res.status) && canRetry;
@@ -199,8 +208,9 @@ export const api = {
 
   listAgendaPro: (pid: string) => request<any[]>(`/pro/${pid}/agenda`),
   listFreeSlotsForPro: async (pid: string) => {
-    const slots = await request<any[]>(`/pro/${pid}/agenda`).catch(() => [] as any[]);
-    return (slots ?? []).filter((s: any) => s?.status === 'free' && !s?.patientId);
+    type AgendaSlot = { status?: string; patientId?: string | null; [k: string]: unknown };
+    const slots = await request<AgendaSlot[]>(`/pro/${pid}/agenda`).catch(() => [] as AgendaSlot[]);
+    return (slots ?? []).filter((s) => s?.status === 'free' && !s?.patientId);
   },
   createAgendaSlot: (pid: string, body: any) =>
     request<any>(`/pro/${pid}/agenda`, { method: "POST", body: JSON.stringify(body) }),
@@ -237,7 +247,7 @@ export const api = {
       }),
     });
     try {
-      const rdv = await request<any>(`/patients/${patientId}/rdv`, {
+      const rdv = await request<{ id?: string } & Record<string, unknown>>(`/patients/${patientId}/rdv`, {
         method: "POST",
         body: JSON.stringify({
           doctor: payload.doctor,
@@ -253,7 +263,7 @@ export const api = {
           forRelation: payload.forFamille?.relation ?? null,
         }),
       });
-      const rdvId = (rdv as any)?.id;
+      const rdvId = rdv?.id;
       if (rdvId) {
         await request(`/pro/${proId}/agenda/${slotId}`, {
           method: "PUT",
