@@ -802,14 +802,16 @@ function ScarificationRoute() {
 
 // ---------- Router ----------
 export const router = createBrowserRouter([
-  { path: '/', index: true, Component: RootIndex },
   {
-    path: '/landing',
+    path: '/',
+    index: true,
     lazy: async () => {
       const { default: C } = await import('./screens/LandingScreen');
-      return { Component: () => <C onStart={() => { window.location.href = '/auth?from=Landing'; }} /> };
+      return { Component: () => <C onStart={() => { window.location.href = '/start'; }} /> };
     }
   },
+  { path: '/start', Component: RootIndex },
+  { path: '/landing', element: <Navigate to="/" replace /> },
   { path: '/auth', Component: AuthRoute },
   {
     path: '/r/:token',
