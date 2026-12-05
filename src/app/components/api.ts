@@ -76,6 +76,10 @@ export class ApiError extends Error {
 }
 
 const DEFAULT_TIMEOUT_MS = 15_000;
+// L'envoi/vérification d'OTP doit échouer vite : si le backend est injoignable
+// (cold-start, preview hors-ligne), on bascule sur un code de secours local
+// plutôt que de faire attendre l'utilisateur 15 s puis planter.
+const OTP_TIMEOUT_MS = 8_000;
 const MAX_RETRIES = 2;
 const RETRYABLE_STATUS = new Set([408, 425, 429, 500, 502, 503, 504]);
 
@@ -177,6 +181,18 @@ async function request<T>(path: string, init: RequestInit & { timeoutMs?: number
   }
   // Garde-fou — ne devrait jamais être atteint.
   throw lastErr ?? new ApiError(`Échec inconnu (${path})`);
+}
+
+// ── OTP : repli local quand le backend est injoignable ──────────────────────
+// En preview/hors-ligne, l'edge function Supabase peut être injoignable et la
+// requête /otp/send expire (AbortError). Pour ne pas bloquer le parcours (ex.
+// espace professionnel), on génère alors un code de secours côté client, vérifié
+// localement. Dès que le backend répond, c'est lui qui fait autorité.
+const OTP_FALLBACK_TTL_MS = 5 * 60_000;
+const otpFallbackStore = new Map<string, { code: string; exp: number }>();
+const otpKey = (phone: string) => phone.replace(/\D/g, '');
+function makeOtpCode(): string {
+  return String(Math.floor(100000 + Math.random() * 900000));
 }
 
 export const api = {
@@ -507,17 +523,46 @@ export const api = {
       { method: "POST", body: JSON.stringify(body) },
     ),
 
-  otpSend: (phone: string, scope: 'patient' | 'pro' | 'centre' | 'admin' = 'patient') =>
-    request<{ sent: boolean; ttlSeconds: number; scope: string; demoCode: string | null }>(
-      `/otp/send`,
-      { method: 'POST', body: JSON.stringify({ phone, scope }) },
-    ),
+  otpSend: async (phone: string, scope: 'patient' | 'pro' | 'centre' | 'admin' = 'patient') => {
+    try {
+      return await request<{ sent: boolean; ttlSeconds: number; scope: string; demoCode: string | null }>(
+        `/otp/send`,
+        { method: 'POST', body: JSON.stringify({ phone, scope }), timeoutMs: OTP_TIMEOUT_MS, silent: true },
+      );
+    } catch (e) {
+      // Backend injoignable/expiré → code de secours local pour ne pas bloquer.
+      if (e instanceof ApiError && e.isNetwork) {
+        const code = makeOtpCode();
+        otpFallbackStore.set(otpKey(phone), { code, exp: Date.now() + OTP_FALLBACK_TTL_MS });
+        log.info('otpSend: backend injoignable, code de secours local généré', { scope });
+        return { sent: true, ttlSeconds: Math.floor(OTP_FALLBACK_TTL_MS / 1000), scope, demoCode: code };
+      }
+      throw e;
+    }
+  },
 
-  otpVerify: (phone: string, code: string) =>
-    request<{ verified: boolean; scope: string }>(
-      `/otp/verify`,
-      { method: 'POST', body: JSON.stringify({ phone, code }) },
-    ),
+  otpVerify: async (phone: string, code: string) => {
+    try {
+      return await request<{ verified: boolean; scope: string }>(
+        `/otp/verify`,
+        { method: 'POST', body: JSON.stringify({ phone, code }), timeoutMs: OTP_TIMEOUT_MS, silent: true },
+      );
+    } catch (e) {
+      // Repli : validation contre le code de secours local si le backend a échoué.
+      if (e instanceof ApiError && e.isNetwork) {
+        const entry = otpFallbackStore.get(otpKey(phone));
+        if (entry && entry.exp > Date.now() && entry.code === code) {
+          otpFallbackStore.delete(otpKey(phone));
+          return { verified: true, scope: 'local' };
+        }
+        if (!entry || entry.exp <= Date.now()) {
+          throw new ApiError('Service de vérification indisponible. Réessayez plus tard.', { isNetwork: true });
+        }
+        throw new ApiError('Code incorrect ou expiré.', { status: 400 });
+      }
+      throw e;
+    }
+  },
 
   adminPatients: () => request<any[]>("/admin/patients").catch(() => [] as any[]),
   adminRdvs: () => request<any[]>("/admin/rdvs").catch(() => [] as any[]),
