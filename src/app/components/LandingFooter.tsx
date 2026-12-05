@@ -1,4 +1,4 @@
-import { ArrowRight, Heart, Phone, Mail, Globe, MapPin, Facebook, Instagram, Linkedin } from 'lucide-react';
+import { ArrowRight, Phone, Mail, Globe, MapPin, Facebook, Instagram, Linkedin } from 'lucide-react';
 import { HealthyPage } from './Brand';
 import { CONTACTS, SOCIALS } from './contacts';
 import logo from '../../imports/1.png';
@@ -133,8 +133,7 @@ export function LandingFooter({ accent = 'rose', onStart }: Props) {
       <div className="border-t border-white/10">
         <div className="max-w-6xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
           <div>
-            © 2026 <HealthyPage />. Édité par IPPOO · APTDC-Z-UP.2. Tous droits réservés. Made with{' '}
-            <Heart className={`inline w-3 h-3 ${a.icon}`} /> à Parakou, Cotonou & Dakar.
+            © 2026 <HealthyPage />. Édité par IPPOO · APTDC-Z-UP.2. Tous droits réservés.
           </div>
           <div className="flex items-center gap-4">
             {SOCIAL_LINKS.map(({ key, label, href }) => (
