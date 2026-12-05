@@ -50,11 +50,19 @@ function buildPolicy(): string {
 
 let installed = false;
 
-/** Injecte la CSP en <head>. Idempotent ; safe en SSR/Node (no-op). */
+/**
+ * Injecte la CSP en <head>. Idempotent ; safe en SSR/Node (no-op).
+ * Ne s'active qu'en build de prod : en dev / preview Figma Make, la CSP via
+ * <meta> peut entrer en conflit avec le runtime du parent frame et bloquer
+ * des fetches légitimes. Forcable via window.__HP_FORCE_CSP__ = true.
+ */
 export function installCSP(): void {
   if (installed) return;
   if (typeof document === 'undefined') return;
   installed = true;
+  const isDev = !!(import.meta as { env?: { DEV?: boolean } }).env?.DEV;
+  const forced = typeof window !== 'undefined' && (window as unknown as { __HP_FORCE_CSP__?: boolean }).__HP_FORCE_CSP__ === true;
+  if (isDev && !forced) return;
   // Si une CSP existe déjà (ex. injectée par l'hébergeur), on ne double pas.
   const existing = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
   if (existing) return;

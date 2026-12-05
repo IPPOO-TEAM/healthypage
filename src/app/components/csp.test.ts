@@ -40,10 +40,14 @@ describe('csp – installCSP', () => {
       createElement: () => ({ setAttribute: () => {} } as unknown as HTMLElement),
       head: { prepend: (el: HTMLElement) => headChildren.push(el) },
     };
+    // @ts-expect-error force l'install en env de test (sinon DEV=true => no-op)
+    globalThis.window = { __HP_FORCE_CSP__: true };
     const mod = await import('./csp');
     mod.installCSP();
     mod.installCSP();
     expect(headChildren.length).toBe(1);
+    // @ts-expect-error cleanup
+    delete globalThis.window;
   });
 
   it('no-op si une CSP existe déjà', async () => {
@@ -54,8 +58,12 @@ describe('csp – installCSP', () => {
       createElement: () => ({ setAttribute: () => {} } as unknown as HTMLElement),
       head: { prepend: (el: HTMLElement) => headChildren.push(el) },
     };
+    // @ts-expect-error force l'install en env de test
+    globalThis.window = { __HP_FORCE_CSP__: true };
     const mod = await import('./csp');
     mod.installCSP();
     expect(headChildren.length).toBe(0);
+    // @ts-expect-error cleanup
+    delete globalThis.window;
   });
 });
