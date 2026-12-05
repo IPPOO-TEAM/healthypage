@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router';
 import { ArrowRight, Star, Clock, MoveRight } from 'lucide-react';
-import { ZmSectionTitle } from '../../components/zm/ZmChrome';
+import { ZmSectionTitle } from '../../../zoun-min/ui/ZmChrome';
 import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
 import { HAPPY } from '../images';
 import { GAMES, COLLECTIONS, CATEGORIES, Game } from '../data';

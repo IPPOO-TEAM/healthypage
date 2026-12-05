@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router';
 import { Phone, ArrowRight, Scale, Clock, Shield, MapPin, MoveRight } from 'lucide-react';
-import { ZmSectionTitle } from '../../components/zm/ZmChrome';
+import { ZmSectionTitle } from '../../../zoun-min/ui/ZmChrome';
 import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
 import { LEGAL } from '../images';
 import { DOMAINS, HOTLINES, CENTERS } from '../data';

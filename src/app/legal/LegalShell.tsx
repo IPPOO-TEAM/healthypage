@@ -1,7 +1,7 @@
 import { Outlet, useLocation, useNavigate } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
 import { Home, BookOpen, FolderClosed, User } from 'lucide-react';
-import { ZmTopBar, ZmTabBar, ZmLegal, ZmWatermarks, WM, SWATCH } from '../components/zm/ZmChrome';
+import { ZmTopBar, ZmTabBar, ZmLegal, ZmWatermarks, WM, SWATCH } from '../../zoun-min/ui/ZmChrome';
 
 const TABS = [
   { to: '/assistance-juridique/accueil', label: 'Accueil', Icon: Home },

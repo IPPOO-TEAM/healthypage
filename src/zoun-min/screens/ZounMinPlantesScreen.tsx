@@ -4,17 +4,16 @@ import {
   MoveRight, Search, X, Leaf, Sprout, Flower2, TreeDeciduous, Sun, Feather, BookOpen, ScrollText,
   FlaskConical, Handshake, Scale, Coffee, Nut,
 } from 'lucide-react';
-import { LandingNav } from '../components/LandingNav';
-import { LandingFooter } from '../components/LandingFooter';
-import { ImageWithFallback } from '../components/figma/ImageWithFallback';
+import { ZmHeader, ZmFooter, zmPath, zmHub } from '../config';
+import { ImageWithFallback } from '../ui/ImageWithFallback';
 import {
   tone, FONT, MUTED, LINE, H2, H3, LEAD, BODY, IMG_BG, pad,
   Eyebrow, LinkOutline, FloatStyle, Watermarks, marksFrom,
-} from './zounmin/ui';
-import type { Mark } from './zounmin/ui';
-import { MED_PLANTS, REGIONS, LEVELS } from './zounmin/medicinales';
-import type { Region, Level } from './zounmin/medicinales';
-import { EvidenceLegend } from './zounmin/evidence';
+} from '../ui/kit';
+import type { Mark } from '../ui/kit';
+import { MED_PLANTS, REGIONS, LEVELS } from '../data/medicinales';
+import type { Region, Level } from '../data/medicinales';
+import { EvidenceLegend } from '../ui/evidence';
 
 /* ==========================================================================
    ZOUN-MIN — « Médecines douces africaines »
@@ -23,7 +22,6 @@ import { EvidenceLegend } from './zounmin/evidence';
    de preuve et charte éthique.
    ========================================================================== */
 
-const HUB = '/zoun-min/plantes-medicinales';
 
 const HERO_MARKS: Mark[] = [
   { I: TreeDeciduous, c: '-top-16 -right-16 w-[26rem] h-[26rem] rotate-6', mobile: true },
@@ -53,12 +51,12 @@ export default function ZounMinPlantesScreen({ onStart }: { onStart: () => void 
   return (
     <div className={`relative min-h-screen ${tone('lin')} overflow-x-clip ${FONT} selection:bg-[#f2e56f] selection:text-[#2b2b2a]`}>
       <FloatStyle />
-      <LandingNav onStart={onStart} />
+      <ZmHeader onStart={onStart} />
 
       {/* Fil d’Ariane */}
       <nav aria-label="Fil d’Ariane" className={`sticky top-14 sm:top-16 z-20 bg-[#f5f1e8]/95 backdrop-blur border-b ${LINE}`}>
         <ol className="max-w-[1440px] mx-auto px-5 sm:px-10 h-12 flex items-center gap-2 text-[13px]">
-          <li className="whitespace-nowrap"><Link to="/zoun-min" className="hover:underline underline-offset-4">ZOUN-MIN</Link></li>
+          <li className="whitespace-nowrap"><Link to={zmPath()} className="hover:underline underline-offset-4">ZOUN-MIN</Link></li>
           <li aria-hidden className={MUTED}>/</li>
           <li className="font-semibold truncate" aria-current="page">Médecines douces africaines</li>
         </ol>
@@ -156,7 +154,7 @@ export default function ZounMinPlantesScreen({ onStart }: { onStart: () => void 
               const k = MED_PLANTS.indexOf(p);
               const levels = Array.from(new Set(p.benefits.map((b) => b.level))) as Level[];
               return (
-                <Link key={p.slug} to={`${HUB}/${p.slug}`} className="group flex flex-col animate-in fade-in duration-500">
+                <Link key={p.slug} to={`${zmHub()}/${p.slug}`} className="group flex flex-col animate-in fade-in duration-500">
                   <div className={`relative aspect-[4/3] overflow-hidden ${IMG_BG}`}>
                     <ImageWithFallback src={p.hero.src.replace('/1920px-', '/960px-').replace('w=1800', 'w=900')} alt={p.hero.alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] group-hover:scale-105" />
                     <span className="absolute top-4 left-4 text-sm tabular-nums text-white drop-shadow">{pad(k + 1)}</span>
@@ -218,13 +216,13 @@ export default function ZounMinPlantesScreen({ onStart }: { onStart: () => void 
             <p className={`mt-6 ${BODY}`}>Ces fiches ont une vocation culturelle, éducative et documentaire. Elles ne remplacent ni un diagnostic ni un traitement. En cas de symptôme, de grossesse, d’allaitement, de maladie chronique ou de traitement en cours, demandez toujours l’avis d’un professionnel de santé avant d’utiliser une plante.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <LinkOutline to="/zoun-min#rejoindre">Contribuer à la bibliothèque</LinkOutline>
-            <LinkOutline to="/zoun-min">Retour à ZOUN-MIN</LinkOutline>
+            <LinkOutline to={zmPath("#rejoindre")}>Contribuer à la bibliothèque</LinkOutline>
+            <LinkOutline to={zmPath()}>Retour à ZOUN-MIN</LinkOutline>
           </div>
         </div>
       </section>
 
-      <LandingFooter accent="slate" onStart={onStart} />
+      <ZmFooter onStart={onStart} />
     </div>
   );
 }

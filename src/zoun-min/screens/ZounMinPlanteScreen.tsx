@@ -8,16 +8,15 @@ import {
   Flame, FlaskConical, Microscope, Atom, TestTube, Shovel, Landmark,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { LandingNav } from '../components/LandingNav';
-import { LandingFooter } from '../components/LandingFooter';
-import { ImageWithFallback } from '../components/figma/ImageWithFallback';
+import { ZmHeader, ZmFooter, zmPath, zmHub } from '../config';
+import { ImageWithFallback } from '../ui/ImageWithFallback';
 import {
   tone, FONT, INK, MUTED, LINE, H2, H3, LEAD, BODY, IMG_BG, pad,
   Eyebrow, LinkDark, LinkOutline, PhotoCredit, FloatStyle, Watermarks, marksFrom,
-} from './zounmin/ui';
-import { MED_PLANTS } from './zounmin/medicinales';
-import type { MedPlant, Pic, Level } from './zounmin/medicinales';
-import { EvidenceBadge } from './zounmin/evidence';
+} from '../ui/kit';
+import { MED_PLANTS } from '../data/medicinales';
+import type { MedPlant, Pic, Level } from '../data/medicinales';
+import { EvidenceBadge } from '../ui/evidence';
 
 /* ==========================================================================
    ZOUN-MIN — Fiche « Médecine douce africaine »
@@ -26,7 +25,6 @@ import { EvidenceBadge } from './zounmin/evidence';
    du nuancier botanique propre à chaque plante.
    ========================================================================== */
 
-export const HUB = '/zoun-min/plantes-medicinales';
 
 /* Icônes en filigrane propres à chaque plante */
 export const PLANT_ICONS: Record<string, LucideIcon[]> = {
@@ -73,9 +71,9 @@ export default function ZounMinPlanteScreen({ slug, onStart }: { slug: string; o
   return (
     <div ref={rootRef} className={`relative min-h-screen ${tone('lin')} overflow-x-clip ${FONT} selection:bg-[#f2e56f] selection:text-[#2b2b2a]`}>
       <FloatStyle />
-      <LandingNav onStart={onStart} />
+      <ZmHeader onStart={onStart} />
       {plant ? <PlantPage plant={plant} /> : <NotFound />}
-      <LandingFooter accent="slate" onStart={onStart} />
+      <ZmFooter onStart={onStart} />
     </div>
   );
 }
@@ -89,19 +87,19 @@ function Crumbs({ current, prev, next }: { current: string; prev: MedPlant; next
     <nav aria-label="Fil d’Ariane" className={`sticky top-14 sm:top-16 z-20 bg-[#f5f1e8]/95 backdrop-blur border-b ${LINE}`}>
       <div className="max-w-[1440px] mx-auto px-5 sm:px-10 h-12 flex items-center justify-between gap-6 text-[13px]">
         <ol className="flex items-center gap-2 min-w-0">
-          <li className="shrink-0 whitespace-nowrap"><Link to="/zoun-min" className="hover:underline underline-offset-4">ZOUN-MIN</Link></li>
+          <li className="shrink-0 whitespace-nowrap"><Link to={zmPath()} className="hover:underline underline-offset-4">ZOUN-MIN</Link></li>
           <li aria-hidden className={MUTED}>/</li>
-          <li className="hidden sm:block whitespace-nowrap"><Link to={HUB} className="hover:underline underline-offset-4">Médecines douces africaines</Link></li>
+          <li className="hidden sm:block whitespace-nowrap"><Link to={zmHub()} className="hover:underline underline-offset-4">Médecines douces africaines</Link></li>
           <li aria-hidden className={`hidden sm:block ${MUTED}`}>/</li>
           <li className="truncate font-semibold" aria-current="page">{current}</li>
         </ol>
         <div className="flex items-center gap-4 shrink-0">
-          <Link to={`${HUB}/${prev.slug}`} className="group inline-flex items-center gap-2" aria-label={`Plante précédente : ${prev.name}`}>
+          <Link to={`${zmHub()}/${prev.slug}`} className="group inline-flex items-center gap-2" aria-label={`Plante précédente : ${prev.name}`}>
             <MoveLeft strokeWidth={1.25} className="w-5 h-5 transition-transform group-hover:-translate-x-0.5" />
             <span className="hidden md:inline">{prev.name}</span>
           </Link>
           <span aria-hidden className="h-4 w-px bg-[color-mix(in_srgb,var(--ink)_25%,transparent)]" />
-          <Link to={`${HUB}/${next.slug}`} className="group inline-flex items-center gap-2" aria-label={`Plante suivante : ${next.name}`}>
+          <Link to={`${zmHub()}/${next.slug}`} className="group inline-flex items-center gap-2" aria-label={`Plante suivante : ${next.name}`}>
             <span className="hidden md:inline">{next.name}</span>
             <MoveRight strokeWidth={1.25} className="w-5 h-5 transition-transform group-hover:translate-x-0.5" />
           </Link>
@@ -143,7 +141,7 @@ export function PlantSwatches({ items, title }: { items: MedPlant[]; title: stri
       <p className="inline-flex items-center gap-3 uppercase text-[15px] tracking-wide">{title} <CornerRightDown strokeWidth={1.25} className="w-5 h-5" /></p>
       <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
         {items.map((p) => (
-          <Link key={p.slug} to={`${HUB}/${p.slug}`} className={`group ${tone(p.tone)} aspect-[4/5] p-4 flex flex-col justify-between ring-1 ring-black/5 hover:-translate-y-1 transition-transform`}>
+          <Link key={p.slug} to={`${zmHub()}/${p.slug}`} className={`group ${tone(p.tone)} aspect-[4/5] p-4 flex flex-col justify-between ring-1 ring-black/5 hover:-translate-y-1 transition-transform`}>
             <span className="text-[11px]">{p.regions[0]}</span>
             <span>
               <span className="block uppercase font-light text-xl leading-[1.05]">{p.name}</span>
@@ -437,8 +435,8 @@ function PlantPage({ plant }: { plant: MedPlant }) {
             <p className="mt-5 uppercase font-light text-[1.4rem] sm:text-[1.8rem] leading-[1.18]">{plant.zounmin}</p>
           </div>
           <div className="lg:col-span-5 flex flex-wrap gap-3 lg:justify-end">
-            <LinkOutline to="/zoun-min#rejoindre">Contribuer à cette fiche</LinkOutline>
-            <LinkOutline to={HUB}>Toutes les plantes</LinkOutline>
+            <LinkOutline to={zmPath("#rejoindre")}>Contribuer à cette fiche</LinkOutline>
+            <LinkOutline to={zmHub()}>Toutes les plantes</LinkOutline>
           </div>
         </div>
       </section>
@@ -454,17 +452,17 @@ function PlantPage({ plant }: { plant: MedPlant }) {
             .map((x) => x.p)}
           title={`Plantes à découvrir · ${plant.regions[0]}`}
         />
-        <div className="mt-8"><LinkOutline to={HUB}>Voir les {MED_PLANTS.length} plantes de la bibliothèque</LinkOutline></div>
+        <div className="mt-8"><LinkOutline to={zmHub()}>Voir les {MED_PLANTS.length} plantes de la bibliothèque</LinkOutline></div>
       </section>
 
       {/* ---------- Précédente / suivante ---------- */}
       <nav aria-label="Navigation entre les fiches" className={`grid sm:grid-cols-2 border-t ${LINE}`}>
-        <Link to={`${HUB}/${prev.slug}`} className={`group px-5 sm:px-10 py-10 sm:border-r ${LINE} hover:bg-[color-mix(in_srgb,var(--ink)_5%,transparent)] transition-colors`}>
+        <Link to={`${zmHub()}/${prev.slug}`} className={`group px-5 sm:px-10 py-10 sm:border-r ${LINE} hover:bg-[color-mix(in_srgb,var(--ink)_5%,transparent)] transition-colors`}>
           <span className={`text-sm ${MUTED} inline-flex items-center gap-2`}><MoveLeft strokeWidth={1.25} className="w-5 h-5 transition-transform group-hover:-translate-x-1" /> Plante précédente</span>
           <span className="mt-3 block uppercase font-light text-2xl sm:text-3xl">{prev.name}</span>
           <span className={`block text-sm italic ${MUTED}`}>{prev.latin}</span>
         </Link>
-        <Link to={`${HUB}/${next.slug}`} className={`group px-5 sm:px-10 py-10 text-right border-t sm:border-t-0 ${LINE} hover:bg-[color-mix(in_srgb,var(--ink)_5%,transparent)] transition-colors`}>
+        <Link to={`${zmHub()}/${next.slug}`} className={`group px-5 sm:px-10 py-10 text-right border-t sm:border-t-0 ${LINE} hover:bg-[color-mix(in_srgb,var(--ink)_5%,transparent)] transition-colors`}>
           <span className={`text-sm ${MUTED} inline-flex items-center gap-2`}>Plante suivante <MoveRight strokeWidth={1.25} className="w-5 h-5 transition-transform group-hover:translate-x-1" /></span>
           <span className="mt-3 block uppercase font-light text-2xl sm:text-3xl">{next.name}</span>
           <span className={`block text-sm italic ${MUTED}`}>{next.latin}</span>
@@ -482,8 +480,8 @@ function NotFound() {
       <h1 className={`mt-5 ${H2}`}>Cette fiche n’existe pas encore</h1>
       <p className={`mt-6 max-w-xl ${BODY}`}>La bibliothèque ZOUN-MIN s’enrichit progressivement. Retrouvez l’ensemble des plantes documentées sur la page dédiée.</p>
       <div className={`mt-10 flex flex-wrap gap-3 ${INK}`}>
-        <LinkDark to={HUB}>Voir toutes les plantes</LinkDark>
-        <LinkOutline to="/zoun-min">Retour à ZOUN-MIN</LinkOutline>
+        <LinkDark to={zmHub()}>Voir toutes les plantes</LinkDark>
+        <LinkOutline to={zmPath()}>Retour à ZOUN-MIN</LinkOutline>
       </div>
     </main>
   );

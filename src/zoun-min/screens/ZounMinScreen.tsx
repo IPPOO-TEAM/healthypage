@@ -8,16 +8,15 @@ import {
   Mountain, CloudRain, Shovel, Shrub, HandHeart, BookOpen, Feather, Archive, Sunrise, Handshake,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { LandingNav } from '../components/LandingNav';
-import { LandingFooter } from '../components/LandingFooter';
-import { ImageWithFallback } from '../components/figma/ImageWithFallback';
+import { ZmHeader, ZmFooter, zmPath, zmHub } from '../config';
+import { ImageWithFallback } from '../ui/ImageWithFallback';
 import {
   tone, FONT, INK, H2, H3, LEAD, BODY, RAIL, IMG_BG, pad,
   Arrow, BtnOutline, BtnDark, TextLink, Eyebrow, useRail, RailControls,
   FloatStyle, Watermarks, LinkDark, PhotoCredit,
-} from './zounmin/ui';
-import type { Mark, Credit } from './zounmin/ui';
-import { MED_PLANTS, FEATURED_COUNT, th, cc } from './zounmin/medicinales';
+} from '../ui/kit';
+import type { Mark, Credit } from '../ui/kit';
+import { MED_PLANTS, FEATURED_COUNT, th, cc } from '../data/medicinales';
 
 /* ==========================================================================
    ZOUN-MIN — direction artistique inspirée de cosentino.com (titres capitales
@@ -113,7 +112,7 @@ const SLIDES = [
   { word: 'Territoires', slug: 'aloes-du-cap', img: IMG.heroAloe, alt: 'Colline couverte d’aloès du Cap en fleurs', sub: 'Emblème des collines d’Afrique australe', credit: CREDIT.heroAloe },
 ].map((sl) => {
   const plant = MED_PLANTS.find((p) => p.slug === sl.slug)!;
-  return { ...sl, name: plant.name, latin: plant.latin, href: `/zoun-min/plantes-medicinales/${plant.slug}` };
+  return { ...sl, name: plant.name, latin: plant.latin };
 });
 
 const SECTIONS = [
@@ -510,7 +509,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
   return (
     <div className={`relative min-h-screen ${tone('lin')} overflow-x-clip ${FONT} selection:bg-[#f2e56f] selection:text-[#2b2b2a]`}>
       <FloatStyle />
-      <LandingNav onStart={onStart} />
+      <ZmHeader onStart={onStart} />
 
       {/* Onglet latéral jaune (signature Cosentino « Demandez un devis ») */}
       <button
@@ -575,7 +574,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
 
         {/* Plante affichée : lien vers sa fiche + crédit photo */}
         <div className="absolute bottom-6 right-5 sm:right-28 hidden sm:flex flex-col items-end gap-2.5 text-right text-white max-w-[min(26rem,40vw)]">
-          <Link to={s.href} className="group/fiche inline-flex items-baseline gap-2 text-sm">
+          <Link to={`${zmHub()}/${s.slug}`} className="group/fiche inline-flex items-baseline gap-2 text-sm">
             <span className="font-semibold underline-offset-4 group-hover/fiche:underline">{s.name}</span>
             <em className="text-white">{s.latin}</em>
             <ArrowUpRight strokeWidth={1.5} className="self-center w-4 h-4 transition-transform duration-300 group-hover/fiche:-translate-y-0.5 group-hover/fiche:translate-x-0.5" aria-hidden />
@@ -588,7 +587,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
         </div>
         <div className="sm:hidden absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/50 to-transparent pointer-events-none" />
         <div className="sm:hidden absolute top-4 right-5 left-5 flex flex-col items-end gap-1 text-right text-white">
-          <Link to={s.href} className="inline-flex items-baseline gap-1.5 text-[13px]">
+          <Link to={`${zmHub()}/${s.slug}`} className="inline-flex items-baseline gap-1.5 text-[13px]">
             <span className="font-semibold">{s.name}</span>
             <em className="text-white">{s.latin}</em>
             <ArrowUpRight strokeWidth={1.5} className="self-center w-3.5 h-3.5" aria-hidden />
@@ -1150,7 +1149,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
                     <div className="border-t border-[color-mix(in_srgb,var(--ink)_10%,transparent)] pt-2.5"><dt className="text-[var(--ink)]">Usages traditionnels documentés</dt><dd className="mt-1">{f.uses}</dd></div>
                   </dl>
                   {FICHE_PAGES[f.name] && (
-                    <Link to={`/zoun-min/plantes-medicinales/${FICHE_PAGES[f.name]}`} className="group mt-auto pt-6 inline-flex items-center gap-3 self-start border-b border-[var(--ink)] pb-1 text-sm">
+                    <Link to={`${zmHub()}/${FICHE_PAGES[f.name]}`} className="group mt-auto pt-6 inline-flex items-center gap-3 self-start border-b border-[var(--ink)] pb-1 text-sm">
                       Lire la fiche complète <Arrow className="w-4 h-4" />
                     </Link>
                   )}
@@ -1177,13 +1176,13 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
             <p className={`lg:col-span-4 ${LEAD}`}>Kinkéliba, karité, néré, rooibos, encens, arganier, centella… {MED_PLANTS.length} plantes de la pharmacopée traditionnelle africaine, de l’Afrique de l’Ouest à Madagascar, chacune avec sa page dédiée.</p>
             <div className="lg:col-span-4">
               <p className={BODY}>Histoire, cas d’usage, préparations, atouts assortis de leur niveau de preuve, recherche et précautions : des fiches illustrées par des photographies réelles de chaque espèce.</p>
-              <div className="mt-6"><LinkDark to="/zoun-min/plantes-medicinales">Voir les {MED_PLANTS.length} plantes</LinkDark></div>
+              <div className="mt-6"><LinkDark to={zmHub()}>Voir les {MED_PLANTS.length} plantes</LinkDark></div>
             </div>
           </div>
           <div className="mt-14"><RailControls rail={medRail} label="Plantes médicinales" /></div>
           <div ref={medRail.ref} className={`mt-6 ${RAIL}`}>
             {MED_PLANTS.slice(0, FEATURED_COUNT).map((p, k) => (
-              <Link key={p.slug} to={`/zoun-min/plantes-medicinales/${p.slug}`} className="group snap-start shrink-0 w-[78%] sm:w-[42%] lg:w-[calc((100%_-_3rem)/4)] flex flex-col">
+              <Link key={p.slug} to={`${zmHub()}/${p.slug}`} className="group snap-start shrink-0 w-[78%] sm:w-[42%] lg:w-[calc((100%_-_3rem)/4)] flex flex-col">
                 <div className={`relative aspect-[4/5] overflow-hidden ${IMG_BG}`}>
                   <ImageWithFallback src={p.hero.src.replace('/1920px-', '/960px-').replace('w=1800', 'w=900')} alt={p.hero.alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
@@ -1198,7 +1197,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
               </Link>
             ))}
             {/* Carte finale : accès à toute la bibliothèque */}
-            <Link to="/zoun-min/plantes-medicinales" className="group snap-start shrink-0 w-[78%] sm:w-[42%] lg:w-[calc((100%_-_3rem)/4)] flex flex-col">
+            <Link to={zmHub()} className="group snap-start shrink-0 w-[78%] sm:w-[42%] lg:w-[calc((100%_-_3rem)/4)] flex flex-col">
               <div className="relative aspect-[4/5] flex flex-col justify-between p-6 bg-[var(--ink)] text-[var(--paper)]">
                 <span className="text-sm tabular-nums">+{MED_PLANTS.length - FEATURED_COUNT}</span>
                 <div>
@@ -1333,7 +1332,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
         </div>
       </section>
 
-      <LandingFooter accent="slate" onStart={onStart} />
+      <ZmFooter onStart={onStart} />
     </div>
   );
 }

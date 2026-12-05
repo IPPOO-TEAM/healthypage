@@ -1,7 +1,7 @@
 import { Outlet, useLocation, useNavigate } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
 import { Home, Gamepad2, Trophy, User, Star } from 'lucide-react';
-import { ZmTopBar, ZmTabBar, ZmLegal, ZmWatermarks, WM, SWATCH } from '../components/zm/ZmChrome';
+import { ZmTopBar, ZmTabBar, ZmLegal, ZmWatermarks, WM, SWATCH } from '../../zoun-min/ui/ZmChrome';
 
 const TABS = [
   { to: '/jeux-bien-etre/accueil', label: 'Accueil', Icon: Home },

@@ -1,4 +1,4 @@
-import { ZmWatermarks, WM } from '../components/zm/ZmChrome';
+import { ZmWatermarks, WM } from '../../zoun-min/ui/ZmChrome';
 import {
   ArrowRight, Phone, Flame, Shield, Ambulance, AlertTriangle, MapPin,
   Clock, HeartPulse, Radio, CheckCircle2, PhoneCall, Hospital, Stethoscope,

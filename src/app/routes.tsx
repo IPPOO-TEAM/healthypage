@@ -1,5 +1,7 @@
 import { createBrowserRouter, Navigate, Outlet, useLocation, useNavigate, useParams, useRouteError, RouterProvider } from 'react-router';
-import { ZmWatermarks, WM } from './components/zm/ZmChrome';
+import { ZmWatermarks, WM } from '../zoun-min/ui/ZmChrome';
+import { configureZounMin } from '../zoun-min/config';
+import { zounMinRoutes } from '../zoun-min/routes';
 import { ComponentType, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import Layout from './components/Layout';
@@ -122,9 +124,6 @@ const TermsScreen                         = lazy(() => import('./screens/TermsSc
 const SpecialitesScreen                   = lazy(() => import('./screens/SpecialitesScreen'));
 const KitGrossesseScreen                  = lazy(() => import('./screens/KitGrossesseScreen'));
 const ScarificationScreen                 = lazy(() => import('./screens/ScarificationScreen'));
-const ZounMinScreen                       = lazy(() => import('./screens/ZounMinScreen'));
-const ZounMinPlantesScreen                = lazy(() => import('./screens/ZounMinPlantesScreen'));
-const ZounMinPlanteScreen                 = lazy(() => import('./screens/ZounMinPlanteScreen'));
 const CarnetSantePresentationScreen       = lazy(() => import('./screens/CarnetSantePresentationScreen'));
 const PodcastSanteScreen                  = lazy(() => import('./screens/PodcastSanteScreen'));
 const VoyagePublicScreen                  = lazy(() => import('./screens/VoyagePublicScreen'));
@@ -859,37 +858,16 @@ function ScarificationRoute() {
     </div>
   );
 }
-function ZounMinRoute() {
-  const navigate = useNavigate();
-  return (
-    <div className="zm zm-ref h-screen overflow-y-auto bg-[#f5f1e8]">
-      <SafeSuspense fallback={<ScreenFallback />}>
-        <ZounMinScreen onStart={() => navigate('/')} />
-      </SafeSuspense>
-    </div>
-  );
-}
-function ZounMinPlantesRoute() {
-  const navigate = useNavigate();
-  return (
-    <div className="zm zm-ref h-screen overflow-y-auto bg-[#f5f1e8]">
-      <SafeSuspense fallback={<ScreenFallback />}>
-        <ZounMinPlantesScreen onStart={() => navigate('/')} />
-      </SafeSuspense>
-    </div>
-  );
-}
-function ZounMinPlanteRoute() {
-  const navigate = useNavigate();
-  const { slug = '' } = useParams();
-  return (
-    <div className="zm zm-ref h-screen overflow-y-auto bg-[#f5f1e8]">
-      <SafeSuspense fallback={<ScreenFallback />}>
-        <ZounMinPlanteScreen slug={slug} onStart={() => navigate('/')} />
-      </SafeSuspense>
-    </div>
-  );
-}
+// ZOUN-MIN est un module autonome (src/zoun-min) : HEALTHY PAGE lui injecte
+// sa navigation publique et son pied de page.
+const LandingNavLazy = lazy(() => import('./components/LandingNav').then((m) => ({ default: m.LandingNav })));
+const LandingFooterLazy = lazy(() => import('./components/LandingFooter').then((m) => ({ default: m.LandingFooter })));
+configureZounMin({
+  basePath: '/zoun-min',
+  homeHref: '/',
+  Header: ({ onStart }) => <LandingNavLazy onStart={onStart} />,
+  Footer: ({ onStart }) => <LandingFooterLazy accent="slate" onStart={onStart} />,
+});
 
 // ---------- Router ----------
 /**
@@ -975,9 +953,7 @@ export const router = createBrowserRouter([
   { path: '/specialites', Component: SpecialitesRoute },
   { path: '/kit-grossesse', Component: KitGrossesseRoute },
   { path: '/scarification-tradition', Component: ScarificationRoute },
-  { path: '/zoun-min', Component: ZounMinRoute },
-  { path: '/zoun-min/plantes-medicinales', Component: ZounMinPlantesRoute },
-  { path: '/zoun-min/plantes-medicinales/:slug', Component: ZounMinPlanteRoute },
+  ...zounMinRoutes(),
   { path: '/carnet-sante', Component: CarnetSantePresentationRoute },
   { path: '/podcast-sante', Component: PodcastSanteRoute },
   {

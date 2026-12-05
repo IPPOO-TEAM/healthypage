@@ -1,6 +1,6 @@
 import { Outlet, useNavigate } from 'react-router';
 import { Home, Radio as RadioIcon, Tv, Calendar, Heart } from 'lucide-react';
-import { ZmTopBar, ZmTabBar, ZmLegal, ZmWatermarks, WM, SWATCH } from '../components/zm/ZmChrome';
+import { ZmTopBar, ZmTabBar, ZmLegal, ZmWatermarks, WM, SWATCH } from '../../zoun-min/ui/ZmChrome';
 import { LivePlayerProvider } from './LivePlayerContext';
 import { LiveMiniPlayer, LiveFullPlayer } from './components/LivePlayer';
 import { LanguagePicker } from '../components/LanguagePicker';

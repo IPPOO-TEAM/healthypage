@@ -1,4 +1,4 @@
-import { ZmWatermarks, WM } from '../components/zm/ZmChrome';
+import { ZmWatermarks, WM } from '../../zoun-min/ui/ZmChrome';
 import {
   ArrowRight, Gamepad2, Brain, Trophy, Sparkles, Puzzle, Heart,
   Users, Timer, CheckCircle2, Star,

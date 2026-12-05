@@ -1,4 +1,4 @@
-import { ZmWatermarks, WM } from '../components/zm/ZmChrome';
+import { ZmWatermarks, WM } from '../../zoun-min/ui/ZmChrome';
 import {
   ArrowRight, Phone, Scale, BookOpen, Shield, Briefcase,
   HeartHandshake, Sparkles, MapPin, Clock, CheckCircle2, FileText, MessageSquare,

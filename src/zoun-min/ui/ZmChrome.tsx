@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { getZounMinConfig } from '../config';
 import { NavLink } from 'react-router';
 import {
   MoveLeft, Scale, Leaf, Landmark, Feather, ScrollText, Sprout, Sparkles, Flower2, Puzzle, Sun, Gamepad2,
@@ -96,7 +97,7 @@ export function ZmTabBar({ tabs, swatch, dark = false }: { tabs: ZmTab[]; swatch
 export function ZmLegal({ dark = false }: { dark?: boolean }) {
   return (
     <footer className={`max-w-5xl mx-auto mt-14 px-4 sm:px-6 py-6 border-t text-[11px] leading-relaxed ${dark ? 'border-[#f0eee4]/15 text-[#f0eee4]' : 'border-[#2c3a2a]/15 text-[#2c3a2a]'}`}>
-      © 2026 HEALTHY PAGE. Édité par IPPOO · APTDC-Z-UP.2. Tous droits réservés.
+      {getZounMinConfig().legal}
     </footer>
   );
 }

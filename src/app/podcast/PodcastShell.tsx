@@ -1,6 +1,6 @@
 import { Outlet, useNavigate } from 'react-router';
 import { Home, Compass, Search, Library, User, Sparkles } from 'lucide-react';
-import { ZmTopBar, ZmTabBar, ZmLegal, ZmWatermarks, WM, SWATCH } from '../components/zm/ZmChrome';
+import { ZmTopBar, ZmTabBar, ZmLegal, ZmWatermarks, WM, SWATCH } from '../../zoun-min/ui/ZmChrome';
 import { PodcastPlayerProvider, usePodcastPlayer } from './PodcastPlayerContext';
 import MiniPlayer from './components/MiniPlayer';
 import FullPlayer from './components/FullPlayer';

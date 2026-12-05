@@ -1,4 +1,4 @@
-import type { Credit, ThemeKey } from '../ui';
+import type { Credit, ThemeKey } from '../../ui/kit';
 
 /* ==========================================================================
    ZOUN-MIN — Médecines douces africaines : plantes traditionnelles

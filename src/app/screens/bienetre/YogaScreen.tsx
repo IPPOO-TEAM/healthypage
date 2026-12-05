@@ -1,5 +1,6 @@
 import { ArrowLeft, Sparkles, Clock, Play } from 'lucide-react';
 import { motion } from 'motion/react';
+import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
 
 interface Props { onBack: () => void; }
 

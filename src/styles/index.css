@@ -17,3 +17,4 @@ body { max-width: 100vw; }
 @import './dark-mode.css';
 @import './globals.css';
 @import './subapps.css';
+@import '../zoun-min/styles/zoun-min.css';

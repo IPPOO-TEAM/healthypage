@@ -1,6 +1,6 @@
-import { LEVELS } from './medicinales';
-import type { Level } from './medicinales';
-import { MUTED, LINE } from './ui';
+import { LEVELS } from '../data/medicinales';
+import type { Level } from '../data/medicinales';
+import { MUTED, LINE } from './kit';
 
 /* Badge « niveau de preuve » : rend visible la nature de chaque affirmation. */
 export function EvidenceBadge({ level, compact = false }: { level: Level; compact?: boolean }) {
