@@ -1,5 +1,6 @@
 import { projectId as _projectId, publicAnonKey as _publicAnonKey } from "../../../utils/supabase/info";
 import { log } from "./logger";
+import { enqueue } from "./offlineQueue";
 
 // Prefer explicit env vars (production deployments) — fall back to the
 // platform-generated values when running inside Figma Make.
@@ -68,6 +69,26 @@ function backoffDelay(attempt: number, retryAfterHeader?: string | null): number
   // 400ms, 1200ms, 3600ms… + jitter
   const base = 400 * Math.pow(3, attempt);
   return Math.min(base + Math.random() * 200, 6_000);
+}
+
+/**
+ * Variante "fire-and-forget" : tente la requête ; si on est offline ou que le
+ * réseau échoue, on enfile la mutation pour rejeu automatique à la reconnexion
+ * au lieu de propager l'erreur. À n'utiliser QUE pour les endpoints dont le
+ * caller n'a pas besoin de l'id retourné immédiatement (notes, ressenti,
+ * podcast-state, notifications…).
+ */
+async function fireAndForget(kind: string, path: string, method: 'POST' | 'PUT' | 'DELETE' | 'PATCH', body?: unknown): Promise<void> {
+  try {
+    await request<unknown>(path, { method, body: body !== undefined ? JSON.stringify(body) : undefined });
+  } catch (e) {
+    if (e instanceof ApiError && e.isNetwork) {
+      enqueue({ kind, url: path, method, body });
+      log.info('offlineQueue: mutation enfilée (réseau indisponible)', { kind, path });
+      return;
+    }
+    throw e;
+  }
 }
 
 async function request<T>(path: string, init: RequestInit & { timeoutMs?: number; retries?: number } = {}): Promise<T> {
@@ -170,19 +191,19 @@ export const api = {
 
   listNotification: (pid: string) => request<any[]>(`/patients/${pid}/notification`),
   createNotification: (pid: string, body: any) =>
-    request(`/patients/${pid}/notification`, { method: "POST", body: JSON.stringify(body) }),
+    fireAndForget('createNotification', `/patients/${pid}/notification`, 'POST', body),
   updateNotification: (pid: string, id: string, body: any) =>
-    request(`/patients/${pid}/notification/${id}`, { method: "PUT", body: JSON.stringify(body) }),
+    fireAndForget('updateNotification', `/patients/${pid}/notification/${id}`, 'PUT', body),
   deleteNotification: (pid: string, id: string) =>
-    request(`/patients/${pid}/notification/${id}`, { method: "DELETE" }),
+    fireAndForget('deleteNotification', `/patients/${pid}/notification/${id}`, 'DELETE'),
 
   listRessenti: (pid: string) => request<any[]>(`/patients/${pid}/ressenti`),
   saveRessenti: (pid: string, body: any) =>
-    request(`/patients/${pid}/ressenti`, { method: "POST", body: JSON.stringify(body) }),
+    fireAndForget('saveRessenti', `/patients/${pid}/ressenti`, 'POST', body),
 
   listNote: (pid: string) => request<any[]>(`/patients/${pid}/note`),
   createNote: (pid: string, body: any) =>
-    request(`/patients/${pid}/note`, { method: "POST", body: JSON.stringify(body) }),
+    fireAndForget('createNote', `/patients/${pid}/note`, 'POST', body),
 
   listAssistance: (pid: string) => request<any[]>(`/patients/${pid}/assistance`),
   createAssistance: (pid: string, body: any) =>
@@ -371,7 +392,7 @@ export const api = {
   getPodcastState: (pid: string) =>
     request<{ favs: string[]; downloads: string[]; history: { id: string; at: number; pos: number; duration?: number }[] }>(`/patients/${pid}/podcast-state`).catch(() => ({ favs: [], downloads: [], history: [] })),
   savePodcastState: (pid: string, body: { favs: string[]; downloads: string[]; history: { id: string; at: number; pos: number; duration?: number }[] }) =>
-    request(`/patients/${pid}/podcast-state`, { method: "PUT", body: JSON.stringify(body) }).catch(() => null),
+    fireAndForget('savePodcastState', `/patients/${pid}/podcast-state`, 'PUT', body).catch(() => null),
 
   podcastFeed: (lang?: string, since = 0) => {
     const qs = new URLSearchParams();
@@ -384,7 +405,7 @@ export const api = {
   getPodcastNotif: (pid: string) =>
     request<{ enabled: boolean; lang: string; lastSeenAt: number } | null>(`/patients/${pid}/podcast-notif`).catch(() => null),
   savePodcastNotif: (pid: string, body: { enabled: boolean; lang: string; lastSeenAt: number; endpoint?: string | null; keys?: any }) =>
-    request(`/patients/${pid}/podcast-notif`, { method: 'PUT', body: JSON.stringify(body) }).catch(() => null),
+    fireAndForget('savePodcastNotif', `/patients/${pid}/podcast-notif`, 'PUT', body).catch(() => null),
 
   transcribeEpisode: (episodeId: string, audioUrl: string) =>
     request<{ words: { w: string; t: number }[]; lang: string }>(`/podcast/${episodeId}/transcribe`, {
