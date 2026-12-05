@@ -12,6 +12,7 @@ import {
   touchSession,
   isSessionExpired,
 } from '../components/accounts';
+import { assertAllowed, recordFailure, recordAttempt, clearBucket } from '../components/rateLimit';
 import { COUNTRIES, Country } from './countries';
 import { QRCode } from './QRCode';
 import logoBrand from '../../imports/1.png';
@@ -515,8 +516,10 @@ function EmailPanel({ onError, onSuccess }: { onError: (m: string | null) => voi
     onError(null); setForgotInfo(null);
     const id = identifier.trim();
     if (!id) { onError('Saisissez votre email ou téléphone.'); return; }
+    try { assertAllowed('otpSend', id); } catch (e: any) { onError(e.message); return; }
     const acc = findAccountByLogin(id);
     if (!acc) { onError("Aucun compte trouvé pour cet identifiant."); return; }
+    recordAttempt('otpSend', id);
     const code = sendOtp(id.toLowerCase());
     setForgotCode(code);
     setForgotStep('verify');
@@ -526,7 +529,14 @@ function EmailPanel({ onError, onSuccess }: { onError: (m: string | null) => voi
   const confirmReset = async () => {
     onError(null);
     const id = identifier.trim();
-    if (!verifyOtp(id.toLowerCase(), forgotInput.trim())) { onError('Code invalide ou expiré.'); return; }
+    try { assertAllowed('passwordReset', id); } catch (e: any) { onError(e.message); return; }
+    if (!verifyOtp(id.toLowerCase(), forgotInput.trim())) {
+      const left = recordFailure('passwordReset', id);
+      onError(left > 0 ? `Code invalide ou expiré. ${left} tentative(s) restante(s).` : 'Code invalide. Réessayez plus tard.');
+      return;
+    }
+    clearBucket('passwordReset', id);
+    clearBucket('login', id);
     if (newPwd.length < 4) { onError('Mot de passe trop court (4 caractères min.).'); return; }
     setBusy(true);
     try {
@@ -551,10 +561,16 @@ function EmailPanel({ onError, onSuccess }: { onError: (m: string | null) => voi
     setBusy(true);
     try {
       if (mode === 'login') {
+        try { assertAllowed('login', id); } catch (e: any) { onError(e.message); return; }
         const found = findAccountByLogin(id);
         if (!found) { onError("Aucun compte trouvé pour cet identifiant. Vérifiez l'orthographe ou créez votre compte."); return; }
         const acc = authenticate(id, pwd);
-        if (!acc) { onError('Mot de passe incorrect.'); return; }
+        if (!acc) {
+          const left = recordFailure('login', id);
+          onError(left > 0 ? `Mot de passe incorrect. ${left} tentative(s) restante(s).` : 'Mot de passe incorrect. Compte temporairement verrouillé.');
+          return;
+        }
+        clearBucket('login', id);
         onSuccess(acc);
         return;
       }
@@ -757,6 +773,8 @@ function PhonePanel({ onError, onSuccess }: { onError: (m: string | null) => voi
       setStep('login-pwd');
       return;
     }
+    try { assertAllowed('otpSend', e164); } catch (e: any) { onError(e.message); return; }
+    recordAttempt('otpSend', e164);
     const code = sendOtp(e164);
     setSent(code);
     setStep('otp');
@@ -765,7 +783,13 @@ function PhonePanel({ onError, onSuccess }: { onError: (m: string | null) => voi
   const verify = async () => {
     onError(null); setBusy(true);
     try {
-      if (!verifyOtp(e164, otp)) { onError('Code OTP invalide ou expiré.'); return; }
+      try { assertAllowed('otpVerify', e164); } catch (e: any) { onError(e.message); return; }
+      if (!verifyOtp(e164, otp)) {
+        const left = recordFailure('otpVerify', e164);
+        onError(left > 0 ? `Code OTP invalide. ${left} tentative(s) restante(s).` : 'Code OTP invalide. Réessayez plus tard.');
+        return;
+      }
+      clearBucket('otpVerify', e164);
       const existing = findAccountByLogin(e164);
       if (existing) { onSuccess(existing); return; }
       // Nouveau numéro → on demande le profil + mot de passe.
@@ -794,8 +818,14 @@ function PhonePanel({ onError, onSuccess }: { onError: (m: string | null) => voi
 
   const loginWithPwd = () => {
     onError(null);
+    try { assertAllowed('login', e164); } catch (e: any) { onError(e.message); return; }
     const acc = authenticate(e164, pwd);
-    if (!acc) { onError('Mot de passe incorrect.'); return; }
+    if (!acc) {
+      const left = recordFailure('login', e164);
+      onError(left > 0 ? `Mot de passe incorrect. ${left} tentative(s) restante(s).` : 'Mot de passe incorrect. Compte temporairement verrouillé.');
+      return;
+    }
+    clearBucket('login', e164);
     onSuccess(acc);
   };
 
