@@ -70,7 +70,7 @@ export default function LieuDetailScreen() {
             <div className="flex items-center gap-1 text-xs text-stone-500">
               <MapPin className="w-3 h-3" /> {lieu.region}, {lieu.country}
             </div>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight text-stone-900">{lieu.name}</h1>
+            <h1 className="mt-1 text-2xl font-bold tracking-tight text-teal-900">{lieu.name}</h1>
             <div className="mt-2 flex items-center gap-3 text-sm">
               <span className="inline-flex items-center gap-1">
                 <Star className="w-4 h-4 text-amber-500 fill-amber-500" /> {lieu.rating} ({lieu.reviews})
@@ -81,7 +81,7 @@ export default function LieuDetailScreen() {
             </div>
           </div>
           <div className="text-right">
-            <div className="text-xl font-bold text-stone-900">{lieu.pricePerNight.toLocaleString('fr-FR')}</div>
+            <div className="text-xl font-bold text-teal-900">{lieu.pricePerNight.toLocaleString('fr-FR')}</div>
             <div className="text-[11px] text-stone-500">FCFA / nuit</div>
           </div>
         </div>
@@ -156,7 +156,7 @@ export default function LieuDetailScreen() {
           </button>
         </div>
         <div className="bg-white border border-stone-200 rounded-2xl p-4 flex items-center gap-4">
-          <div className="text-3xl font-bold text-stone-900">{lieu.rating}</div>
+          <div className="text-3xl font-bold text-teal-900">{lieu.rating}</div>
           <div className="flex-1">
             <div className="inline-flex items-center gap-0.5">
               {Array.from({ length: 5 }).map((_, i) => (

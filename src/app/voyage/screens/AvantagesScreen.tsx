@@ -41,7 +41,7 @@ export default function AvantagesScreen() {
 
       <header className="relative flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-stone-900">Avantages</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-teal-900">Avantages</h1>
           <p className="text-sm text-stone-500 mt-0.5">Vos avantages, vos économies, vos surprises.</p>
         </div>
         <div className="w-10 h-10 rounded-xl bg-white/70 backdrop-blur-xl border border-white/60 text-amber-700 flex items-center justify-center shadow-sm">

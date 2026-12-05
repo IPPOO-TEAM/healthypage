@@ -47,12 +47,12 @@ export default function ExplorerScreen() {
         <div className="absolute inset-0 bg-black/55" />
         <div className="absolute inset-0 flex flex-col justify-end px-6 sm:px-7 pb-10 text-white">
           <h1 className="mt-4 text-[34px] sm:text-5xl font-bold leading-[1.05] tracking-tight">
-            Une pause qui change<br />votre énergie.
+            Une pause qui change<br /><span className="bg-gradient-to-r from-teal-300 via-cyan-200 to-emerald-200 bg-clip-text text-transparent">votre énergie.</span>
           </h1>
           <p className="mt-3 text-sm text-white/75 max-w-md">Lieux choisis pour leur calme, leur lumière et la qualité de récupération.</p>
           <button
             onClick={() => navigate('/voyage-loisirs/recherche')}
-            className="mt-6 w-full bg-white/95 hover:bg-white text-stone-700 rounded-xl px-4 py-4 inline-flex items-center gap-3 shadow-2xl shadow-black/20 ring-1 ring-white/40"
+            className="mt-6 w-full bg-white/95 hover:bg-white text-stone-700 rounded-full px-5 py-4 inline-flex items-center gap-3 shadow-2xl shadow-black/20 ring-1 ring-white/40"
           >
             <Search className="w-5 h-5 text-rose-500" />
             <span className="text-sm flex-1 text-left">Destination, séjour, ambiance, soin…</span>
@@ -199,10 +199,10 @@ export default function ExplorerScreen() {
       {/* Quick links */}
       <section className="px-6 sm:px-8 mt-10">
         <div className="grid grid-cols-2 gap-3">
-          <QuickLink Icon={BookOpen} title="Guides pays" subtitle="Visa, climat, étiquette" tone="bg-amber-500 text-white" cardBg="bg-amber-50 border-amber-200" onClick={() => navigate('/voyage-loisirs/guides')} />
-          <QuickLink Icon={Ticket} title="Événements" subtitle="Festivals & retraites" tone="bg-rose-500 text-white" cardBg="bg-rose-50 border-rose-200" onClick={() => navigate('/voyage-loisirs/evenements')} />
-          <QuickLink Icon={Users} title="Communauté" subtitle="Avis & témoignages" tone="bg-emerald-500 text-white" cardBg="bg-emerald-50 border-emerald-200" onClick={() => navigate('/voyage-loisirs/communaute')} />
-          <QuickLink Icon={ConciergeBell} title="Conciergerie" subtitle="Voyage sur-mesure" tone="bg-amber-300 text-stone-900" cardBg="bg-stone-900 border-stone-900 text-white" onClick={() => navigate('/voyage-loisirs/conciergerie')} />
+          <QuickLink Icon={BookOpen} title="Guides pays" subtitle="Visa, climat, étiquette" grad="from-amber-400 to-yellow-500" cardBg="bg-amber-100 border-amber-300" onClick={() => navigate('/voyage-loisirs/guides')} />
+          <QuickLink Icon={Ticket} title="Événements" subtitle="Festivals & retraites" grad="from-rose-500 to-pink-600" cardBg="bg-pink-100 border-pink-300" onClick={() => navigate('/voyage-loisirs/evenements')} />
+          <QuickLink Icon={Users} title="Communauté" subtitle="Avis & témoignages" grad="from-emerald-500 to-teal-600" cardBg="bg-emerald-100 border-emerald-300" onClick={() => navigate('/voyage-loisirs/communaute')} />
+          <QuickLink Icon={ConciergeBell} title="Conciergerie" subtitle="Voyage sur-mesure" grad="from-amber-300 to-orange-400" cardBg="bg-stone-900 border-stone-900 text-white" onClick={() => navigate('/voyage-loisirs/conciergerie')} />
         </div>
       </section>
 
@@ -213,7 +213,7 @@ export default function ExplorerScreen() {
             <button
               key={e.id}
               onClick={() => navigate('/voyage-loisirs/evenements')}
-              className="flex-shrink-0 snap-start w-60 text-left bg-white rounded-2xl shadow-md overflow-hidden border border-stone-100"
+              className="flex-shrink-0 snap-start w-60 text-left bg-white rounded-2xl shadow-md hover:shadow-xl transition overflow-hidden ring-1 ring-stone-200"
             >
               <div className="relative h-32">
                 <ImageWithFallback src={AFR[e.hero]} alt={e.title} className="absolute inset-0 w-full h-full object-cover" />
@@ -237,7 +237,7 @@ export default function ExplorerScreen() {
       <Section title="Ils en parlent" subtitle="La Téranga, ressentie par notre communauté.">
         <Carousel>
           {TESTIMONIALS.slice(0, 5).map((t) => (
-            <article key={t.id} className="flex-shrink-0 snap-start w-72 bg-white rounded-2xl shadow-md border border-stone-100 p-4">
+            <article key={t.id} className="flex-shrink-0 snap-start w-72 bg-white rounded-2xl shadow-md ring-1 ring-stone-200 p-4">
               <div className="flex items-center gap-3">
                 <ImageWithFallback src={AFR[t.avatar]} alt={t.name} className="w-12 h-12 rounded-full object-cover ring-2 ring-rose-100" />
                 <div>
@@ -306,7 +306,7 @@ function Section({ title, subtitle, children }: { title: string; subtitle?: stri
   return (
     <section className="mt-10">
       <div className="px-6 sm:px-8 mb-4">
-        <h2 className="text-lg font-bold tracking-tight text-stone-900">{title}</h2>
+        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-teal-900">{title}</h2>
         {subtitle && <p className="text-sm text-stone-500 mt-1">{subtitle}</p>}
       </div>
       {children}
@@ -324,7 +324,7 @@ function Carousel({ children }: { children: React.ReactNode }) {
 
 function BigLieuCard({ hero, name, region, price, rating, tags, fav, onClick, onFav }: any) {
   return (
-    <article className="flex-shrink-0 snap-start w-72 rounded-2xl bg-white shadow-md overflow-hidden border border-stone-100 relative">
+    <article className="flex-shrink-0 snap-start w-72 rounded-2xl bg-white shadow-md hover:shadow-2xl transition overflow-hidden ring-1 ring-stone-200 relative">
       <div onClick={onClick} role="button" tabIndex={0} className="block w-full text-left cursor-pointer">
         <div className="relative h-48">
           <ImageWithFallback src={hero} alt={name} className="absolute inset-0 w-full h-full object-cover" />
@@ -361,14 +361,14 @@ function BigLieuCard({ hero, name, region, price, rating, tags, fav, onClick, on
   );
 }
 
-function QuickLink({ Icon, title, subtitle, tone, cardBg, onClick }: { Icon: LucideIcon; title: string; subtitle: string; tone: string; cardBg: string; onClick: () => void }) {
+function QuickLink({ Icon, title, subtitle, grad, cardBg, onClick }: { Icon: LucideIcon; title: string; subtitle: string; grad: string; cardBg: string; onClick: () => void }) {
   const dark = cardBg.includes('text-white');
   return (
     <button
       onClick={onClick}
-      className={`border rounded-xl p-4 text-left hover:shadow-md transition flex items-center gap-3 ${cardBg}`}
+      className={`border rounded-2xl p-4 text-left hover:shadow-lg hover:-translate-y-0.5 transition flex items-center gap-3 ${cardBg}`}
     >
-      <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${tone}`}>
+      <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${grad} text-white flex items-center justify-center shadow-sm`}>
         <Icon className="w-5 h-5" />
       </div>
       <div className="flex-1">

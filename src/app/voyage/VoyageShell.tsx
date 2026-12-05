@@ -16,20 +16,20 @@ export default function VoyageShell() {
   const showFab = location.pathname.endsWith('/explorer') || location.pathname.endsWith('/carte');
 
   return (
-    <div className="h-screen w-full flex flex-col bg-amber-50/40">
+    <div className="h-screen w-full flex flex-col bg-gradient-to-b from-rose-50 via-amber-50/40 to-white">
       {/* Top app bar — verre dépoli */}
       <header className="flex-shrink-0 bg-white/70 backdrop-blur-xl border-b border-stone-200/60 px-6 sm:px-8 h-14 flex items-center justify-between z-30">
         <button
           onClick={() => navigate('/landing')}
-          className="px-3 py-1.5 rounded-full hover:bg-stone-100 inline-flex items-center gap-1.5 text-[13px] font-medium text-stone-700"
+          className="px-3 py-1.5 rounded-full hover:bg-rose-50 inline-flex items-center gap-1.5 text-[13px] font-medium text-stone-700 hover:text-rose-700 transition"
         >
           <ArrowLeft className="w-4 h-4" /> HEALTHY PAGE
         </button>
         <div className="inline-flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-          <span className="font-semibold text-stone-900 text-sm tracking-tight">Voyage & Loisirs</span>
+          <span className="font-bold text-teal-900 text-sm tracking-tight">Voyage &amp; Loisirs</span>
         </div>
-        <div className="w-8 h-8 rounded-full bg-rose-300 ring-2 ring-white shadow-sm" />
+        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-rose-400 to-pink-500 ring-2 ring-white shadow-sm" />
       </header>
 
       {/* Scrollable content */}

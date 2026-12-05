@@ -40,7 +40,7 @@ export default function FavorisScreen() {
     <div className="px-6 sm:px-8 pt-5">
       <header className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-stone-900">Favoris</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-teal-900">Favoris</h1>
           <p className="text-sm text-stone-500 mt-0.5">Gardez vos envies prêtes pour le bon moment.</p>
         </div>
         <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">

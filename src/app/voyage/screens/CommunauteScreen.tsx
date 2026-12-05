@@ -42,7 +42,7 @@ export default function CommunauteScreen() {
       </div>
 
       <section className="px-6 sm:px-8 mt-7">
-        <h2 className="text-lg font-bold tracking-tight text-stone-900 mb-3">Ils racontent</h2>
+        <h2 className="text-lg font-bold tracking-tight text-teal-900 mb-3">Ils racontent</h2>
         <div className="space-y-4 pb-10">
           {TESTIMONIALS.map((t) => (
             <article key={t.id} className="bg-white rounded-2xl border border-stone-100 shadow-sm p-4 flex gap-3">

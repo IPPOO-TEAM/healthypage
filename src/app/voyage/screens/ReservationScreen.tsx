@@ -124,7 +124,7 @@ export default function ReservationScreen() {
         <div className="mx-auto w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center">
           <Check className="w-8 h-8 text-emerald-600" />
         </div>
-        <h1 className="mt-4 text-2xl font-bold tracking-tight text-stone-900">Réservation confirmée</h1>
+        <h1 className="mt-4 text-2xl font-bold tracking-tight text-teal-900">Réservation confirmée</h1>
         <p className="mt-2 text-stone-600">Référence <strong>{confirmed.reference}</strong> · un email a été envoyé à {confirmed.contactEmail}.</p>
 
         <div className="mt-6 bg-white border border-stone-200 rounded-2xl overflow-hidden text-left">

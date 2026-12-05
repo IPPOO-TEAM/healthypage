@@ -53,7 +53,7 @@ export default function GuideDetailScreen() {
         </div>
 
         <section className="mt-7">
-          <h2 className="text-lg font-bold tracking-tight text-stone-900 mb-3 inline-flex items-center gap-2">
+          <h2 className="text-lg font-bold tracking-tight text-teal-900 mb-3 inline-flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-amber-500" /> Incontournables
           </h2>
           <div className="flex flex-wrap gap-2">
@@ -66,7 +66,7 @@ export default function GuideDetailScreen() {
         </section>
 
         <section className="mt-7 space-y-3">
-          <h2 className="text-lg font-bold tracking-tight text-stone-900 mb-1">Conseils pratiques</h2>
+          <h2 className="text-lg font-bold tracking-tight text-teal-900 mb-1">Conseils pratiques</h2>
           {guide.tips.map((t) => (
             <article key={t.title} className="bg-white border border-stone-200 rounded-xl p-4">
               <div className="font-semibold text-sm text-stone-900">{t.title}</div>
