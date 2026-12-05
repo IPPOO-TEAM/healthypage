@@ -75,9 +75,9 @@ export const PICS: Record<string, PicSet> = {
     ],
   },
   'poivre-de-selim': {
-    hero: P(th('c/c3', 'Jardin_des_plantees_et_de_la_nature_de_Porto_Novo_20.jpg', 1920), 'Poivre de Sélim et sa plaque d’identification au Jardin des plantes de Porto-Novo', 'Jardin des plantes et de la nature, Porto-Novo', 'Okouneva Olga', 'CC BY-SA 4.0', 'Jardin_des_plantees_et_de_la_nature_de_Porto_Novo_20.jpg'),
+    hero: P(th('f/fd', 'Grains_of_Selim_on_sale_at_the_Monday_Market_in_Kakuri%2C_Kaduna_01.jpg', 1920), 'Sac de gousses fumées de poivre de Sélim au marché', 'Gousses fumées vendues au marché de Kakuri, Kaduna', 'Kambai Akau', 'CC BY-SA 4.0', 'Grains_of_Selim_on_sale_at_the_Monday_Market_in_Kakuri%2C_Kaduna_01.jpg'),
     gallery: [
-      P(th('f/fd', 'Grains_of_Selim_on_sale_at_the_Monday_Market_in_Kakuri%2C_Kaduna_01.jpg', 1280), 'Sac de gousses de poivre de Sélim au marché', 'Gousses fumées vendues au marché, Kaduna', 'Kambai Akau', 'CC BY-SA 4.0', 'Grains_of_Selim_on_sale_at_the_Monday_Market_in_Kakuri%2C_Kaduna_01.jpg'),
+      P(th('b/b7', 'Xylopia_aethiopica_239832213.jpg', 1280), 'Fruits frais de poivre de Sélim tenus dans une main, l’un ouvert sur ses graines', 'Fruits frais, rouges à l’intérieur, avant séchage', 'Nick Helme', 'CC BY-SA 4.0', 'Xylopia_aethiopica_239832213.jpg'),
       P(th('5/57', 'Poivre_de_guinee_-_JPN_03.jpg', 1280), 'Jeune plant de poivre de Sélim', 'Jeune plant, Bénin', 'Richmond Dakpogan', 'CC BY-SA 4.0', 'Poivre_de_guinee_-_JPN_03.jpg'),
       P(th('5/51', 'Grains_of_Selim_in_a_basket.jpg', 1280), 'Panier de gousses noires de poivre de Sélim', 'Gousses séchées en panier', 'Halima Waziri', 'CC BY-SA 4.0', 'Grains_of_Selim_in_a_basket.jpg'),
     ],
