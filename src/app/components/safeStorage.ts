@@ -41,6 +41,7 @@ export const safeStorage = {
       window.localStorage.setItem(k, value);
       return true;
     } catch (e) {
+      // Note : on garde console.warn ici car logger.ts dépend de safeStorage (cycle).
       console.warn(`safeStorage: écriture impossible pour "${k}"`, e);
       MEMORY_FALLBACK.set(k, value);
       return false;

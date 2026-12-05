@@ -1,4 +1,5 @@
 import { projectId as _projectId, publicAnonKey as _publicAnonKey } from "../../../utils/supabase/info";
+import { log } from "./logger";
 
 // Prefer explicit env vars (production deployments) — fall back to the
 // platform-generated values when running inside Figma Make.
@@ -82,7 +83,7 @@ async function request<T>(path: string, init: RequestInit & { timeoutMs?: number
         await new Promise((r) => setTimeout(r, backoffDelay(attempt)));
         continue;
       }
-      console.error(`API ${path} network error:`, e);
+      log.error(`API network error`, { path, name: e?.name });
       throw lastErr;
     }
     clearTimeout(timer);
@@ -100,7 +101,7 @@ async function request<T>(path: string, init: RequestInit & { timeoutMs?: number
       await new Promise((r) => setTimeout(r, backoffDelay(attempt, res.headers.get('Retry-After'))));
       continue;
     }
-    console.error(`API ${path} failed:`, msg, json);
+    log.error('API request failed', { path, status: res.status, msg });
     throw lastErr;
   }
   // Garde-fou — ne devrait jamais être atteint.
