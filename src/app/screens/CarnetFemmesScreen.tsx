@@ -10,6 +10,7 @@ import {
   MapPin, AlertCircle, BadgeCheck, Compass, Lightbulb, Target, Wallet, MessageSquare, Globe,
   ChefHat, Image as ImageIcon
 } from "lucide-react";
+import { CONTACTS } from "../components/contacts";
 
 type Mode = "fille" | "femme";
 type Phase = "puberté" | "fertilité" | "grossesse" | "post-partum" | "ménopause" | "équilibre";
@@ -989,7 +990,10 @@ export default function CarnetFemmesScreen({ onBack }: { onBack: () => void }) {
                   {a.tel
                     ? <a href={`tel:${a.tel}`} className="text-xs px-3 py-1.5 bg-rose-600 text-white rounded-full">{a.action}</a>
                     : <button onClick={() => {
-                        if (a.action === "Discuter") { window.open(`https://wa.me/22995959595?text=${encodeURIComponent("Bonjour, j'aimerais parler à une marraine.")}`, "_blank"); }
+                        if (a.action === "Discuter") {
+                          const num = CONTACTS.marraineWhatsapp || CONTACTS.supportWhatsapp;
+                          if (num) window.open(`https://wa.me/${num}?text=${encodeURIComponent("Bonjour, j'aimerais parler à une marraine.")}`, "_blank");
+                        }
                         else if (a.action === "RDV") { setCoachReq({ name: "", topic: "Suivi psychologique", date: "" }); }
                         else if (a.action === "Rejoindre") { setJoined(true); flash("Inscription au cercle de sororité enregistrée ✓"); }
                       }} className="text-xs px-3 py-1.5 bg-rose-600 text-white rounded-full">{a.action}</button>}

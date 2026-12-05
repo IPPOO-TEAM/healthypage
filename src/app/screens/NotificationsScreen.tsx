@@ -61,23 +61,10 @@ export default function NotificationsScreen({ onBack }: Props) {
 
   useEffect(() => {
     const pid = getPatientId();
-    const demo = isDemoPatient();
-    if (!pid) { setList(demo ? INITIAL : []); return; }
+    if (!pid) { setList([]); return; }
     api.listNotification(pid)
-      .then(async (items) => {
-        if (!items || items.length === 0) {
-          if (demo) {
-            for (const seed of INITIAL) await api.createNotification(pid, seed).catch(() => {});
-            const fresh = await api.listNotification(pid);
-            setList(fresh.length ? fresh : INITIAL);
-          } else {
-            setList([]);
-          }
-        } else {
-          setList(items);
-        }
-      })
-      .catch((e) => { console.error('Load notifications:', e); setList(demo ? INITIAL : []); });
+      .then((items) => setList(items ?? []))
+      .catch((e) => { console.error('Load notifications:', e); setList([]); });
   }, []);
 
   const markRead = (id: string | number) => {

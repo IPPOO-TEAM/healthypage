@@ -5,6 +5,7 @@ import { getPatientId } from '../components/usePatientId';
 import { api } from '../components/api';
 import { useLockBodyScroll } from '../components/useLockBodyScroll';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
+import { CONTACTS, telHref, hasContact } from '../components/contacts';
 
 type Plan = 'starter' | 'pro' | 'premium';
 
@@ -309,7 +310,12 @@ export default function EntrepriseScreen({ onBack }: Props) {
 
         <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800/40 rounded-xl p-3 text-xs text-blue-900 dark:text-blue-200 flex gap-2">
           <Mail className="w-4 h-4 flex-shrink-0 mt-0.5" />
-          <p>Une question RH ? Contactez la cellule entreprise : <a href="mailto:entreprise@healthypage.bj" className="underline font-semibold">entreprise@healthypage.bj</a> · <a href="tel:+22900000000" className="underline font-semibold">+229 00 00 00 00</a></p>
+          <p>
+            Une question RH ? Contactez la cellule entreprise
+            {hasContact(CONTACTS.enterpriseEmail) && <> : <a href={`mailto:${CONTACTS.enterpriseEmail}`} className="underline font-semibold">{CONTACTS.enterpriseEmail}</a></>}
+            {hasContact(CONTACTS.supportPhone) && <> · <a href={telHref(CONTACTS.supportPhone)} className="underline font-semibold">{CONTACTS.supportPhone}</a></>}
+            {!hasContact(CONTACTS.enterpriseEmail) && !hasContact(CONTACTS.supportPhone) && <> via l'espace administrateur.</>}
+          </p>
         </div>
       </div>
 

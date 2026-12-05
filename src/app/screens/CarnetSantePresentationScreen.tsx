@@ -7,6 +7,10 @@ import {
   ClipboardList, FolderHeart, Share2, Cloud, X, ChevronLeft, ChevronRight,
   BookOpen,
 } from 'lucide-react';
+import { CONTACTS, telHref, waHref } from '../components/contacts';
+
+const SUPPORT_TEL = telHref(CONTACTS.supportPhone) ?? '#';
+const SUPPORT_WA = waHref(CONTACTS.supportWhatsapp) ?? '#';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import { HealthyPage } from '../components/Brand';
 import { LandingNav } from '../components/LandingNav';
@@ -608,10 +612,10 @@ export default function CarnetSantePresentationScreen({ onStart }: Props) {
                   <button onClick={onStart} className="px-7 py-3.5 bg-white text-slate-900 hover:bg-stone-100 rounded-full inline-flex items-center gap-2">
                     <Download className="w-4 h-4" /> Démarrer maintenant
                   </button>
-                  <a href="https://wa.me/22500000000" className="px-7 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full inline-flex items-center gap-2">
+                  <a href={SUPPORT_WA} className="px-7 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full inline-flex items-center gap-2">
                     <MessageCircle className="w-4 h-4" /> WhatsApp
                   </a>
-                  <a href="tel:+22500000000" className="px-7 py-3.5 bg-white/10 backdrop-blur border border-white/20 hover:bg-white/20 text-white rounded-full inline-flex items-center gap-2">
+                  <a href={SUPPORT_TEL} className="px-7 py-3.5 bg-white/10 backdrop-blur border border-white/20 hover:bg-white/20 text-white rounded-full inline-flex items-center gap-2">
                     <Phone className="w-4 h-4" /> Être rappelé(e)
                   </a>
                 </div>

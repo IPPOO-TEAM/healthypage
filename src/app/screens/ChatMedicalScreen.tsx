@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
-import { ArrowLeft, Send, Paperclip, Camera, Stethoscope, Image as ImgIcon } from 'lucide-react';
+import { ArrowLeft, Send, Paperclip, Stethoscope } from 'lucide-react';
 import { motion } from 'motion/react';
-import { isDemoPatient } from '../components/demo';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 
 interface Props {
@@ -17,14 +16,8 @@ interface Msg {
   time: string;
 }
 
-const INITIAL: Msg[] = [
-  { id: 1, from: 'doc', text: 'Bonjour, comment puis-je vous aider aujourd\'hui ?', time: '09:14' },
-  { id: 2, from: 'me', text: 'Bonjour Docteur, j\'ai des maux de tête depuis 3 jours.', time: '09:15' },
-  { id: 3, from: 'doc', text: 'Sont-ils accompagnés de fièvre ou de vertiges ?', time: '09:16' }
-];
-
 export default function ChatMedicalScreen({ onBack, onNavigate }: Props) {
-  const [msgs, setMsgs] = useState<Msg[]>(isDemoPatient() ? INITIAL : []);
+  const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
@@ -36,9 +29,6 @@ export default function ChatMedicalScreen({ onBack, onNavigate }: Props) {
     const time = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
     setMsgs((m) => [...m, { id: Date.now(), from: 'me', text, time }]);
     setText('');
-    setTimeout(() => {
-      setMsgs((m) => [...m, { id: Date.now() + 1, from: 'doc', text: 'Merci, j\'examine votre message.', time }]);
-    }, 1100);
   };
 
   const onFile = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -62,10 +52,8 @@ export default function ChatMedicalScreen({ onBack, onNavigate }: Props) {
           <div className="flex items-center gap-3">
             <div className="bg-white/20 p-2.5 rounded-2xl"><Stethoscope className="w-6 h-6" /></div>
             <div>
-              <h2 className="font-bold">Dr. Aïcha Diop</h2>
-              <p className="text-xs text-white/85 flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-green-400 inline-block" /> En ligne
-              </p>
+              <h2 className="font-bold">Messagerie médicale</h2>
+              <p className="text-xs text-white/85">Communiquez avec votre praticien</p>
             </div>
           </div>
           <button

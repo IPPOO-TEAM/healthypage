@@ -107,24 +107,13 @@ export default function MesRdvScreen({ onBack, onNavigate }: Props) {
 
   const refresh = async () => {
     const pid = getPatientId();
-    const demo = isDemoPatient();
-    if (!pid) { setRdvs(demo ? INITIAL : []); setLoading(false); return; }
+    if (!pid) { setRdvs([]); setLoading(false); return; }
     try {
       const items = await api.listRdv(pid);
-      if (!items || items.length === 0) {
-        if (demo) {
-          for (const seed of INITIAL) await api.createRdv(pid, seed).catch(() => {});
-          const fresh = await api.listRdv(pid);
-          setRdvs(fresh);
-        } else {
-          setRdvs([]);
-        }
-      } else {
-        setRdvs(items);
-      }
+      setRdvs(items ?? []);
     } catch (e) {
       console.error('Load rdv:', e);
-      setRdvs(demo ? INITIAL : []);
+      setRdvs([]);
     } finally {
       setLoading(false);
     }

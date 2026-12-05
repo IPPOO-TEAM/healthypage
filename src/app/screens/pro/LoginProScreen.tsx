@@ -75,32 +75,44 @@ export default function LoginProScreen({ onComplete, onBack }: Props) {
   const [otpMode, setOtpMode] = useState<'signup' | 'signin'>('signup');
   const [otpError, setOtpError] = useState<string | null>(null);
 
-  const generateOtp = () => Math.floor(100000 + Math.random() * 900000).toString();
+  const [otpBusy, setOtpBusy] = useState(false);
+  const [otpDemoCode, setOtpDemoCode] = useState<string | null>(null);
 
-  const sendOtpForSignup = () => {
-    const code = generateOtp();
-    setExpectedOtp(code);
-    setOtp('');
-    setOtpError(null);
-    setOtpMode('signup');
-    console.log(`[OTP démo] Code praticien (inscription): ${code}`);
-    setPhase('otp');
+  const sendOtpForSignup = async () => {
+    if (otpBusy || phone.length < 6) return;
+    setOtpBusy(true); setOtpError(null);
+    try {
+      const res = await api.otpSend(phone, 'pro');
+      setExpectedOtp('');
+      setOtp('');
+      setOtpDemoCode(res.demoCode);
+      setOtpMode('signup');
+      setPhase('otp');
+    } catch (e: any) {
+      setOtpError(e?.message ?? "Envoi du code impossible.");
+    } finally {
+      setOtpBusy(false);
+    }
   };
 
-  const verifyOtp = () => {
-    if (otp !== expectedOtp) {
-      setOtpError('Code incorrect. Vérifiez et réessayez.');
-      return;
-    }
-    setOtpError(null);
-    if (otpMode === 'signin' && pendingProId) {
-      try {
-        window.localStorage.setItem('healthy-page:proId', pendingProId);
-        window.localStorage.setItem('healthy-page:demo-pro', 'false');
-      } catch {}
-      onComplete(pendingProId);
-    } else {
-      setPhase('form');
+  const verifyOtp = async () => {
+    if (otpBusy || otp.length !== 6) return;
+    const targetPhone = otpMode === 'signin' ? signinPhone : phone;
+    setOtpBusy(true); setOtpError(null);
+    try {
+      await api.otpVerify(targetPhone, otp);
+      if (otpMode === 'signin' && pendingProId) {
+        try {
+          window.localStorage.setItem('healthy-page:proId', pendingProId);
+        } catch {}
+        onComplete(pendingProId);
+      } else {
+        setPhase('form');
+      }
+    } catch (e: any) {
+      setOtpError(e?.message ?? 'Code incorrect ou expiré.');
+    } finally {
+      setOtpBusy(false);
     }
   };
 
@@ -126,7 +138,7 @@ export default function LoginProScreen({ onComplete, onBack }: Props) {
       });
       if (!match) {
         if (!list || list.length === 0) {
-          setSigninError("Service temporairement indisponible. Réessayez dans un instant ou utilisez le mode démo.");
+          setSigninError("Service temporairement indisponible. Réessayez dans un instant.");
         } else {
           setSigninError("Aucun compte trouvé pour ce numéro ou cette licence.");
         }
@@ -136,13 +148,13 @@ export default function LoginProScreen({ onComplete, onBack }: Props) {
         setSigninError("Ce compte a été désactivé. Contactez l'administrateur.");
         return;
       }
-      const code = generateOtp();
-      setExpectedOtp(code);
+      const res = await api.otpSend(signinPhone, 'pro');
+      setExpectedOtp('');
       setOtp('');
       setOtpError(null);
       setOtpMode('signin');
       setPendingProId(match.id);
-      console.log(`[OTP démo] Code praticien (connexion): ${code}`);
+      setOtpDemoCode(res.demoCode);
       setPhase('otp');
     } catch (e: any) {
       setSigninError(e?.message ?? 'Erreur lors de la connexion.');
@@ -296,23 +308,6 @@ export default function LoginProScreen({ onComplete, onBack }: Props) {
         >
           Pas encore de compte ? Créer un compte
         </button>
-        <button
-          onClick={() => {
-            try {
-              let demoId = window.localStorage.getItem('healthy-page:demo-proId');
-              if (!demoId) {
-                demoId = `demo-pro-${Date.now().toString(36)}`;
-                window.localStorage.setItem('healthy-page:demo-proId', demoId);
-              }
-              window.localStorage.setItem('healthy-page:proId', demoId);
-              window.localStorage.setItem('healthy-page:demo-pro', 'true');
-              onComplete(demoId);
-            } catch {}
-          }}
-          className="w-full mt-2 text-xs text-blue-700 underline py-2"
-        >
-          Continuer en mode démo (sans serveur)
-        </button>
       </Wrapper>
     );
   }
@@ -326,11 +321,13 @@ export default function LoginProScreen({ onComplete, onBack }: Props) {
           <h3 className="text-lg font-semibold mt-3">Code de vérification</h3>
           <p className="text-sm text-gray-600 mt-1">Saisissez le code à 6 chiffres reçu par SMS</p>
         </div>
-        <div className="mt-4 bg-blue-50 border border-blue-200 rounded-xl p-3 text-center">
-          <p className="text-[11px] uppercase tracking-widest text-blue-700">Code de démo</p>
-          <p className="text-2xl font-bold tracking-[0.4em] text-blue-900">{expectedOtp}</p>
-          <p className="text-[11px] text-blue-700/80 mt-1">Aucun SMS n'est envoyé en démo. Saisissez ce code pour valider.</p>
-        </div>
+        {otpDemoCode && (
+          <div className="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-3 text-center">
+            <p className="text-[11px] uppercase tracking-widest text-amber-700">Code de test (DEMO_OTP)</p>
+            <p className="text-2xl font-bold tracking-[0.4em] text-amber-900">{otpDemoCode}</p>
+            <p className="text-[11px] text-amber-700/80 mt-1">Variable serveur DEMO_OTP=1 active. À désactiver en production.</p>
+          </div>
+        )}
         <input
           type="text" inputMode="numeric" maxLength={6}
           value={otp} onChange={(e) => { setOtp(e.target.value.replace(/\D/g, '')); setOtpError(null); }}
@@ -345,12 +342,16 @@ export default function LoginProScreen({ onComplete, onBack }: Props) {
           className="w-full mt-4 bg-gradient-to-r from-blue-700 to-indigo-700 text-white py-4 rounded-2xl font-semibold disabled:opacity-50"
         >Vérifier</button>
         <button
-          onClick={() => {
-            const code = generateOtp();
-            setExpectedOtp(code);
-            setOtp('');
-            setOtpError(null);
-            console.log(`[OTP démo] Nouveau code: ${code}`);
+          onClick={async () => {
+            const targetPhone = otpMode === 'signin' ? signinPhone : phone;
+            try {
+              const res = await api.otpSend(targetPhone, 'pro');
+              setOtp('');
+              setOtpError(null);
+              setOtpDemoCode(res.demoCode);
+            } catch (e: any) {
+              setOtpError(e?.message ?? "Renvoi impossible.");
+            }
           }}
           className="w-full mt-2 text-xs text-gray-500 py-2"
         >Renvoyer un code</button>

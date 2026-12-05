@@ -38,25 +38,10 @@ export default function TraitementsEnCoursScreen({ onBack, onNavigate }: Props) 
 
   useEffect(() => {
     const pid = getPatientId();
-    const demo = isDemoPatient();
-    if (!pid) { setMeds(demo ? INITIAL : []); return; }
+    if (!pid) { setMeds([]); return; }
     api.listTraitement(pid)
-      .then(async (items) => {
-        if (!items || items.length === 0) {
-          if (demo) {
-            for (const seed of INITIAL) {
-              await api.upsertTraitement(pid, String(seed.id), seed).catch(() => {});
-            }
-            const fresh = await api.listTraitement(pid);
-            setMeds(fresh.length ? fresh : INITIAL);
-          } else {
-            setMeds([]);
-          }
-        } else {
-          setMeds(items);
-        }
-      })
-      .catch((e) => { console.error('Load traitement:', e); setMeds(demo ? INITIAL : []); });
+      .then((items) => setMeds(items ?? []))
+      .catch((e) => { console.error('Load traitement:', e); setMeds([]); });
   }, []);
 
   const toggle = (mid: string | number, idx: number) => {

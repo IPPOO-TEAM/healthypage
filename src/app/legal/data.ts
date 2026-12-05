@@ -116,8 +116,7 @@ export interface Dossier {
   next?: string;
 }
 
-export const DOSSIERS_DEMO: Dossier[] = [
-  { id: 'd-001', title: 'Litige bail – appartement Cadjehoun', domain: 'foncier', status: 'en-cours', updated: '03 mai 2026', next: 'Audience prévue 14 mai' },
-  { id: 'd-002', title: 'Salaires impayés – PME confection', domain: 'travail', status: 'ouvert', updated: '01 mai 2026', next: 'Mise en demeure à envoyer' },
-  { id: 'd-003', title: 'Reconnaissance paternité', domain: 'famille', status: 'resolu', updated: '12 avril 2026' },
-];
+// DOSSIERS_DEMO retiré : les dossiers juridiques utilisateurs doivent venir
+// d'une vraie source (Supabase). L'écran affiche désormais un empty-state
+// tant qu'aucune intégration n'est branchée.
+export const DOSSIERS_DEMO: Dossier[] = [];

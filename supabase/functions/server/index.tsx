@@ -1747,4 +1747,95 @@ app.post(`${BASE}/triage/ai`, async (c) => {
   }
 });
 
+// ---------- OTP (auth par téléphone) ----------
+// Stockage : otp:{normalizedPhone} -> { codeHash, expiresAt, attempts, scope }
+// Le code est hashé (SHA-256), TTL 5 min, max 5 tentatives, 1 envoi / 30 s.
+
+const OTP_TTL_MS = 5 * 60 * 1000;
+const OTP_MAX_ATTEMPTS = 5;
+const OTP_RESEND_COOLDOWN_MS = 30 * 1000;
+
+function normalizePhone(s: string): string {
+  return (s ?? "").replace(/[\s\-+().]/g, "");
+}
+
+async function sha256Hex(input: string): Promise<string> {
+  const data = new TextEncoder().encode(input);
+  const buf = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function generateNumericOtp(): string {
+  const buf = new Uint32Array(1);
+  crypto.getRandomValues(buf);
+  return (100000 + (buf[0] % 900000)).toString();
+}
+
+app.post(`${BASE}/otp/send`, async (c) => {
+  try {
+    const { phone, scope } = await c.req.json();
+    const normalized = normalizePhone(phone);
+    if (normalized.length < 6) return c.json(err("Numéro invalide", 400), 400);
+    const allowedScope: "patient" | "pro" | "centre" | "admin" =
+      ["patient", "pro", "centre", "admin"].includes(scope) ? scope : "patient";
+
+    const key = `otp:${normalized}`;
+    const existing = await kv.get(key);
+    if (existing && typeof existing === "object" && existing.lastSentAt) {
+      const elapsed = Date.now() - Number(existing.lastSentAt);
+      if (elapsed < OTP_RESEND_COOLDOWN_MS) {
+        const wait = Math.ceil((OTP_RESEND_COOLDOWN_MS - elapsed) / 1000);
+        return c.json(err(`Patientez ${wait}s avant un nouvel envoi`, 429), 429);
+      }
+    }
+
+    const code = generateNumericOtp();
+    const codeHash = await sha256Hex(code + ":" + normalized);
+    await kv.set(key, {
+      codeHash,
+      expiresAt: Date.now() + OTP_TTL_MS,
+      attempts: 0,
+      scope: allowedScope,
+      lastSentAt: Date.now(),
+    });
+
+    // En l'absence de fournisseur SMS configuré, on retourne le code dans la
+    // réponse uniquement si DEMO_OTP=1 (variable d'env). Sinon, le code n'est
+    // jamais exposé au client — il faudra brancher un provider SMS réel.
+    const demo = Deno.env.get("DEMO_OTP") === "1";
+    return c.json(ok({ sent: true, ttlSeconds: OTP_TTL_MS / 1000, scope: allowedScope, demoCode: demo ? code : null }));
+  } catch (e) {
+    return c.json(err(`OTP send failed: ${(e as Error).message}`, 500), 500);
+  }
+});
+
+app.post(`${BASE}/otp/verify`, async (c) => {
+  try {
+    const { phone, code } = await c.req.json();
+    const normalized = normalizePhone(phone);
+    if (normalized.length < 6 || !code) return c.json(err("Numéro et code requis", 400), 400);
+
+    const key = `otp:${normalized}`;
+    const rec = await kv.get(key);
+    if (!rec || typeof rec !== "object") return c.json(err("Aucun code en attente", 404), 404);
+    if (Number(rec.expiresAt) < Date.now()) {
+      await kv.del(key);
+      return c.json(err("Code expiré", 410), 410);
+    }
+    if (Number(rec.attempts) >= OTP_MAX_ATTEMPTS) {
+      await kv.del(key);
+      return c.json(err("Trop de tentatives", 429), 429);
+    }
+    const hash = await sha256Hex(String(code) + ":" + normalized);
+    if (hash !== rec.codeHash) {
+      await kv.set(key, { ...rec, attempts: Number(rec.attempts) + 1 });
+      return c.json(err("Code incorrect", 401), 401);
+    }
+    await kv.del(key);
+    return c.json(ok({ verified: true, scope: rec.scope }));
+  } catch (e) {
+    return c.json(err(`OTP verify failed: ${(e as Error).message}`, 500), 500);
+  }
+});
+
 Deno.serve(app.fetch);

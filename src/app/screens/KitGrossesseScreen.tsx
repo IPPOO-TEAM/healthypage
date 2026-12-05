@@ -6,6 +6,10 @@ import {
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import { LandingNav } from '../components/LandingNav';
 import { LandingFooter } from '../components/LandingFooter';
+import { CONTACTS, telHref, waHref } from '../components/contacts';
+
+const SUPPORT_TEL = telHref(CONTACTS.supportPhone) ?? '#';
+const SUPPORT_WA = waHref(CONTACTS.supportWhatsapp) ?? '#';
 import { HealthyPage } from '../components/Brand';
 
 interface Props { onBack?: () => void; onStart?: () => void }
@@ -258,7 +262,7 @@ export default function KitGrossesseScreen({ onStart }: Props) {
             <button onClick={start} className="px-7 py-3.5 rounded-full bg-white text-slate-900 hover:bg-rose-50 font-semibold inline-flex items-center gap-2 shadow-sm">
               Choisir ma formule <ArrowRight className="w-4 h-4" />
             </button>
-            <a href="https://wa.me/22500000000" className="px-6 py-3.5 rounded-full border border-white/20 hover:bg-white/10 font-medium inline-flex items-center gap-2 text-white">
+            <a href={SUPPORT_WA} className="px-6 py-3.5 rounded-full border border-white/20 hover:bg-white/10 font-medium inline-flex items-center gap-2 text-white">
               <MessageCircle className="w-4 h-4" /> Une question ? WhatsApp
             </a>
           </div>
@@ -301,7 +305,7 @@ export default function KitGrossesseScreen({ onStart }: Props) {
                 <button onClick={start} className="px-7 py-3.5 bg-white text-rose-700 hover:bg-rose-50 rounded-full font-semibold inline-flex items-center gap-2 shadow-lg">
                   Souscrire au kit <ArrowRight className="w-4 h-4" />
                 </button>
-                <a href="tel:+22500000000" className="px-6 py-3.5 bg-white/15 backdrop-blur hover:bg-white/25 rounded-full font-medium inline-flex items-center gap-2 border border-white/20">
+                <a href={SUPPORT_TEL} className="px-6 py-3.5 bg-white/15 backdrop-blur hover:bg-white/25 rounded-full font-medium inline-flex items-center gap-2 border border-white/20">
                   <Phone className="w-4 h-4" /> Être rappelé(e)
                 </a>
               </div>

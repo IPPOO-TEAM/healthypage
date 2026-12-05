@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { useNavigate } from 'react-router';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import { api } from '../components/api';
+import { CONTACTS, telHref } from '../components/contacts';
 
 type Level = 'urgence' | 'conseil' | 'rdv';
 
@@ -82,7 +83,7 @@ const LEVELS: Record<Level, {
     icon: ShieldAlert,
     actions: [
       { label: 'Appeler le SAMU (Bénin 166)', type: 'tel', href: 'tel:166' },
-      { label: 'Appeler la cellule Healthy Page', type: 'tel', href: 'tel:+22900000000' },
+      { label: 'Appeler la cellule Healthy Page', type: 'tel', href: telHref(CONTACTS.supportPhone) ?? '#' },
       { label: 'Localiser l\'urgence la plus proche', type: 'rdv' }
     ]
   },
@@ -95,7 +96,7 @@ const LEVELS: Record<Level, {
     actions: [
       { label: 'Téléconsultation (visio)', type: 'chat' },
       { label: 'Chat avec un soignant', type: 'chat' },
-      { label: 'Appel cellule téléphonique', type: 'tel', href: 'tel:+22900000000' }
+      { label: 'Appel cellule téléphonique', type: 'tel', href: telHref(CONTACTS.supportPhone) ?? '#' }
     ]
   },
   rdv: {

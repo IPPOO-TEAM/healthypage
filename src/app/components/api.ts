@@ -319,7 +319,7 @@ export const api = {
     }
   },
 
-  listPros: () => request<any[]>("/pro", { silent: true }).catch(() => [] as any[]),
+  listPros: () => request<any[]>("/pro").catch(() => [] as any[]),
   getPro: (id: string) => request<any>(`/pro/${id}`),
   createPro: (body: any) => request("/pro", { method: "POST", body: JSON.stringify(body) }),
   updatePro: (id: string, body: any) =>
@@ -363,7 +363,7 @@ export const api = {
   deleteProReview: (pid: string, id: string) =>
     request(`/pro/${pid}/reviews/${id}`, { method: "DELETE" }),
 
-  listCentres: () => request<any[]>("/centre", { silent: true }).catch(() => [] as any[]),
+  listCentres: () => request<any[]>("/centre").catch(() => [] as any[]),
   listCentreReviews: (cid: string | number) => request<any[]>(`/centre/${cid}/reviews`),
   createCentreReview: (cid: string | number, body: any) =>
     request<any>(`/centre/${cid}/reviews`, { method: "POST", body: JSON.stringify(body) }),
@@ -484,7 +484,19 @@ export const api = {
       { method: "POST", body: JSON.stringify(body) },
     ),
 
-  adminPatients: () => request<any[]>("/admin/patients", { silent: true }).catch(() => [] as any[]),
-  adminRdvs: () => request<any[]>("/admin/rdvs", { silent: true }).catch(() => [] as any[]),
-  adminStats: () => request<{ patients: number; pros: number; centres: number; rdvs: number; growth: number; famille: number; diaspora: number; meals: number; contributions: number; filleuls: number; notifications: number }>("/admin/stats", { silent: true }).catch(() => ({ patients: 0, pros: 0, centres: 0, rdvs: 0, growth: 0, famille: 0, diaspora: 0, meals: 0, contributions: 0, filleuls: 0, notifications: 0 })),
+  otpSend: (phone: string, scope: 'patient' | 'pro' | 'centre' | 'admin' = 'patient') =>
+    request<{ sent: boolean; ttlSeconds: number; scope: string; demoCode: string | null }>(
+      `/otp/send`,
+      { method: 'POST', body: JSON.stringify({ phone, scope }) },
+    ),
+
+  otpVerify: (phone: string, code: string) =>
+    request<{ verified: boolean; scope: string }>(
+      `/otp/verify`,
+      { method: 'POST', body: JSON.stringify({ phone, code }) },
+    ),
+
+  adminPatients: () => request<any[]>("/admin/patients").catch(() => [] as any[]),
+  adminRdvs: () => request<any[]>("/admin/rdvs").catch(() => [] as any[]),
+  adminStats: () => request<{ patients: number; pros: number; centres: number; rdvs: number; growth: number; famille: number; diaspora: number; meals: number; contributions: number; filleuls: number; notifications: number }>("/admin/stats").catch(() => ({ patients: 0, pros: 0, centres: 0, rdvs: 0, growth: 0, famille: 0, diaspora: 0, meals: 0, contributions: 0, filleuls: 0, notifications: 0 })),
 };

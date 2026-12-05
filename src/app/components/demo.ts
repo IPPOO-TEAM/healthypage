@@ -1,13 +1,15 @@
+// Mode démo désactivé en production.
+// Les helpers sont conservés en no-op pour compat des imports existants,
+// mais isDemoPatient/isDemoPro renvoient toujours false : aucun seed/donnée
+// fictive ne sera injecté dans l'UI.
+
 export const DEMO_PATIENT_KEY = 'healthy-page:demo-patient';
 export const DEMO_PRO_KEY = 'healthy-page:demo-pro';
 
-const get = (k: string) => { try { return window.localStorage.getItem(k); } catch { return null; } };
-const set = (k: string, v: string) => { try { window.localStorage.setItem(k, v); } catch {} };
+export const isDemoPatient = (): boolean => false;
+export const isDemoPro = (): boolean => false;
 
-export const isDemoPatient = () => get(DEMO_PATIENT_KEY) === 'true';
-export const isDemoPro = () => get(DEMO_PRO_KEY) === 'true';
-
-export const enableDemoPatient = () => set(DEMO_PATIENT_KEY, 'true');
-export const disableDemoPatient = () => set(DEMO_PATIENT_KEY, 'false');
-export const enableDemoPro = () => set(DEMO_PRO_KEY, 'true');
-export const disableDemoPro = () => set(DEMO_PRO_KEY, 'false');
+export const enableDemoPatient = (): void => { /* no-op */ };
+export const disableDemoPatient = (): void => { /* no-op */ };
+export const enableDemoPro = (): void => { /* no-op */ };
+export const disableDemoPro = (): void => { /* no-op */ };

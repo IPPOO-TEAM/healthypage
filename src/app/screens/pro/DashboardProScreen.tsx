@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { Calendar, Users, Activity, Stethoscope, ChevronRight, LogOut, Search, Clock, Video, CreditCard } from 'lucide-react';
 import { api } from '../../components/api';
-import { isDemoPro } from '../../components/demo';
 import MaCarteScreen from '../MaCarteScreen';
 import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
 
@@ -12,12 +11,7 @@ interface Props {
   onOpenPatient: (patientId: string) => void;
 }
 
-const TODAY_AGENDA_DEMO = [
-  { time: '09:00', name: 'Aïcha Diallo', motif: 'Suivi tension', type: 'cabinet' },
-  { time: '10:30', name: 'Kouamé N\'Guessan', motif: 'Première consultation', type: 'cabinet' },
-  { time: '14:00', name: 'Marie Bamba', motif: 'Téléconsultation', type: 'tele' },
-  { time: '16:00', name: 'Yao Konan', motif: 'Renouvellement ordonnance', type: 'cabinet' },
-];
+type AgendaEntry = { time: string; name: string; motif: string; type: 'cabinet' | 'tele' };
 
 export default function DashboardProScreen({ proId, onLogout, onOpenPatient }: Props) {
   const [pro, setPro] = useState<any>(null);
@@ -25,7 +19,7 @@ export default function DashboardProScreen({ proId, onLogout, onOpenPatient }: P
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const [showCard, setShowCard] = useState(false);
-  const TODAY_AGENDA: typeof TODAY_AGENDA_DEMO = isDemoPro() ? TODAY_AGENDA_DEMO : [];
+  const TODAY_AGENDA: AgendaEntry[] = [];
 
   useEffect(() => {
     Promise.all([

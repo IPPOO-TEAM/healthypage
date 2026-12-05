@@ -1,9 +1,6 @@
-import { useState } from 'react';
 import { motion } from 'motion/react';
-import { User, Stethoscope, Shield, ChevronRight, Sparkles } from 'lucide-react';
+import { User, Stethoscope, Shield, ChevronRight } from 'lucide-react';
 import logo from '../../imports/1.png';
-import { api } from '../components/api';
-import { enableDemoPatient, enableDemoPro } from '../components/demo';
 
 export type Role = 'patient' | 'pro' | 'admin';
 
@@ -16,56 +13,6 @@ const ROLES: { id: Role; label: string; desc: string; icon: any; gradient: strin
 ];
 
 export default function RoleSelectScreen({ onSelect }: Props) {
-  const [demoLoading, setDemoLoading] = useState<null | Role>(null);
-  const [demoError, setDemoError] = useState<string | null>(null);
-
-  const launchDemo = async (role: 'patient' | 'pro') => {
-    if (demoLoading) return;
-    setDemoLoading(role); setDemoError(null);
-    try {
-      if (role === 'patient') {
-        const existing = window.localStorage.getItem('healthy-page:demo-patientId');
-        let id = existing;
-        if (!id) {
-          const res: any = await api.createPatient({
-            firstName: 'Démo', lastName: 'Patient',
-            phone: '+22900000000', dob: '1990-01-01', gender: 'M',
-            language: 'fr', region: 'Ganhi', isDemo: true
-          });
-          id = res?.id;
-          if (!id) throw new Error('Création du compte démo échouée');
-          window.localStorage.setItem('healthy-page:demo-patientId', id);
-        }
-        enableDemoPatient();
-        window.localStorage.setItem('healthy-page:patientId', id);
-        window.localStorage.setItem('healthy-page:onboarded', 'true');
-        window.localStorage.setItem('healthy-page:role', 'patient');
-        window.location.href = '/patient/home';
-      } else {
-        const existing = window.localStorage.getItem('healthy-page:demo-proId');
-        let id = existing;
-        if (!id) {
-          const res: any = await api.createPro({
-            firstName: 'Démo', lastName: 'Praticien',
-            specialty: 'Médecin généraliste', phone: '+22900000001',
-            email: 'demo.pro@healthypage.app', isDemo: true
-          });
-          id = res?.id;
-          if (!id) throw new Error('Création du compte démo échouée');
-          window.localStorage.setItem('healthy-page:demo-proId', id);
-        }
-        enableDemoPro();
-        window.localStorage.setItem('healthy-page:proId', id);
-        window.localStorage.setItem('healthy-page:role', 'pro');
-        window.location.href = '/pro/home';
-      }
-    } catch (e: any) {
-      console.error('Demo account creation failed:', e);
-      setDemoError(e?.message ?? 'Erreur lors de la création du compte de démo');
-      setDemoLoading(null);
-    }
-  };
-
   return (
     <div className="relative min-h-[100dvh] overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-teal-50">
       <BackgroundIllustration />

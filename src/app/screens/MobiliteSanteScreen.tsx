@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Ambulance, MapPin, Clock, Phone, Car, Users, AlertCircle, CheckCircle2, Trash2, Navigation } from 'lucide-react';
 import { motion } from 'motion/react';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
+import { CONTACTS, telHref, hasContact } from '../components/contacts';
 
 interface Props { onBack: () => void }
 
@@ -105,9 +106,11 @@ export default function MobiliteSanteScreen({ onBack }: Props) {
                 </span>
               </div>
             </div>
-            <a href="tel:+22900000000" className="bg-white text-teal-700 rounded-full p-2.5 shadow hover:shadow-md" aria-label="Appeler le conducteur">
-              <Phone className="w-4 h-4" />
-            </a>
+            {hasContact(CONTACTS.supportPhone) && (
+              <a href={telHref(CONTACTS.supportPhone)} className="bg-white text-teal-700 rounded-full p-2.5 shadow hover:shadow-md" aria-label="Appeler le conducteur">
+                <Phone className="w-4 h-4" />
+              </a>
+            )}
           </div>
           <div className="mt-3 grid grid-cols-4 gap-1 text-[10px] uppercase tracking-wide">
             {(['demandée', 'en route', 'à bord', 'terminée'] as RideStatus[]).map((s, i) => {

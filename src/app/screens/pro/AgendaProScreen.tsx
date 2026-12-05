@@ -3,7 +3,6 @@ import { useSearchParams } from 'react-router';
 import { motion } from 'motion/react';
 import { Calendar, ChevronLeft, ChevronRight, Plus, Clock, Video, MapPin, X, Link2, Copy, RefreshCw, Check } from 'lucide-react';
 import { api } from '../../components/api';
-import { isDemoPro } from '../../components/demo';
 import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
 import { projectId, publicAnonKey } from '../../../../utils/supabase/info';
 
@@ -19,15 +18,6 @@ interface Slot {
   status?: 'proposed' | 'confirmed' | 'cancelled' | 'free';
   date?: string;
 }
-
-const SEED: Omit<Slot, 'id'>[] = [
-  { day: 0, hour: 9, patient: 'Aïcha Diallo', motif: 'Suivi tension', type: 'cabinet' },
-  { day: 0, hour: 11, patient: 'Kouamé N\'Guessan', motif: 'Première consultation', type: 'cabinet' },
-  { day: 1, hour: 14, patient: 'Marie Bamba', motif: 'Téléconsultation', type: 'tele' },
-  { day: 2, hour: 10, patient: 'Yao Konan', motif: 'Renouvellement', type: 'cabinet' },
-  { day: 3, hour: 16, patient: 'Fatou Sow', motif: 'Bilan', type: 'cabinet' },
-  { day: 4, hour: 9, patient: 'Issa Touré', motif: 'Vaccin', type: 'cabinet' }
-];
 
 const HOURS = Array.from({ length: 11 }, (_, i) => 8 + i);
 const DAYS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
@@ -90,18 +80,9 @@ export default function AgendaProScreen({ proId }: Props) {
   useEffect(() => {
     let mounted = true;
     api.listAgendaPro(proId)
-      .then(async (list) => {
+      .then((list) => {
         if (!mounted) return;
-        if (list && list.length > 0) {
-          setSlots(list as Slot[]);
-        } else if (isDemoPro()) {
-          const created = await Promise.all(
-            SEED.map((s) => api.createAgendaSlot(proId, s).catch(() => null))
-          );
-          if (mounted) setSlots(created.filter(Boolean) as Slot[]);
-        } else {
-          if (mounted) setSlots([]);
-        }
+        setSlots(list && list.length > 0 ? (list as Slot[]) : []);
       })
       .catch(() => {});
     return () => { mounted = false; };
