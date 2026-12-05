@@ -14,10 +14,10 @@ import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import {
   tone, FONT, INK, H2, H3, LEAD, BODY, RAIL, IMG_BG, pad,
   Arrow, BtnOutline, BtnDark, TextLink, Eyebrow, useRail, RailControls,
-  FloatStyle, Watermarks, LinkDark,
+  FloatStyle, Watermarks, LinkDark, PhotoCredit,
 } from './zounmin/ui';
-import type { Mark } from './zounmin/ui';
-import { MED_PLANTS } from './zounmin/medicinales';
+import type { Mark, Credit } from './zounmin/ui';
+import { MED_PLANTS, th, cc } from './zounmin/medicinales';
 
 /* ==========================================================================
    ZOUN-MIN — direction artistique inspirée de cosentino.com (titres capitales
@@ -34,15 +34,15 @@ const u = (id: string, w = 1400) => `https://images.unsplash.com/photo-${id}?aut
 const IMG = {
   // Héros (diaporama)
   heroForest: u('1526749837599-b4eba9fd855e', 2000),
-  heroMoringa: u('1771643033515-0028fd03b708', 2000),
+  heroMoringa: th('3/39', '%C3%81rbol_de_Moringa.jpg', 1920),
   heroGrinding: u('1768729340804-dd94f6dd612e', 2000),
   heroBaobab: u('1651999739984-0dc2a15dcd66', 2000),
   // Vision
   vision: u('1570742544137-3a469196c32b', 1600),
   // Forêts
   medicinal: u('1570295835271-04c05b4ed943', 900),
-  aromatic: u('1788228934500-0a73b2d0ccf4', 900),
-  food: u('1667928729816-0ed8c59cd3c9', 900),
+  aromatic: th('c/c7', 'Plante_citronnelle_au_B%C3%A9nin.jpg', 960),
+  food: th('e/e5', 'Sanleaf_Moringa.jpg', 960),
   nursery: u('1625758477842-ac2296b6b78a', 900),
   biodiversity: u('1617157382389-771cf2691904', 900),
   pedagogic: u('1730660338791-8d63548efc75', 900),
@@ -50,7 +50,7 @@ const IMG = {
   roots: u('1611072852766-94c5cd01d2f5', 600),
   leaves: u('1788963704659-ddbef83daecc', 600),
   seeds: u('1543208541-0961a29a8c3d', 600),
-  hibiscus: u('1567990989224-6441e1483ac8', 600),
+  hibiscus: th('3/30', '%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%88%E0%B8%B5%E0%B9%8A%E0%B8%A2%E0%B8%9A%E0%B9%81%E0%B8%94%E0%B8%87_Hibiscus_sabdariffa_Linn._%E0%B8%A7%E0%B8%87%E0%B8%A8%E0%B9%8C_MALVACEAE_%281%29.jpg', 960),
   bissap: u('1713289590440-3159f2d6063c', 600),
   herbarium: u('1720714411283-4fddb1c74ea9', 600),
   // Recherche
@@ -90,11 +90,20 @@ const IMG = {
   canopy: u('1714141815674-073d530e4a4c', 2000),
 };
 
+/* Photos botaniques Wikimedia Commons : espèce vérifiée par la catégorie Commons,
+   crédit auteur + licence affiché sous l’image (exigence CC BY / CC BY-SA). */
+const CREDIT: Record<'heroMoringa' | 'aromatic' | 'food' | 'hibiscus', Credit> = {
+  heroMoringa: cc('EEIM', 'CC BY-SA 4.0', '%C3%81rbol_de_Moringa.jpg'),
+  aromatic: cc('Adoscam', 'CC BY-SA 4.0', 'Plante_citronnelle_au_B%C3%A9nin.jpg'),
+  food: cc('Micha089', 'CC BY-SA 4.0', 'Sanleaf_Moringa.jpg'),
+  hibiscus: cc('PEAK99', 'CC BY 3.0', '%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%88%E0%B8%B5%E0%B9%8A%E0%B8%A2%E0%B8%9A%E0%B9%81%E0%B8%94%E0%B8%87_Hibiscus_sabdariffa_Linn._%E0%B8%A7%E0%B8%87%E0%B8%A8%E0%B9%8C_MALVACEAE_%281%29.jpg'),
+};
+
 /* ---------- Contenus ---------- */
 
 const SLIDES = [
   { word: 'Forêts', img: IMG.heroForest, alt: 'Forêt baignée de lumière au lever du jour', caption: 'Forêts de vie', sub: 'Espaces de conservation' },
-  { word: 'Plantes', img: IMG.heroMoringa, alt: 'Feuillage de moringa', caption: 'Moringa oleifera', sub: 'Plantes de grandes vertus' },
+  { word: 'Plantes', img: IMG.heroMoringa, alt: 'Rameaux de moringa en fleurs sous un ciel bleu', caption: 'Moringa oleifera', sub: 'Plantes de grandes vertus', credit: CREDIT.heroMoringa },
   { word: 'Savoirs', img: IMG.heroGrinding, alt: 'Mains préparant des épices au mortier', caption: 'Savoirs ancestraux', sub: 'Transmission' },
   { word: 'Territoires', img: IMG.heroBaobab, alt: 'Baobab dans la savane', caption: 'Adansonia digitata', sub: 'Patrimoine des savanes' },
 ];
@@ -116,8 +125,8 @@ const SECTIONS = [
 
 const FOREST_PARTS = [
   { title: 'Jardins de plantes médicinales', text: 'Conservation et identification des espèces traditionnellement utilisées dans les pratiques de soin.', img: IMG.medicinal, alt: 'Aloès cultivé dans un jardin' },
-  { title: 'Forêts aromatiques', text: 'Développement de plantes riches en composés aromatiques et en substances naturelles d’intérêt.', img: IMG.aromatic, alt: 'Touffe de citronnelle' },
-  { title: 'Espaces de plantes alimentaires', text: 'Valorisation des espèces contribuant à la diversité nutritionnelle.', img: IMG.food, alt: 'Folioles de moringa' },
+  { title: 'Forêts aromatiques', text: 'Développement de plantes riches en composés aromatiques et en substances naturelles d’intérêt.', img: IMG.aromatic, alt: 'Touffes de citronnelle plantées au Bénin', credit: CREDIT.aromatic },
+  { title: 'Espaces de plantes alimentaires', text: 'Valorisation des espèces contribuant à la diversité nutritionnelle.', img: IMG.food, alt: 'Rameaux de moringa aux fines folioles', credit: CREDIT.food },
   { title: 'Collections d’arbres et de plantes forestières', text: 'Préservation des espèces locales et développement de pépinières.', img: IMG.nursery, alt: 'Pépinière de jeunes arbres' },
   { title: 'Espaces de biodiversité', text: 'Observation et protection de la faune, des insectes pollinisateurs et des écosystèmes.', img: IMG.biodiversity, alt: 'Abeille butinant une fleur' },
   { title: 'Zones botaniques et pédagogiques', text: 'Apprentissage, documentation et découverte des propriétés des différentes espèces.', img: IMG.pedagogic, alt: 'Allée d’un jardin botanique tropical' },
@@ -126,11 +135,11 @@ const FOREST_PARTS = [
 const RES_FILTERS = ['Toutes les ressources', 'Racines', 'Feuilles', 'Graines & fruits', 'Fleurs', 'Herbier'] as const;
 type ResFilter = (typeof RES_FILTERS)[number];
 
-const RESOURCES: { name: string; cat: Exclude<ResFilter, 'Toutes les ressources'>; img: string; alt: string; note: string }[] = [
+const RESOURCES: { name: string; cat: Exclude<ResFilter, 'Toutes les ressources'>; img: string; alt: string; note: string; credit?: Credit }[] = [
   { name: 'Racines', cat: 'Racines', img: IMG.roots, alt: 'Racines séchées et fibres végétales', note: 'Racines séchées' },
   { name: 'Feuilles', cat: 'Feuilles', img: IMG.leaves, alt: 'Feuilles et fleurs séchées dans un bocal', note: 'Feuilles séchées' },
   { name: 'Graines & noix', cat: 'Graines & fruits', img: IMG.seeds, alt: 'Assortiment de graines et de noix séchées', note: 'Graines et noix' },
-  { name: 'Fleurs', cat: 'Fleurs', img: IMG.hibiscus, alt: 'Fleur d’hibiscus', note: 'Hibiscus' },
+  { name: 'Fleurs', cat: 'Fleurs', img: IMG.hibiscus, alt: 'Fleur d’Hibiscus sabdariffa, la plante du bissap', note: 'Fleur de bissap', credit: CREDIT.hibiscus },
   { name: 'Calices', cat: 'Fleurs', img: IMG.bissap, alt: 'Calices de bissap séchés dans une calebasse', note: 'Bissap · calices séchés' },
   { name: 'Herbier', cat: 'Herbier', img: IMG.herbarium, alt: 'Planche d’herbier', note: 'Spécimen de référence' },
 ];
@@ -559,6 +568,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
         <div className="absolute bottom-6 right-5 sm:right-10 hidden sm:flex items-center gap-6 text-xs text-white">
           <span className="font-semibold">{s.caption}</span>
           <span className="text-white/75">{s.sub}</span>
+          {s.credit && <PhotoCredit credit={s.credit} className="text-white/60 hover:text-white" />}
           <span className="flex gap-1.5" aria-hidden>
             {SLIDES.map((sl, i) => <span key={sl.word} className={`h-px transition-all duration-500 ${i === slide ? 'w-8 bg-white' : 'w-4 bg-white/40'}`} />)}
           </span>
@@ -670,6 +680,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
                   <p className="text-sm leading-relaxed text-white/90 max-w-xs">{p.text}</p>
                   <MoveRight strokeWidth={1} className="mt-5 w-8 h-8 transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden />
                 </div>
+                {p.credit && <PhotoCredit credit={p.credit} className="absolute bottom-2 right-3 max-w-[70%] text-right !text-[10px] text-white/60 hover:text-white" />}
               </article>
             ))}
           </div>
@@ -728,6 +739,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
                       <ImageWithFallback src={r.img} alt={r.alt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] hover:scale-105" />
                     </div>
                     <p className="mt-2.5 text-xs text-[color-mix(in_srgb,var(--ink)_55%,transparent)]">{r.note}</p>
+                    {r.credit && <PhotoCredit credit={r.credit} className="block mt-1 !text-[10px] text-[color-mix(in_srgb,var(--ink)_45%,transparent)]" />}
                     <div className="mt-3"><TextLink onClick={openLibrary}>Voir l’almanach</TextLink></div>
                   </figure>
                 ))}

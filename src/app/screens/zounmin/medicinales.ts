@@ -59,9 +59,9 @@ const C = 'https://thumb.wikimedia.org/wikipedia/commons/thumb';
 const U = 'https://upload.wikimedia.org/wikipedia/commons';
 const F = 'https://commons.wikimedia.org/wiki/File:';
 /** Vignette Commons (h = chemin de hachage « a/ab », f = nom de fichier encodé). */
-const th = (h: string, f: string, w: 1280 | 1920 = 1920) => `${C}/${h}/${f}/${w}px-${f}`;
+export const th = (h: string, f: string, w: 1280 | 1920 = 1920) => `${C}/${h}/${f}/${w}px-${f}`;
 const og = (h: string, f: string) => `${U}/${h}/${f}`;
-const cc = (author: string, license: string, file: string): Credit => ({ author, license, url: `${F}${file}`, source: 'Wikimedia Commons' });
+export const cc = (author: string, license: string, file: string): Credit => ({ author, license, url: `${F}${file}`, source: 'Wikimedia Commons' });
 const us = (author: string): Credit => ({ author, license: 'Licence Unsplash', source: 'Unsplash' });
 
 /* ---------------------------------------------------------------------------
@@ -361,9 +361,9 @@ export const MED_PLANTS: MedPlant[] = [
     ],
     zounmin:
       'Espèce phare du programme agroforestier associé à AAGRO, le moringa est planté dans les parcelles botaniques et les pépinières ZOUN-MIN, et sert de support pédagogique pour la nutrition et la transformation des feuilles.',
-    hero: { src: un('1790053101987-edded0e97537', 1800), alt: 'Rameaux de moringa éclairés par le soleil', caption: 'Feuillage léger du moringa', credit: us('set.sj') },
+    hero: { src: th('2/2a', 'Moringa_oleifera_Lam._%2833904744548%29.jpg', 1920), alt: 'Rameaux de moringa aux folioles éclairées à contre-jour', caption: 'Feuillage léger du moringa', credit: cc('Dinesh Valke', 'CC BY-SA 2.0', 'Moringa_oleifera_Lam._%2833904744548%29.jpg') },
     gallery: [
-      { src: un('1791370196118-1951f163610c', 1200), alt: 'Feuilles pennées de moringa', caption: 'Feuilles composées aux petites folioles', credit: us('Mahabub Al Mamun') },
+      { src: th('7/75', 'Moringa_oleifera_Lam._%2851955315485%29.jpg', 1280), alt: 'Feuillage dense de moringa aux feuilles composées', caption: 'Feuilles composées aux petites folioles', credit: cc('Dinesh Valke', 'CC BY-SA 2.0', 'Moringa_oleifera_Lam._%2851955315485%29.jpg') },
       { src: th('8/81', 'Moringa_oleifera_drumstick_pods.JPG', 1280), alt: 'Gousses de moringa étalées sur des tissus', caption: 'Les longues gousses, ou « drumsticks »', credit: cc('Erector', 'CC BY-SA 4.0', 'Moringa_oleifera_drumstick_pods.JPG') },
       { src: th('4/40', 'Moringa_Oleifera_flower_ready_for_cooking.jpg', 1280), alt: 'Fleurs de moringa dans un plat, prêtes à être cuisinées', caption: 'Fleurs préparées pour la cuisine', credit: cc('Vijayanrajapuram', 'CC BY-SA 4.0', 'Moringa_Oleifera_flower_ready_for_cooking.jpg') },
     ],
@@ -438,8 +438,8 @@ export const MED_PLANTS: MedPlant[] = [
     hero: { src: un('1790229883494-65e85d09d279', 1800), alt: 'Rameau de bissap chargé de calices rouges', caption: 'Calices de bissap arrivés à maturité', credit: us('Amy Vo') },
     gallery: [
       { src: th('1/17', 'Hibiscus_Sabdariffa_calyxes.jpg', 1280), alt: 'Gros plan sur un calice charnu de bissap', caption: 'Le calice charnu, partie récoltée', credit: cc('Earl Benton', 'CC BY-SA 4.0', 'Hibiscus_Sabdariffa_calyxes.jpg') },
-      { src: un('1783248480661-6626a65d6958', 1200), alt: 'Calices rouges et jeunes capsules vertes de bissap', caption: 'Calices et jeunes capsules', credit: us('Z LH') },
-      { src: un('1790229883492-313783b35242', 1200), alt: 'Fleurs et calices de bissap sur la plante', caption: 'Fleur éphémère et calices', credit: us('Amy Vo') },
+      { src: th('4/49', 'Hibiscus_sabdariffa_L_de_djissa_aliou_%28senegal%29.jpg', 1280), alt: 'Champ de bissap chargé de calices rouges au Sénégal', caption: 'Champ de bissap, Sénégal', credit: cc('Amadou250599Ba', 'CC BY-SA 4.0', 'Hibiscus_sabdariffa_L_de_djissa_aliou_%28senegal%29.jpg') },
+      { src: th('2/2e', 'Hibiscus_sabdariffa_L._%C2%BF_var._ruber_A._Howard_%26_G._Howard_%3F_%2850527773242%29.jpg', 1280), alt: 'Fleur pâle à cœur pourpre et calices rouges de bissap sur la plante', caption: 'Fleur éphémère et calices', credit: cc('Dinesh Valke', 'CC BY-SA 2.0', 'Hibiscus_sabdariffa_L._%C2%BF_var._ruber_A._Howard_%26_G._Howard_%3F_%2850527773242%29.jpg') },
     ],
   },
 
