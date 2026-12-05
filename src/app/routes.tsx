@@ -1,7 +1,8 @@
 import { createBrowserRouter, Navigate, Outlet, useLocation, useNavigate, useParams, RouterProvider } from 'react-router';
-import { ComponentType, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ComponentType, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import Layout from './components/Layout';
+import { SafeSuspense } from './components/ErrorBoundary';
 
 // ── Core screens (main tabs — always in bundle) ──────────────────────────────
 import HomeScreen from './screens/HomeScreen';
@@ -231,12 +232,12 @@ function RootIndex() {
   if (typeof window !== 'undefined' && window.location.search.includes('admin')) {
     try { window.localStorage.removeItem('healthy-page:role'); } catch {}
     return (
-      <Suspense fallback={<ScreenFallback />}>
+      <SafeSuspense fallback={<ScreenFallback />}>
         <AdminLoginScreen
           onLogin={() => { window.location.href = '/admin'; }}
           onBack={() => { window.location.href = '/'; }}
         />
-      </Suspense>
+      </SafeSuspense>
     );
   }
   if (role) return <Navigate to={roleHome(role)} replace />;
@@ -353,9 +354,9 @@ function ProfileRoute() {
 function FavoritesRoute() {
   const navigate = useNavigate();
   return (
-    <Suspense fallback={<ScreenFallback />}>
+    <SafeSuspense fallback={<ScreenFallback />}>
       <FavoritesScreen onBack={() => navigate('/patient/profile')} onSelectCenter={(id) => navigate(`/patient/center/${id}`)} />
-    </Suspense>
+    </SafeSuspense>
   );
 }
 function RdvRoute() {
@@ -376,26 +377,26 @@ function CenterRoute() {
   const { id } = useParams();
   const navigate = useNavigate();
   return (
-    <Suspense fallback={<ScreenFallback />}>
+    <SafeSuspense fallback={<ScreenFallback />}>
       <CenterDetailScreen centerId={Number(id)} onBack={() => navigate(-1)} onRate={() => navigate(`/patient/center/${id}/rate`)} />
-    </Suspense>
+    </SafeSuspense>
   );
 }
 function CentersMapRoute() {
   const navigate = useNavigate();
   return (
-    <Suspense fallback={<ScreenFallback />}>
+    <SafeSuspense fallback={<ScreenFallback />}>
       <CentersMapScreen onBack={() => navigate(-1)} onSelectCenter={(id) => navigate(`/patient/center/${id}`)} />
-    </Suspense>
+    </SafeSuspense>
   );
 }
 function RateCenterRoute() {
   const { id } = useParams();
   const navigate = useNavigate();
   return (
-    <Suspense fallback={<ScreenFallback />}>
+    <SafeSuspense fallback={<ScreenFallback />}>
       <RateCenterScreen centerId={Number(id)} onBack={() => navigate(-1)} />
-    </Suspense>
+    </SafeSuspense>
   );
 }
 
@@ -409,9 +410,9 @@ function withBack<P extends { onBack: () => void }>(
     const nav = usePatientNavigate();
     const props = { onBack: () => navigate(-1), ...(extra ? extra(nav) : {}) } as P;
     return (
-      <Suspense fallback={<ScreenFallback />}>
+      <SafeSuspense fallback={<ScreenFallback />}>
         <Comp {...props} />
-      </Suspense>
+      </SafeSuspense>
     );
   };
 }
@@ -475,9 +476,9 @@ const JeuxRoute             = withBack(JeuxScreen);
 function SpecialistesRoute() {
   const navigate = useNavigate();
   return (
-    <Suspense fallback={<ScreenFallback />}>
+    <SafeSuspense fallback={<ScreenFallback />}>
       <ChoixSpecialisteScreen onBack={() => navigate(-1)} onSelect={(s) => navigate(`/patient/medecins?specialty=${encodeURIComponent(s)}`)} />
-    </Suspense>
+    </SafeSuspense>
   );
 }
 
@@ -486,13 +487,13 @@ function AnnuaireProsRoute() {
   const params = new URLSearchParams(useLocation().search);
   const initialSpecialty = params.get('specialty') ?? '';
   return (
-    <Suspense fallback={<ScreenFallback />}>
+    <SafeSuspense fallback={<ScreenFallback />}>
       <AnnuaireProsScreen
         onBack={() => navigate(-1)}
         onSelectPro={(id) => navigate(`/patient/pro/${id}`)}
         initialSpecialty={initialSpecialty}
       />
-    </Suspense>
+    </SafeSuspense>
   );
 }
 
@@ -509,9 +510,9 @@ function ProPublicProfileRoute() {
     }).catch(() => {});
   }, []);
   return (
-    <Suspense fallback={<ScreenFallback />}>
+    <SafeSuspense fallback={<ScreenFallback />}>
       <ProPublicProfileScreen proId={id!} onBack={() => navigate(-1)} patientName={patientName} />
-    </Suspense>
+    </SafeSuspense>
   );
 }
 
@@ -520,9 +521,9 @@ function MedecinsRoute() {
   const params = new URLSearchParams(useLocation().search);
   const initialQuery = params.get('specialty') ?? '';
   return (
-    <Suspense fallback={<ScreenFallback />}>
+    <SafeSuspense fallback={<ScreenFallback />}>
       <MedecinsScreen onBack={() => navigate(-1)} onBook={() => navigate('/patient/mesrdv')} initialQuery={initialQuery} />
-    </Suspense>
+    </SafeSuspense>
   );
 }
 
@@ -555,9 +556,9 @@ function MaCarteRoute() {
   if (error) return <div className="p-6 text-red-700">{error}</div>;
   if (!subject) return <ScreenFallback />;
   return (
-    <Suspense fallback={<ScreenFallback />}>
+    <SafeSuspense fallback={<ScreenFallback />}>
       <MaCarteScreen subject={subject} onBack={() => navigate(-1)} />
-    </Suspense>
+    </SafeSuspense>
   );
 }
 
@@ -620,12 +621,12 @@ function ProLoginRoute() {
   const navigate = useNavigate();
   return (
     <div className="h-full overflow-y-auto bg-gradient-to-b from-slate-50 via-blue-50/30 to-indigo-50/30">
-      <Suspense fallback={<ScreenFallback />}>
+      <SafeSuspense fallback={<ScreenFallback />}>
         <LoginProScreen
           onBack={() => resetRoleAndGoHome(navigate)}
           onComplete={(id) => { ls.set('healthy-page:proId', id); ls.set('healthy-page:proOwnerId', id); window.location.href = '/pro/home'; }}
         />
-      </Suspense>
+      </SafeSuspense>
     </div>
   );
 }
@@ -633,43 +634,43 @@ function ProHomeRoute() {
   const proId = ls.get('healthy-page:proId') as string;
   const navigate = useNavigate();
   return (
-    <Suspense fallback={<ScreenFallback />}>
+    <SafeSuspense fallback={<ScreenFallback />}>
       <DashboardProScreen proId={proId} onLogout={() => resetRoleAndGoHome(navigate)} onOpenPatient={(id) => navigate(`/pro/patient/${id}`)} />
-    </Suspense>
+    </SafeSuspense>
   );
 }
 function ProAgendaRoute() {
   const proId = ls.get('healthy-page:proId') as string;
   return (
-    <Suspense fallback={<ScreenFallback />}>
+    <SafeSuspense fallback={<ScreenFallback />}>
       <AgendaProScreen proId={proId} />
-    </Suspense>
+    </SafeSuspense>
   );
 }
 function ProPatientsRoute() {
   const navigate = useNavigate();
   const proId = ls.get('healthy-page:proId') as string;
   return (
-    <Suspense fallback={<ScreenFallback />}>
+    <SafeSuspense fallback={<ScreenFallback />}>
       <PatientsProScreen proId={proId} onOpenPatient={(id) => navigate(`/pro/patient/${id}`)} />
-    </Suspense>
+    </SafeSuspense>
   );
 }
 function ProMessagesRoute() {
   const proId = ls.get('healthy-page:proId') as string;
   return (
-    <Suspense fallback={<ScreenFallback />}>
+    <SafeSuspense fallback={<ScreenFallback />}>
       <MessagerieProScreen proId={proId} />
-    </Suspense>
+    </SafeSuspense>
   );
 }
 function ProProfilRoute() {
   const proId = ls.get('healthy-page:proId') as string;
   const navigate = useNavigate();
   return (
-    <Suspense fallback={<ScreenFallback />}>
+    <SafeSuspense fallback={<ScreenFallback />}>
       <ProfilProScreen proId={proId} onLogout={() => resetRoleAndGoHome(navigate)} />
-    </Suspense>
+    </SafeSuspense>
   );
 }
 function ProDossierRoute() {
@@ -677,9 +678,9 @@ function ProDossierRoute() {
   const navigate = useNavigate();
   return (
     <div className="h-full overflow-y-auto">
-      <Suspense fallback={<ScreenFallback />}>
+      <SafeSuspense fallback={<ScreenFallback />}>
         <DossierPatientScreen patientId={id!} onBack={() => navigate(-1)} />
-      </Suspense>
+      </SafeSuspense>
     </div>
   );
 }
@@ -711,9 +712,9 @@ function AuthRoute() {
 function AdminLoginRoute() {
   const navigate = useNavigate();
   return (
-    <Suspense fallback={<ScreenFallback />}>
+    <SafeSuspense fallback={<ScreenFallback />}>
       <AdminLoginScreen onLogin={() => { window.location.href = '/admin'; }} onBack={() => navigate('/')} />
-    </Suspense>
+    </SafeSuspense>
   );
 }
 
@@ -722,16 +723,16 @@ function AdminRoute() {
   const navigate = useNavigate();
   if (!role || role !== 'admin') {
     return (
-      <Suspense fallback={<ScreenFallback />}>
+      <SafeSuspense fallback={<ScreenFallback />}>
         <AdminLoginScreen onLogin={() => { window.location.href = '/admin'; }} onBack={() => navigate('/')} />
-      </Suspense>
+      </SafeSuspense>
     );
   }
   return (
     <div className="h-full overflow-y-auto">
-      <Suspense fallback={<ScreenFallback />}>
+      <SafeSuspense fallback={<ScreenFallback />}>
         <AdminBackoffice onLogout={() => resetRoleAndGoHome(navigate)} />
-      </Suspense>
+      </SafeSuspense>
     </div>
   );
 }
@@ -741,9 +742,9 @@ function AboutRoute() {
   const navigate = useNavigate();
   return (
     <div className="h-screen overflow-y-auto">
-      <Suspense fallback={<ScreenFallback />}>
+      <SafeSuspense fallback={<ScreenFallback />}>
         <AboutScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} />
-      </Suspense>
+      </SafeSuspense>
     </div>
   );
 }
@@ -751,9 +752,9 @@ function SpecialitesRoute() {
   const navigate = useNavigate();
   return (
     <div className="h-screen overflow-y-auto">
-      <Suspense fallback={<ScreenFallback />}>
+      <SafeSuspense fallback={<ScreenFallback />}>
         <SpecialitesScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} />
-      </Suspense>
+      </SafeSuspense>
     </div>
   );
 }
@@ -761,9 +762,9 @@ function KitGrossesseRoute() {
   const navigate = useNavigate();
   return (
     <div className="h-screen overflow-y-auto">
-      <Suspense fallback={<ScreenFallback />}>
+      <SafeSuspense fallback={<ScreenFallback />}>
         <KitGrossesseScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} onStart={() => navigate('/')} />
-      </Suspense>
+      </SafeSuspense>
     </div>
   );
 }
@@ -771,9 +772,9 @@ function CarnetSantePresentationRoute() {
   const navigate = useNavigate();
   return (
     <div className="h-screen overflow-y-auto">
-      <Suspense fallback={<ScreenFallback />}>
+      <SafeSuspense fallback={<ScreenFallback />}>
         <CarnetSantePresentationScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} onStart={() => navigate('/')} />
-      </Suspense>
+      </SafeSuspense>
     </div>
   );
 }
@@ -781,9 +782,9 @@ function PodcastSanteRoute() {
   const navigate = useNavigate();
   return (
     <div className="h-screen overflow-y-auto">
-      <Suspense fallback={<ScreenFallback />}>
+      <SafeSuspense fallback={<ScreenFallback />}>
         <PodcastSanteScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} onStart={() => navigate('/')} />
-      </Suspense>
+      </SafeSuspense>
     </div>
   );
 }
@@ -791,9 +792,9 @@ function ScarificationRoute() {
   const navigate = useNavigate();
   return (
     <div className="h-screen overflow-y-auto">
-      <Suspense fallback={<ScreenFallback />}>
+      <SafeSuspense fallback={<ScreenFallback />}>
         <ScarificationScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} onStart={() => navigate('/')} />
-      </Suspense>
+      </SafeSuspense>
     </div>
   );
 }
@@ -815,9 +816,9 @@ export const router = createBrowserRouter([
       const { token } = useParams();
       const navigate = useNavigate();
       return (
-        <Suspense fallback={<ScreenFallback />}>
+        <SafeSuspense fallback={<ScreenFallback />}>
           <RdvActionScreen token={token!} onDone={() => navigate('/')} />
-        </Suspense>
+        </SafeSuspense>
       );
     }
   },
@@ -863,9 +864,9 @@ export const router = createBrowserRouter([
     Component: function SejourRoute() {
       const { sejourId } = useParams();
       return (
-        <Suspense fallback={<ScreenFallback />}>
+        <SafeSuspense fallback={<ScreenFallback />}>
           <SejourDetailScreen sejourId={sejourId} />
-        </Suspense>
+        </SafeSuspense>
       );
     }
   },
