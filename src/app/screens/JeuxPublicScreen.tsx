@@ -12,7 +12,7 @@ const GAMES = [
   { Icon: Brain, title: 'Quiz Santé', desc: '10 questions ludiques pour tester ses réflexes nutrition, sommeil et prévention.', tone: 'from-indigo-500 to-violet-500', minutes: '5 min' },
   { Icon: Puzzle, title: 'Puzzle Anatomie', desc: 'Reconstituez le corps humain et apprenez le rôle de chaque organe.', tone: 'from-emerald-500 to-teal-500', minutes: '7 min' },
   { Icon: Heart, title: 'Cardio Memory', desc: 'Memory cardiologique pour entraîner concentration et culture santé.', tone: 'from-rose-500 to-pink-500', minutes: '4 min' },
-  { Icon: Timer, title: 'Réflexe SOS', desc: 'Mini-jeu d\'urgence&nbsp;: choisissez le bon numéro et le bon geste à temps.', tone: 'from-amber-500 to-orange-500', minutes: '3 min' },
+  { Icon: Timer, title: 'Réflexe SOS', desc: 'Mini-jeu d\'urgence : choisissez le bon numéro et le bon geste à temps.', tone: 'from-amber-500 to-orange-500', minutes: '3 min' },
   { Icon: Sparkles, title: 'Bien-être Bingo', desc: 'Cochez vos habitudes saines de la semaine et débloquez des récompenses.', tone: 'from-sky-500 to-cyan-500', minutes: '7 jours' },
   { Icon: Users, title: 'Famille Quiz', desc: 'Mode multijoueur pour défier vos proches sur la santé du foyer.', tone: 'from-fuchsia-500 to-purple-500', minutes: '10 min' },
 ];
@@ -89,7 +89,7 @@ export default function JeuxPublicScreen({ onBack, onStart }: Props) {
                 <div className="font-semibold text-slate-900">{title}</div>
                 <span className="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">{minutes}</span>
               </div>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed" dangerouslySetInnerHTML={{ __html: desc }} />
+              <p className="mt-2 text-sm text-slate-600 leading-relaxed">{desc}</p>
               <button onClick={start} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-violet-700 hover:text-violet-900">
                 Jouer <ArrowRight className="w-4 h-4" />
               </button>

@@ -79,6 +79,21 @@ export function sanitizeText(raw: string, maxLen = 500): string {
   return out.trim().slice(0, maxLen);
 }
 
+/**
+ * Échappe le HTML d'une chaîne pour la rendre sûre à injecter dans le DOM.
+ * Préférer cette fonction à `dangerouslySetInnerHTML`. Si du HTML *riche*
+ * (gras, listes) est nécessaire depuis une source non-sûre, installer DOMPurify
+ * et l'utiliser à la place.
+ */
+export function escapeHtml(raw: string): string {
+  return raw
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 /** Normalise un identifiant pour comparaisons (login, email). */
 export function normalizeIdentifier(raw: string): string {
   return raw.trim().toLowerCase().replace(/\s/g, '');
