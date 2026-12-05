@@ -79,7 +79,15 @@ guidelines/             règles de design et de développement
 
 ## Déploiement
 
-Le build produit un site statique dans `dist/` (`pnpm build`). Le dossier `dist/` n'est pas versionné : la plateforme d'hébergement (Cloudflare, Vercel, Netlify…) doit exécuter `pnpm install && pnpm build` et publier `dist/`, avec Git LFS activé pour récupérer les images. L'application utilise un routage côté client : configurer une réécriture de toutes les routes vers `index.html`.
+Le build produit un site statique dans `dist/` (`pnpm build`). Le dossier `dist/` n'est pas versionné : la plateforme d'hébergement doit exécuter le build elle-même, avec Git LFS activé pour récupérer les images.
+
+**Cloudflare Workers** (configuration actuelle, Worker `healthypage`) :
+
+- Commande de build : `npm run build`
+- Commande de déploiement : `npx wrangler deploy`
+- `wrangler.jsonc` publie `./dist` en assets statiques avec le repli SPA (`not_found_handling: single-page-application`), indispensable pour le routage côté client.
+
+Sur un autre hébergeur (Vercel, Netlify…), publier `dist/` et réécrire toutes les routes vers `index.html`.
 
 ## Sécurité
 
