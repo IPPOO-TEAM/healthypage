@@ -48,8 +48,8 @@ const IMG = {
   pedagogic: u('1730660338791-8d63548efc75', 900),
   // Patrimoine (nuancier)
   roots: u('1611072852766-94c5cd01d2f5', 600),
-  leaves: u('1542178592-012064e82076', 600),
-  seeds: u('1597105528066-afa7ed0c53e8', 600),
+  leaves: u('1788963704659-ddbef83daecc', 600),
+  seeds: u('1543208541-0961a29a8c3d', 600),
   hibiscus: u('1567990989224-6441e1483ac8', 600),
   bissap: u('1713289590440-3159f2d6063c', 600),
   herbarium: u('1720714411283-4fddb1c74ea9', 600),
@@ -71,20 +71,20 @@ const IMG = {
   farmer: u('1741874299706-2b8e16839aaa', 1400),
   seedlings: u('1623008922946-c64327c03a59', 900),
   // Profils
-  pProducer: u('1509099381441-ea3c0cf98b94', 1400),
+  pProducer: u('1704270269291-378a379249f9', 1400),
   pCoop: u('1509100194014-d49809396daa', 1400),
   pStudent: u('1607844475769-19cc63cbbc23', 1400),
   pResearcher: u('1766297246935-b0546638f63e', 1400),
   pHealer: u('1622182476528-da0467612510', 1400),
-  pNutrition: u('1768729340164-7d83fe18384d', 1400),
-  pCitizen: u('1537280788811-0cc64e2c028b', 1400),
+  pNutrition: u('1790689339635-19d6ea152aa4', 1400),
+  pCitizen: u('1740900883661-402dca5508b3', 1400),
   // Bibliothèque
   library: u('1720714411649-74f22df976f5', 1200),
   // Engagement
   ePreserve: u('1642086069337-8043ef96e29b', 1000),
   eDocument: u('1681390367143-9862b755cb5c', 1000),
   eStudy: u('1631816290138-9f0f79cada3b', 1000),
-  eProduce: u('1761634373241-5abcfcaa0c39', 1000),
+  eProduce: u('1746014929708-fcb859fd3185', 1000),
   eValue: u('1676852148076-7a92002419f3', 1000),
   // Citation
   canopy: u('1714141815674-073d530e4a4c', 2000),
@@ -128,8 +128,8 @@ type ResFilter = (typeof RES_FILTERS)[number];
 
 const RESOURCES: { name: string; cat: Exclude<ResFilter, 'Toutes les ressources'>; img: string; alt: string; note: string }[] = [
   { name: 'Racines', cat: 'Racines', img: IMG.roots, alt: 'Racines séchées et fibres végétales', note: 'Racines séchées' },
-  { name: 'Feuilles', cat: 'Feuilles', img: IMG.leaves, alt: 'Feuilles séchées', note: 'Feuilles séchées' },
-  { name: 'Graines & noix', cat: 'Graines & fruits', img: IMG.seeds, alt: 'Graines et noix séchées', note: 'Graines et noix' },
+  { name: 'Feuilles', cat: 'Feuilles', img: IMG.leaves, alt: 'Feuilles et fleurs séchées dans un bocal', note: 'Feuilles séchées' },
+  { name: 'Graines & noix', cat: 'Graines & fruits', img: IMG.seeds, alt: 'Assortiment de graines et de noix séchées', note: 'Graines et noix' },
   { name: 'Fleurs', cat: 'Fleurs', img: IMG.hibiscus, alt: 'Fleur d’hibiscus', note: 'Hibiscus' },
   { name: 'Calices', cat: 'Fleurs', img: IMG.bissap, alt: 'Calices de bissap séchés dans une calebasse', note: 'Bissap · calices séchés' },
   { name: 'Herbier', cat: 'Herbier', img: IMG.herbarium, alt: 'Planche d’herbier', note: 'Spécimen de référence' },
@@ -192,7 +192,7 @@ const PROFILES: { id: ProfileId; tab: string; question: string; lead: string; te
       'Vous participez à la constitution de collections végétales, au développement de nouvelles filières de production et à la valorisation des ressources botaniques locales.',
       'Votre exploitation contribue ainsi à un réseau agricole qui associe production, biodiversité et valorisation économique.',
     ],
-    cta: 'Devenir producteur partenaire', img: IMG.pProducer, alt: 'Productrice travaillant dans son champ',
+    cta: 'Devenir producteur partenaire', img: IMG.pProducer, alt: 'Productrice debout dans son champ, tenant sa récolte',
   },
   {
     id: 'cooperative', tab: 'Agriculteur, éleveur, coopérative',
@@ -244,7 +244,7 @@ const PROFILES: { id: ProfileId; tab: string; question: string; lead: string; te
       'Accédez à un environnement de collaboration autour des matières premières végétales, des préparations alimentaires, des ressources aromatiques et des formulations naturelles.',
       'Vous pouvez participer à des projets de recherche, de transformation, de développement de produits et de valorisation des ressources locales.',
     ],
-    cta: 'Développer un partenariat', img: IMG.pNutrition, alt: 'Curcuma en poudre et racines',
+    cta: 'Développer un partenariat', img: IMG.pNutrition, alt: 'Cheffe souriante préparant des légumes frais',
   },
   {
     id: 'particulier', tab: 'Particulier',
@@ -254,7 +254,7 @@ const PROFILES: { id: ProfileId; tab: string; question: string; lead: string; te
       'Explorez les ressources botaniques, découvrez les traditions alimentaires, apprenez à reconnaître les plantes et familiarisez-vous avec les principes d’une utilisation responsable des ressources naturelles.',
       'Participez également aux activités de découverte, aux visites pédagogiques et aux initiatives de préservation de la biodiversité.',
     ],
-    cta: 'Découvrir ZOUN-MIN', img: IMG.pCitizen, alt: 'Aînée en promenade dans une forêt',
+    cta: 'Découvrir ZOUN-MIN', img: IMG.pCitizen, alt: 'Femme souriante découvrant les plantes d’un jardin',
   },
 ];
 
@@ -278,7 +278,7 @@ const COMMITMENTS = [
   { title: 'Préserver', text: 'Protéger les espèces végétales et les ressources naturelles.', img: IMG.ePreserve, alt: 'Forêt luxuriante à flanc de montagne', target: 'forets' },
   { title: 'Documenter', text: 'Recueillir et transmettre les connaissances botaniques et traditionnelles.', img: IMG.eDocument, alt: 'Racines séchées disposées comme des spécimens', target: 'bibliotheque' },
   { title: 'Étudier', text: 'Encourager la recherche et l’analyse scientifique.', img: IMG.eStudy, alt: 'Chercheur au microscope dans un laboratoire', target: 'recherche' },
-  { title: 'Produire', text: 'Développer les jardins, les forêts médicinales et les plantations agroforestières.', img: IMG.eProduce, alt: 'Agricultrices plantant dans un champ', target: 'agroforesterie' },
+  { title: 'Produire', text: 'Développer les jardins, les forêts médicinales et les plantations agroforestières.', img: IMG.eProduce, alt: 'Agricultrice souriante récoltant des légumes-feuilles', target: 'agroforesterie' },
   { title: 'Valoriser', text: 'Favoriser les applications agricoles, alimentaires, nutritionnelles, cosmétiques et industrielles des ressources naturelles.', img: IMG.eValue, alt: 'Flacons d’huiles végétales et fleurs séchées', target: 'nutrition' },
 ];
 
