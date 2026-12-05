@@ -19,27 +19,27 @@ const U = (id: string, w: number) =>
   `https://images.unsplash.com/${id}?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=${w}`;
 
 const IMG = {
-  // Héro
+  // Héro — futures mamans & bébés africains
   hero: U('photo-1729174969691-2e72eabb4b36', 1400),
   heroSecondary: U('photo-1741885179909-d5fbda5e9b1d', 900),
   heroThird: U('photo-1649028489371-6e3c36f12ee7', 900),
   // Bandeau & CTA
   babyMother: U('photo-1504888060547-83cbe78ccfe0', 1600),
-  finalCta: U('photo-1741940423441-3241db9d8cc3', 1200),
-  // Catégories
-  cat1: U('photo-1636905206149-bc3217e6a198', 1080),
-  cat2: U('photo-1569974641446-22542de88536', 1080),
-  cat3: U('photo-1584367368243-c0c59fd4a1f9', 1080),
-  cat4: U('photo-1691624546911-61cad4c17760', 1080),
-  cat5: U('photo-1593296123312-d6555e88dc75', 1080),
-  cat6: U('photo-1616666428759-679a7d578307', 1080),
-  // Galerie tendresse
+  finalCta: U('photo-1487546331507-fcf8a5d27ab3', 1200),
+  // Catégories — bébés & mamans africains
+  cat1: U('photo-1655682597146-eb8412ca7d1c', 1080),
+  cat2: U('photo-1555093279-99bf405fe600', 1080),
+  cat3: U('photo-1781263409297-77997e64f2e0', 1080),
+  cat4: U('photo-1510602955109-0e2f29545fa8', 1080),
+  cat5: U('photo-1640563166755-ade9414bbc3c', 1080),
+  cat6: U('photo-1737648987004-2f724d30e6b7', 1080),
+  // Galerie tendresse africaine
   gal1: U('photo-1746766414005-ee349f5f12bf', 900),
   gal2: U('photo-1667422233599-eec3cd543f79', 900),
   gal3: U('photo-1681934518600-537956d6efee', 900),
   // Fonds des sections colorées
   bgConcept: U('flagged/photo-1551457457-699ff7c5d5f5', 1600),
-  bgContenu: U('photo-1766918780914-e19d9de76d85', 1600),
+  bgContenu: U('photo-1548101019-ec4610f40906', 1600),
   bgObjectif: U('photo-1548783102-9eed000b70ef', 1600),
 };
 
