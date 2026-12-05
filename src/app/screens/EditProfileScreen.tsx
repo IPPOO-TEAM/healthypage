@@ -167,14 +167,14 @@ export default function EditProfileScreen({ onBack }: Props) {
       <div className="relative overflow-hidden rounded-3xl shadow-lg bg-gradient-to-br from-teal-700 via-cyan-600 to-blue-600 p-6 text-white">
         <ImageWithFallback src="https://images.unsplash.com/photo-1600679472868-eae382e28b34?w=1080&q=80" alt="" className="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-overlay pointer-events-none" />
         <div className="relative">
-        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
           <ArrowLeft className="w-5 h-5" /> Retour
         </button>
         <div className="flex items-center gap-3">
           <div className="bg-white/20 p-3 rounded-2xl"><User className="w-7 h-7" /></div>
           <div>
             <h2 className="text-2xl font-bold">Modifier mon profil</h2>
-            <p className="text-sm text-white/85">Mettez à jour vos informations personnelles</p>
+            <p className="text-sm text-white">Mettez à jour vos informations personnelles</p>
           </div>
         </div>
         </div>

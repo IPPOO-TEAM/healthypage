@@ -17,13 +17,13 @@ export default function AccueilScreen() {
         <ImageWithFallback src={LEGAL.scaleEagle} alt="" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-amber-700/65 via-stone-900/75 to-blue-950/90" />
         <div className="absolute inset-0 px-5 pb-7 flex flex-col justify-end text-white">
-          <p className="inline-flex items-center gap-2 self-start text-xs text-white/90 font-medium uppercase tracking-wide">
+          <p className="inline-flex items-center gap-2 self-start text-xs text-white font-medium uppercase tracking-wide">
             <Sparkles className="w-3.5 h-3.5 text-amber-200" /> Assistance juridique gratuite
           </p>
           <h1 className="mt-3 text-3xl sm:text-4xl font-bold leading-tight tracking-tight">
             Tes droits.<br />Expliqués simplement.
           </h1>
-          <p className="mt-2 text-sm text-white/85 max-w-md">Information juridique, mise en relation avec un avocat partenaire et orientation vers la Maison de la Justice.</p>
+          <p className="mt-2 text-sm text-white max-w-md">Information juridique, mise en relation avec un avocat partenaire et orientation vers la Maison de la Justice.</p>
           <div className="mt-5 flex items-center gap-3">
             <button
               onClick={() => navigate('/assistance-juridique/domaines')}
@@ -45,7 +45,7 @@ export default function AccueilScreen() {
             <a key={h.id} href={`tel:${h.number}`} className={`relative rounded-3xl overflow-hidden p-3 text-white bg-gradient-to-br ${h.tone}`}>
               <Phone className="w-4 h-4 opacity-80" />
               <div className="text-2xl font-bold tracking-tight mt-2">{h.number}</div>
-              <div className="text-[10px] font-semibold mt-1 opacity-90">{h.label}</div>
+              <div className="text-[10px] font-semibold mt-1">{h.label}</div>
             </a>
           ))}
         </div>
@@ -70,7 +70,7 @@ export default function AccueilScreen() {
                 <span className="bg-white/90 rounded-lg p-1.5 shadow"><d.icon className="w-5 h-5 text-stone-800" strokeWidth={1.75} /></span>
               </div>
               <div className="absolute bottom-4 left-4 right-4 text-white">
-                <div className="text-[11px] text-white/80">{d.tagline}</div>
+                <div className="text-[11px] text-white">{d.tagline}</div>
                 <div className="text-xl font-bold leading-tight tracking-tight mt-0.5">{d.label}</div>
                 <div className="mt-2 inline-flex items-center gap-1 text-xs">
                   Consulter <ArrowRight className="w-3.5 h-3.5" />
@@ -140,7 +140,7 @@ export default function AccueilScreen() {
           <div className="relative">
             <Shield className="w-7 h-7 text-amber-300" />
             <div className="font-bold tracking-tight mt-2 text-lg">100% confidentiel</div>
-            <p className="text-sm text-white/85 mt-1">Tes échanges sont chiffrés. Aucune donnée n'est partagée sans ton accord.</p>
+            <p className="text-sm text-white mt-1">Tes échanges sont chiffrés. Aucune donnée n'est partagée sans ton accord.</p>
           </div>
         </div>
       </section>

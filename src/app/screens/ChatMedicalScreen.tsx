@@ -87,7 +87,7 @@ export default function ChatMedicalScreen({ onBack, onNavigate }: Props) {
         <ImageWithFallback src="https://images.unsplash.com/photo-1769072610024-5b8a50f05c73?w=1080&q=80" alt="" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-teal-700/90 via-teal-600/80 to-cyan-600/70"></div>
         <div className="relative">
-        <button onClick={onBack} className="mb-2 inline-flex items-center gap-2 text-white/90 hover:text-white">
+        <button onClick={onBack} className="mb-2 inline-flex items-center gap-2 text-white hover:text-white">
           <ArrowLeft className="w-5 h-5" /> Retour
         </button>
         <div className="flex items-center justify-between">
@@ -95,7 +95,7 @@ export default function ChatMedicalScreen({ onBack, onNavigate }: Props) {
             <div className="bg-white/20 p-2.5 rounded-2xl"><Stethoscope className="w-6 h-6" /></div>
             <div>
               <h2 className="font-bold">Messagerie médicale</h2>
-              <p className="text-xs text-white/85">Communiquez avec votre praticien</p>
+              <p className="text-xs text-white">Communiquez avec votre praticien</p>
             </div>
           </div>
           <button

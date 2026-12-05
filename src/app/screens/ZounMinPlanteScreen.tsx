@@ -144,10 +144,10 @@ export function PlantSwatches({ items, title }: { items: MedPlant[]; title: stri
       <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
         {items.map((p) => (
           <Link key={p.slug} to={`${HUB}/${p.slug}`} className={`group ${tone(p.tone)} aspect-[4/5] p-4 flex flex-col justify-between ring-1 ring-black/5 hover:-translate-y-1 transition-transform`}>
-            <span className="text-[11px] opacity-75">{p.regions[0]}</span>
+            <span className="text-[11px]">{p.regions[0]}</span>
             <span>
               <span className="block uppercase font-light text-xl leading-[1.05]">{p.name}</span>
-              <span className="mt-1.5 block text-xs italic opacity-75">{p.latin}</span>
+              <span className="mt-1.5 block text-xs italic">{p.latin}</span>
               <MoveRight strokeWidth={1.25} className="mt-4 w-6 h-6 transition-transform group-hover:translate-x-1" aria-hidden />
             </span>
           </Link>
@@ -220,7 +220,7 @@ function PlantPage({ plant }: { plant: MedPlant }) {
             <ImageWithFallback src={plant.hero.src} alt={plant.hero.alt} className="absolute inset-0 w-full h-full object-cover" />
             <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 bg-gradient-to-t from-black/70 to-transparent text-white flex flex-col sm:flex-row sm:items-end sm:justify-between gap-1">
               <span className="text-sm">{plant.hero.caption}</span>
-              <PhotoCredit credit={plant.hero.credit} className="text-white/80" />
+              <PhotoCredit credit={plant.hero.credit} className="text-white" />
             </div>
           </div>
         </div>

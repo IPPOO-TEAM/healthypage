@@ -75,7 +75,7 @@ export default function MetaphysiqueScreen({ onBack }: { onBack: () => void }) {
             </button>
             <div className="text-white">
               <h1 className="text-xl font-bold flex items-center gap-2"><Sparkles className="w-5 h-5" /> Santé métaphysique</h1>
-              <p className="text-xs text-teal-50/95 mt-0.5">Au-delà du visible : génétique, énergie, traditions, esprit</p>
+              <p className="text-xs text-teal-50 mt-0.5">Au-delà du visible : génétique, énergie, traditions, esprit</p>
             </div>
           </div>
         </div>
@@ -114,7 +114,7 @@ export default function MetaphysiqueScreen({ onBack }: { onBack: () => void }) {
             </ul>
             <div className="bg-violet-100/50 rounded-xl p-3 text-sm text-teal-900">
               <div>Risques familiaux identifiés : <strong>{riskCount}</strong></div>
-              <p className="text-xs text-violet-700/80 mt-1">{riskCount >= 3 ? "Conseil génétique recommandé : prenez RDV avec un médecin référent." : riskCount >= 1 ? "Surveillance préventive conseillée selon les antécédents." : "Aucun antécédent signalé."}</p>
+              <p className="text-xs text-violet-700 mt-1">{riskCount >= 3 ? "Conseil génétique recommandé : prenez RDV avec un médecin référent." : riskCount >= 1 ? "Surveillance préventive conseillée selon les antécédents." : "Aucun antécédent signalé."}</p>
             </div>
           </section>
         )}
@@ -199,7 +199,7 @@ export default function MetaphysiqueScreen({ onBack }: { onBack: () => void }) {
                 ))}
               </ul>
             )}
-            <p className="text-xs text-amber-700/70 italic">« Le corps parle quand l'esprit n'est pas écouté. »</p>
+            <p className="text-xs text-amber-700 italic">« Le corps parle quand l'esprit n'est pas écouté. »</p>
           </section>
         )}
       </div>

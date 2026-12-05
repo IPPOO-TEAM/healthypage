@@ -147,14 +147,14 @@ export default function EntrepriseScreen({ onBack }: Props) {
         <ImageWithFallback src="https://images.unsplash.com/photo-1666885181287-004f7ccfc0ae?w=1080" alt="Équipe professionnelle" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-teal-700/90 via-teal-600/80 to-cyan-600/70"></div>
         <div className="relative p-6 text-white">
-          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
             <ArrowLeft className="w-5 h-5" /> Retour
           </button>
-          <div className="flex items-center gap-2 text-white/90 text-sm">
+          <div className="flex items-center gap-2 text-white text-sm">
             <Building2 className="w-5 h-5" /> Cellule Entreprise
           </div>
           <h2 className="text-2xl font-bold mt-1">Santé au travail</h2>
-          <p className="text-sm text-white/85 mt-1">Contrats employeurs · entreprises en mouvement</p>
+          <p className="text-sm text-white mt-1">Contrats employeurs · entreprises en mouvement</p>
         </div>
       </div>
 
@@ -177,13 +177,13 @@ export default function EntrepriseScreen({ onBack }: Props) {
           <div className={`bg-gradient-to-r ${PLANS[plan].color} text-white rounded-2xl p-4 shadow`}>
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs uppercase tracking-wide opacity-90">Abonnement actif</p>
+                <p className="text-xs uppercase tracking-wide">Abonnement actif</p>
                 <p className="text-xl font-bold">Healthy Entreprise {PLANS[plan].label}</p>
-                <p className="text-sm opacity-90 mt-1">{company.employees} employé{company.employees > 1 ? 's' : ''}</p>
+                <p className="text-sm mt-1">{company.employees} employé{company.employees > 1 ? 's' : ''}</p>
               </div>
               <div className="text-right">
                 <p className="text-2xl font-bold">{monthlyTotal.toLocaleString('fr-FR')}</p>
-                <p className="text-xs opacity-90">F CFA / mois</p>
+                <p className="text-xs">F CFA / mois</p>
               </div>
             </div>
             <button onClick={() => persist({ plan: null })} className="mt-3 text-xs underline opacity-80 hover:opacity-100">

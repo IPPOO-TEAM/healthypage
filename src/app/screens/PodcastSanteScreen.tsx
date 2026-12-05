@@ -88,7 +88,7 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
             La santé africaine,<br />
             <span className="text-[#FFD400]">à hauteur d’oreille.</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-white/90 text-lg leading-relaxed">
+          <p className="mt-6 max-w-2xl text-white text-lg leading-relaxed">
             Un podcast 100 % africain, gratuit et accessible depuis votre téléphone, qui réunit médecins, sages-femmes, nutritionnistes, psychologues et tradipraticiens autour d’une même table. Ensemble, ils décryptent en français clair, sans jargon ni tabou, les grandes questions de santé qui traversent nos familles, nos quartiers et notre continent : prévention, maternité, alimentation, santé mentale, traditions thérapeutiques et urgences du quotidien. Un épisode, c’est un voyage court, vivant et utile, conçu pour vous accompagner sur le trajet du marché, dans la cuisine, à la salle d’attente ou avant de dormir.
           </p>
 
@@ -105,7 +105,7 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
             {STATS.map((s) => (
               <div key={s.t} className="rounded-2xl bg-white/10 backdrop-blur-md ring-1 ring-white/25 px-4 py-3 text-white">
                 <div className="text-3xl font-black">{s.n}</div>
-                <div className="text-xs opacity-90 mt-0.5">{s.t}</div>
+                <div className="text-xs mt-0.5">{s.t}</div>
               </div>
             ))}
           </div>
@@ -344,7 +344,7 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
           <h2 className="mt-4 font-black leading-tight" style={{ fontSize: 'clamp(2rem, 5vw, 3.25rem)' }}>
             Mettez vos écouteurs.<br />Et prenez soin de vous, ensemble.
           </h2>
-          <p className="mt-5 max-w-2xl mx-auto text-white/90 text-lg leading-relaxed">
+          <p className="mt-5 max-w-2xl mx-auto text-white text-lg leading-relaxed">
             Le podcast HEALTHY PAGE est gratuit, disponible hors ligne sur l’application, traduit dans plusieurs langues africaines et conçu pour s’écouter partout, à n’importe quelle heure. Rejoignez les milliers d’auditeurs qui ont déjà fait du soin de soi un nouveau réflexe quotidien.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -355,7 +355,7 @@ export default function PodcastSanteScreen({ onStart = () => { window.location.h
               <Bookmark className="w-5 h-5" /> Créer ma bibliothèque
             </button>
           </div>
-          <div className="mt-8 flex items-center justify-center gap-4 text-sm text-white/80">
+          <div className="mt-8 flex items-center justify-center gap-4 text-sm text-white">
             <span className="inline-flex items-center gap-1"><ShieldAlert className="w-4 h-4" /> Contenus vérifiés</span>
             <span className="inline-flex items-center gap-1"><Globe2 className="w-4 h-4" /> 100 % africain</span>
             <span className="inline-flex items-center gap-1"><Star className="w-4 h-4" /> Gratuit</span>

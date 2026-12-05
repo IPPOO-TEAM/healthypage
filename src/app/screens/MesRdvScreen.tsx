@@ -237,14 +237,14 @@ export default function MesRdvScreen({ onBack, onNavigate }: Props) {
             <div className="relative overflow-hidden rounded-3xl shadow-lg bg-gradient-to-br from-emerald-200 via-teal-100 to-cyan-100 p-5">
               <div className="flex items-start gap-3">
                 <div className="flex-1">
-                  <p className="text-xs text-emerald-900/70">Le médecin assistant</p>
+                  <p className="text-xs text-emerald-900">Le médecin assistant</p>
                   <h3 className="text-2xl text-emerald-950 leading-tight mt-1">
                     {next ? next.doctor.replace('Dr. ', '').split(' ')[0] : 'Aucun'}
                   </h3>
                   <h3 className="text-2xl text-emerald-950 leading-tight">
                     {next ? next.doctor.replace('Dr. ', '').split(' ').slice(1).join(' ') : 'à venir'}
                   </h3>
-                  <p className="text-xs text-emerald-900/80 mt-1">{next?.specialty ?? 'Aucun rendez-vous prévu'}</p>
+                  <p className="text-xs text-emerald-900 mt-1">{next?.specialty ?? 'Aucun rendez-vous prévu'}</p>
                   <div className="flex gap-1.5 mt-4">
                     <button
                       onClick={() => next && joinCall(next, 'audio')}
@@ -287,7 +287,7 @@ export default function MesRdvScreen({ onBack, onNavigate }: Props) {
               return (
                 <button key={i} className={`min-w-[42px] py-2 rounded-full text-center transition ${active ? 'bg-emerald-500 text-white' : 'bg-slate-50 text-slate-600'}`}>
                   <div className="text-sm">{d.getDate()}</div>
-                  <div className="text-[9px] capitalize opacity-80">{d.toLocaleDateString('fr-FR', { weekday: 'short' }).replace('.', '')}</div>
+                  <div className="text-[9px] capitalize">{d.toLocaleDateString('fr-FR', { weekday: 'short' }).replace('.', '')}</div>
                 </button>
               );
             })}

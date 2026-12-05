@@ -153,7 +153,7 @@ function BigEmergencyButton({ color, icon: Icon, label, phone, onClick }: any) {
     <div className={`relative overflow-hidden rounded-2xl p-5 bg-gradient-to-br ${color} text-white shadow-md`}>
       <Icon className="w-9 h-9" />
       <h3 className="text-xl font-bold mt-3">{label}</h3>
-      <p className="text-xs text-white/85 mt-1">Numéro : {phone}</p>
+      <p className="text-xs text-white mt-1">Numéro : {phone}</p>
       <div className="mt-4 flex gap-2">
         <a href={`tel:${phone}`} className="flex-1 inline-flex items-center justify-center gap-1 bg-white text-slate-900 py-2 rounded-xl font-semibold text-sm hover:bg-slate-100">
           <Phone className="w-4 h-4" /> Appeler
@@ -196,11 +196,11 @@ function SosDetail({ onBack, color, icon: Icon, title, phone, intro, situations,
         <div className="flex items-center gap-3">
           <Icon className="w-9 h-9" />
           <div>
-            <p className="text-xs uppercase tracking-widest text-white/80">Numéro vital</p>
+            <p className="text-xs uppercase tracking-widest text-white">Numéro vital</p>
             <p className="text-3xl font-bold">{phone}</p>
           </div>
         </div>
-        <p className="text-sm text-white/90 mt-3">{intro}</p>
+        <p className="text-sm text-white mt-3">{intro}</p>
         <div className="grid grid-cols-2 gap-2 mt-4">
           <a href={`tel:${phone}`} className="bg-white text-slate-900 py-3 rounded-xl text-center font-semibold hover:bg-slate-100 inline-flex items-center justify-center gap-2">
             <Phone className="w-4 h-4" /> Appeler maintenant
@@ -260,9 +260,9 @@ function PoliceDetail({ onBack, pos }: { onBack: () => void; pos: any }) {
       <BackBar onBack={onBack} title="SOS Police" />
       <div className="rounded-2xl p-5 bg-gradient-to-br from-blue-700 to-blue-900 text-white shadow-md">
         <Shield className="w-9 h-9" />
-        <p className="text-xs uppercase tracking-widest text-white/80 mt-3">Numéro vital</p>
+        <p className="text-xs uppercase tracking-widest text-white mt-3">Numéro vital</p>
         <p className="text-3xl font-bold">{PHONE.police}</p>
-        <p className="text-sm text-white/90 mt-3">Signalez, géolocalisez, alertez sans vous exposer.</p>
+        <p className="text-sm text-white mt-3">Signalez, géolocalisez, alertez sans vous exposer.</p>
         <div className="grid grid-cols-2 gap-2 mt-4">
           <a href={`tel:${PHONE.police}`} className="bg-white text-slate-900 py-3 rounded-xl text-center font-semibold hover:bg-slate-100 inline-flex items-center justify-center gap-2">
             <Phone className="w-4 h-4" /> Appeler la Police

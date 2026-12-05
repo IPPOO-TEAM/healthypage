@@ -132,7 +132,7 @@ export default function ReservationScreen() {
             <ImageWithFallback src={AFR[lieu.hero]} alt={lieu.name} className="absolute inset-0 w-full h-full object-cover" />
             <div className="absolute inset-0 bg-stone-900/35" />
             <div className="absolute bottom-3 left-4 right-4 text-white">
-              <div className="text-xs opacity-90">{lieu.region}, {lieu.country}</div>
+              <div className="text-xs">{lieu.region}, {lieu.country}</div>
               <div className="font-bold tracking-tight">{lieu.name}</div>
             </div>
           </div>
@@ -295,7 +295,7 @@ export default function ReservationScreen() {
               <ImageWithFallback src={AFR[lieu.hero]} alt={lieu.name} className="absolute inset-0 w-full h-full object-cover" />
               <div className="absolute inset-0 bg-stone-900/30" />
               <div className="absolute bottom-2 left-3 right-3 text-white">
-                <div className="text-[10px] uppercase opacity-80">{lieu.region}, {lieu.country}</div>
+                <div className="text-[10px] uppercase">{lieu.region}, {lieu.country}</div>
                 <div className="font-bold text-sm">{lieu.name}</div>
               </div>
             </div>

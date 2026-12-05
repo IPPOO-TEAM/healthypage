@@ -89,17 +89,17 @@ export default function ParrainageScreen({ onBack }: Props) {
           className="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-overlay pointer-events-none"
         />
         <div className="relative">
-          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
             <ArrowLeft className="w-5 h-5" /> Retour
           </button>
           <div className="flex items-center gap-3 mb-3">
             <div className="bg-white/20 p-3 rounded-2xl"><HandHeart className="w-7 h-7" /></div>
             <div>
               <h2 className="text-2xl font-bold">Parrainage solidaire</h2>
-              <p className="text-sm text-white/85">Aujourd'hui pour toi, demain pour moi</p>
+              <p className="text-sm text-white">Aujourd'hui pour toi, demain pour moi</p>
             </div>
           </div>
-          <p className="text-sm text-white/90 leading-relaxed">
+          <p className="text-sm text-white leading-relaxed">
             Chaque adhérent peut parrainer 2 personnes vulnérables qui bénéficieront du même panier de soins, sans surcoût, grâce au Fonds de solidarité.
           </p>
         </div>

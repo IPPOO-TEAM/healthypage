@@ -211,7 +211,7 @@ export default function NutritionScreen({ onBack }: Props) {
           <button onClick={onBack} className="w-10 h-10 rounded-full bg-white/80 backdrop-blur flex items-center justify-center text-slate-800 shadow-sm">
             <ArrowLeft className="w-4 h-4" />
           </button>
-          <span className="text-[11px] font-semibold tracking-[0.18em] text-amber-700/80 uppercase">Healthy · Nutrition</span>
+          <span className="text-[11px] font-semibold tracking-[0.18em] text-amber-700 uppercase">Healthy · Nutrition</span>
           <div className="w-10 h-10 rounded-full bg-white/80 backdrop-blur flex items-center justify-center text-orange-600 shadow-sm">
             <Apple className="w-4 h-4" />
           </div>
@@ -256,7 +256,7 @@ export default function NutritionScreen({ onBack }: Props) {
             <h3 className="text-slate-900">Mon corps, mes nutriments</h3>
             <p className="text-xs text-slate-600 mt-0.5">Ce que chaque groupe apporte à votre organisme</p>
           </div>
-          <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-emerald-700/80">Holistique</span>
+          <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-emerald-700">Holistique</span>
         </div>
         <div className="grid grid-cols-5 gap-3 items-center">
           <div className="col-span-2 relative h-44 rounded-2xl overflow-hidden bg-gradient-to-b from-emerald-100 to-lime-100">
@@ -983,7 +983,7 @@ function MenusTab({ profile }: { profile: NutritionProfile }) {
         <div className="bg-white/20 p-2.5 rounded-xl"><ShoppingCart className="w-5 h-5" /></div>
         <div className="flex-1 text-left">
           <p className="font-semibold">Générer ma liste de courses</p>
-          <p className="text-xs text-white/80">Ingrédients de la semaine, regroupés par catégorie</p>
+          <p className="text-xs text-white">Ingrédients de la semaine, regroupés par catégorie</p>
         </div>
       </button>
       <AnimatePresence>{showShopping && <ShoppingListModal menu={list} onClose={() => setShowShopping(false)} />}</AnimatePresence>

@@ -72,9 +72,9 @@ export default function DashboardProScreen({ proId, onLogout, onOpenPatient }: P
               <div className="bg-white/20 p-2.5 rounded-2xl"><Stethoscope className="w-6 h-6" /></div>
             )}
             <div>
-              <p className="text-xs text-white/80 uppercase tracking-widest">Espace Praticien</p>
+              <p className="text-xs text-white uppercase tracking-widest">Espace Praticien</p>
               <h1 className="font-bold text-lg">{pro?.name ?? 'Praticien'}</h1>
-              <p className="text-xs text-white/80">{pro?.specialty ?? ', '}</p>
+              <p className="text-xs text-white">{pro?.specialty ?? ', '}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">

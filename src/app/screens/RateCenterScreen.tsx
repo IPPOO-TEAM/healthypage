@@ -76,23 +76,23 @@ export default function RateCenterScreen({ centerId, onBack }: Props) {
   return (
     <div className="space-y-4">
       <div className="rounded-3xl shadow-lg bg-gradient-to-br from-teal-700 via-teal-600 to-cyan-600 p-6 text-white">
-        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
           <ArrowLeft className="w-5 h-5" /> Retour
         </button>
         <div className="flex items-center gap-3">
           <div className="bg-white/20 p-3 rounded-2xl"><Star className="w-7 h-7 fill-white" /></div>
           <div>
             <h2 className="text-2xl font-bold">Noter & avis</h2>
-            <p className="text-sm text-white/85">{center?.name ?? 'Centre'}</p>
+            <p className="text-sm text-white">{center?.name ?? 'Centre'}</p>
           </div>
         </div>
         <div className="mt-4 flex items-center gap-3">
           <div className="bg-white/15 backdrop-blur rounded-2xl px-4 py-2.5 inline-flex items-center gap-2">
             <Star className="w-5 h-5 fill-white" />
             <span className="text-lg font-bold">{avg.toFixed(1)}</span>
-            <span className="text-xs text-white/80">/ 5</span>
+            <span className="text-xs text-white">/ 5</span>
           </div>
-          <p className="text-sm text-white/90">{reviews.length} avis patients</p>
+          <p className="text-sm text-white">{reviews.length} avis patients</p>
         </div>
       </div>
 

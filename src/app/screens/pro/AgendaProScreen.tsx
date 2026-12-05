@@ -157,9 +157,9 @@ export default function AgendaProScreen({ proId }: Props) {
           <div className="flex items-center gap-3">
             <div className="bg-white/20 p-2.5 rounded-2xl"><Calendar className="w-6 h-6" /></div>
             <div>
-              <p className="text-xs text-white/80 uppercase tracking-widest">Agenda</p>
+              <p className="text-xs text-white uppercase tracking-widest">Agenda</p>
               <h1 className="font-bold text-lg">Semaine</h1>
-              <p className="text-xs text-white/80">{weekRange}</p>
+              <p className="text-xs text-white">{weekRange}</p>
             </div>
           </div>
           <button
@@ -302,7 +302,7 @@ export default function AgendaProScreen({ proId }: Props) {
                             : 'bg-gradient-to-br from-blue-600 to-indigo-600'
                         }`}>
                           <p className="text-[9px] font-semibold truncate leading-tight">{slot.patient}</p>
-                          <p className="text-[8px] opacity-80 truncate">{slot.motif}</p>
+                          <p className="text-[8px] truncate">{slot.motif}</p>
                         </div>
                       )}
                     </button>

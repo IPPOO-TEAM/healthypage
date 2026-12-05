@@ -101,7 +101,7 @@ export default function FondsScreen({ onBack }: { onBack: () => void }) {
             </button>
             <div className="text-white">
               <h1 className="text-xl font-bold flex items-center gap-2"><Wallet className="w-5 h-5" /> Fonds & cotisations</h1>
-              <p className="text-xs text-teal-50/95 mt-0.5">Solidarité, transparence, gouvernance partagée</p>
+              <p className="text-xs text-teal-50 mt-0.5">Solidarité, transparence, gouvernance partagée</p>
             </div>
           </div>
         </div>
@@ -163,7 +163,7 @@ export default function FondsScreen({ onBack }: { onBack: () => void }) {
         {tab === "solidarite" && (
           <>
             <section className="bg-gradient-to-br from-teal-600 to-cyan-600 rounded-2xl p-5 text-white">
-              <div className="text-xs opacity-80 mb-1">Fonds collectif (T1 2026)</div>
+              <div className="text-xs mb-1">Fonds collectif (T1 2026)</div>
               <div className="text-2xl">{COLLECTE.toLocaleString()} FCFA</div>
               <div className="flex items-center gap-3 mt-3 text-xs">
                 <Users className="w-4 h-4" /> {BENEFICIAIRES.toLocaleString()} bénéficiaires soutenus

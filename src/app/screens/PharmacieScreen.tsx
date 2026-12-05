@@ -228,14 +228,14 @@ export default function PharmacieScreen({ onBack }: { onBack: () => void }) {
         <ImageWithFallback src="https://images.unsplash.com/photo-1765031092161-a9ebe556117e?w=1080" alt="Pharmacie" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-teal-700/90 via-teal-600/80 to-cyan-600/70"></div>
         <div className="relative p-6 text-white">
-          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
             <ArrowLeft className="w-5 h-5" /> Retour
           </button>
-          <div className="flex items-center gap-2 text-white/90 text-sm">
+          <div className="flex items-center gap-2 text-white text-sm">
             <Pill className="w-5 h-5" /> Pharmacie double pôle
           </div>
           <h2 className="text-2xl font-bold mt-1">Pharmacie</h2>
-          <p className="text-sm text-white/85 mt-1">Physique, virtuel & récupération solidaire</p>
+          <p className="text-sm text-white mt-1">Physique, virtuel & récupération solidaire</p>
         </div>
       </div>
 
@@ -421,7 +421,7 @@ export default function PharmacieScreen({ onBack }: { onBack: () => void }) {
           <>
             <section className="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl p-4 text-white">
               <div className="flex items-center gap-2 mb-2"><Recycle className="w-5 h-5" /><h2>Reclassification solidaire</h2></div>
-              <p className="text-sm opacity-90">Donnez vos médicaments inutilisés (emballage intact, péremption suffisante). Tri certifié, redistribution au Fonds de solidarité médicale.</p>
+              <p className="text-sm">Donnez vos médicaments inutilisés (emballage intact, péremption suffisante). Tri certifié, redistribution au Fonds de solidarité médicale.</p>
               <div className="grid grid-cols-3 gap-2 mt-3 text-xs">
                 <div className="bg-white/15 rounded-lg p-2"><div className="opacity-75">Reçus</div><div className="text-base">{stats.total}</div></div>
                 <div className="bg-white/15 rounded-lg p-2"><div className="opacity-75">Validés</div><div className="text-base">{stats.valides}</div></div>
@@ -455,7 +455,7 @@ export default function PharmacieScreen({ onBack }: { onBack: () => void }) {
               </ul>
             )}
 
-            <p className="text-xs text-emerald-700/70 px-2 italic">« Chaque comprimé récupéré et contrôlé devient un acte de partage maîtrisé. »</p>
+            <p className="text-xs text-emerald-700 px-2 italic">« Chaque comprimé récupéré et contrôlé devient un acte de partage maîtrisé. »</p>
           </>
         )}
 
@@ -466,7 +466,7 @@ export default function PharmacieScreen({ onBack }: { onBack: () => void }) {
                 <Sparkles className="w-5 h-5" />
                 <h3 className="font-semibold">Optimiser le coût de vos médicaments</h3>
               </div>
-              <p className="text-xs text-white/90">Génériques équivalents, alternatives locales et comparaison entre pharmacies du réseau.</p>
+              <p className="text-xs text-white">Génériques équivalents, alternatives locales et comparaison entre pharmacies du réseau.</p>
             </div>
 
             <ul className="space-y-3">
@@ -517,7 +517,7 @@ export default function PharmacieScreen({ onBack }: { onBack: () => void }) {
                 );
               })}
             </ul>
-            <p className="text-xs text-teal-700/70 px-2 italic">« Le médicament juste, au prix juste : un droit du patient africain. »</p>
+            <p className="text-xs text-teal-700 px-2 italic">« Le médicament juste, au prix juste : un droit du patient africain. »</p>
           </>
         )}
       </div>

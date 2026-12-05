@@ -25,14 +25,14 @@ export default function ConseilsPersonnalisesScreen({ onBack, onNavigate }: Prop
         <ImageWithFallback src="https://images.unsplash.com/photo-1758885428976-dd612a7f3046?w=1080&q=80" alt="" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-teal-700/90 via-teal-600/80 to-cyan-600/70"></div>
         <div className="relative">
-        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
           <ArrowLeft className="w-5 h-5" /> Retour
         </button>
         <div className="flex items-center gap-3">
           <div className="bg-white/20 p-3 rounded-2xl"><Sparkles className="w-7 h-7" /></div>
           <div>
             <h2 className="text-2xl font-bold">Conseils personnalisés</h2>
-            <p className="text-sm text-white/85">Recommandations IA basées sur vos données</p>
+            <p className="text-sm text-white">Recommandations IA basées sur vos données</p>
           </div>
         </div>
         </div>

@@ -99,7 +99,7 @@ export default function NotificationsScreen({ onBack }: Props) {
         className="relative overflow-hidden rounded-3xl shadow-lg bg-gradient-to-br from-teal-700 via-teal-600 to-cyan-600 p-6 text-white">
         <ImageWithFallback src="https://images.unsplash.com/photo-1614023342667-6f060e9d1e04?w=1080&q=80" alt="" className="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-overlay pointer-events-none" />
         <div className="relative">
-        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
           <ArrowLeft className="w-5 h-5" /> Retour
         </button>
         <div className="flex items-center justify-between">
@@ -114,7 +114,7 @@ export default function NotificationsScreen({ onBack }: Props) {
             </div>
             <div>
               <h2 className="text-2xl font-bold">Notifications</h2>
-              <p className="text-sm text-white/85">{unread} non lues</p>
+              <p className="text-sm text-white">{unread} non lues</p>
               {rdvProposed > 0 && (
                 <span className="mt-1 inline-flex items-center gap-1 bg-amber-400/30 border border-amber-200 text-amber-50 text-xs px-2 py-0.5 rounded-full">
                   <Calendar className="w-3 h-3" /> {rdvProposed} RDV à confirmer
@@ -181,7 +181,7 @@ export default function NotificationsScreen({ onBack }: Props) {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
-                      <h4 className={`font-semibold text-gray-900 ${!n.read ? '' : 'opacity-80'}`}>{n.title}</h4>
+                      <h4 className={`font-semibold text-gray-900 ${!n.read ? '' : ''}`}>{n.title}</h4>
                       {n.urgent && <AlertCircle className="w-4 h-4 text-red-500 flex-shrink-0" />}
                       {!n.read && n.type === 'rdv' && (
                         <span className="bg-amber-100 text-amber-800 text-[10px] font-semibold px-2 py-0.5 rounded-full">

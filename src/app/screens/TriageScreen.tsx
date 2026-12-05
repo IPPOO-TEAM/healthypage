@@ -233,7 +233,7 @@ export default function TriageScreen({ onBack }: Props) {
             <p className="text-[11px] uppercase tracking-widest font-semibold">Triage IA · Claude</p>
           </div>
           <h3 className="font-bold text-base">Décrivez vos symptômes</h3>
-          <p className="text-xs text-white/80 mb-3">L'IA propose une orientation et la spécialité adaptée. Pas un diagnostic.</p>
+          <p className="text-xs text-white mb-3">L'IA propose une orientation et la spécialité adaptée. Pas un diagnostic.</p>
           <textarea
             value={aiText}
             onChange={(e) => setAiText(e.target.value)}
@@ -341,7 +341,7 @@ export default function TriageScreen({ onBack }: Props) {
             <div className="flex items-center gap-2 text-xs font-semibold text-amber-900 dark:text-amber-200 mb-1">
               <AlertTriangle className="w-4 h-4" /> Drapeaux rouges, {symptom.label}
             </div>
-            <ul className="text-xs text-amber-800 dark:text-amber-200/90 space-y-0.5 ml-5 list-disc">
+            <ul className="text-xs text-amber-800 dark:text-amber-200 space-y-0.5 ml-5 list-disc">
               {symptom.redFlags.map(f => <li key={f}>{f}</li>)}
             </ul>
             <p className="text-[11px] mt-1.5 text-amber-700 dark:text-amber-300">Si l'un de ces signes est présent, appelez immédiatement le 166.</p>
@@ -409,7 +409,7 @@ export default function TriageScreen({ onBack }: Props) {
               <ShieldAlert className="w-7 h-7 animate-pulse" />
               <div className="flex-1">
                 <div className="font-bold">Escalade automatique au SAMU</div>
-                <div className="text-xs text-white/90">Appel du 166 dans <span className="font-bold">{autoCall}s</span>, annulez si erreur.</div>
+                <div className="text-xs text-white">Appel du 166 dans <span className="font-bold">{autoCall}s</span>, annulez si erreur.</div>
               </div>
               <button onClick={() => setAutoCall(null)} className="px-3 py-1.5 rounded-full bg-white text-red-700 text-xs font-semibold">Annuler</button>
             </motion.div>
@@ -475,7 +475,7 @@ function ResultCard({ level, onAction, onRestart }: { level: Level; onAction: (t
           </div>
           <div>
             <h2 className="font-bold text-lg">{cfg.title}</h2>
-            <p className="text-sm text-white/90">{cfg.subtitle}</p>
+            <p className="text-sm text-white">{cfg.subtitle}</p>
           </div>
         </div>
       </div>

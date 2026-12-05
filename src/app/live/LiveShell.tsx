@@ -19,7 +19,7 @@ export default function LiveShell() {
       <div className="min-h-screen bg-[#0B1220] text-white">
         <div className="sticky top-0 z-20 bg-[#0B1220]/95 backdrop-blur border-b border-white/10">
           <div className="px-4 h-12 flex items-center justify-between gap-2">
-            <button onClick={() => navigate('/patient/home')} className="text-xs font-bold tracking-widest text-white/60 hover:text-white shrink-0">← HEALTHY PAGE</button>
+            <button onClick={() => navigate('/patient/home')} className="text-xs font-bold tracking-widest text-white hover:text-white shrink-0">← HEALTHY PAGE</button>
             <div className="inline-flex items-center gap-1.5 text-rose-400">
               <Tv2 className="w-4 h-4" />
               <span className="font-black tracking-wide">LIVE</span>
@@ -45,7 +45,7 @@ export default function LiveShell() {
               <NavLink key={to} to={to} end={end}
                 className={({ isActive }) =>
                   `flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-bold transition ${
-                    isActive ? 'text-rose-400' : 'text-white/50 hover:text-white/80'
+                    isActive ? 'text-rose-400' : 'text-white hover:text-white'
                   }`
                 }>
                 <Icon className="w-5 h-5" />

@@ -551,7 +551,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
         <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/5 to-transparent" />
 
         <div className="relative h-full max-w-[1440px] mx-auto px-5 sm:px-10 flex flex-col justify-end pb-16 sm:pb-20">
-          <p className="text-[11px] tracking-[0.45em] uppercase text-white/75">Zoun-Min</p>
+          <p className="text-[11px] tracking-[0.45em] uppercase text-white">Zoun-Min</p>
           <p className="mt-3 max-w-[20rem] text-[15px] leading-snug text-white">
             Les forêts de vie, les plantes de grandes vertus et les ressources naturelles au service du bien-être humain
           </p>
@@ -564,7 +564,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
                   onFocus={() => { setSlide(i); setPaused(true); }}
                   onBlur={() => setPaused(false)}
                   aria-pressed={i === slide}
-                  className={`block text-left uppercase font-extralight leading-[0.98] tracking-[-0.01em] text-[2.6rem] sm:text-7xl lg:text-[5.6rem] transition-colors duration-500 ${i === slide ? 'text-white' : 'text-white/35 hover:text-white/70'}`}
+                  className={`block text-left uppercase leading-[0.98] tracking-[-0.01em] text-[2.6rem] sm:text-7xl lg:text-[5.6rem] text-white ${i === slide ? 'font-normal underline decoration-1 underline-offset-[0.12em]' : 'font-extralight'}`}
                 >
                   {sl.word}
                 </button>
@@ -577,11 +577,11 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
         <div className="absolute bottom-6 right-5 sm:right-28 hidden sm:flex flex-col items-end gap-2.5 text-right text-white max-w-[min(26rem,40vw)]">
           <Link to={s.href} className="group/fiche inline-flex items-baseline gap-2 text-sm">
             <span className="font-semibold underline-offset-4 group-hover/fiche:underline">{s.name}</span>
-            <em className="text-white/75">{s.latin}</em>
+            <em className="text-white">{s.latin}</em>
             <ArrowUpRight strokeWidth={1.5} className="self-center w-4 h-4 transition-transform duration-300 group-hover/fiche:-translate-y-0.5 group-hover/fiche:translate-x-0.5" aria-hidden />
           </Link>
-          <span className="text-xs text-white/75">{s.sub}</span>
-          <PhotoCredit credit={s.credit} className="!text-[10px] text-white/55 hover:text-white" />
+          <span className="text-xs text-white">{s.sub}</span>
+          <PhotoCredit credit={s.credit} className="!text-[10px] text-white hover:text-white" />
           <span className="mt-1 flex gap-1.5" aria-hidden>
             {SLIDES.map((sl, i) => <span key={sl.word} className={`h-px transition-all duration-500 ${i === slide ? 'w-8 bg-white' : 'w-4 bg-white/40'}`} />)}
           </span>
@@ -590,12 +590,12 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
         <div className="sm:hidden absolute top-4 right-5 left-5 flex flex-col items-end gap-1 text-right text-white">
           <Link to={s.href} className="inline-flex items-baseline gap-1.5 text-[13px]">
             <span className="font-semibold">{s.name}</span>
-            <em className="text-white/75">{s.latin}</em>
+            <em className="text-white">{s.latin}</em>
             <ArrowUpRight strokeWidth={1.5} className="self-center w-3.5 h-3.5" aria-hidden />
           </Link>
-          <PhotoCredit credit={s.credit} className="!text-[10px] text-white/60" />
+          <PhotoCredit credit={s.credit} className="!text-[10px] text-white" />
         </div>
-        <button onClick={() => goTo('introduction')} aria-label="Faire défiler vers le contenu" className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden lg:block text-white/80 hover:text-white">
+        <button onClick={() => goTo('introduction')} aria-label="Faire défiler vers le contenu" className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden lg:block text-white hover:text-white">
           <Mouse strokeWidth={1.1} className="w-7 h-7 animate-bounce [animation-duration:2.4s]" />
         </button>
       </section>
@@ -608,7 +608,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
               key={sec.id}
               onClick={() => goTo(sec.id)}
               aria-current={active === sec.id ? 'true' : undefined}
-              className={`shrink-0 py-3.5 text-[13px] border-b transition-colors ${active === sec.id ? 'border-[var(--ink)] text-[var(--ink)]' : 'border-transparent text-[color-mix(in_srgb,var(--ink)_55%,transparent)] hover:text-[var(--ink)]'}`}
+              className={`shrink-0 py-3.5 text-[13px] border-b transition-colors ${active === sec.id ? 'border-[var(--ink)] text-[var(--ink)]' : 'border-transparent text-[var(--ink)] hover:text-[var(--ink)]'}`}
             >
               {sec.label}
             </button>
@@ -699,10 +699,10 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
                 <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/0 to-black/70" />
                 <h3 className="absolute top-6 left-6 right-6 text-[17px] font-medium leading-snug">{p.title}</h3>
                 <div className="absolute bottom-6 left-6 right-6">
-                  <p className="text-sm leading-relaxed text-white/90 max-w-xs">{p.text}</p>
+                  <p className="text-sm leading-relaxed text-white max-w-xs">{p.text}</p>
                   <MoveRight strokeWidth={1} className="mt-5 w-8 h-8 transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden />
                 </div>
-                {p.credit && <PhotoCredit credit={p.credit} className="absolute bottom-2 right-3 max-w-[70%] text-right !text-[10px] text-white/60 hover:text-white" />}
+                {p.credit && <PhotoCredit credit={p.credit} className="absolute bottom-2 right-3 max-w-[70%] text-right !text-[10px] text-white hover:text-white" />}
               </article>
             ))}
           </div>
@@ -740,11 +740,11 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
           {/* Nuancier botanique */}
           <div className="mt-16 sm:mt-20 grid lg:grid-cols-[13rem_1fr] gap-8 lg:gap-0">
             <aside className="lg:border-r lg:border-[color-mix(in_srgb,var(--ink)_25%,transparent)] lg:pr-8 lg:mr-8">
-              <p className="text-sm text-[color-mix(in_srgb,var(--ink)_50%,transparent)]">Ressources</p>
+              <p className="text-sm text-[var(--ink)]">Ressources</p>
               <ul className="mt-4 flex lg:flex-col gap-x-6 gap-y-2.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {RES_FILTERS.map((f) => (
                   <li key={f} className="shrink-0">
-                    <button onClick={() => setResFilter(f)} aria-pressed={resFilter === f} className={`text-[15px] transition-colors ${resFilter === f ? 'font-semibold text-[var(--ink)]' : 'text-[color-mix(in_srgb,var(--ink)_65%,transparent)] hover:text-[var(--ink)]'}`}>
+                    <button onClick={() => setResFilter(f)} aria-pressed={resFilter === f} className={`text-[15px] transition-colors ${resFilter === f ? 'font-semibold text-[var(--ink)]' : 'text-[var(--ink)] hover:text-[var(--ink)]'}`}>
                       {f}
                     </button>
                   </li>
@@ -760,8 +760,8 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
                     <div className={`relative aspect-[1/2] overflow-hidden ${IMG_BG}`}>
                       <ImageWithFallback src={r.img} alt={r.alt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] hover:scale-105" />
                     </div>
-                    <p className="mt-2.5 text-xs text-[color-mix(in_srgb,var(--ink)_55%,transparent)]">{r.note}</p>
-                    {r.credit && <PhotoCredit credit={r.credit} className="block mt-1 !text-[10px] text-[color-mix(in_srgb,var(--ink)_45%,transparent)]" />}
+                    <p className="mt-2.5 text-xs text-[var(--ink)]">{r.note}</p>
+                    {r.credit && <PhotoCredit credit={r.credit} className="block mt-1 !text-[10px] text-[var(--ink)]" />}
                     <div className="mt-3"><TextLink onClick={openLibrary}>Voir l’almanach</TextLink></div>
                   </figure>
                 ))}
@@ -781,7 +781,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
             <ol className="lg:col-span-8 grid sm:grid-cols-2 gap-x-10">
               {HERITAGE_AXES.map((a, i) => (
                 <li key={a} className="flex gap-6 border-t border-[color-mix(in_srgb,var(--ink)_15%,transparent)] py-5">
-                  <span className="text-sm tabular-nums text-[color-mix(in_srgb,var(--ink)_45%,transparent)] pt-0.5">{pad(i + 1)}</span>
+                  <span className="text-sm tabular-nums text-[var(--ink)] pt-0.5">{pad(i + 1)}</span>
                   <span className="text-[15px] leading-relaxed">{a}</span>
                 </li>
               ))}
@@ -816,9 +816,9 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
                   <ImageWithFallback src={r.img} alt={r.alt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] group-hover:scale-105" />
                   <div className={`absolute inset-0 transition-colors duration-500 ${open ? 'bg-[#2b2b2a]/90' : 'bg-gradient-to-b from-black/55 via-black/10 to-black/35'}`} />
                   <div className="absolute inset-0 p-6 flex flex-col">
-                    <p className="text-sm text-white/85">Axe {pad(i + 1)}</p>
+                    <p className="text-sm text-white">Axe {pad(i + 1)}</p>
                     <h3 className="mt-3 uppercase font-light text-[1.55rem] leading-[1.08] max-w-[15ch]">{r.title}</h3>
-                    <p className={`mt-4 text-sm leading-relaxed text-white/90 transition-all duration-500 ${open ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 pointer-events-none'}`} aria-hidden={!open}>
+                    <p className={`mt-4 text-sm leading-relaxed text-white transition-all duration-500 ${open ? 'opacity-100 translate-y-0' : 'translate-y-3 pointer-events-none'}`} aria-hidden={!open}>
                       {r.text}
                     </p>
                     <div className="mt-auto flex items-center justify-between">
@@ -877,7 +877,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
             <div className="lg:col-span-8 grid sm:grid-cols-2 gap-x-10">
               {NUTRITION.map((n, i) => (
                 <div key={n.title} className="border-t border-[color-mix(in_srgb,var(--ink)_15%,transparent)] py-6">
-                  <p className="text-sm tabular-nums text-[color-mix(in_srgb,var(--ink)_45%,transparent)]">{pad(i + 1)}</p>
+                  <p className="text-sm tabular-nums text-[var(--ink)]">{pad(i + 1)}</p>
                   <h4 className="mt-2 text-[17px] font-medium">{n.title}</h4>
                   <p className={`mt-2 ${BODY}`}>{n.text}</p>
                 </div>
@@ -903,7 +903,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
           <p className="mt-14 max-w-3xl uppercase font-light text-xl sm:text-[1.6rem] leading-snug">
             Notre ambition est de favoriser une alimentation diversifiée, culturellement enracinée et adaptée aux ressources disponibles dans chaque environnement.
           </p>
-          <p className="mt-4 text-xs text-[color-mix(in_srgb,var(--ink)_55%,transparent)]">Toute formulation ou complément fait l’objet d’une évaluation préalable de sa sécurité, de son intérêt nutritionnel et de sa conformité réglementaire.</p>
+          <p className="mt-4 text-xs text-[var(--ink)]">Toute formulation ou complément fait l’objet d’une évaluation préalable de sa sécurité, de son intérêt nutritionnel et de sa conformité réglementaire.</p>
         </div>
       </section>
 
@@ -989,7 +989,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
                   onChange={(e) => setHectares(+e.target.value)}
                   className="mt-7 w-full accent-[var(--ink)] cursor-pointer"
                 />
-                <div className="mt-2 flex justify-between text-xs text-[color-mix(in_srgb,var(--ink)_50%,transparent)]"><span>0,5 ha</span><span>20 ha</span></div>
+                <div className="mt-2 flex justify-between text-xs text-[var(--ink)]"><span>0,5 ha</span><span>20 ha</span></div>
               </div>
               <div className="mt-8 border-t border-[color-mix(in_srgb,var(--ink)_15%,transparent)] pt-8 flex flex-wrap items-center justify-between gap-4">
                 <span className="text-[15px]">Part consacrée aux plantations botaniques</span>
@@ -1001,20 +1001,20 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
               </div>
               <div className="mt-8 grid sm:grid-cols-2 border-t border-[color-mix(in_srgb,var(--ink)_15%,transparent)]">
                 <div className="pt-8 sm:pr-8">
-                  <p className="text-sm text-[color-mix(in_srgb,var(--ink)_60%,transparent)]">Surface botanique</p>
+                  <p className="text-sm text-[var(--ink)]">Surface botanique</p>
                   <p className="mt-2 font-extralight text-5xl sm:text-6xl tabular-nums leading-none">{nf(m2)} m²</p>
-                  <p className="mt-2 text-sm text-[color-mix(in_srgb,var(--ink)_60%,transparent)]">soit {nf(m2 / 100)} ares</p>
+                  <p className="mt-2 text-sm text-[var(--ink)]">soit {nf(m2 / 100)} ares</p>
                 </div>
                 <div className="pt-8 sm:pl-8 sm:border-l border-[color-mix(in_srgb,var(--ink)_15%,transparent)]">
-                  <p className="text-sm text-[color-mix(in_srgb,var(--ink)_60%,transparent)]">Fourchette du programme</p>
+                  <p className="text-sm text-[var(--ink)]">Fourchette du programme</p>
                   <p className="mt-2 font-light text-2xl tabular-nums">{nf(Math.round(area * 0.05))} – {nf(Math.round(area * 0.1))} m²</p>
-                  <p className="mt-2 text-sm text-[color-mix(in_srgb,var(--ink)_60%,transparent)]">entre 5 % et 10 % de {nf(hectares)} ha</p>
+                  <p className="mt-2 text-sm text-[var(--ink)]">entre 5 % et 10 % de {nf(hectares)} ha</p>
                 </div>
               </div>
-              <p className="mt-8 text-xs text-[color-mix(in_srgb,var(--ink)_55%,transparent)]">Exemple du programme : pour 2 hectares, 5 % représentent 1 000 m² et 10 % représentent 2 000 m² consacrés aux plantations botaniques.</p>
+              <p className="mt-8 text-xs text-[var(--ink)]">Exemple du programme : pour 2 hectares, 5 % représentent 1 000 m² et 10 % représentent 2 000 m² consacrés aux plantations botaniques.</p>
             </div>
             <div className="lg:col-span-5">
-              <p className="text-sm text-[color-mix(in_srgb,var(--ink)_60%,transparent)]">Visualisation de la parcelle · 1 case = 1 %</p>
+              <p className="text-sm text-[var(--ink)]">Visualisation de la parcelle · 1 case = 1 %</p>
               <div className="mt-4 grid grid-cols-10 gap-[3px] aspect-square" role="img" aria-label={`${share} cases sur 100 consacrées aux plantations botaniques`}>
                 {Array.from({ length: 100 }).map((_, i) => (
                   <span key={i} className={`transition-colors duration-500 ${i < share ? 'bg-[#4d6b2f]' : 'bg-white/80'}`} />
@@ -1036,7 +1036,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
               <ul className="mt-7">
                 {SPECIES.map((sp) => (
                   <li key={sp} className="flex gap-4 border-t border-[color-mix(in_srgb,var(--ink)_15%,transparent)] py-3.5 text-[15px]">
-                    <span className="text-[color-mix(in_srgb,var(--ink)_40%,transparent)]">—</span>{sp}
+                    <span className="text-[var(--ink)]">—</span>{sp}
                   </li>
                 ))}
               </ul>
@@ -1070,7 +1070,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
                 aria-selected={profile === p.id}
                 aria-controls="profil-panel"
                 onClick={() => setProfile(p.id)}
-                className={`shrink-0 pb-3.5 -mb-px border-b text-[15px] transition-colors ${profile === p.id ? 'border-[var(--ink)] text-[var(--ink)]' : 'border-transparent text-[color-mix(in_srgb,var(--ink)_55%,transparent)] hover:text-[var(--ink)]'}`}
+                className={`shrink-0 pb-3.5 -mb-px border-b text-[15px] transition-colors ${profile === p.id ? 'border-[var(--ink)] text-[var(--ink)]' : 'border-transparent text-[var(--ink)] hover:text-[var(--ink)]'}`}
               >
                 {p.tab}
               </button>
@@ -1116,14 +1116,14 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[color-mix(in_srgb,var(--ink)_20%,transparent)]">
               <div className="flex gap-7 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {LIBRARY_FILTERS.map((f) => (
-                  <button key={f} onClick={() => setLibFilter(f)} aria-pressed={libFilter === f} className={`shrink-0 pb-3.5 -mb-px border-b text-[15px] transition-colors ${libFilter === f ? 'border-[var(--ink)] text-[var(--ink)]' : 'border-transparent text-[color-mix(in_srgb,var(--ink)_55%,transparent)] hover:text-[var(--ink)]'}`}>
+                  <button key={f} onClick={() => setLibFilter(f)} aria-pressed={libFilter === f} className={`shrink-0 pb-3.5 -mb-px border-b text-[15px] transition-colors ${libFilter === f ? 'border-[var(--ink)] text-[var(--ink)]' : 'border-transparent text-[var(--ink)] hover:text-[var(--ink)]'}`}>
                     {f}
                   </button>
                 ))}
               </div>
               <label className="relative lg:w-96 mb-4 [--ink:#22324b] text-[var(--ink)]">
                 <span className="sr-only">Rechercher dans la bibliothèque botanique</span>
-                <Search strokeWidth={1.5} className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[color-mix(in_srgb,var(--ink)_50%,transparent)]" />
+                <Search strokeWidth={1.5} className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--ink)]" />
                 <input
                   ref={searchRef}
                   value={query}
@@ -1137,17 +1137,17 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
               {fiches.map((f) => (
                 <article key={f.latin} className="[--paper:#f8f5ee] [--ink:#22324b] bg-[var(--paper)] text-[var(--ink)] p-6 flex flex-col animate-in fade-in duration-300">
                   <div className="flex items-start justify-between gap-3">
-                    <span className="text-xs text-[color-mix(in_srgb,var(--ink)_55%,transparent)]">{f.cat}</span>
+                    <span className="text-xs text-[var(--ink)]">{f.cat}</span>
                     <span className={`text-[11px] px-2 py-0.5 whitespace-nowrap ${f.status === 'Documentée' ? 'border border-[color-mix(in_srgb,var(--ink)_30%,transparent)]' : 'bg-[#f2e56f] text-[#2b2b2a]'}`}>
                       {f.status === 'Documentée' ? 'Fiche documentée' : 'En cours de documentation'}
                     </span>
                   </div>
                   <h3 className="mt-10 uppercase font-light text-[1.7rem] leading-none">{f.name}</h3>
-                  <p className="mt-2 text-sm italic text-[color-mix(in_srgb,var(--ink)_60%,transparent)]">{f.latin}</p>
+                  <p className="mt-2 text-sm italic text-[var(--ink)]">{f.latin}</p>
                   <dl className="mt-7 text-sm">
-                    <div className="flex justify-between gap-4 border-t border-[color-mix(in_srgb,var(--ink)_10%,transparent)] py-2.5"><dt className="text-[color-mix(in_srgb,var(--ink)_50%,transparent)]">Famille</dt><dd className="text-right">{f.family}</dd></div>
-                    <div className="flex justify-between gap-4 border-t border-[color-mix(in_srgb,var(--ink)_10%,transparent)] py-2.5"><dt className="text-[color-mix(in_srgb,var(--ink)_50%,transparent)]">Territoire</dt><dd className="text-right">{f.territory}</dd></div>
-                    <div className="border-t border-[color-mix(in_srgb,var(--ink)_10%,transparent)] pt-2.5"><dt className="text-[color-mix(in_srgb,var(--ink)_50%,transparent)]">Usages traditionnels documentés</dt><dd className="mt-1">{f.uses}</dd></div>
+                    <div className="flex justify-between gap-4 border-t border-[color-mix(in_srgb,var(--ink)_10%,transparent)] py-2.5"><dt className="text-[var(--ink)]">Famille</dt><dd className="text-right">{f.family}</dd></div>
+                    <div className="flex justify-between gap-4 border-t border-[color-mix(in_srgb,var(--ink)_10%,transparent)] py-2.5"><dt className="text-[var(--ink)]">Territoire</dt><dd className="text-right">{f.territory}</dd></div>
+                    <div className="border-t border-[color-mix(in_srgb,var(--ink)_10%,transparent)] pt-2.5"><dt className="text-[var(--ink)]">Usages traditionnels documentés</dt><dd className="mt-1">{f.uses}</dd></div>
                   </dl>
                   {FICHE_PAGES[f.name] && (
                     <Link to={`/zoun-min/plantes-medicinales/${FICHE_PAGES[f.name]}`} className="group mt-auto pt-6 inline-flex items-center gap-3 self-start border-b border-[var(--ink)] pb-1 text-sm">
@@ -1157,10 +1157,10 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
                 </article>
               ))}
               {fiches.length === 0 && (
-                <p className="sm:col-span-2 lg:col-span-4 py-10 text-center text-[15px] text-[color-mix(in_srgb,var(--ink)_60%,transparent)]">Aucune fiche ne correspond à votre recherche pour le moment.</p>
+                <p className="sm:col-span-2 lg:col-span-4 py-10 text-center text-[15px] text-[var(--ink)]">Aucune fiche ne correspond à votre recherche pour le moment.</p>
               )}
             </div>
-            <p className="mt-6 text-xs text-[color-mix(in_srgb,var(--ink)_55%,transparent)]">Les fiches présentent des usages traditionnels documentés, à titre informatif. Elles ne constituent pas un avis médical.</p>
+            <p className="mt-6 text-xs text-[var(--ink)]">Les fiches présentent des usages traditionnels documentés, à titre informatif. Elles ne constituent pas un avis médical.</p>
           </div>
         </div>
       </section>
@@ -1189,9 +1189,9 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
                   <span className="absolute top-4 left-4 text-sm tabular-nums text-white">{pad(k + 1)}</span>
                   <div className="absolute bottom-5 left-5 right-5 text-white">
-                    <p className="text-[11px] uppercase tracking-[0.16em] text-white/80">{p.regions[0]}</p>
+                    <p className="text-[11px] uppercase tracking-[0.16em] text-white">{p.regions[0]}</p>
                     <h3 className="mt-2 uppercase font-light text-[1.6rem] leading-none">{p.name}</h3>
-                    <p className="mt-1.5 text-sm italic text-white/85">{p.latin}</p>
+                    <p className="mt-1.5 text-sm italic text-white">{p.latin}</p>
                   </div>
                 </div>
                 <span className="mt-4 inline-flex items-center gap-3 self-start text-sm border-b border-[var(--ink)] pb-1">Découvrir la plante <MoveRight strokeWidth={1.25} className="w-4 h-4 transition-transform group-hover:translate-x-1" /></span>
@@ -1200,11 +1200,11 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
             {/* Carte finale : accès à toute la bibliothèque */}
             <Link to="/zoun-min/plantes-medicinales" className="group snap-start shrink-0 w-[78%] sm:w-[42%] lg:w-[calc((100%_-_3rem)/4)] flex flex-col">
               <div className="relative aspect-[4/5] flex flex-col justify-between p-6 bg-[var(--ink)] text-[var(--paper)]">
-                <span className="text-sm tabular-nums opacity-70">+{MED_PLANTS.length - FEATURED_COUNT}</span>
+                <span className="text-sm tabular-nums">+{MED_PLANTS.length - FEATURED_COUNT}</span>
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.16em] opacity-70">Toute l’Afrique</p>
+                  <p className="text-[11px] uppercase tracking-[0.16em]">Toute l’Afrique</p>
                   <p className="mt-3 uppercase font-light text-[2.2rem] leading-[0.95]">{MED_PLANTS.length} plantes<br />à explorer</p>
-                  <p className="mt-4 text-sm leading-relaxed opacity-80">Afrique de l’Ouest, centrale, de l’Est, australe, du Nord et Madagascar.</p>
+                  <p className="mt-4 text-sm leading-relaxed">Afrique de l’Ouest, centrale, de l’Est, australe, du Nord et Madagascar.</p>
                 </div>
                 <ArrowUpRight strokeWidth={1} className="w-10 h-10 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden />
               </div>
@@ -1233,7 +1233,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
                 <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/10 to-black/75" />
                 <h3 className="absolute top-6 left-6 right-6 uppercase font-extralight text-[2.3rem] sm:text-5xl leading-none tracking-[-0.01em]">{c.title}</h3>
                 <div className="absolute bottom-6 left-6 right-6">
-                  <p className="text-[15px] leading-relaxed text-white/90 max-w-xs">{c.text}</p>
+                  <p className="text-[15px] leading-relaxed text-white max-w-xs">{c.text}</p>
                   <button onClick={() => goTo(c.target)} className="group/l mt-5 inline-flex items-center gap-3 text-sm">
                     En savoir plus <MoveRight strokeWidth={1.25} className="w-6 h-6 transition-transform group-hover/l:translate-x-1" />
                   </button>
@@ -1252,7 +1252,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
         <ImageWithFallback src={IMG.canopy} alt="Canopée tropicale vue du sous-bois" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-black/45" />
         <div className="relative h-full max-w-[1440px] mx-auto px-5 sm:px-10 flex flex-col items-center justify-center text-center text-white">
-          <p className="text-[11px] tracking-[0.45em] uppercase text-white/75">Zoun-Min</p>
+          <p className="text-[11px] tracking-[0.45em] uppercase text-white">Zoun-Min</p>
           <p className="mt-6 max-w-4xl uppercase font-extralight text-[1.9rem] sm:text-5xl leading-[1.08]">
             Ensemble, faisons des ressources naturelles africaines un patrimoine vivant, documenté, préservé et valorisé.
           </p>
@@ -1302,7 +1302,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
                   </label>
                 </div>
                 <fieldset className="mt-7">
-                  <legend className="text-sm text-[color-mix(in_srgb,var(--ink)_60%,transparent)] mb-3">Je suis</legend>
+                  <legend className="text-sm text-[var(--ink)] mb-3">Je suis</legend>
                   <div className="grid sm:grid-cols-2 gap-3">
                     {PROFILES.map((p) => {
                       const checked = form.profile === p.id;
@@ -1320,7 +1320,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
                   <span className="sr-only">Message</span>
                   <textarea rows={3} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Votre territoire, vos espèces, votre projet… (facultatif)" className="w-full px-5 py-4 bg-white/75 text-[15px] placeholder:text-[color-mix(in_srgb,var(--ink)_50%,transparent)] outline-none focus:ring-1 focus:ring-[var(--ink)] resize-none" />
                 </label>
-                <label className="mt-5 flex items-start gap-3 text-xs leading-relaxed text-[color-mix(in_srgb,var(--ink)_70%,transparent)] cursor-pointer">
+                <label className="mt-5 flex items-start gap-3 text-xs leading-relaxed text-[var(--ink)] cursor-pointer">
                   <input type="checkbox" required checked={form.consent} onChange={(e) => setForm({ ...form, consent: e.target.checked })} className="mt-0.5 accent-[var(--ink)]" />
                   J’accepte que mes informations soient utilisées uniquement pour être recontacté(e) au sujet de ZOUN-MIN.
                 </label>

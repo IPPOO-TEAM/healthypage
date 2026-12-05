@@ -138,14 +138,14 @@ export default function CoffreFortScreen({ onBack }: Props) {
         <div className="flex items-center justify-between">
           <button onClick={onBack} className="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center"><ArrowLeft className="w-5 h-5" /></button>
           <div className="text-right">
-            <p className="text-[10px] uppercase tracking-widest opacity-80">Confidentiel</p>
+            <p className="text-[10px] uppercase tracking-widest">Confidentiel</p>
             <h1 className="font-bold text-lg">Coffre-fort</h1>
           </div>
         </div>
         <div className="mt-3 inline-flex items-center gap-2 bg-white/15 px-3 py-1.5 rounded-full text-xs">
           <ShieldCheck className="w-4 h-4" /> Chiffrement AES-256-GCM côté serveur
         </div>
-        <p className="text-sm text-white/90 mt-3">{docs.length} document{docs.length > 1 ? 's' : ''} sécurisé{docs.length > 1 ? 's' : ''}</p>
+        <p className="text-sm text-white mt-3">{docs.length} document{docs.length > 1 ? 's' : ''} sécurisé{docs.length > 1 ? 's' : ''}</p>
       </header>
 
       <div className="bg-white rounded-2xl shadow-sm p-4 space-y-3">
@@ -234,7 +234,7 @@ export default function CoffreFortScreen({ onBack }: Props) {
               <header className="px-5 py-4 bg-gradient-to-br from-indigo-600 to-violet-600 text-white">
                 <p className="text-[11px] uppercase tracking-widest font-semibold">Nouveau document</p>
                 <h2 className="font-bold truncate">{pendingFile.file.name}</h2>
-                <p className="text-xs opacity-80">{fmtSize(pendingFile.file.size)}</p>
+                <p className="text-xs">{fmtSize(pendingFile.file.size)}</p>
               </header>
               <div className="p-5 space-y-3">
                 <div>

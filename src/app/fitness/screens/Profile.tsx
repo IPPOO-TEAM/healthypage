@@ -54,31 +54,31 @@ export function Profile() {
           </div>
           <div className="flex-1">
             <h1 className="tracking-tight" style={{ fontSize: 22, fontWeight: 800 }}>{profile.name}</h1>
-            <div className="text-sm text-white/75">{profile.heightCm} cm · {profile.weightKg} kg · {profile.age} ans</div>
+            <div className="text-sm text-white">{profile.heightCm} cm · {profile.weightKg} kg · {profile.age} ans</div>
           </div>
           <button onClick={() => setRoute('edit')} className="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition" aria-label="Modifier le profil"><Edit3 className="w-4 h-4" /></button>
         </div>
         <div className="mt-5 grid grid-cols-3 gap-2 text-center">
           <div className="rounded-2xl bg-white/10 p-3">
             <div className="font-bold" style={{ fontSize: 18 }}>{streak}</div>
-            <div className="text-xs text-white/70">Streak</div>
+            <div className="text-xs text-white">Streak</div>
           </div>
           <div className="rounded-2xl bg-white/10 p-3">
             <div className="font-bold" style={{ fontSize: 18 }}>{xp}</div>
-            <div className="text-xs text-white/70">XP</div>
+            <div className="text-xs text-white">XP</div>
           </div>
           <div className="rounded-2xl bg-white/10 p-3">
             <div className="font-bold" style={{ fontSize: 18 }}>{targets.kcal}</div>
-            <div className="text-xs text-white/70">kcal/jour</div>
+            <div className="text-xs text-white">kcal/jour</div>
           </div>
         </div>
       </header>
 
       <div className="px-5 mt-6 space-y-6">
         <div className="rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white p-5">
-          <div className="flex items-center gap-2 text-xs uppercase tracking-wide opacity-90"><Crown className="w-4 h-4" /> Premium</div>
+          <div className="flex items-center gap-2 text-xs uppercase tracking-wide"><Crown className="w-4 h-4" /> Premium</div>
           <h3 className="mt-1 tracking-tight" style={{ fontSize: 20, fontWeight: 800 }}>Débloque tout ton potentiel</h3>
-          <p className="text-sm text-white/85 mt-1">Programmes spécialisés, IA coach, contenus exclusifs.</p>
+          <p className="text-sm text-white mt-1">Programmes spécialisés, IA coach, contenus exclusifs.</p>
           <button className="mt-4 px-5 h-11 rounded-xl bg-white text-orange-600 font-semibold text-sm">Essai gratuit 7 jours</button>
         </div>
 

@@ -187,7 +187,7 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
             <h2 className="mt-4 text-3xl sm:text-5xl font-bold tracking-tight max-w-2xl leading-tight text-amber-300">
               Le voyage qui répare le corps et l'esprit.
             </h2>
-            <p className="mt-4 max-w-xl text-white/90 leading-relaxed">
+            <p className="mt-4 max-w-xl text-white leading-relaxed">
               Désert, océan, forêts sacrées : nos retraites combinent yoga, méditation, soins traditionnels et nutrition,
               encadrés par des praticiens locaux et un médecin référent.
             </p>
@@ -514,7 +514,7 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
               <ShieldCheck className="w-3.5 h-3.5" /> Assurance voyage incluse
             </p>
             <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-sky-300">L'assurance qui couvre vraiment.</h2>
-            <p className="mt-4 text-white/85 leading-relaxed">
+            <p className="mt-4 text-white leading-relaxed">
               Frais médicaux à l'étranger, rapatriement, perte de bagages, retard de vol, annulation. Tout est couvert
               dès la réservation, sans démarche supplémentaire.
             </p>
@@ -527,7 +527,7 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
               ].map((x) => (
                 <li key={x} className="flex items-start gap-2 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-emerald-300 mt-0.5 flex-shrink-0" />
-                  <span className="text-white/90">{x}</span>
+                  <span className="text-white">{x}</span>
                 </li>
               ))}
             </ul>
@@ -593,7 +593,7 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
             <div>
               <Globe className="w-10 h-10 mb-4" />
               <h2 className="text-2xl sm:text-4xl font-bold tracking-tight">Prêt à partir l'esprit léger&nbsp;?</h2>
-              <p className="mt-3 text-white/90">Programmez votre séjour en quelques clics. Nos conseillers santé valident chaque départ.</p>
+              <p className="mt-3 text-white">Programmez votre séjour en quelques clics. Nos conseillers santé valident chaque départ.</p>
               <div className="mt-5 flex items-center gap-4 text-sm">
                 <div className="inline-flex items-center gap-1.5"><Users className="w-4 h-4" /> 1 200+ voyageurs</div>
                 <div className="inline-flex items-center gap-1.5"><Star className="w-4 h-4 fill-current" /> 4,9 / 5</div>

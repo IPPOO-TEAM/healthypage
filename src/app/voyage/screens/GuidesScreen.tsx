@@ -19,7 +19,7 @@ export default function GuidesScreen() {
             <BookOpen className="w-3.5 h-3.5 text-amber-200" /> Guides pays
           </span>
           <h1 className="mt-3 text-[36px] sm:text-[44px] leading-[1.05] font-bold tracking-[-0.03em]">Préparez votre départ.</h1>
-          <p className="mt-1 text-sm text-white/80 max-w-md">Visa, climat, étiquette, santé : l’essentiel pour partir l’esprit léger.</p>
+          <p className="mt-1 text-sm text-white max-w-md">Visa, climat, étiquette, santé : l’essentiel pour partir l’esprit léger.</p>
         </div>
       </section>
 

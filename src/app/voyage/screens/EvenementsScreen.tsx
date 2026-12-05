@@ -35,7 +35,7 @@ export default function EvenementsScreen() {
             <Ticket className="w-3.5 h-3.5 text-amber-200" /> Agenda
           </span>
           <h1 className="mt-3 text-[36px] sm:text-[44px] leading-[1.05] font-bold tracking-[-0.03em]">Événements à venir</h1>
-          <p className="mt-1 text-sm text-white/80 max-w-md">Festivals, retraites et ateliers — réservez votre place.</p>
+          <p className="mt-1 text-sm text-white max-w-md">Festivals, retraites et ateliers — réservez votre place.</p>
         </div>
       </section>
 

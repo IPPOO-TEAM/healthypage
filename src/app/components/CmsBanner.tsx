@@ -18,7 +18,7 @@ export function CmsBanner() {
       <Icon className="w-5 h-5 flex-shrink-0 mt-0.5" />
       <div className="flex-1 min-w-0">
         {banner.title && <p className="font-semibold">{banner.title}</p>}
-        {banner.message && <p className="text-sm opacity-90 mt-0.5">{banner.message}</p>}
+        {banner.message && <p className="text-sm mt-0.5">{banner.message}</p>}
         {banner.ctaLabel && banner.ctaHref && (
           <a
             href={banner.ctaHref}

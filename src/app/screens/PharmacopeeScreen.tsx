@@ -241,14 +241,14 @@ export default function PharmacopeeScreen({ onBack }: Props) {
         <ImageWithFallback src="https://images.unsplash.com/photo-1474904200416-6b2b7926f26f?w=1080" alt="Plantes médicinales" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-teal-700/90 via-teal-600/80 to-cyan-600/70"></div>
         <div className="relative p-6 text-white">
-          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
             <ArrowLeft className="w-5 h-5" /> Retour
           </button>
-          <div className="flex items-center gap-2 text-white/90 text-sm">
+          <div className="flex items-center gap-2 text-white text-sm">
             <Leaf className="w-5 h-5" /> Pharmacopée traditionnelle
           </div>
           <h2 className="text-2xl font-bold mt-1">Savoirs ancestraux</h2>
-          <p className="text-sm text-white/85 mt-1">Plantes médicinales d'Afrique de l'Ouest</p>
+          <p className="text-sm text-white mt-1">Plantes médicinales d'Afrique de l'Ouest</p>
         </div>
       </div>
 

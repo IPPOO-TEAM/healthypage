@@ -92,10 +92,10 @@ export default function ProfilProScreen({ proId, onLogout }: Props) {
             <input ref={photoRef} type="file" accept="image/*" className="hidden" onChange={onPhoto} />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-xs text-white/80 uppercase tracking-widest">Profil</p>
+            <p className="text-xs text-white uppercase tracking-widest">Profil</p>
             <h1 className="font-bold text-lg truncate">{pro?.name ?? 'Praticien'}</h1>
-            <p className="text-xs text-white/80 truncate">{pro?.specialty ?? ', '}</p>
-            {photoBusy && <p className="text-[11px] text-white/80 mt-1">Optimisation de la photo…</p>}
+            <p className="text-xs text-white truncate">{pro?.specialty ?? ', '}</p>
+            {photoBusy && <p className="text-[11px] text-white mt-1">Optimisation de la photo…</p>}
             {photoError && <p className="text-[11px] text-red-200 mt-1">{photoError}</p>}
           </div>
         </div>
@@ -109,7 +109,7 @@ export default function ProfilProScreen({ proId, onLogout }: Props) {
           <div className="bg-white/20 p-3 rounded-xl"><CreditCard className="w-6 h-6" /></div>
           <div className="flex-1 text-left">
             <p className="font-bold">Ma carte praticien</p>
-            <p className="text-xs text-white/80">QR code • PDF / PNG / SVG / Imprimer</p>
+            <p className="text-xs text-white">QR code • PDF / PNG / SVG / Imprimer</p>
           </div>
         </button>
 

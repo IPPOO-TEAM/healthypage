@@ -17,13 +17,13 @@ export default function AccueilScreen() {
         <ImageWithFallback src={HAPPY[featured[0].hero]} alt="" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-black/85" />
         <div className="absolute inset-0 px-5 pb-7 flex flex-col justify-end text-white">
-          <p className="inline-flex items-center gap-2 self-start text-xs text-white/90 font-medium uppercase tracking-wide">
+          <p className="inline-flex items-center gap-2 self-start text-xs text-white font-medium uppercase tracking-wide">
             <Sparkles className="w-3.5 h-3.5 text-amber-200" /> Bienvenue sur Happy Page
           </p>
           <h1 className="mt-3 text-3xl sm:text-4xl font-bold leading-tight tracking-tight">
             Détends-toi.<br />Évade-toi. Joue.
           </h1>
-          <p className="mt-2 text-sm text-white/85 max-w-md">12 jeux pensés pour le bien-être, l'évasion et le plaisir simple.</p>
+          <p className="mt-2 text-sm text-white max-w-md">12 jeux pensés pour le bien-être, l'évasion et le plaisir simple.</p>
           <button
             onClick={() => navigate(`/jeux-bien-etre/jeu/${featured[0].id}`)}
             className="mt-5 self-start inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-stone-900 font-semibold hover:bg-amber-50"
@@ -170,7 +170,7 @@ function FeatureCard({ game, onClick }: { game: Game; onClick: () => void }) {
         <span className="bg-white/90 rounded-lg p-1.5 shadow"><game.icon className="w-5 h-5 text-stone-800" strokeWidth={1.75} /></span>
       </div>
       <div className="absolute bottom-4 left-4 right-4 text-white">
-        <div className="text-[11px] text-white/80">{game.tagline}</div>
+        <div className="text-[11px] text-white">{game.tagline}</div>
         <div className="text-xl font-bold leading-tight tracking-tight mt-0.5">{game.name}</div>
         <div className="mt-2 inline-flex items-center gap-1 text-xs">
           Jouer <ArrowRight className="w-3.5 h-3.5" />

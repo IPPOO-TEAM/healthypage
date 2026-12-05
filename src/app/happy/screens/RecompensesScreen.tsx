@@ -40,11 +40,11 @@ export default function RecompensesScreen() {
         <ImageWithFallback src={HAPPY.bigStar} alt="" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-amber-500/85 via-rose-500/80 to-fuchsia-700/85" />
         <div className="absolute inset-0 px-5 py-6 text-white flex flex-col justify-center">
-          <div className="text-xs font-medium opacity-90 inline-flex items-center gap-1.5">
+          <div className="text-xs font-medium inline-flex items-center gap-1.5">
             <Trophy className="w-4 h-4" /> Mes récompenses
           </div>
           <div className="mt-1 text-3xl font-bold tracking-tight inline-flex items-center gap-2">{STARS.toLocaleString('fr-FR')} <Star className="w-6 h-6 fill-white" strokeWidth={1.5} /></div>
-          <div className="text-sm text-white/85 mt-0.5">Niveau {LEVEL} · plus que {NEXT - STARS} étoiles pour le niveau {LEVEL + 1}</div>
+          <div className="text-sm text-white mt-0.5">Niveau {LEVEL} · plus que {NEXT - STARS} étoiles pour le niveau {LEVEL + 1}</div>
           <div className="mt-3 h-2 bg-white/25 rounded-full overflow-hidden">
             <div className="h-full bg-white rounded-full" style={{ width: `${progress}%` }} />
           </div>
@@ -71,7 +71,7 @@ export default function RecompensesScreen() {
                 <Icon className="relative w-6 h-6" />
                 <div className="relative">
                   <div className="text-[11px] font-bold leading-tight">{m.label}</div>
-                  <div className="text-[10px] opacity-85 mt-0.5 line-clamp-2">{m.desc}</div>
+                  <div className="text-[10px] mt-0.5 line-clamp-2">{m.desc}</div>
                 </div>
                 {!m.unlocked && (
                   <div className="absolute top-2 right-2 w-6 h-6 rounded-full bg-stone-900/60 flex items-center justify-center">

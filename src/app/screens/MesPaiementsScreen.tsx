@@ -117,23 +117,23 @@ export default function MesPaiementsScreen({ onBack }: Props) {
   return (
     <div className="space-y-5">
       <div className="relative overflow-hidden rounded-3xl shadow-lg bg-gradient-to-br from-emerald-700 via-teal-600 to-cyan-600 p-6 text-white">
-        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
           <ArrowLeft className="w-5 h-5" /> Retour
         </button>
         <div className="flex items-start justify-between">
           <div>
             <h2 className="text-2xl font-bold">Mes paiements</h2>
-            <p className="text-sm text-white/80">Consultations, ordonnances, abonnements</p>
+            <p className="text-sm text-white">Consultations, ordonnances, abonnements</p>
           </div>
           <div className="bg-white/15 p-3 rounded-2xl"><Wallet className="w-6 h-6" /></div>
         </div>
         <div className="grid grid-cols-2 gap-2 mt-4">
           <div className="bg-white/15 backdrop-blur rounded-2xl p-3">
-            <p className="text-[11px] uppercase tracking-widest text-white/70">Payé</p>
+            <p className="text-[11px] uppercase tracking-widest text-white">Payé</p>
             <p className="font-bold text-lg">{fmtTotals(totalPaid)}</p>
           </div>
           <div className="bg-white/15 backdrop-blur rounded-2xl p-3">
-            <p className="text-[11px] uppercase tracking-widest text-white/70">En attente</p>
+            <p className="text-[11px] uppercase tracking-widest text-white">En attente</p>
             <p className="font-bold text-lg">{fmtTotals(totalPending)}</p>
           </div>
         </div>

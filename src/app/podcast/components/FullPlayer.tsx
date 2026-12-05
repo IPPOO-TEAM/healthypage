@@ -76,7 +76,7 @@ export default function FullPlayer() {
               <div className="absolute inset-0 flex flex-col justify-between p-5 text-white pointer-events-none">
                 <div className="text-[10px] font-black tracking-[0.3em]">PODCAST</div>
                 <div>
-                  <div className="text-[10px] font-bold tracking-widest opacity-80">EP · {current.id.toUpperCase()}</div>
+                  <div className="text-[10px] font-bold tracking-widest">EP · {current.id.toUpperCase()}</div>
                   <div className="font-black text-xl leading-tight mt-1 drop-shadow-md">{tTitle}</div>
                 </div>
               </div>

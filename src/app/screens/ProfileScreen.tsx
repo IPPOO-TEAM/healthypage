@@ -203,9 +203,9 @@ export default function ProfileScreen({ onNavigate }: ProfileScreenProps = {}) {
             <div className="relative h-full p-3 flex flex-col justify-between">
               <Apple className="w-5 h-5" />
               <div>
-                <div className="text-[11px] opacity-90">Nutrition</div>
+                <div className="text-[11px]">Nutrition</div>
                 <div className="font-black text-xl leading-none mt-0.5">82%</div>
-                <div className="text-[10px] opacity-90 mt-1">5 repas équilibrés</div>
+                <div className="text-[10px] mt-1">5 repas équilibrés</div>
               </div>
             </div>
           </div>
@@ -215,9 +215,9 @@ export default function ProfileScreen({ onNavigate }: ProfileScreenProps = {}) {
             <div className="relative h-full p-3 flex flex-col justify-between">
               <Activity className="w-5 h-5" />
               <div>
-                <div className="text-[11px] opacity-90">Activité</div>
+                <div className="text-[11px]">Activité</div>
                 <div className="font-black text-xl leading-none mt-0.5">3 séances</div>
-                <div className="text-[10px] opacity-90 mt-1">+ 22 km marchés</div>
+                <div className="text-[10px] mt-1">+ 22 km marchés</div>
               </div>
             </div>
           </div>
@@ -227,9 +227,9 @@ export default function ProfileScreen({ onNavigate }: ProfileScreenProps = {}) {
             <div className="relative h-full p-3 flex flex-col justify-between">
               <Brain className="w-5 h-5" />
               <div>
-                <div className="text-[11px] opacity-90">Mental</div>
+                <div className="text-[11px]">Mental</div>
                 <div className="font-black text-xl leading-none mt-0.5">7,8/10</div>
-                <div className="text-[10px] opacity-90 mt-1">Sommeil stable</div>
+                <div className="text-[10px] mt-1">Sommeil stable</div>
               </div>
             </div>
           </div>
@@ -239,9 +239,9 @@ export default function ProfileScreen({ onNavigate }: ProfileScreenProps = {}) {
             <div className="relative h-full p-3 flex flex-col justify-between">
               <Heart className="w-5 h-5" />
               <div>
-                <div className="text-[11px] opacity-90">Tension</div>
+                <div className="text-[11px]">Tension</div>
                 <div className="font-black text-xl leading-none mt-0.5">12/8</div>
-                <div className="text-[10px] opacity-90 mt-1">Stable depuis 6 sem.</div>
+                <div className="text-[10px] mt-1">Stable depuis 6 sem.</div>
               </div>
             </div>
           </div>
@@ -340,7 +340,7 @@ export default function ProfileScreen({ onNavigate }: ProfileScreenProps = {}) {
           <div className="flex items-center gap-2">
             <Award className="w-5 h-5 text-[#FFD400]" />
             <h3 className="font-bold">Mes réussites</h3>
-            <span className="ml-auto text-xs text-white/70">12 / 30 badges</span>
+            <span className="ml-auto text-xs text-white">12 / 30 badges</span>
           </div>
           <div className="grid grid-cols-4 gap-3 mt-4">
             {[
@@ -355,7 +355,7 @@ export default function ProfileScreen({ onNavigate }: ProfileScreenProps = {}) {
             ].map((b) => (
               <div key={b.t} className="flex flex-col items-center">
                 <div className="w-12 h-12 rounded-xl bg-white/15 ring-1 ring-white/20 grid place-items-center text-xl backdrop-blur">{b.e}</div>
-                <div className="text-[10px] text-white/85 mt-1.5 text-center leading-tight">{b.t}</div>
+                <div className="text-[10px] text-white mt-1.5 text-center leading-tight">{b.t}</div>
               </div>
             ))}
           </div>
@@ -423,7 +423,7 @@ export default function ProfileScreen({ onNavigate }: ProfileScreenProps = {}) {
         <div className="relative p-5">
           <Quote className="w-6 h-6 text-[#FFD400]" />
           <p className="text-base font-bold leading-snug mt-2">"La santé n'est pas un luxe, c'est un droit quotidien que je m'offre."</p>
-          <div className="text-xs text-white/75 mt-3">— Mantra du jour, choisi pour vous</div>
+          <div className="text-xs text-white mt-3">— Mantra du jour, choisi pour vous</div>
         </div>
       </div>
 

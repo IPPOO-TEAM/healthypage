@@ -155,13 +155,13 @@ export default function UrgencesPublicScreen({ onBack, onStart }: Props) {
           <div className="absolute inset-0 bg-gradient-to-br from-stone-950/85 via-stone-950/55 to-red-900/70" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(244,63,94,0.25),transparent_60%)]" />
           <div className="relative h-full max-w-7xl mx-auto px-4 flex flex-col justify-end pb-14 sm:pb-20 text-white">
-            <p className="inline-flex items-center gap-2 self-start text-xs text-white/90 font-medium uppercase tracking-wide">
+            <p className="inline-flex items-center gap-2 self-start text-xs text-white font-medium uppercase tracking-wide">
               <AlertTriangle className="w-3.5 h-3.5 text-amber-300" /> Urgences publiques · République du Bénin
             </p>
             <h1 className="mt-5 text-4xl sm:text-6xl font-bold tracking-tight leading-[1.05] max-w-4xl">
               Au moindre danger,<br />un seul geste suffit.
             </h1>
-            <p className="mt-5 text-base sm:text-lg text-white/85 leading-relaxed max-w-2xl">
+            <p className="mt-5 text-base sm:text-lg text-white leading-relaxed max-w-2xl">
               HEALTHY PAGE centralise les numéros d'urgence du Bénin — Police 117, Pompiers 118, SAMU 166 — avec
               les bons hôpitaux par département et les protocoles à connaître.
             </p>
@@ -202,7 +202,7 @@ export default function UrgencesPublicScreen({ onBack, onStart }: Props) {
                   </span>
                 </div>
                 <div className="absolute bottom-3 left-4 text-white">
-                  <div className="text-[11px] uppercase tracking-[0.2em] text-white/80">{title}</div>
+                  <div className="text-[11px] uppercase tracking-[0.2em] text-white">{title}</div>
                   <div className="text-5xl font-bold tracking-tight leading-none mt-0.5">{number}</div>
                 </div>
               </div>
@@ -276,7 +276,7 @@ export default function UrgencesPublicScreen({ onBack, onStart }: Props) {
                   <Icon className="w-5 h-5 text-stone-800" />
                 </div>
                 <div className="absolute bottom-3 left-3 right-3 text-white">
-                  <div className="text-[11px] text-white/80 inline-flex items-center gap-1">
+                  <div className="text-[11px] text-white inline-flex items-center gap-1">
                     <MapPin className="w-3 h-3" /> {city}
                   </div>
                   <div className="font-bold mt-0.5 leading-tight">{name}</div>
@@ -307,18 +307,18 @@ export default function UrgencesPublicScreen({ onBack, onStart }: Props) {
             </div>
           </div>
           <div className="lg:col-span-3">
-            <p className="inline-flex items-center gap-2 text-xs text-white/90 font-medium uppercase tracking-wide">
+            <p className="inline-flex items-center gap-2 text-xs text-white font-medium uppercase tracking-wide">
               <Radio className="w-3.5 h-3.5" /> Protocole de secours
             </p>
             <h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-rose-300">Avant l'arrivée des secours.</h2>
-            <p className="mt-3 text-white/80 leading-relaxed max-w-xl">
+            <p className="mt-3 text-white leading-relaxed max-w-xl">
               Quelques gestes bien exécutés peuvent stabiliser une situation critique. Gardez ces réflexes en tête.
             </p>
             <ul className="mt-6 grid sm:grid-cols-2 gap-3">
               {PROTOCOL.map((p) => (
                 <li key={p} className="flex items-start gap-3 bg-white/5 border border-white/10 rounded-2xl p-4 hover:bg-white/10 transition">
                   <CheckCircle2 className="w-5 h-5 text-emerald-300 flex-shrink-0 mt-0.5" />
-                  <span className="text-sm text-white/90 leading-relaxed">{p}</span>
+                  <span className="text-sm text-white leading-relaxed">{p}</span>
                 </li>
               ))}
             </ul>
@@ -366,7 +366,7 @@ export default function UrgencesPublicScreen({ onBack, onStart }: Props) {
             <div>
               <AlertTriangle className="w-10 h-10 mb-4" />
               <h2 className="text-2xl sm:text-4xl font-bold tracking-tight">Activez le bouton SOS HEALTHY PAGE</h2>
-              <p className="mt-3 text-white/90 max-w-xl">
+              <p className="mt-3 text-white max-w-xl">
                 Depuis votre tableau de bord patient, le bouton SOS alerte vos contacts d'urgence et nos opérateurs santé en un seul geste — partout au Bénin.
               </p>
             </div>

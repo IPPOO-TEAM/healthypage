@@ -40,14 +40,14 @@ export default function ExercicesRespirationScreen({ onBack }: Props) {
   return (
     <div className="space-y-6">
       <div className="rounded-3xl shadow-lg bg-gradient-to-br from-cyan-700 to-teal-600 p-6 text-white">
-        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
           <ArrowLeft className="w-5 h-5" /> Retour
         </button>
         <div className="flex items-center gap-3">
           <div className="bg-white/20 p-3 rounded-2xl"><Wind className="w-7 h-7" /></div>
           <div>
             <h2 className="text-2xl font-bold">Respiration guidée</h2>
-            <p className="text-sm text-white/85">Cycle 4-4-6 pour la cohérence cardiaque</p>
+            <p className="text-sm text-white">Cycle 4-4-6 pour la cohérence cardiaque</p>
           </div>
         </div>
       </div>
@@ -66,7 +66,7 @@ export default function ExercicesRespirationScreen({ onBack }: Props) {
           transition={{ duration: PHASES[phase].sec, ease: 'easeInOut' }}
         >
           <div className="text-center">
-            <p className="text-sm uppercase tracking-widest text-white/85">{PHASES[phase].name}</p>
+            <p className="text-sm uppercase tracking-widest text-white">{PHASES[phase].name}</p>
             <p className="text-6xl font-bold mt-1">{count}</p>
           </div>
         </motion.div>

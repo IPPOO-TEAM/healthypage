@@ -74,10 +74,10 @@ export function LiveFullPlayer() {
             <div className="mt-6 text-center text-white">
               <div className="text-xs font-bold tracking-widest text-rose-400">RADIO</div>
               <h2 className="font-black text-2xl mt-1">{item.name}</h2>
-              <p className="text-white/70 text-sm mt-1">{(item as any).tagline}</p>
-              <p className="text-white/50 text-xs mt-2">{(item as any).city} · {(item as any).country}</p>
+              <p className="text-white text-sm mt-1">{(item as any).tagline}</p>
+              <p className="text-white text-xs mt-2">{(item as any).city} · {(item as any).country}</p>
               {status === 'loading' && (
-                <p className="mt-3 inline-flex items-center gap-1.5 text-white/70 text-xs"><Loader2 className="w-3.5 h-3.5 animate-spin" /> Connexion au flux…</p>
+                <p className="mt-3 inline-flex items-center gap-1.5 text-white text-xs"><Loader2 className="w-3.5 h-3.5 animate-spin" /> Connexion au flux…</p>
               )}
               {status === 'error' && (
                 <div className="mt-3 inline-flex items-center gap-2">
@@ -110,7 +110,7 @@ export function LiveFullPlayer() {
             <div className="mt-4 text-white">
               <div className="text-xs font-bold tracking-widest text-rose-400">TV · EN DIRECT</div>
               <h2 className="font-black text-xl mt-1">{item.name}</h2>
-              <p className="text-white/70 text-sm">{(item as any).nowPlaying?.title}</p>
+              <p className="text-white text-sm">{(item as any).nowPlaying?.title}</p>
             </div>
           </div>
         )}
@@ -118,7 +118,7 @@ export function LiveFullPlayer() {
 
       <div className="p-4 space-y-3">
         <div className="flex items-center justify-center gap-6">
-          <button onClick={() => toggleFav(isRadio ? 'radio' : 'tv', id)} className="text-white/80">
+          <button onClick={() => toggleFav(isRadio ? 'radio' : 'tv', id)} className="text-white">
             <Heart className={`w-6 h-6 ${fav ? 'fill-rose-500 text-rose-500' : ''}`} />
           </button>
           <button
@@ -131,12 +131,12 @@ export function LiveFullPlayer() {
               : playing ? <Pause className="w-7 h-7 fill-current" />
               : <Play className="w-7 h-7 fill-current ml-1" />}
           </button>
-          <button onClick={() => setMuted(!muted)} className="text-white/80">
+          <button onClick={() => setMuted(!muted)} className="text-white">
             {muted ? <VolumeX className="w-6 h-6" /> : <Volume2 className="w-6 h-6" />}
           </button>
         </div>
         <div className="flex items-center gap-2 max-w-sm mx-auto">
-          <Volume2 className="w-4 h-4 text-white/60" />
+          <Volume2 className="w-4 h-4 text-white" />
           <input type="range" min={0} max={1} step={0.01} value={muted ? 0 : volume}
             onChange={(e) => { setVolume(Number(e.target.value)); if (muted) setMuted(false); }}
             className="flex-1 accent-rose-500" />

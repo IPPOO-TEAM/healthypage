@@ -325,7 +325,7 @@ export default function LoginProScreen({ onComplete, onBack }: Props) {
           <div className="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-3 text-center">
             <p className="text-[11px] uppercase tracking-widest text-amber-700">Code de test (DEMO_OTP)</p>
             <p className="text-2xl font-bold tracking-[0.4em] text-amber-900">{otpDemoCode}</p>
-            <p className="text-[11px] text-amber-700/80 mt-1">Variable serveur DEMO_OTP=1 active. À désactiver en production.</p>
+            <p className="text-[11px] text-amber-700 mt-1">Variable serveur DEMO_OTP=1 active. À désactiver en production.</p>
           </div>
         )}
         <input
@@ -715,7 +715,7 @@ function Hero() {
     >
       <div className="bg-white/20 p-3 rounded-2xl w-fit"><Stethoscope className="w-7 h-7" /></div>
       <h2 className="text-2xl font-bold mt-3">Espace Praticien</h2>
-      <p className="text-sm text-white/85 mt-1">Inscription sécurisée pour les professionnels de santé</p>
+      <p className="text-sm text-white mt-1">Inscription sécurisée pour les professionnels de santé</p>
     </motion.div>
   );
 }

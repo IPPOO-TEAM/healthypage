@@ -124,9 +124,9 @@ function TranslationErrorBanner({ message, onDismiss }: { message: string; onDis
     <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[9999] max-w-md w-[90%] rounded-xl bg-rose-600 text-white px-4 py-3 shadow-lg flex items-start gap-3">
       <div className="flex-1">
         <div className="font-bold text-sm">Traduction indisponible</div>
-        <div className="text-xs opacity-90 mt-0.5">{message}</div>
+        <div className="text-xs mt-0.5">{message}</div>
       </div>
-      <button onClick={onDismiss} className="text-white/90 text-xs font-bold underline">Fermer</button>
+      <button onClick={onDismiss} className="text-white text-xs font-bold underline">Fermer</button>
     </div>
   );
 }

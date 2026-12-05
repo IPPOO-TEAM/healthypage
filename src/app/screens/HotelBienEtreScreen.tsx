@@ -172,14 +172,14 @@ export default function HotelBienEtreScreen({ onBack }: Props) {
         <ImageWithFallback src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1080" alt="Hôtel bien-être" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-teal-700/90 via-teal-600/80 to-cyan-600/70"></div>
         <div className="relative p-6 text-white">
-          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
             <ArrowLeft className="w-5 h-5" /> Retour
           </button>
-          <div className="flex items-center gap-2 text-white/90 text-sm">
+          <div className="flex items-center gap-2 text-white text-sm">
             <Hotel className="w-5 h-5" /> Hôtels Bien-Être
           </div>
           <h2 className="text-2xl font-bold mt-1">Retraites & ressourcement</h2>
-          <p className="text-sm text-white/85 mt-1">Pôle spirituel · soin du corps et de l'esprit</p>
+          <p className="text-sm text-white mt-1">Pôle spirituel · soin du corps et de l'esprit</p>
         </div>
       </div>
 

@@ -69,14 +69,14 @@ export default function AnnuaireProsScreen({ onBack, onSelectPro, initialSpecial
   return (
     <div className="space-y-5">
       <div className="relative overflow-hidden rounded-3xl shadow-lg bg-gradient-to-br from-emerald-700 via-teal-600 to-cyan-600 p-6 text-white">
-        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
           <ArrowLeft className="w-5 h-5" /> Retour
         </button>
         <h2 className="text-2xl font-bold">Annuaire des praticiens</h2>
-        <p className="text-sm text-white/80">Trouvez et réservez avec un professionnel vérifié</p>
+        <p className="text-sm text-white">Trouvez et réservez avec un professionnel vérifié</p>
 
         <div className="mt-4 relative">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-white/70" />
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-white" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}

@@ -110,7 +110,7 @@ export function Stats() {
 
       <div className="px-5 mt-6">
         <div className="rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white p-5">
-          <div className="text-xs uppercase tracking-wide text-white/80">Insight</div>
+          <div className="text-xs uppercase tracking-wide text-white">Insight</div>
           <p className="mt-1 text-sm">{workouts.length >= 3 ? `À ce rythme (${(workouts.length / Math.max(1, last7.filter(d => d.sessions > 0).length || 1)).toFixed(1)} séances/jour actif), tu es sur une trajectoire régulière. Continue !` : 'Vise 3 séances cette semaine pour débloquer tes premiers insights de progression.'}</p>
         </div>
       </div>

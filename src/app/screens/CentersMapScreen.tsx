@@ -97,14 +97,14 @@ export default function CentersMapScreen({ onBack, onSelectCenter }: Props) {
   return (
     <div className="space-y-4">
       <div className="rounded-3xl shadow-lg bg-gradient-to-br from-teal-700 to-cyan-600 p-6 text-white">
-        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
           <ArrowLeft className="w-5 h-5" /> Retour
         </button>
         <div className="flex items-center gap-3">
           <div className="bg-white/20 p-3 rounded-2xl"><MapPin className="w-7 h-7" /></div>
           <div>
             <h2 className="text-2xl font-bold">Carte des centres</h2>
-            <p className="text-sm text-white/85">{filtered.length} centre{filtered.length > 1 ? 's' : ''} affiché{filtered.length > 1 ? 's' : ''}</p>
+            <p className="text-sm text-white">{filtered.length} centre{filtered.length > 1 ? 's' : ''} affiché{filtered.length > 1 ? 's' : ''}</p>
           </div>
         </div>
       </div>

@@ -50,27 +50,27 @@ export default function MicroCabineScreen({ onBack }: { onBack: () => void }) {
         <ImageWithFallback src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1080" alt="Médecin auscultation" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-teal-700/90 via-teal-600/80 to-cyan-600/70"></div>
         <div className="relative p-6 text-white">
-          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
             <ArrowLeft className="w-5 h-5" /> Retour
           </button>
-          <div className="flex items-center gap-2 text-white/90 text-sm">
+          <div className="flex items-center gap-2 text-white text-sm">
             <Activity className="w-5 h-5" /> Micro-cabine sanitaire
           </div>
           <h2 className="text-2xl font-bold mt-1">Auto-bilan rapide</h2>
-          <p className="text-sm text-white/85 mt-1">Espace confidentiel en entreprise</p>
+          <p className="text-sm text-white mt-1">Espace confidentiel en entreprise</p>
         </div>
       </div>
 
       <div className="space-y-4">
         <section className="bg-gradient-to-br from-slate-700 to-slate-900 rounded-2xl p-4 text-white">
-          <div className="flex items-center gap-2 text-xs opacity-90 mb-2"><Lock className="w-3.5 h-3.5" /> Données strictement personnelles & chiffrées</div>
+          <div className="flex items-center gap-2 text-xs mb-2"><Lock className="w-3.5 h-3.5" /> Données strictement personnelles & chiffrées</div>
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-xs opacity-75">Dernière session</div>
+              <div className="text-xs">Dernière session</div>
               <div className="text-base">{readings[0] ? new Date(readings[0].date).toLocaleDateString("fr-FR") : "Aucune"}</div>
             </div>
             <div className="text-right">
-              <div className="text-xs opacity-75">Alertes</div>
+              <div className="text-xs">Alertes</div>
               <div className={`text-base ${alertsCount > 0 ? "text-amber-300" : "text-emerald-300"}`}>{alertsCount}</div>
             </div>
           </div>

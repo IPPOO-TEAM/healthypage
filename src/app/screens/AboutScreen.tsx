@@ -181,7 +181,7 @@ export default function AboutScreen({ onBack }: Props) {
         <div className="relative max-w-6xl mx-auto px-4 py-12 sm:py-20">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">Une approche structurée et progressive</h2>
-            <p className="mt-3 text-white/85">Trois piliers, une exigence : analyse précise, prévention active et accompagnement sur mesure.</p>
+            <p className="mt-3 text-white">Trois piliers, une exigence : analyse précise, prévention active et accompagnement sur mesure.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-5">
             {PILLARS.map(({ n, Icon, title, desc }) => (
@@ -190,10 +190,10 @@ export default function AboutScreen({ onBack }: Props) {
                   <div className="w-12 h-12 rounded-2xl bg-white/20 ring-1 ring-white/30 text-white flex items-center justify-center">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <span className="text-3xl font-bold text-white/30">{n}</span>
+                  <span className="text-3xl font-bold text-white">{n}</span>
                 </div>
                 <h3 className="mt-4 font-bold text-lg">{title}</h3>
-                <p className="mt-2 text-sm text-white/80 leading-relaxed">{desc}</p>
+                <p className="mt-2 text-sm text-white leading-relaxed">{desc}</p>
               </div>
             ))}
           </div>
@@ -290,7 +290,7 @@ export default function AboutScreen({ onBack }: Props) {
           <h2 className="mt-4 text-3xl sm:text-5xl font-bold tracking-tight">
             <span className="bg-gradient-to-br from-rose-300 via-orange-200 to-amber-200 bg-clip-text text-transparent">Healthy Page</span>
           </h2>
-          <p className="mt-4 text-lg sm:text-xl text-white/85 italic">
+          <p className="mt-4 text-lg sm:text-xl text-white italic">
             « L'Excellence, l'Humanité et la Confiance au cœur de chaque accompagnement. »
           </p>
           <button

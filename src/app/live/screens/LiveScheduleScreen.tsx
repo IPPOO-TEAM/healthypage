@@ -11,16 +11,16 @@ export default function LiveScheduleScreen() {
     <div className="px-4 pt-4 space-y-4">
       <div>
         <h1 className="font-black text-2xl">Grille des programmes</h1>
-        <p className="text-white/60 text-sm">Découvrez ce qui passe aujourd'hui</p>
+        <p className="text-white text-sm">Découvrez ce qui passe aujourd'hui</p>
       </div>
 
       <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-white/5 ring-1 ring-white/10">
         <button onClick={() => setTab('radio')}
-          className={`py-2 rounded-lg text-sm font-bold inline-flex items-center justify-center gap-2 ${tab === 'radio' ? 'bg-rose-500 text-white' : 'text-white/70'}`}>
+          className={`py-2 rounded-lg text-sm font-bold inline-flex items-center justify-center gap-2 ${tab === 'radio' ? 'bg-rose-500 text-white' : 'text-white'}`}>
           <RadioIcon className="w-4 h-4" /> Radio
         </button>
         <button onClick={() => setTab('tv')}
-          className={`py-2 rounded-lg text-sm font-bold inline-flex items-center justify-center gap-2 ${tab === 'tv' ? 'bg-rose-500 text-white' : 'text-white/70'}`}>
+          className={`py-2 rounded-lg text-sm font-bold inline-flex items-center justify-center gap-2 ${tab === 'tv' ? 'bg-rose-500 text-white' : 'text-white'}`}>
           <Tv className="w-4 h-4" /> TV
         </button>
       </div>
@@ -33,7 +33,7 @@ export default function LiveScheduleScreen() {
                 <img src={s.cover} alt="" className="w-12 h-12 rounded-lg object-cover" />
                 <div className="flex-1 min-w-0">
                   <div className="font-bold text-sm truncate">{s.name}</div>
-                  <div className="text-[11px] text-white/60 truncate">{s.city} · {s.country}</div>
+                  <div className="text-[11px] text-white truncate">{s.city} · {s.country}</div>
                 </div>
                 <button onClick={() => playRadio(s)} className="w-9 h-9 rounded-full bg-rose-500 flex items-center justify-center">
                   <Play className="w-4 h-4 fill-current ml-0.5" />
@@ -45,7 +45,7 @@ export default function LiveScheduleScreen() {
                     <div className="text-xs font-mono font-bold text-rose-300 w-12">{slot.time}</div>
                     <div className="flex-1 min-w-0">
                       <div className="text-sm font-bold truncate">{slot.show}</div>
-                      <div className="text-[11px] text-white/50 truncate">avec {slot.host}</div>
+                      <div className="text-[11px] text-white truncate">avec {slot.host}</div>
                     </div>
                   </div>
                 ))}
@@ -61,7 +61,7 @@ export default function LiveScheduleScreen() {
                 <img src={c.poster} alt="" className="w-16 h-10 rounded object-cover" />
                 <div className="flex-1 min-w-0">
                   <div className="font-bold text-sm truncate">{c.name}</div>
-                  <div className="text-[11px] text-white/60 truncate">en cours : {c.nowPlaying.title}</div>
+                  <div className="text-[11px] text-white truncate">en cours : {c.nowPlaying.title}</div>
                 </div>
                 <button onClick={() => playTV(c)} className="w-9 h-9 rounded-full bg-rose-500 flex items-center justify-center">
                   <Play className="w-4 h-4 fill-current ml-0.5" />

@@ -38,7 +38,7 @@ export default function ActivitePhysiqueScreen({ onBack }: Props) {
         </div>
 
         <div className="absolute bottom-5 left-5">
-          <p className="text-sm text-cyan-100/80">Salut Dany,</p>
+          <p className="text-sm text-cyan-100">Salut Dany,</p>
           <h2 className="text-3xl text-white">Bienvenue !</h2>
         </div>
       </div>
@@ -47,7 +47,7 @@ export default function ActivitePhysiqueScreen({ onBack }: Props) {
         <h3 className="text-base text-white mb-3">Ma forme</h3>
         <div className="bg-white/5 backdrop-blur border border-white/10 rounded-2xl p-4">
           <div className="flex items-center justify-between mb-3">
-            <p className="text-sm text-white/80">Stats hebdo</p>
+            <p className="text-sm text-white">Stats hebdo</p>
             <button className="w-8 h-8 rounded-full bg-cyan-400/20 text-cyan-300 flex items-center justify-center">+</button>
           </div>
           <div className="grid grid-cols-4 gap-2">
@@ -63,7 +63,7 @@ export default function ActivitePhysiqueScreen({ onBack }: Props) {
                   <div className="w-11 h-11 rounded-full bg-cyan-400/15 border border-cyan-400/20 flex items-center justify-center">
                     <Icon className="w-4 h-4 text-cyan-300" />
                   </div>
-                  <span className="text-[10px] text-white/60">{s.label}</span>
+                  <span className="text-[10px] text-white">{s.label}</span>
                   <span className="text-xs text-white">{s.value}</span>
                 </div>
               );
@@ -78,7 +78,7 @@ export default function ActivitePhysiqueScreen({ onBack }: Props) {
           <div className="absolute -right-6 -top-6 w-32 h-32 bg-cyan-500/20 rounded-full blur-3xl" />
           <div className="relative flex items-start gap-3">
             <div className="flex-1">
-              <p className="text-sm text-white/70">{active.duration}</p>
+              <p className="text-sm text-white">{active.duration}</p>
               <h4 className="text-2xl text-white mt-0.5">{active.name}</h4>
               <div className="flex items-center gap-2 mt-3">
                 <span className="px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-200 text-[10px] flex items-center gap-1">
@@ -90,18 +90,18 @@ export default function ActivitePhysiqueScreen({ onBack }: Props) {
               </div>
               <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
                 <div className="bg-white/5 rounded-xl p-2">
-                  <p className="text-white/60 text-[10px]">Distance</p>
+                  <p className="text-white text-[10px]">Distance</p>
                   <p className="text-white">{active.distance} extérieur</p>
                 </div>
                 <div className="bg-white/5 rounded-xl p-2">
-                  <p className="text-white/60 text-[10px]">Objectif pas</p>
+                  <p className="text-white text-[10px]">Objectif pas</p>
                   <p className="text-white">{active.steps}/{active.goal}</p>
                 </div>
               </div>
             </div>
             <div className="w-20 h-20 rounded-full bg-white/5 border-2 border-cyan-400/40 flex flex-col items-center justify-center">
               <span className="text-xl text-white">{active.progress}%</span>
-              <span className="text-[9px] text-white/60">Progrès</span>
+              <span className="text-[9px] text-white">Progrès</span>
             </div>
           </div>
         </div>
@@ -130,9 +130,9 @@ export default function ActivitePhysiqueScreen({ onBack }: Props) {
               </div>
               <div className="flex-1">
                 <p className="text-sm text-white">{p.label}</p>
-                <p className="text-xs text-white/60">{p.sub}</p>
+                <p className="text-xs text-white">{p.sub}</p>
               </div>
-              <ChevronRight className="w-4 h-4 text-white/40" />
+              <ChevronRight className="w-4 h-4 text-white" />
             </motion.div>
           ))}
         </div>
@@ -147,14 +147,14 @@ export default function ActivitePhysiqueScreen({ onBack }: Props) {
             </div>
             <div className="flex-1">
               <p className="text-sm text-white">{p.name}</p>
-              <p className="text-[11px] text-white/60">{p.duration} · {p.kcal} kcal</p>
+              <p className="text-[11px] text-white">{p.duration} · {p.kcal} kcal</p>
             </div>
-            <ChevronRight className="w-4 h-4 text-white/40" />
+            <ChevronRight className="w-4 h-4 text-white" />
           </button>
         ))}
       </div>
 
-      <p className="text-center text-[10px] text-white/40 pt-2 flex items-center justify-center gap-1">
+      <p className="text-center text-[10px] text-white pt-2 flex items-center justify-center gap-1">
         <Activity className="w-3 h-3" /> Tracking santé · données locales
         <Droplet className="w-3 h-3 ml-1" /> <Trophy className="w-3 h-3" />
       </p>

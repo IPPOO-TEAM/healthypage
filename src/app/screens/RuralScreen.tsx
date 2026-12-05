@@ -55,7 +55,7 @@ export default function RuralScreen({ onBack }: { onBack: () => void }) {
             </button>
             <div className="text-white">
               <h1 className="text-xl font-bold flex items-center gap-2"><Trees className="w-5 h-5" /> Zones rurales & relais</h1>
-              <p className="text-xs text-teal-50/95 mt-0.5">Maillage communautaire · solidarité ville-campagne</p>
+              <p className="text-xs text-teal-50 mt-0.5">Maillage communautaire · solidarité ville-campagne</p>
             </div>
           </div>
         </div>
@@ -63,7 +63,7 @@ export default function RuralScreen({ onBack }: { onBack: () => void }) {
           <p className="text-sm leading-relaxed">
             « Celui qui est en bonne santé aide celui qui en a besoin, aujourd'hui pour toi, demain pour moi. »
           </p>
-          <div className="flex items-center gap-2 mt-3 text-xs opacity-90">
+          <div className="flex items-center gap-2 mt-3 text-xs">
             <Users className="w-4 h-4" /> {RELAIS.length} relais actifs · {RELAIS.reduce((s, r) => s + r.patients, 0)} bénéficiaires suivis
           </div>
         </section>
@@ -128,7 +128,7 @@ export default function RuralScreen({ onBack }: { onBack: () => void }) {
           )}
         </section>
 
-        <p className="text-xs text-amber-700/70 text-center px-4 italic">
+        <p className="text-xs text-amber-700 text-center px-4 italic">
           Réseau « Ambassadeurs Santé et Bien-Être » · Solidarité transfrontalière encadrée
         </p>
       </div>

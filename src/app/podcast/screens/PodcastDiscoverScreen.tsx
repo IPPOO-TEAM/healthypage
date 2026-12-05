@@ -63,7 +63,7 @@ export default function PodcastDiscoverScreen() {
             <Compass className="w-3.5 h-3.5" /> Découvrir
           </div>
           <h1 className="font-black mt-1" style={{ fontSize: 'clamp(1.5rem, 5.2vw, 2rem)' }}>Explorez les voix de la santé</h1>
-          <p className="text-sm text-white/80 mt-1">Catégories, langues et durées.</p>
+          <p className="text-sm text-white mt-1">Catégories, langues et durées.</p>
         </div>
       </section>
 
@@ -129,7 +129,7 @@ export default function PodcastDiscoverScreen() {
               <div className="flex-1 min-w-0">
                 <div className="text-[11px] font-bold text-[#FFD24C]">Sélection de l'éditeur</div>
                 <div className="font-black text-base leading-tight line-clamp-2 mt-1">{featured.title}</div>
-                <div className="text-[11px] text-white/75 mt-1">{featured.host} • {featured.duration}</div>
+                <div className="text-[11px] text-white mt-1">{featured.host} • {featured.duration}</div>
               </div>
               <span className="w-12 h-12 rounded-full bg-[#6C4BFF] grid place-items-center shrink-0 shadow-md">
                 <Play className="w-5 h-5 text-white fill-current ml-0.5" />
@@ -148,7 +148,7 @@ export default function PodcastDiscoverScreen() {
               <div className={`absolute inset-0 bg-gradient-to-t ${b.tint} via-[#1A0B3D]/40 to-transparent`} />
               <div className="absolute inset-x-0 bottom-0 p-3">
                 <div className="font-black text-sm leading-tight">{b.label}</div>
-                <div className="text-[11px] opacity-90">{episodes.filter((e) => e.cat === b.id).length} épisodes</div>
+                <div className="text-[11px]">{episodes.filter((e) => e.cat === b.id).length} épisodes</div>
               </div>
             </button>
           ))}
@@ -232,7 +232,7 @@ export default function PodcastDiscoverScreen() {
               <div className={`absolute inset-0 bg-gradient-to-t ${c.tint} via-[#1A0B3D]/40 to-transparent`} />
               <div className="relative h-full p-2.5 flex flex-col justify-end">
                 <div className="font-black text-sm leading-tight">{c.title}</div>
-                <div className="text-[11px] opacity-90">{c.subtitle}</div>
+                <div className="text-[11px]">{c.subtitle}</div>
               </div>
             </button>
           ))}
@@ -248,7 +248,7 @@ export default function PodcastDiscoverScreen() {
               <div className={`absolute inset-0 bg-gradient-to-t ${a.tint} via-[#1A0B3D]/40 to-transparent`} />
               <div className="relative h-full p-2.5 flex flex-col justify-end">
                 <div className="font-black text-sm leading-tight">{a.label}</div>
-                <div className="text-[11px] opacity-90">{a.subtitle}</div>
+                <div className="text-[11px]">{a.subtitle}</div>
               </div>
             </button>
           ))}

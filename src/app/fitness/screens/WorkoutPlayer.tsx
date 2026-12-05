@@ -173,16 +173,16 @@ export function WorkoutPlayer({ program, dayIndex, onClose }: { program: Program
             <Check className="w-12 h-12" />
           </motion.div>
           <h2 className="mt-6 tracking-tight" style={{ fontSize: 30, fontWeight: 800 }}>Bien joué !</h2>
-          <p className="mt-2 text-white/85">Séance terminée. Comment t’es-tu senti ?</p>
+          <p className="mt-2 text-white">Séance terminée. Comment t’es-tu senti ?</p>
           <div className="mt-8 w-full max-w-xs">
-            <div className="text-xs uppercase tracking-wide text-white/75 mb-2">RPE — Effort perçu</div>
+            <div className="text-xs uppercase tracking-wide text-white mb-2">RPE — Effort perçu</div>
             <input type="range" min={1} max={10} value={rpe} onChange={(e) => setRpe(+e.target.value)} className="w-full accent-white" />
-            <div className="flex justify-between text-xs text-white/75 mt-1"><span>Facile</span><span className="font-semibold">{rpe}/10</span><span>Très dur</span></div>
+            <div className="flex justify-between text-xs text-white mt-1"><span>Facile</span><span className="font-semibold">{rpe}/10</span><span>Très dur</span></div>
           </div>
         </div>
         <div className="p-5 space-y-2">
           <button onClick={save} className="w-full h-14 rounded-2xl bg-white text-emerald-700 font-semibold">Enregistrer la séance</button>
-          <button onClick={onClose} className="w-full h-12 text-white/80 text-sm">Fermer sans enregistrer</button>
+          <button onClick={onClose} className="w-full h-12 text-white text-sm">Fermer sans enregistrer</button>
         </div>
       </div>
     );
@@ -223,7 +223,7 @@ export function WorkoutPlayer({ program, dayIndex, onClose }: { program: Program
       <header className="relative z-10 px-5 pt-12 pb-4 flex items-center gap-3">
         <button onClick={onClose} className="p-2 -ml-2"><ChevronLeft className="w-5 h-5" /></button>
         <div className="flex-1">
-          <div className="text-xs text-white/60">{day.name}</div>
+          <div className="text-xs text-white">{day.name}</div>
           <div className="h-1.5 bg-white/10 rounded-full mt-1">
             <div className="h-full bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full transition-all" style={{ width: `${progress * 100}%` }} />
           </div>
@@ -236,14 +236,14 @@ export function WorkoutPlayer({ program, dayIndex, onClose }: { program: Program
           <motion.div
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur text-xs uppercase tracking-wide text-white/80"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur text-xs uppercase tracking-wide text-white"
           >
             {resting ? <Sparkles className="w-3 h-3" /> : <Dumbbell className="w-3 h-3" />}
             {resting ? 'Repos' : labelBlock(cur?.blockType)}
           </motion.div>
           <h2 className="mt-3 tracking-tight" style={{ fontSize: 28, fontWeight: 800 }}>{resting ? 'Respire & récupère' : ex?.name}</h2>
           {!resting && (
-            <div className="mt-1 text-white/70 text-sm">Série {setNum} / {cur?.sets} {cur?.repsLabel ? `· ${cur.repsLabel} reps` : ''}</div>
+            <div className="mt-1 text-white text-sm">Série {setNum} / {cur?.sets} {cur?.repsLabel ? `· ${cur.repsLabel} reps` : ''}</div>
           )}
 
           <div className="mt-8 relative w-64 h-64 flex items-center justify-center">
@@ -289,7 +289,7 @@ export function WorkoutPlayer({ program, dayIndex, onClose }: { program: Program
                   >
                     {seconds}
                   </motion.div>
-                  <div className="text-white/70 text-sm">secondes</div>
+                  <div className="text-white text-sm">secondes</div>
                 </div>
               </>
             ) : (
@@ -302,7 +302,7 @@ export function WorkoutPlayer({ program, dayIndex, onClose }: { program: Program
                   <Dumbbell className="w-9 h-9 text-emerald-300" />
                 </div>
                 <div className="font-bold" style={{ fontSize: 38 }}>{cur?.repsLabel}</div>
-                <div className="text-white/70 text-sm">répétitions</div>
+                <div className="text-white text-sm">répétitions</div>
               </motion.div>
             )}
           </div>
@@ -312,13 +312,13 @@ export function WorkoutPlayer({ program, dayIndex, onClose }: { program: Program
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.15 }}
-              className="mt-6 max-w-xs text-sm text-white/80 px-4 py-2 rounded-full bg-white/5 backdrop-blur border border-white/10"
+              className="mt-6 max-w-xs text-sm text-white px-4 py-2 rounded-full bg-white/5 backdrop-blur border border-white/10"
             >
               {ex.cues[0]}
             </motion.div>
           )}
           {resting && (
-            <div className="mt-6 max-w-xs text-sm text-white/70">Inspire profondément, relâche les épaules.</div>
+            <div className="mt-6 max-w-xs text-sm text-white">Inspire profondément, relâche les épaules.</div>
           )}
         </motion.div>
       </AnimatePresence>

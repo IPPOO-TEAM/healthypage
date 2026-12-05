@@ -70,7 +70,7 @@ export default function BibliothequePodcastScreen({ onBack, onOpenEpisode }: Pro
           <h1 className="mt-5 font-black leading-tight" style={{ fontSize: 'clamp(1.5rem, 5vw, 2.25rem)' }}>
             Vos écoutes,<br /><span className="text-[#FFD400]">à portée de main.</span>
           </h1>
-          <p className="mt-2 text-white/85 text-sm">Synchronisé sur tous vos appareils.</p>
+          <p className="mt-2 text-white text-sm">Synchronisé sur tous vos appareils.</p>
 
           <div className="mt-4 grid grid-cols-3 gap-2">
             <Stat label="Favoris" value={counts.favoris} />
@@ -79,7 +79,7 @@ export default function BibliothequePodcastScreen({ onBack, onOpenEpisode }: Pro
           </div>
 
           <div className="mt-4 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/70" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -163,7 +163,7 @@ function Stat({ label, value }: { label: string; value: number }) {
   return (
     <div className="rounded-2xl bg-white/15 backdrop-blur-md ring-1 ring-white/20 px-3 py-2 text-center">
       <div className="font-black text-xl">{value}</div>
-      <div className="text-[10px] uppercase tracking-wider text-white/80">{label}</div>
+      <div className="text-[10px] uppercase tracking-wider text-white">{label}</div>
     </div>
   );
 }

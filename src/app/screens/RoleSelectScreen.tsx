@@ -50,7 +50,7 @@ export default function RoleSelectScreen({ onSelect }: Props) {
                   </div>
                   <div className="flex-1">
                     <p className="font-semibold text-lg">{r.label}</p>
-                    <p className="text-xs text-white/85 mt-1 leading-relaxed">{r.desc}</p>
+                    <p className="text-xs text-white mt-1 leading-relaxed">{r.desc}</p>
                   </div>
                   <ChevronRight className="w-5 h-5 opacity-80" />
                 </div>

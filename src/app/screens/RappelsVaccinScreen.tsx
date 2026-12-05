@@ -144,21 +144,21 @@ export default function RappelsVaccinScreen({ onBack }: Props) {
         <div className="flex items-center justify-between">
           <button onClick={onBack} className="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center"><ArrowLeft className="w-5 h-5" /></button>
           <div className="text-right">
-            <p className="text-[10px] uppercase tracking-widest opacity-80">Prévention</p>
+            <p className="text-[10px] uppercase tracking-widest">Prévention</p>
             <h1 className="font-bold text-lg">Rappels vaccinaux</h1>
           </div>
         </div>
         <div className="grid grid-cols-3 gap-2 mt-4">
           <div className="bg-white/15 rounded-xl p-2.5 text-center">
-            <p className="text-[10px] uppercase opacity-80">Total</p>
+            <p className="text-[10px] uppercase">Total</p>
             <p className="font-bold text-lg">{counts.total}</p>
           </div>
           <div className="bg-white/15 rounded-xl p-2.5 text-center">
-            <p className="text-[10px] uppercase opacity-80">À venir</p>
+            <p className="text-[10px] uppercase">À venir</p>
             <p className="font-bold text-lg">{counts.soon}</p>
           </div>
           <div className="bg-white/15 rounded-xl p-2.5 text-center">
-            <p className="text-[10px] uppercase opacity-80">En retard</p>
+            <p className="text-[10px] uppercase">En retard</p>
             <p className="font-bold text-lg">{counts.overdue}</p>
           </div>
         </div>

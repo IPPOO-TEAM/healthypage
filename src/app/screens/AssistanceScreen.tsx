@@ -68,11 +68,11 @@ export default function AssistanceScreen({ onBack, initial }: Props) {
           <ImageWithFallback src="https://images.unsplash.com/photo-1744973004697-f0c468d6dfc4?w=1080&q=80" alt="" className="absolute inset-0 w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-br from-teal-700/90 via-teal-600/80 to-cyan-600/70"></div>
           <div className="relative">
-          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
             <ArrowLeft className="w-5 h-5" /> Retour
           </button>
           <h2 className="text-2xl font-bold">Assistance & services</h2>
-          <p className="text-sm text-white/85">Demandez une aide adaptée pendant votre séjour</p>
+          <p className="text-sm text-white">Demandez une aide adaptée pendant votre séjour</p>
           </div>
         </div>
 
@@ -130,14 +130,14 @@ export default function AssistanceScreen({ onBack, initial }: Props) {
   return (
     <div className="space-y-6">
       <div className={`rounded-3xl shadow-lg bg-gradient-to-br ${COLORS[service!.color]?.from ?? 'from-gray-700'} ${COLORS[service!.color]?.to ?? 'to-gray-500'} p-6 text-white`}>
-        <button onClick={() => setActive(null)} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+        <button onClick={() => setActive(null)} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
           <ArrowLeft className="w-5 h-5" /> Retour
         </button>
         <div className="flex items-center gap-3">
           <div className="bg-white/20 p-3 rounded-2xl"><Icon className="w-7 h-7" /></div>
           <div>
             <h2 className="text-2xl font-bold">{service!.title}</h2>
-            <p className="text-sm text-white/85">{service!.desc}</p>
+            <p className="text-sm text-white">{service!.desc}</p>
           </div>
         </div>
       </div>

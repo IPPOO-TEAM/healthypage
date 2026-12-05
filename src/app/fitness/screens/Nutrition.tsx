@@ -78,9 +78,9 @@ function FoodLog() {
       <div className="rounded-3xl bg-gradient-to-br from-orange-500 to-rose-500 text-white p-5">
         <div className="flex justify-between items-start">
           <div>
-            <div className="text-xs uppercase tracking-wide opacity-80">Calories restantes</div>
+            <div className="text-xs uppercase tracking-wide">Calories restantes</div>
             <div className="mt-1 font-bold tracking-tight" style={{ fontSize: 36 }}>{Math.max(0, targets.kcal - totals.kcal)}</div>
-            <div className="text-sm text-white/85">{totals.kcal} consommées · {targets.kcal} objectif</div>
+            <div className="text-sm text-white">{totals.kcal} consommées · {targets.kcal} objectif</div>
           </div>
           <div className="w-20 h-20 rounded-full border-4 border-white/30 relative flex items-center justify-center">
             <div className="absolute inset-0 rounded-full border-4 border-white" style={{ clipPath: `inset(${100 - Math.min(100, (totals.kcal / targets.kcal) * 100)}% 0 0 0)` }} />
@@ -143,7 +143,7 @@ function Macro({ label, cur, target, color }: { label: string; cur: number; targ
   const pct = Math.min(100, (cur / target) * 100);
   return (
     <div>
-      <div className="text-xs text-white/85">{label}</div>
+      <div className="text-xs text-white">{label}</div>
       <div className="font-semibold">{cur} / {target}g</div>
       <div className={`mt-1 h-1 ${color} rounded-full overflow-hidden`}>
         <div className="h-full bg-white" style={{ width: `${pct}%` }} />

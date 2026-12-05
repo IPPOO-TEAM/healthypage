@@ -73,7 +73,7 @@ export default function ZounMinPlantesScreen({ onStart }: { onStart: () => void 
             <h1 className="mt-6 uppercase font-extralight leading-[0.94] tracking-[-0.015em] text-[3rem] sm:text-7xl lg:text-[6.2rem]">
               <span className="block">Médecines</span>
               <span className="block">douces</span>
-              <span className="block opacity-55">africaines</span>
+              <span className="block">africaines</span>
             </h1>
           </div>
           <div className="lg:col-span-5">
@@ -113,7 +113,7 @@ export default function ZounMinPlantesScreen({ onStart }: { onStart: () => void 
           <div className="grid lg:grid-cols-12 gap-6 items-end">
             <div className="lg:col-span-6">
               <Eyebrow>La collection</Eyebrow>
-              <h2 className={`mt-4 ${H2}`}>Douze plantes, douze histoires</h2>
+              <h2 className={`mt-4 ${H2}`}>{MED_PLANTS.length} plantes, autant d’histoires</h2>
             </div>
             <p className={`lg:col-span-6 ${BODY}`}>Chaque fiche réunit l’histoire de la plante, ses atouts assortis de leur niveau de preuve, ses cas d’usage, ses préparations traditionnelles, l’état de la recherche et les précautions d’usage, illustrés par des photographies de l’espèce.</p>
           </div>
@@ -129,7 +129,7 @@ export default function ZounMinPlantesScreen({ onStart }: { onStart: () => void 
                   className={`shrink-0 pb-3.5 -mb-px border-b text-[15px] transition-colors ${region === r ? 'border-[var(--ink)]' : `border-transparent ${MUTED} hover:text-[var(--ink)]`}`}
                 >
                   {r === 'Toutes' ? 'Toutes les régions' : r}
-                  <sup className="ml-1 text-[11px] tabular-nums opacity-60">{r === 'Toutes' ? MED_PLANTS.length : MED_PLANTS.filter((p) => p.regions.includes(r)).length}</sup>
+                  <sup className="ml-1 text-[11px] tabular-nums">{r === 'Toutes' ? MED_PLANTS.length : MED_PLANTS.filter((p) => p.regions.includes(r)).length}</sup>
                 </button>
               ))}
             </div>
@@ -162,10 +162,10 @@ export default function ZounMinPlantesScreen({ onStart }: { onStart: () => void 
                     <span className="absolute top-4 left-4 text-sm tabular-nums text-white drop-shadow">{pad(k + 1)}</span>
                   </div>
                   <div className={`${tone(p.tone)} flex-1 p-6 flex flex-col`}>
-                    <p className="text-[11px] uppercase tracking-[0.16em] opacity-75">{p.regions.join(' · ')}</p>
+                    <p className="text-[11px] uppercase tracking-[0.16em]">{p.regions.join(' · ')}</p>
                     <h3 className="mt-4 uppercase font-light text-[1.9rem] leading-none">{p.name}</h3>
-                    <p className="mt-2 text-sm italic opacity-80">{p.latin}</p>
-                    <p className="mt-4 text-[15px] leading-relaxed opacity-90 line-clamp-2">{p.tagline}</p>
+                    <p className="mt-2 text-sm italic">{p.latin}</p>
+                    <p className="mt-4 text-[15px] leading-relaxed line-clamp-2">{p.tagline}</p>
                     <div className="mt-auto pt-6 flex items-center justify-between gap-4">
                       <span className="flex items-center gap-1.5" aria-label={`Niveaux de preuve : ${levels.map((l) => LEVELS[l].label).join(', ')}`}>
                         {levels.map((l) => <span key={l} title={LEVELS[l].label} className={`w-2.5 h-2.5 rounded-full ring-1 ring-white/40 ${LEVELS[l].dot}`} />)}

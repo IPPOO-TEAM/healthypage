@@ -114,7 +114,7 @@ export default function PrivacyScreen({ onBack }: Props) {
             <div className="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center flex-shrink-0"><Server className="w-5 h-5" /></div>
             <h2 className="font-bold text-lg sm:text-xl">Responsable du traitement</h2>
           </div>
-          <p className="text-sm sm:text-base text-white/85 leading-relaxed">
+          <p className="text-sm sm:text-base text-white leading-relaxed">
             <HealthyPage /> est éditée par <strong>IPPOO</strong> (APTDC · Z-UP.2 — Tchaou Design Office). Pour toute question relative à vos données ou pour exercer vos droits :
           </p>
           <ul className="mt-4 space-y-2 text-sm">
@@ -122,7 +122,7 @@ export default function PrivacyScreen({ onBack }: Props) {
             <li className="flex items-center gap-2"><Phone className="w-4 h-4 shrink-0" /> <a href={`tel:${CONTACTS.supportPhoneIntl}`} className="hover:underline">{CONTACTS.supportPhone}</a></li>
             <li className="flex items-center gap-2"><MapPin className="w-4 h-4 shrink-0" /> {CONTACTS.location}</li>
           </ul>
-          <div className="mt-5 inline-flex items-center gap-2 text-xs text-white/70"><Trash2 className="w-3.5 h-3.5" /> Vous pouvez demander la suppression de vos données à tout moment.</div>
+          <div className="mt-5 inline-flex items-center gap-2 text-xs text-white"><Trash2 className="w-3.5 h-3.5" /> Vous pouvez demander la suppression de vos données à tout moment.</div>
         </div>
 
         {onBack && (

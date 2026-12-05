@@ -277,7 +277,7 @@ export function SOSButton() {
                     </button>
                     <AlertTriangle className="w-10 h-10" />
                     <h2 className="mt-3 text-2xl font-bold tracking-tight">Alerte SOS</h2>
-                    <p className="mt-1 text-white/90 text-sm">
+                    <p className="mt-1 text-white text-sm">
                       Maintenez le bouton pour envoyer une alerte d'urgence à l'administration HEALTHY PAGE avec votre position en temps réel.
                     </p>
                   </div>

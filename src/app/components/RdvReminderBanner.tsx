@@ -117,11 +117,11 @@ export default function RdvReminderBanner({ rdvs }: { rdvs: Rdv[] }) {
               </span>
             </div>
             <p className="font-bold mt-1 truncate">{reminder.r.doctor}</p>
-            <p className="text-xs opacity-90 truncate flex items-center gap-1">
+            <p className="text-xs truncate flex items-center gap-1">
               <Clock className="w-3 h-3" /> {reminder.r.date} à {reminder.r.time} · {reminder.r.location}
             </p>
             {typeof Notification !== 'undefined' && Notification.permission === 'default' && (
-              <button onClick={askPermission} className="mt-2 text-[11px] underline underline-offset-2 opacity-90 hover:opacity-100">
+              <button onClick={askPermission} className="mt-2 text-[11px] underline underline-offset-2 hover:opacity-100">
                 Activer les notifications
               </button>
             )}

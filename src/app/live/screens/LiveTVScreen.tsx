@@ -31,17 +31,17 @@ function ChannelCard({ c, fav, onPlay, onFav }: {
           <div className="absolute bottom-3 left-3 right-3">
             <div className="text-[11px] font-bold tracking-wider text-rose-300">{name}</div>
             <div className="font-black text-base truncate">{nowTitle}</div>
-            <div className="text-xs text-white/70">jusqu'à {c.nowPlaying.until} · {nowType}</div>
+            <div className="text-xs text-white">jusqu'à {c.nowPlaying.until} · {nowType}</div>
           </div>
         </div>
       </button>
       <div className="p-3 flex items-center gap-3">
         <div className="flex-1 min-w-0">
-          <div className="text-[11px] font-bold text-white/70 uppercase tracking-wider">{c.category}</div>
-          <div className="text-xs text-white/60 truncate">{tagline}</div>
+          <div className="text-[11px] font-bold text-white uppercase tracking-wider">{c.category}</div>
+          <div className="text-xs text-white truncate">{tagline}</div>
         </div>
         <button onClick={onFav} className="p-2">
-          <Heart className={`w-4 h-4 ${fav ? 'fill-rose-500 text-rose-500' : 'text-white/40'}`} />
+          <Heart className={`w-4 h-4 ${fav ? 'fill-rose-500 text-rose-500' : 'text-white'}`} />
         </button>
         <button onClick={onPlay} className="px-3 py-1.5 rounded-full bg-rose-500 text-white text-xs font-bold inline-flex items-center gap-1">
           <Play className="w-3 h-3 fill-current" /> Regarder
@@ -60,13 +60,13 @@ export default function LiveTVScreen() {
     <div className="px-4 pt-4 space-y-4">
       <div>
         <h1 className="font-black text-2xl">Chaînes TV en direct</h1>
-        <p className="text-white/60 text-sm">{TV_CHANNELS.length} chaînes · santé, fitness, documentaires</p>
+        <p className="text-white text-sm">{TV_CHANNELS.length} chaînes · santé, fitness, documentaires</p>
       </div>
 
       <div className="flex gap-2 overflow-x-auto -mx-4 px-4 pb-1">
         {TV_CATEGORIES.map((c) => (
           <button key={c.id} onClick={() => setCat(c.id)}
-            className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition inline-flex items-center gap-1.5 ${cat === c.id ? 'bg-rose-500 text-white' : 'bg-white/5 ring-1 ring-white/10 text-white/70'}`}>
+            className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition inline-flex items-center gap-1.5 ${cat === c.id ? 'bg-rose-500 text-white' : 'bg-white/5 ring-1 ring-white/10 text-white'}`}>
             <c.icon className="w-3.5 h-3.5" strokeWidth={2} /> {c.label}
           </button>
         ))}

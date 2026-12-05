@@ -200,14 +200,14 @@ export default function AssurancesScreen({ onBack }: Props) {
         <ImageWithFallback src="https://images.unsplash.com/photo-1643818650011-93880bbe1ec2?w=1080&q=80" alt="" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-teal-700/90 via-teal-600/80 to-cyan-600/70"></div>
         <div className="relative">
-          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
             <ArrowLeft className="w-5 h-5" /> Retour
           </button>
           <div className="flex items-center gap-3">
             <div className="bg-white/20 p-3 rounded-2xl"><ShieldCheck className="w-7 h-7" /></div>
             <div>
               <h2 className="text-2xl font-bold">Assurances & remboursements</h2>
-              <p className="text-sm text-white/85">Suivez vos demandes en temps réel</p>
+              <p className="text-sm text-white">Suivez vos demandes en temps réel</p>
             </div>
           </div>
         </div>
@@ -221,17 +221,17 @@ export default function AssurancesScreen({ onBack }: Props) {
             <div key={p.id} className="bg-gradient-to-br from-teal-600 to-cyan-700 text-white rounded-2xl p-4 shadow-md">
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-xs uppercase tracking-wide text-white/80 flex items-center gap-1"><Building2 className="w-3 h-3" /> {p.insurer}</p>
+                  <p className="text-xs uppercase tracking-wide text-white flex items-center gap-1"><Building2 className="w-3 h-3" /> {p.insurer}</p>
                   <p className="font-bold text-lg mt-0.5">{p.name}</p>
-                  <p className="text-[11px] text-white/80 mt-0.5">N° {p.cardNumber} · valable jusqu'au {p.validUntil}</p>
+                  <p className="text-[11px] text-white mt-0.5">N° {p.cardNumber} · valable jusqu'au {p.validUntil}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-[10px] uppercase tracking-wide text-white/80">Taux</p>
+                  <p className="text-[10px] uppercase tracking-wide text-white">Taux</p>
                   <p className="font-bold text-2xl">{p.ratePct}%</p>
                 </div>
               </div>
               <div className="mt-3">
-                <div className="flex justify-between text-[11px] text-white/85 mb-1">
+                <div className="flex justify-between text-[11px] text-white mb-1">
                   <span>Plafond utilisé</span>
                   <span>{fmtFCFA(usedCents)} / {fmtFCFA(p.ceilingCents)}</span>
                 </div>
@@ -435,7 +435,7 @@ export default function AssurancesScreen({ onBack }: Props) {
               <motion.div className="bg-white w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col" initial={{ y: 60 }} animate={{ y: 0 }} exit={{ y: 60 }} onClick={(e) => e.stopPropagation()}>
                 <div className="bg-gradient-to-br from-teal-600 to-cyan-700 text-white p-5 relative">
                   <button onClick={() => setDetail(null)} className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center"><X className="w-4 h-4" /></button>
-                  <p className="text-xs uppercase tracking-wide opacity-90">{cat?.label}</p>
+                  <p className="text-xs uppercase tracking-wide">{cat?.label}</p>
                   <h3 className="font-bold text-lg mt-0.5">{detail.type}</h3>
                   <span className={`mt-2 inline-flex items-center gap-1 bg-white/20 text-white text-xs px-2.5 py-1 rounded-full`}>
                     <Icon className="w-3 h-3" /> {st.label}

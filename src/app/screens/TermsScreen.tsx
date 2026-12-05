@@ -130,7 +130,7 @@ export default function TermsScreen({ onBack }: Props) {
             <div className="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center flex-shrink-0"><FileText className="w-5 h-5" /></div>
             <h2 className="font-bold text-lg sm:text-xl">Éditeur & contact</h2>
           </div>
-          <p className="text-sm sm:text-base text-white/85 leading-relaxed">
+          <p className="text-sm sm:text-base text-white leading-relaxed">
             <HealthyPage /> — éditée par <strong>IPPOO</strong> (APTDC · Z-UP.2 — Tchaou Design Office).
           </p>
           <ul className="mt-4 space-y-2 text-sm">

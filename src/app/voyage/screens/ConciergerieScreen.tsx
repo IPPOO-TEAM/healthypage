@@ -27,7 +27,7 @@ export default function ConciergerieScreen() {
             <ConciergeBell className="w-3.5 h-3.5 text-amber-200" /> Conciergerie
           </span>
           <h1 className="mt-3 text-[36px] sm:text-[44px] leading-[1.05] font-bold tracking-[-0.03em]">Un voyage sur-mesure,<br />sans charge mentale.</h1>
-          <p className="mt-2 text-sm text-white/80 max-w-md">Notre équipe orchestre vol, transferts, expériences et imprévus.</p>
+          <p className="mt-2 text-sm text-white max-w-md">Notre équipe orchestre vol, transferts, expériences et imprévus.</p>
         </div>
       </section>
 
@@ -57,7 +57,7 @@ export default function ConciergerieScreen() {
         <div className="bg-stone-900 text-white rounded-[12px] p-5 relative overflow-hidden">
           <div className="pointer-events-none absolute -bottom-12 -right-12 w-56 h-56 rounded-full bg-rose-500/30 blur-3xl" />
           <h2 className="text-xl font-bold tracking-tight">On vous rappelle dans 30 minutes</h2>
-          <p className="mt-1 text-sm text-white/70">Décrivez votre projet, on s’occupe du reste.</p>
+          <p className="mt-1 text-sm text-white">Décrivez votre projet, on s’occupe du reste.</p>
           {sent ? (
             <div className="mt-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-[10px] p-4 text-sm">
               Merci {name || 'à vous'}. Un conseiller vous contactera très vite.

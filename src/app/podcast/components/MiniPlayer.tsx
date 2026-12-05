@@ -23,7 +23,7 @@ export default function MiniPlayer() {
               <ImageWithFallback src={current.cover} alt="" className="w-11 h-11 rounded-lg object-cover" />
               <div className="flex-1 min-w-0">
                 <div className="font-bold text-sm truncate">{title}</div>
-                <div className="text-[11px] text-white/70 truncate">{host} • {fmtTime(time)} / {fmtTime(duration)}</div>
+                <div className="text-[11px] text-white truncate">{host} • {fmtTime(time)} / {fmtTime(duration)}</div>
               </div>
               <button onClick={(e) => { e.stopPropagation(); toggle(); }} className="w-10 h-10 rounded-full bg-[#FFD24C] text-[#1A0B3D] grid place-items-center shadow">
                 {playing ? <Pause className="w-5 h-5 fill-current" /> : <Play className="w-5 h-5 fill-current ml-0.5" />}

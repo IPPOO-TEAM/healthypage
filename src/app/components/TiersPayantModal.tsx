@@ -84,7 +84,7 @@ export default function TiersPayantModal({ open, onClose, policies, categories, 
                 <Sparkles className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-[11px] uppercase tracking-widest opacity-90">Tiers-payant automatisé</p>
+                <p className="text-[11px] uppercase tracking-widest">Tiers-payant automatisé</p>
                 <h2 className="font-bold">Payer uniquement votre part</h2>
               </div>
             </div>

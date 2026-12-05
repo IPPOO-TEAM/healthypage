@@ -74,7 +74,7 @@ export default function PodcastSearchScreen() {
             <Search className="w-3.5 h-3.5" /> Recherche
           </div>
           <h1 className="font-black mt-1" style={{ fontSize: 'clamp(1.5rem, 5.2vw, 2rem)' }}>Trouvez la bonne voix</h1>
-          <p className="text-sm text-white/80 mt-1">Titres, invités et transcriptions complètes.</p>
+          <p className="text-sm text-white mt-1">Titres, invités et transcriptions complètes.</p>
         </div>
       </section>
 
@@ -178,7 +178,7 @@ export default function PodcastSearchScreen() {
                   <div className={`absolute inset-0 bg-gradient-to-tr ${m.tint} opacity-75`} />
                   <div className="relative h-full p-2.5 flex flex-col justify-end">
                     <div className="font-black text-sm leading-tight">{m.title}</div>
-                    <div className="text-[11px] opacity-90">{m.subtitle}</div>
+                    <div className="text-[11px]">{m.subtitle}</div>
                   </div>
                 </button>
               ))}

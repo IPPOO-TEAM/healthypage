@@ -77,7 +77,7 @@ export default function CategorieAdherentScreen({ onBack }: { onBack: () => void
             </button>
             <div className="text-white">
               <h1 className="text-xl font-bold">Mon profil adhérent</h1>
-              <p className="text-xs text-teal-50/95 mt-0.5">Un parcours de prévention adapté à votre vie</p>
+              <p className="text-xs text-teal-50 mt-0.5">Un parcours de prévention adapté à votre vie</p>
             </div>
           </div>
         </div>
@@ -110,10 +110,10 @@ export default function CategorieAdherentScreen({ onBack }: { onBack: () => void
                   <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center"><Icon className="w-6 h-6" /></div>
                   <div>
                     <div>{cat.title}</div>
-                    <div className="text-xs opacity-85">{cat.tagline}</div>
+                    <div className="text-xs">{cat.tagline}</div>
                   </div>
                 </div>
-                <div className="flex items-center justify-between text-xs opacity-90 mb-1">
+                <div className="flex items-center justify-between text-xs mb-1">
                   <span>Plan de prévention</span><span>{doneActions}/{totalActions}</span>
                 </div>
                 <div className="h-2 bg-white/20 rounded-full overflow-hidden">

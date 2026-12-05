@@ -65,7 +65,7 @@ function TodayView({ program, onPlay }: { program: Program; onPlay: (p: Program,
   return (
     <div className="space-y-4">
       <motion.div initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-5">
-        <div className="text-xs uppercase tracking-wide opacity-80">Séance du jour</div>
+        <div className="text-xs uppercase tracking-wide">Séance du jour</div>
         <h2 className="mt-1 tracking-tight" style={{ fontSize: 24, fontWeight: 800 }}>{day.name}</h2>
         <div className="mt-3 flex gap-3 text-sm">
           <span className="inline-flex items-center gap-1"><Dumbbell className="w-4 h-4" /> {totalEx} exercices</span>
@@ -134,7 +134,7 @@ function ProgramsView() {
             )}
             <div className="absolute bottom-3 left-3 right-3 text-white">
               <div className="font-semibold tracking-tight" style={{ fontSize: 16 }}>{p.title}</div>
-              <div className="text-xs text-white/85">{p.weeks} sem · {p.daysPerWeek}j/sem</div>
+              <div className="text-xs text-white">{p.weeks} sem · {p.daysPerWeek}j/sem</div>
             </div>
           </div>
           <div className="p-4">

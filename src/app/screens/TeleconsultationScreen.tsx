@@ -189,7 +189,7 @@ export default function TeleconsultationScreen({ onBack, onNavigate }: Props) {
         />
 
         {!isVideoCall && (
-          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-white/90 gap-3">
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-white gap-3">
             <div className="w-20 h-20 rounded-full bg-teal-600/30 flex items-center justify-center">
               <Phone className="w-9 h-9" />
             </div>
@@ -281,7 +281,7 @@ export default function TeleconsultationScreen({ onBack, onNavigate }: Props) {
             <motion.div initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} onClick={(e) => e.stopPropagation()}
               className="bg-white rounded-3xl w-full max-w-md max-h-[85vh] overflow-y-auto shadow-2xl">
               <div className="bg-gradient-to-r from-teal-600 to-cyan-600 text-white p-4 flex items-center justify-between">
-                <div><h3 className="font-bold">Consultation terminée</h3><p className="text-xs opacity-90">Durée : {fmt(duration)}</p></div>
+                <div><h3 className="font-bold">Consultation terminée</h3><p className="text-xs">Durée : {fmt(duration)}</p></div>
                 <button onClick={onBack} className="p-1.5 hover:bg-white/20 rounded-full"><X className="w-4 h-4" /></button>
               </div>
               <div className="p-5 space-y-4">

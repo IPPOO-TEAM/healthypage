@@ -26,10 +26,10 @@ export default function GameDetailScreen() {
             <span className="px-2.5 py-1 rounded-full bg-white/20 backdrop-blur inline-flex items-center gap-1">
               {cat ? <cat.icon className="w-3.5 h-3.5" strokeWidth={2} /> : null} {cat?.label}
             </span>
-            <span className="inline-flex items-center gap-1 text-white/85"><Clock className="w-3 h-3" /> {game.duration}</span>
+            <span className="inline-flex items-center gap-1 text-white"><Clock className="w-3 h-3" /> {game.duration}</span>
           </div>
           <h1 className="mt-3 text-3xl font-bold tracking-tight">{game.name}</h1>
-          <p className="text-sm text-white/85 mt-1">{game.tagline}</p>
+          <p className="text-sm text-white mt-1">{game.tagline}</p>
         </div>
       </section>
 

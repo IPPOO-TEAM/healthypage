@@ -321,15 +321,15 @@ export default function ScarificationScreen({ onStart }: Props) {
             <h2 className="mt-2 text-3xl sm:text-5xl tracking-tight leading-[1.05]">
               La <span className="italic font-serif text-amber-200">tattoo-thérapie.</span>
             </h2>
-            <p className="mt-3 text-white/70">L'expression du corps au service du mental</p>
-            <p className="mt-6 text-white/85 leading-relaxed max-w-xl">
+            <p className="mt-3 text-white">L'expression du corps au service du mental</p>
+            <p className="mt-6 text-white leading-relaxed max-w-xl">
               Une approche émergente qui utilise le tatouage comme outil de <span className="italic">reconstruction psychologique et émotionnelle</span>, un rituel intime par lequel on reprend le contrôle de son histoire.
             </p>
             <ul className="mt-8 grid sm:grid-cols-2 gap-x-8 gap-y-4">
               {TATTOO_DOMAINS.map(({ Icon, t }) => (
                 <li key={t} className="flex items-start gap-3 border-b border-white/10 pb-3">
                   <Icon className="w-5 h-5 text-amber-300 flex-shrink-0 mt-0.5" />
-                  <span className="text-white/85 text-sm leading-relaxed">{t}</span>
+                  <span className="text-white text-sm leading-relaxed">{t}</span>
                 </li>
               ))}
             </ul>
@@ -406,7 +406,7 @@ export default function ScarificationScreen({ onStart }: Props) {
               <h2 className="mt-4 text-3xl sm:text-4xl tracking-tight leading-tight">
                 Une <span className="italic font-serif text-amber-200">alliance</span> moderne et sécurisée.
               </h2>
-              <p className="mt-4 text-white/75 leading-relaxed max-w-md">
+              <p className="mt-4 text-white leading-relaxed max-w-md">
                 Combiner techniques traditionnelles, savoir scientifique, technologies modernes et humanité, pour un soin holistique, équilibré, centré sur le patient.
               </p>
             </div>
@@ -414,7 +414,7 @@ export default function ScarificationScreen({ onStart }: Props) {
               {ADDITIONNELLE.map(({ Icon, t }) => (
                 <li key={t} className="flex items-start gap-3 border-b border-white/10 pb-4">
                   <Icon className="w-5 h-5 text-amber-300 flex-shrink-0 mt-0.5" />
-                  <span className="text-white/90 leading-relaxed">{t}</span>
+                  <span className="text-white leading-relaxed">{t}</span>
                 </li>
               ))}
             </ul>
@@ -592,7 +592,7 @@ export default function ScarificationScreen({ onStart }: Props) {
                 <h2 className="mt-3 text-3xl sm:text-5xl tracking-tight leading-[1.05]">
                   Prêt(e) à explorer une <span className="italic font-serif text-amber-200">approche</span> complémentaire ?
                 </h2>
-                <p className="mt-5 text-white/85 leading-relaxed">
+                <p className="mt-5 text-white leading-relaxed">
                   Nos praticiens formés vous accompagnent dans un parcours personnalisé, en sécurité et en conscience.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">

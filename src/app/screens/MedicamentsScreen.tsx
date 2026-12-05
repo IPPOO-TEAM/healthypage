@@ -264,7 +264,7 @@ export default function MedicamentsScreen({ onNavigate }: MedicamentsProps = {})
             const active = i === 0;
             return (
               <div key={i} className={`min-w-[44px] py-2 rounded-2xl text-center ${active ? 'bg-emerald-500 text-white' : 'bg-slate-50 text-slate-600'}`}>
-                <div className="text-[10px] uppercase opacity-80">{d.toLocaleDateString('fr-FR', { weekday: 'short' }).replace('.', '')}</div>
+                <div className="text-[10px] uppercase">{d.toLocaleDateString('fr-FR', { weekday: 'short' }).replace('.', '')}</div>
                 <div className="text-base mt-0.5">{d.getDate()}</div>
               </div>
             );

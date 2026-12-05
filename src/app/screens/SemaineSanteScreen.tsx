@@ -74,14 +74,14 @@ export default function SemaineSanteScreen({ onBack }: Props) {
         <ImageWithFallback src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?w=1080" alt="SAS" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-teal-700/90 via-teal-600/80 to-cyan-600/70"></div>
         <div className="relative p-6 text-white">
-          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
             <ArrowLeft className="w-5 h-5" /> Retour
           </button>
-          <div className="flex items-center gap-2 text-white/90 text-sm">
+          <div className="flex items-center gap-2 text-white text-sm">
             <CalendarHeart className="w-5 h-5" /> Semaine Santé pour Tous
           </div>
           <h2 className="text-2xl font-bold mt-1">SAS · 8 jours, 8 villes, 1 mission</h2>
-          <p className="text-sm text-white/85 mt-1">Du {new Date(startISO).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} au {new Date(endISO).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}</p>
+          <p className="text-sm text-white mt-1">Du {new Date(startISO).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} au {new Date(endISO).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}</p>
         </div>
       </div>
 
@@ -182,7 +182,7 @@ export default function SemaineSanteScreen({ onBack }: Props) {
                 {e.free && <div className="absolute top-2 right-2 bg-emerald-500 text-white px-2 py-1 rounded-lg text-[10px] font-bold">GRATUIT</div>}
                 <div className="absolute bottom-2 left-2 right-2 text-white">
                   <p className="font-semibold leading-tight line-clamp-2">{e.title}</p>
-                  <p className="text-[11px] text-white/80 flex items-center gap-1 mt-0.5">
+                  <p className="text-[11px] text-white flex items-center gap-1 mt-0.5">
                     <MapPin className="w-3 h-3" />{e.city} · {e.venue}
                   </p>
                 </div>
@@ -268,7 +268,7 @@ export default function SemaineSanteScreen({ onBack }: Props) {
                   <X className="w-4 h-4 text-gray-700 dark:text-slate-300" />
                 </button>
                 <div className="absolute bottom-3 left-4 right-4 text-white">
-                  <p className="text-[10px] uppercase tracking-widest text-white/80">{TYPES.find((t) => t.id === open.type)?.label}</p>
+                  <p className="text-[10px] uppercase tracking-widest text-white">{TYPES.find((t) => t.id === open.type)?.label}</p>
                   <p className="text-lg font-bold leading-tight">{open.title}</p>
                 </div>
               </div>

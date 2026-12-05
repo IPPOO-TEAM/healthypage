@@ -76,7 +76,7 @@ export default function AdminLoginScreen({ onLogin, onBack }: Props) {
               <Shield className="w-7 h-7" />
             </div>
             <h1 className="mt-5 text-2xl tracking-tight font-bold">Back-office HEALTHY PAGE</h1>
-            <p className="mt-1 text-sm text-white/80">Accès réservé à l'administration.</p>
+            <p className="mt-1 text-sm text-white">Accès réservé à l'administration.</p>
           </div>
 
           <form onSubmit={submit} className="p-8 space-y-5">

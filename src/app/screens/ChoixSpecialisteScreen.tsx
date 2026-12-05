@@ -88,14 +88,14 @@ export default function ChoixSpecialisteScreen({ onBack, onSelect }: Props) {
         className="relative overflow-hidden rounded-3xl shadow-lg bg-gradient-to-br from-teal-700 via-cyan-600 to-blue-600 p-6 text-white">
         <ImageWithFallback src="https://images.unsplash.com/photo-1678695972687-033fa0bdbac9?w=1080&q=80" alt="" className="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-overlay pointer-events-none" />
         <div className="relative">
-        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
           <ArrowLeft className="w-5 h-5" /> Retour
         </button>
         <div className="flex items-center gap-3">
           <div className="bg-white/20 p-3 rounded-2xl"><Stethoscope className="w-7 h-7" /></div>
           <div>
             <h2 className="text-2xl font-bold">Choisir un spécialiste</h2>
-            <p className="text-sm text-white/85">Tous les professionnels de santé en un coup d'œil</p>
+            <p className="text-sm text-white">Tous les professionnels de santé en un coup d'œil</p>
           </div>
         </div>
         </div>

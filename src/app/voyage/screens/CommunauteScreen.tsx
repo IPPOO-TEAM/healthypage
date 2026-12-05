@@ -25,7 +25,7 @@ export default function CommunauteScreen() {
             <Users className="w-3.5 h-3.5 text-amber-200" /> Communauté
           </span>
           <h1 className="mt-3 text-[36px] sm:text-[44px] leading-[1.05] font-bold tracking-[-0.03em]">Une famille de voyageurs.</h1>
-          <p className="mt-1 text-sm text-white/80 max-w-md">Récits, conseils, rencontres : ce qu’ils ont vécu peut inspirer votre prochain départ.</p>
+          <p className="mt-1 text-sm text-white max-w-md">Récits, conseils, rencontres : ce qu’ils ont vécu peut inspirer votre prochain départ.</p>
         </div>
       </section>
 

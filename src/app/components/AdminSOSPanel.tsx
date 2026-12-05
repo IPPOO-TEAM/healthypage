@@ -117,7 +117,7 @@ export function AdminSOSPanel() {
                       <AlertTriangle className="w-6 h-6" />
                       <h2 className="text-xl font-bold tracking-tight">Alertes SOS</h2>
                     </div>
-                    <p className="mt-1 text-sm text-white/85">
+                    <p className="mt-1 text-sm text-white">
                       {pending.length} en attente · {alerts.length} au total
                     </p>
                   </div>

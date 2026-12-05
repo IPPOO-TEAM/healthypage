@@ -356,7 +356,7 @@ export default function KitGrossesseScreen({ onStart }: Props) {
               <p className="max-w-xl text-white text-xl sm:text-3xl font-serif italic leading-snug">
                 « Chaque enfant mérite de naître entouré du strict nécessaire. »
               </p>
-              <div className="mt-3 text-white/80 text-sm tracking-wider uppercase"><HealthyPage /></div>
+              <div className="mt-3 text-white text-sm tracking-wider uppercase"><HealthyPage /></div>
             </div>
           </div>
         </div>
@@ -430,7 +430,7 @@ export default function KitGrossesseScreen({ onStart }: Props) {
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <ImageWithFallback src={kit.img} alt={kit.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
-                    <span className="absolute top-3 left-3 text-[11px] font-mono tracking-wider text-white/90 bg-black/40 backdrop-blur rounded-full px-2.5 py-1">KIT {kit.n}</span>
+                    <span className="absolute top-3 left-3 text-[11px] font-mono tracking-wider text-white bg-black/40 backdrop-blur rounded-full px-2.5 py-1">KIT {kit.n}</span>
                     {kit.badge && (
                       <span className={`absolute top-3 right-3 text-[11px] font-semibold rounded-full px-2.5 py-1 ${t.chip} shadow-sm`}>{kit.badge}</span>
                     )}
@@ -491,7 +491,7 @@ export default function KitGrossesseScreen({ onStart }: Props) {
                 </button>
                 <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
                   <div>
-                    <span className="text-[11px] font-mono tracking-wider text-white/90 bg-black/40 backdrop-blur rounded-full px-2.5 py-1">KIT {openKit.n}</span>
+                    <span className="text-[11px] font-mono tracking-wider text-white bg-black/40 backdrop-blur rounded-full px-2.5 py-1">KIT {openKit.n}</span>
                     <h3 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-white">{openKit.title}</h3>
                   </div>
                   {openKit.badge && (
@@ -554,16 +554,16 @@ export default function KitGrossesseScreen({ onStart }: Props) {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
           <div className="max-w-2xl">
             <h2 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight">Un paiement <span className="italic font-serif text-rose-300">à votre rythme.</span></h2>
-            <p className="mt-4 text-white/70 leading-relaxed">Choisissez la formule qui s'adapte à votre quotidien, sans pression, sans surprise.</p>
+            <p className="mt-4 text-white leading-relaxed">Choisissez la formule qui s'adapte à votre quotidien, sans pression, sans surprise.</p>
           </div>
           <div className="mt-8 sm:mt-10 grid md:grid-cols-2 gap-5">
             <div className="bg-white/5 backdrop-blur rounded-3xl p-7 border border-white/10 hover:bg-white/10 transition">
               <div className="flex items-center justify-between">
                 <CreditCard className="w-7 h-7 text-rose-300" />
-                <span className="text-xs font-mono tracking-wider text-white/60">OPTION 01</span>
+                <span className="text-xs font-mono tracking-wider text-white">OPTION 01</span>
               </div>
               <h3 className="mt-5 text-2xl font-bold tracking-tight">Paiement en 4 fois</h3>
-              <ul className="mt-5 space-y-2.5 text-sm text-white/85">
+              <ul className="mt-5 space-y-2.5 text-sm text-white">
                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-300 mt-0.5" /> Versement initial</li>
                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-300 mt-0.5" /> 3 paiements mensuels ou bimensuels</li>
                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-300 mt-0.5" /> Livraison progressive ou totale</li>
@@ -572,10 +572,10 @@ export default function KitGrossesseScreen({ onStart }: Props) {
             <div className="bg-white/5 backdrop-blur rounded-3xl p-7 border border-white/10 hover:bg-white/10 transition">
               <div className="flex items-center justify-between">
                 <Calendar className="w-7 h-7 text-rose-300" />
-                <span className="text-xs font-mono tracking-wider text-white/60">OPTION 02</span>
+                <span className="text-xs font-mono tracking-wider text-white">OPTION 02</span>
               </div>
               <h3 className="mt-5 text-2xl font-bold tracking-tight">Étalement sur 12 mois</h3>
-              <ul className="mt-5 space-y-2.5 text-sm text-white/85">
+              <ul className="mt-5 space-y-2.5 text-sm text-white">
                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-300 mt-0.5" /> Micro-paiement mensuel</li>
                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-300 mt-0.5" /> Constitution progressive du kit</li>
                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-300 mt-0.5" /> Remise avant ou après naissance</li>
@@ -627,7 +627,7 @@ export default function KitGrossesseScreen({ onStart }: Props) {
             <div>
               <Leaf className="w-9 h-9 mb-4 text-rose-100" />
               <h2 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">Préparez l'arrivée de votre bébé, <span className="italic font-serif">sereinement.</span></h2>
-              <p className="mt-4 text-white/90 leading-relaxed max-w-md">Démarrez votre Kit Grossesse aujourd'hui. Constituez son contenu mois après mois, sans pression, sans surprise.</p>
+              <p className="mt-4 text-white leading-relaxed max-w-md">Démarrez votre Kit Grossesse aujourd'hui. Constituez son contenu mois après mois, sans pression, sans surprise.</p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <button onClick={start} className="px-7 py-3.5 bg-white text-rose-700 hover:bg-rose-50 rounded-full font-semibold inline-flex items-center gap-2 shadow-lg">
                   Souscrire au kit <ArrowRight className="w-4 h-4" />

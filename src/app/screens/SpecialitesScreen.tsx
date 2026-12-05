@@ -192,7 +192,7 @@ export default function SpecialitesScreen({ onBack }: Props) {
           <h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight">
             Une équipe <span className="bg-gradient-to-br from-rose-300 via-orange-200 to-amber-200 bg-clip-text text-transparent">pluridisciplinaire</span> à votre service
           </h2>
-          <p className="mt-4 text-lg text-white/80">
+          <p className="mt-4 text-lg text-white">
             Praticiens vérifiés, parcours coordonnés, suivi numérique : votre santé prise en charge avec rigueur et humanité.
           </p>
           {onBack && (

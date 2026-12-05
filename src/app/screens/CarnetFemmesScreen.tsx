@@ -266,7 +266,7 @@ export default function CarnetFemmesScreen({ onBack }: { onBack: () => void }) {
         <div className="relative overflow-hidden rounded-3xl shadow-lg bg-gradient-to-br from-rose-500 via-pink-500 to-fuchsia-600">
           <div className="absolute -right-10 -top-10 w-48 h-48 rounded-full bg-white/15 blur-2xl" />
           <div className="absolute -left-12 -bottom-12 w-56 h-56 rounded-full bg-white/10 blur-3xl" />
-          <div className="absolute right-4 top-4 text-white/20"><Flower2 className="w-32 h-32" /></div>
+          <div className="absolute right-4 top-4 text-white"><Flower2 className="w-32 h-32" /></div>
           <div className="relative p-5 text-white">
             <div className="flex items-center justify-between mb-4">
               <button onClick={onBack} className="w-10 h-10 rounded-full bg-white/25 backdrop-blur flex items-center justify-center" aria-label="Retour">
@@ -278,7 +278,7 @@ export default function CarnetFemmesScreen({ onBack }: { onBack: () => void }) {
               </button>
             </div>
             <h1 className="text-2xl leading-tight">Écouter votre corps, à chaque phase</h1>
-            <p className="text-sm text-white/90 mt-2">Cycles · hygiène · conseils · écoute · accompagnement.</p>
+            <p className="text-sm text-white mt-2">Cycles · hygiène · conseils · écoute · accompagnement.</p>
             <div className="mt-4 inline-flex bg-white/20 backdrop-blur rounded-full p-1">
               <button onClick={() => setData(d => ({ ...d, mode: "fille", phase: "puberté" }))}
                 className={`px-4 py-1.5 rounded-full text-xs font-medium transition inline-flex items-center gap-1.5 ${isFille ? "bg-white text-rose-700 shadow" : "text-white"}`}>
@@ -323,7 +323,7 @@ export default function CarnetFemmesScreen({ onBack }: { onBack: () => void }) {
                         <span className={`w-8 h-8 rounded-lg bg-white flex items-center justify-center ${p.iconColor}`}><p.Icon className="w-4 h-4" /></span>
                         <span className="text-rose-900 text-sm font-medium">{p.title}</span>
                       </div>
-                      <p className="text-xs text-rose-900/70">{p.tip}</p>
+                      <p className="text-xs text-rose-900">{p.tip}</p>
                     </button>
                   ))}
                 </div>
@@ -340,7 +340,7 @@ export default function CarnetFemmesScreen({ onBack }: { onBack: () => void }) {
                     <div className="bg-white rounded-xl p-3"><div className="text-rose-700">Ovulation</div><div className="text-rose-950 mt-1 font-medium">{fmtDate(prediction.ovu)}</div></div>
                     <div className="bg-white rounded-xl p-3 col-span-2"><div className="text-rose-700">Fenêtre fertile</div><div className="text-rose-950 mt-1 font-medium">{fmtDate(prediction.fertileStart)} → {fmtDate(prediction.fertileEnd)}</div></div>
                   </div>
-                  <p className="text-[11px] text-rose-700/70 mt-2 italic">Cycle de {prediction.cycleLength} j, estimation indicative.</p>
+                  <p className="text-[11px] text-rose-700 mt-2 italic">Cycle de {prediction.cycleLength} j, estimation indicative.</p>
                 </div>
               </section>
             )}
@@ -372,7 +372,7 @@ export default function CarnetFemmesScreen({ onBack }: { onBack: () => void }) {
                         <div className="flex-1 text-sm">
                           <div className="text-rose-900 flex items-center gap-1.5 flex-wrap">{fmtDate(c.date)}, flux {c.flow} · <span className="inline-flex items-center gap-1 text-xs text-rose-700"><Smile className="w-3.5 h-3.5" />{c.mood}/5</span></div>
                           {c.symptoms.length > 0 && <div className="text-xs text-gray-600 mt-0.5">{c.symptoms.join(" · ")}</div>}
-                          {c.note && <div className="text-xs text-rose-700/80 italic mt-0.5">« {c.note} »</div>}
+                          {c.note && <div className="text-xs text-rose-700 italic mt-0.5">« {c.note} »</div>}
                         </div>
                         <button onClick={() => deleteEntry(c.id)} className="p-1 text-gray-400 hover:text-red-500"><Trash2 className="w-3.5 h-3.5" /></button>
                       </li>
@@ -398,11 +398,11 @@ export default function CarnetFemmesScreen({ onBack }: { onBack: () => void }) {
           <>
             <section className="relative overflow-hidden rounded-2xl shadow-sm bg-gradient-to-br from-pink-500 to-rose-500 p-5 text-white">
               <div className="absolute -right-6 -top-6 w-32 h-32 rounded-full bg-white/15 blur-2xl" />
-              <div className="absolute right-3 bottom-3 text-white/20"><Flower2 className="w-20 h-20" /></div>
+              <div className="absolute right-3 bottom-3 text-white"><Flower2 className="w-20 h-20" /></div>
               <div className="relative">
                 <Flower2 className="w-6 h-6 mb-2" />
                 <h2 className="text-lg">Mon corps change, c'est normal</h2>
-                <p className="text-sm text-white/90 mt-1">La puberté est une étape unique. Voici des réponses claires.</p>
+                <p className="text-sm text-white mt-1">La puberté est une étape unique. Voici des réponses claires.</p>
               </div>
             </section>
 
@@ -523,7 +523,7 @@ export default function CarnetFemmesScreen({ onBack }: { onBack: () => void }) {
               <div className="relative">
                 <Apple className="w-5 h-5 mb-1" />
                 <h2 className="text-lg">Conseils pour la phase</h2>
-                <p className="text-xs text-white/85 mt-1">{PHASES.find(p => p.id === data.phase)?.title}</p>
+                <p className="text-xs text-white mt-1">{PHASES.find(p => p.id === data.phase)?.title}</p>
               </div>
             </section>
             <div className="space-y-3">
@@ -573,7 +573,7 @@ export default function CarnetFemmesScreen({ onBack }: { onBack: () => void }) {
               <div className="relative">
                 <div className="flex items-center gap-2 mb-2"><Lock className="w-4 h-4" /><span className="text-xs">100% privé · stocké sur votre appareil</span></div>
                 <h2 className="text-lg flex items-center gap-2"><Heart className="w-4 h-4" /> Journal d'écoute</h2>
-                <p className="text-xs text-white/90 mt-1">Posez vos pensées, joies, doutes. Personne d'autre ne peut les lire.</p>
+                <p className="text-xs text-white mt-1">Posez vos pensées, joies, doutes. Personne d'autre ne peut les lire.</p>
                 <button onClick={() => setShowJournal(true)} className="mt-3 bg-white text-rose-700 text-sm px-4 py-2 rounded-full inline-flex items-center gap-1.5 font-medium">
                   <Plus className="w-3.5 h-3.5" /> Nouvelle entrée
                 </button>
@@ -618,7 +618,7 @@ export default function CarnetFemmesScreen({ onBack }: { onBack: () => void }) {
               <div className="relative">
                 <GraduationCap className="w-6 h-6 mb-2" />
                 <h2 className="text-lg">Éducation & développement</h2>
-                <p className="text-sm text-white/90 mt-1">Formations, orientation, bourses, mentorat.</p>
+                <p className="text-sm text-white mt-1">Formations, orientation, bourses, mentorat.</p>
               </div>
             </section>
 
@@ -713,7 +713,7 @@ export default function CarnetFemmesScreen({ onBack }: { onBack: () => void }) {
               <div className="relative">
                 <Briefcase className="w-6 h-6 mb-2" />
                 <h2 className="text-lg">Entrepreneuriat & autonomisation</h2>
-                <p className="text-sm text-white/90 mt-1">Idées, business plans, marketplace, coaching.</p>
+                <p className="text-sm text-white mt-1">Idées, business plans, marketplace, coaching.</p>
               </div>
             </section>
 
@@ -788,7 +788,7 @@ export default function CarnetFemmesScreen({ onBack }: { onBack: () => void }) {
               <div className="relative">
                 <Sparkles className="w-6 h-6 mb-2" />
                 <h2 className="text-lg">Lifestyle & empowerment</h2>
-                <p className="text-sm text-white/90 mt-1">Beauté, nutrition, fitness, confiance en soi.</p>
+                <p className="text-sm text-white mt-1">Beauté, nutrition, fitness, confiance en soi.</p>
               </div>
             </section>
 
@@ -855,7 +855,7 @@ export default function CarnetFemmesScreen({ onBack }: { onBack: () => void }) {
               <div className="relative">
                 <Users className="w-6 h-6 mb-2" />
                 <h2 className="text-lg">Communauté sécurisée</h2>
-                <p className="text-sm text-white/90 mt-1">Forums, groupes thématiques, messagerie privée.</p>
+                <p className="text-sm text-white mt-1">Forums, groupes thématiques, messagerie privée.</p>
               </div>
             </section>
 
@@ -901,7 +901,7 @@ export default function CarnetFemmesScreen({ onBack }: { onBack: () => void }) {
               <div className="relative">
                 <Siren className="w-7 h-7 mb-2" />
                 <h2 className="text-lg">Bouton SOS</h2>
-                <p className="text-sm text-white/90 mt-1">En cas de danger, alertez immédiatement vos contacts et les secours.</p>
+                <p className="text-sm text-white mt-1">En cas de danger, alertez immédiatement vos contacts et les secours.</p>
                 <button onClick={() => {
                   if (navigator.geolocation) {
                     navigator.geolocation.getCurrentPosition(p => {
@@ -975,7 +975,7 @@ export default function CarnetFemmesScreen({ onBack }: { onBack: () => void }) {
               <div className="relative">
                 <HeartHandshake className="w-6 h-6 mb-2" />
                 <h2 className="text-lg">Vous n'êtes jamais seule</h2>
-                <p className="text-sm text-white/90 mt-1">Une équipe bienveillante, gratuite et confidentielle, pour vous écouter.</p>
+                <p className="text-sm text-white mt-1">Une équipe bienveillante, gratuite et confidentielle, pour vous écouter.</p>
               </div>
             </section>
 
@@ -1003,12 +1003,12 @@ export default function CarnetFemmesScreen({ onBack }: { onBack: () => void }) {
 
             <section className="bg-red-50 border border-red-200 rounded-2xl p-4">
               <h3 className="text-red-900 flex items-center gap-2 mb-2"><AlertTriangle className="w-4 h-4" /> Urgence ou danger</h3>
-              <p className="text-sm text-red-900/90 mb-2">Danger immédiat, violence, détresse aiguë :</p>
+              <p className="text-sm text-red-900 mb-2">Danger immédiat, violence, détresse aiguë :</p>
               <div className="grid grid-cols-2 gap-2">
                 <a href="tel:117" className="bg-red-600 text-white text-sm py-2.5 rounded-xl text-center font-medium">Police 117</a>
                 <a href="tel:166" className="bg-red-600 text-white text-sm py-2.5 rounded-xl text-center font-medium">SAMU 166</a>
               </div>
-              <p className="text-xs text-red-800/80 mt-2 italic">Confidentiel · sans jugement.</p>
+              <p className="text-xs text-red-800 mt-2 italic">Confidentiel · sans jugement.</p>
             </section>
 
             <section className="rounded-2xl shadow-sm border border-rose-100 bg-gradient-to-br from-rose-50 to-pink-50 p-4">
@@ -1035,7 +1035,7 @@ export default function CarnetFemmesScreen({ onBack }: { onBack: () => void }) {
           </>
         )}
 
-        <p className="text-xs text-center text-rose-700/60 px-4 pb-2 italic">
+        <p className="text-xs text-center text-rose-700 px-4 pb-2 italic">
           Sororité & transmission · Apprendre ensemble, écouter le corps.
         </p>
       </div>

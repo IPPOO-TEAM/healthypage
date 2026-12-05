@@ -152,7 +152,7 @@ export default function JeuxPublicScreen({ onBack, onStart }: Props) {
             <div>
               <Gamepad2 className="w-10 h-10 mb-4" />
               <h2 className="text-2xl sm:text-4xl font-bold tracking-tight">Prêt à relever le défi&nbsp;?</h2>
-              <p className="mt-3 text-white/90">Lancez votre première partie en moins de 30 secondes — gratuit, sans téléchargement.</p>
+              <p className="mt-3 text-white">Lancez votre première partie en moins de 30 secondes — gratuit, sans téléchargement.</p>
             </div>
             <div className="flex flex-wrap gap-3 lg:justify-end">
               <button onClick={start} className="px-6 py-3 bg-white text-violet-700 hover:bg-violet-50 rounded-full font-semibold inline-flex items-center gap-2">

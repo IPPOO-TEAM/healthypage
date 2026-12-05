@@ -179,7 +179,7 @@ export default function PedoSuiviScreen({ onBack }: Props) {
                 <Baby className="w-5 h-5" />
                 <h1 className="text-xl font-bold">Pédo-suivi</h1>
               </div>
-              <p className="text-xs text-teal-50/95 mt-0.5">Croissance, vaccins, jalons · de la naissance à 5 ans</p>
+              <p className="text-xs text-teal-50 mt-0.5">Croissance, vaccins, jalons · de la naissance à 5 ans</p>
             </div>
           </div>
         </div>
@@ -327,7 +327,7 @@ export default function PedoSuiviScreen({ onBack }: Props) {
                         >
                           {done ? <CheckCircle2 className="w-4 h-4 flex-shrink-0" /> : <Circle className="w-4 h-4 flex-shrink-0" />}
                           <span className="font-medium flex-1">{m.label}</span>
-                          <span className="text-[10px] opacity-70">{m.age}m</span>
+                          <span className="text-[10px]">{m.age}m</span>
                         </button>
                       );
                     })}
@@ -377,12 +377,12 @@ function PlanificationDeVie({ ageMonths, childName }: { ageMonths: number; child
       <p className="text-xs text-gray-500 dark:text-slate-400 mb-3">Parcours santé & étapes clés pour {childName}</p>
 
       <div className="bg-gradient-to-br from-teal-600 to-cyan-600 rounded-xl p-3 text-white mb-3">
-        <div className="flex items-center gap-2 text-xs opacity-90">
+        <div className="flex items-center gap-2 text-xs">
           <currentStage.icon className="w-4 h-4" /> Étape actuelle
         </div>
         <div className="font-semibold mt-0.5">{currentStage.title} · {currentStage.window}</div>
         {monthsToNext > 0 && (
-          <div className="text-[11px] opacity-85 mt-1">Transition vers l'étape suivante dans ~{monthsToNext} mois</div>
+          <div className="text-[11px] mt-1">Transition vers l'étape suivante dans ~{monthsToNext} mois</div>
         )}
       </div>
 
@@ -422,7 +422,7 @@ function PlanificationDeVie({ ageMonths, childName }: { ageMonths: number; child
         <Wallet className="w-4 h-4 text-cyan-700 dark:text-cyan-300 mt-0.5" />
         <div className="text-xs text-cyan-900 dark:text-cyan-100">
           <div className="font-semibold">Provision médicale recommandée</div>
-          <div className="opacity-90">~{currentStage.provision.toLocaleString('fr-FR')} FCFA / mois pour cette étape (consultations, vaccins, imprévus).</div>
+          <div className="">~{currentStage.provision.toLocaleString('fr-FR')} FCFA / mois pour cette étape (consultations, vaccins, imprévus).</div>
         </div>
       </div>
     </div>

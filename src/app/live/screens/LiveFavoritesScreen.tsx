@@ -12,13 +12,13 @@ export default function LiveFavoritesScreen() {
     <div className="px-4 pt-4 space-y-5">
       <div>
         <h1 className="font-black text-2xl inline-flex items-center gap-2"><Heart className="w-5 h-5 fill-rose-500 text-rose-500" /> Mes favoris</h1>
-        <p className="text-white/60 text-sm">{radios.length} radios · {tvs.length} chaînes TV</p>
+        <p className="text-white text-sm">{radios.length} radios · {tvs.length} chaînes TV</p>
       </div>
 
       {empty && (
         <div className="rounded-2xl p-8 bg-white/5 ring-1 ring-white/10 text-center">
-          <Heart className="w-10 h-10 mx-auto text-white/30" />
-          <p className="text-white/70 text-sm mt-2">Ajoutez vos stations et chaînes favorites depuis l'onglet Radio ou TV.</p>
+          <Heart className="w-10 h-10 mx-auto text-white" />
+          <p className="text-white text-sm mt-2">Ajoutez vos stations et chaînes favorites depuis l'onglet Radio ou TV.</p>
         </div>
       )}
 
@@ -31,7 +31,7 @@ export default function LiveFavoritesScreen() {
                 <img src={s.cover} alt="" className="w-12 h-12 rounded-lg object-cover" />
                 <div className="flex-1 min-w-0">
                   <div className="font-bold text-sm truncate">{s.name}</div>
-                  <div className="text-[11px] text-white/60 truncate">{s.tagline}</div>
+                  <div className="text-[11px] text-white truncate">{s.tagline}</div>
                 </div>
                 <button onClick={() => toggleFav('radio', s.id)} className="p-2">
                   <Heart className="w-4 h-4 fill-rose-500 text-rose-500" />

@@ -223,7 +223,7 @@ export default function SejourDetailScreen({ sejourId = 'saly-renaissance' }: Pr
           <ImageWithFallback src={sejour.hero} alt={sejour.name} className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/30 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 max-w-6xl mx-auto px-4 pb-8 text-white">
-            <div className="flex items-center gap-2 text-sm text-white/80">
+            <div className="flex items-center gap-2 text-sm text-white">
               <a href="/voyage-loisirs" className="hover:underline inline-flex items-center gap-1">
                 <ArrowLeft className="w-4 h-4" /> Voyage & Loisirs
               </a>
@@ -231,7 +231,7 @@ export default function SejourDetailScreen({ sejourId = 'saly-renaissance' }: Pr
               <span className="inline-flex items-center gap-1"><MapPin className="w-3.5 h-3.5" /> {sejour.region}</span>
             </div>
             <h1 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight">{sejour.name}</h1>
-            <p className="mt-2 text-white/90 max-w-2xl">{sejour.pitch}</p>
+            <p className="mt-2 text-white max-w-2xl">{sejour.pitch}</p>
             <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
               <span className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur px-3 py-1.5 rounded-full">
                 <Star className="w-4 h-4 text-amber-300 fill-amber-300" />

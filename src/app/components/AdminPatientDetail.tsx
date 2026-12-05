@@ -46,9 +46,9 @@ export function AdminPatientDetail({ patient, onClose, adminEmail }: Props) {
                 <User className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-xs uppercase tracking-widest text-white/80">Patient</p>
+                <p className="text-xs uppercase tracking-widest text-white">Patient</p>
                 <h2 className="text-xl font-bold">{fullName}</h2>
-                <p className="text-xs text-white/80 mt-0.5">ID · {patient.id}</p>
+                <p className="text-xs text-white mt-0.5">ID · {patient.id}</p>
               </div>
             </div>
             <button onClick={onClose} className="p-2 rounded-xl bg-white/15 hover:bg-white/25" aria-label="Fermer">
@@ -81,9 +81,9 @@ export function AdminPatientDetail({ patient, onClose, adminEmail }: Props) {
                   <Heart className="w-4 h-4" /> Contact d'urgence
                 </h3>
                 <div className="grid sm:grid-cols-2 gap-2 text-sm">
-                  <div><span className="text-rose-700/80">Nom :</span> {details.emergency.name ?? '—'}</div>
-                  <div><span className="text-rose-700/80">Téléphone :</span> {details.emergency.phone ?? '—'}</div>
-                  <div><span className="text-rose-700/80">Lien :</span> {details.emergency.relation ?? '—'}</div>
+                  <div><span className="text-rose-700">Nom :</span> {details.emergency.name ?? '—'}</div>
+                  <div><span className="text-rose-700">Téléphone :</span> {details.emergency.phone ?? '—'}</div>
+                  <div><span className="text-rose-700">Lien :</span> {details.emergency.relation ?? '—'}</div>
                 </div>
               </section>
             )}

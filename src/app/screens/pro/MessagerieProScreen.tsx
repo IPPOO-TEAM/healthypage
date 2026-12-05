@@ -70,7 +70,7 @@ export default function MessagerieProScreen({ proId }: Props) {
             </div>
             <div className="flex-1 min-w-0">
               <h1 className="font-bold truncate">{p?.firstName} {p?.lastName}</h1>
-              <p className="text-xs text-white/80 truncate">{p?.phone ?? ', '}</p>
+              <p className="text-xs text-white truncate">{p?.phone ?? ', '}</p>
             </div>
           </div>
         </header>
@@ -91,7 +91,7 @@ export default function MessagerieProScreen({ proId }: Props) {
                   mine ? 'bg-blue-700 text-white rounded-br-md' : 'bg-white text-gray-900 rounded-bl-md'
                 }`}>
                   <p>{m.text}</p>
-                  <p className={`text-[10px] mt-1 ${mine ? 'text-white/70' : 'text-gray-400'}`}>
+                  <p className={`text-[10px] mt-1 ${mine ? 'text-white' : 'text-gray-400'}`}>
                     {new Date(m.createdAt).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
                   </p>
                 </div>
@@ -128,9 +128,9 @@ export default function MessagerieProScreen({ proId }: Props) {
         <div className="flex items-center gap-3">
           <div className="bg-white/20 p-2.5 rounded-2xl"><MessageSquare className="w-6 h-6" /></div>
           <div>
-            <p className="text-xs text-white/80 uppercase tracking-widest">Messagerie</p>
+            <p className="text-xs text-white uppercase tracking-widest">Messagerie</p>
             <h1 className="font-bold text-lg">Mes conversations</h1>
-            <p className="text-xs text-white/80">{patients.length} patient(s)</p>
+            <p className="text-xs text-white">{patients.length} patient(s)</p>
           </div>
         </div>
       </header>

@@ -142,7 +142,7 @@ export default function DossierPatientScreen({ patientId, onBack }: Props) {
   return (
     <div className="min-h-screen bg-slate-50 pb-12">
       <header className="bg-gradient-to-br from-blue-700 to-indigo-700 text-white px-5 py-6 rounded-b-3xl shadow-lg">
-        <button onClick={onBack} className="inline-flex items-center gap-2 text-white/90 mb-4">
+        <button onClick={onBack} className="inline-flex items-center gap-2 text-white mb-4">
           <ArrowLeft className="w-5 h-5" /> Retour
         </button>
         <div className="flex items-center gap-4">
@@ -151,7 +151,7 @@ export default function DossierPatientScreen({ patientId, onBack }: Props) {
           </div>
           <div>
             <h1 className="text-xl font-bold">{fullName}</h1>
-            <p className="text-sm text-white/85">
+            <p className="text-sm text-white">
               {p.dob && <>né(e) le {p.dob} • </>}
               {p.sex === 'm' ? 'H' : p.sex === 'f' ? 'F' : ', '}
             </p>

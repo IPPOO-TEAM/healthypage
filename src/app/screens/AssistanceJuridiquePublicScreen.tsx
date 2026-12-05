@@ -165,7 +165,7 @@ export default function AssistanceJuridiquePublicScreen({ onBack, onStart }: Pro
         <div className="absolute inset-0 bg-gradient-to-br from-stone-950/60 via-stone-950/70 to-amber-950/85" />
         <div className="absolute inset-0 flex items-end">
           <div className="max-w-6xl mx-auto px-6 lg:px-10 pb-14 text-white w-full">
-            <p className="inline-flex items-center gap-2 text-xs text-white/90 font-medium uppercase tracking-wide">
+            <p className="inline-flex items-center gap-2 text-xs text-white font-medium uppercase tracking-wide">
               <Sparkles className="w-3.5 h-3.5 text-amber-200" /> HEALTHY PAGE · Assistance Juridique Santé
             </p>
             <h1 className="mt-5 text-4xl sm:text-6xl font-bold leading-[1.05] tracking-tight max-w-3xl">
@@ -174,7 +174,7 @@ export default function AssistanceJuridiquePublicScreen({ onBack, onStart }: Pro
                 un sinistre santé.
               </span>
             </h1>
-            <p className="mt-5 text-lg text-white/85 max-w-2xl leading-relaxed">
+            <p className="mt-5 text-lg text-white max-w-2xl leading-relaxed">
               Erreur médicale, accident corporel, refus de soin, litige avec votre assurance santé —
               nos juristes et avocats spécialisés santé vous accompagnent à chaque étape.
             </p>
@@ -189,7 +189,7 @@ export default function AssistanceJuridiquePublicScreen({ onBack, onStart }: Pro
                 <Shield className="w-4 h-4" /> Souscrire à la couverture
               </a>
             </div>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-white/80">
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-white">
               <span className="inline-flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> Réponse sous 24h</span>
               <span className="inline-flex items-center gap-1.5"><Shield className="w-3.5 h-3.5" /> Confidentiel & chiffré</span>
               <span className="inline-flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> 12 départements couverts</span>
@@ -230,7 +230,7 @@ export default function AssistanceJuridiquePublicScreen({ onBack, onStart }: Pro
                   <Icon className="w-5 h-5 text-stone-800" />
                 </div>
                 <div className="absolute bottom-3 left-4 right-4 text-white">
-                  <div className="text-[11px] font-semibold opacity-90">{short}</div>
+                  <div className="text-[11px] font-semibold">{short}</div>
                   <div className="text-4xl font-bold tracking-tight leading-none mt-1">{number}</div>
                 </div>
               </div>
@@ -271,7 +271,7 @@ export default function AssistanceJuridiquePublicScreen({ onBack, onStart }: Pro
                 </div>
                 <div className="absolute bottom-4 left-4 right-4 text-white">
                   <div className="font-bold tracking-tight text-xl">{label}</div>
-                  <div className="text-xs opacity-90 mt-1 leading-snug">{desc}</div>
+                  <div className="text-xs mt-1 leading-snug">{desc}</div>
                   <div className="mt-3 inline-flex items-center gap-1 text-xs font-semibold">
                     Évaluer mon cas <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition" />
                   </div>
@@ -384,8 +384,8 @@ export default function AssistanceJuridiquePublicScreen({ onBack, onStart }: Pro
                 </div>
                 <div className="p-4">
                   <div className="font-bold leading-tight">{name}</div>
-                  <div className="text-xs text-white/65 mt-1">{role}</div>
-                  <div className="mt-3 flex items-center gap-1 text-[11px] text-white/80">
+                  <div className="text-xs text-white mt-1">{role}</div>
+                  <div className="mt-3 flex items-center gap-1 text-[11px] text-white">
                     <MapPin className="w-3 h-3" /> {city}
                   </div>
                   <a href={`tel:${phone.replace(/\s+/g, '')}`} className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300 hover:text-amber-200">
@@ -416,7 +416,7 @@ export default function AssistanceJuridiquePublicScreen({ onBack, onStart }: Pro
               <div className="w-11 h-11 rounded-full bg-white/20 border border-white/30 flex items-center justify-center font-bold">A</div>
               <div>
                 <div className="font-semibold">Adèle K.</div>
-                <div className="text-xs text-white/80">Cotonou — patiente Famille +</div>
+                <div className="text-xs text-white">Cotonou — patiente Famille +</div>
               </div>
             </div>
           </div>
@@ -470,7 +470,7 @@ export default function AssistanceJuridiquePublicScreen({ onBack, onStart }: Pro
         <div className="relative max-w-4xl mx-auto px-6 lg:px-10 py-20 text-center text-white">
           <Scale className="w-10 h-10 mx-auto text-amber-300" />
           <h2 className="mt-5 text-3xl sm:text-5xl font-bold tracking-tight">Votre santé mérite d'être défendue.</h2>
-          <p className="mt-4 text-white/85 max-w-2xl mx-auto">
+          <p className="mt-4 text-white max-w-2xl mx-auto">
             En quelques minutes, on évalue votre sinistre santé, on identifie vos recours et on vous met en relation avec
             les bons experts. Souscrivez à une couverture pour être protégé en continu.
           </p>

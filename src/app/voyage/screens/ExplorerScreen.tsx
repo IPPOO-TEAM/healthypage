@@ -84,7 +84,7 @@ export default function ExplorerScreen() {
               <br />
               en <Serif className="text-[1.06em]">terre africaine.</Serif>
             </h1>
-            <p className="hidden sm:block mt-6 text-[17px] lg:text-[18px] text-white/95 max-w-xl lg:mx-auto">
+            <p className="hidden sm:block mt-6 text-[17px] lg:text-[18px] text-white max-w-xl lg:mx-auto">
               Une sélection de lieux authentiques pour se reposer vraiment, du Saloum à Zanzibar.
             </p>
 
@@ -303,9 +303,9 @@ export default function ExplorerScreen() {
           <div className="px-5 sm:px-10 lg:px-0 pb-14 lg:pb-0">
             <SectionTitle light>Offrez un séjour <Serif className="whitespace-nowrap">bien-être</Serif></SectionTitle>
             <dl className="mt-8 space-y-5 text-[16px]">
-              <div><dt className="font-bold">Laissez le choix</dt><dd className="text-[#f0fdf4]/90">Valable sur tous nos lieux, avec ou sans dates.</dd></div>
-              <div><dt className="font-bold">Un cadeau qui plaît…</dt><dd className="text-[#f0fdf4]/90">Des séjours notés 4,8/5 par plus de 3 400 voyageurs.</dd></div>
-              <div><dt className="font-bold">Et qui a du sens !</dt><dd className="text-[#f0fdf4]/90">Éco-responsable et 100 % au bénéfice des hôtes locaux.</dd></div>
+              <div><dt className="font-bold">Laissez le choix</dt><dd className="text-[#f0fdf4]">Valable sur tous nos lieux, avec ou sans dates.</dd></div>
+              <div><dt className="font-bold">Un cadeau qui plaît…</dt><dd className="text-[#f0fdf4]">Des séjours notés 4,8/5 par plus de 3 400 voyageurs.</dd></div>
+              <div><dt className="font-bold">Et qui a du sens !</dt><dd className="text-[#f0fdf4]">Éco-responsable et 100 % au bénéfice des hôtes locaux.</dd></div>
             </dl>
             <div className="mt-8 inline-flex flex-col items-center">
               <button onClick={() => navigate('/voyage-loisirs/avantages')} className="h-12 px-8 rounded-full border border-[#f0fdf4] text-[16px] font-bold hover:bg-white/10 transition">Offrir un séjour</button>

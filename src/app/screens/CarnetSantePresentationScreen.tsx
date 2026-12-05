@@ -363,13 +363,13 @@ export default function CarnetSantePresentationScreen({ onStart }: Props) {
       {/* Lightbox */}
       {lightbox !== null && (
         <div className="fixed inset-0 z-[60] bg-black/90 flex items-center justify-center" onClick={close}>
-          <button onClick={close} className="absolute top-4 right-4 p-2 text-white/80 hover:text-white" aria-label="Fermer">
+          <button onClick={close} className="absolute top-4 right-4 p-2 text-white hover:text-white" aria-label="Fermer">
             <X className="w-6 h-6" />
           </button>
-          <button onClick={(e) => { e.stopPropagation(); prev(); }} className="absolute left-2 sm:left-4 p-2 text-white/80 hover:text-white" aria-label="Précédent">
+          <button onClick={(e) => { e.stopPropagation(); prev(); }} className="absolute left-2 sm:left-4 p-2 text-white hover:text-white" aria-label="Précédent">
             <ChevronLeft className="w-8 h-8" />
           </button>
-          <button onClick={(e) => { e.stopPropagation(); next(); }} className="absolute right-2 sm:right-4 p-2 text-white/80 hover:text-white" aria-label="Suivant">
+          <button onClick={(e) => { e.stopPropagation(); next(); }} className="absolute right-2 sm:right-4 p-2 text-white hover:text-white" aria-label="Suivant">
             <ChevronRight className="w-8 h-8" />
           </button>
           <motion.figure
@@ -385,9 +385,9 @@ export default function CarnetSantePresentationScreen({ onStart }: Props) {
               alt={ALL_EXTRAITS[lightbox].alt}
               className="max-w-[95vw] max-h-[80vh] object-contain"
             />
-            <figcaption className="mt-4 text-white/85 text-sm tracking-wide">
+            <figcaption className="mt-4 text-white text-sm tracking-wide">
               {ALL_EXTRAITS[lightbox].caption}
-              <span className="ml-3 text-white/50">{lightbox + 1} / {ALL_EXTRAITS.length}</span>
+              <span className="ml-3 text-white">{lightbox + 1} / {ALL_EXTRAITS.length}</span>
             </figcaption>
           </motion.figure>
         </div>
@@ -498,7 +498,7 @@ export default function CarnetSantePresentationScreen({ onStart }: Props) {
             <h2 className="mt-4 text-3xl sm:text-5xl tracking-tight leading-[1.05]">
               Vos données vous <span className="italic font-serif text-teal-200">appartiennent.</span>
             </h2>
-            <p className="mt-5 text-white/80 leading-relaxed max-w-xl">
+            <p className="mt-5 text-white leading-relaxed max-w-xl">
               <HealthyPage /> ne revend rien, n'analyse rien sans votre consentement, et ne stocke que ce que vous décidez. Le carnet de santé est un bien intime, nous le traitons comme tel.
             </p>
             <ul className="mt-8 grid sm:grid-cols-2 gap-x-8 gap-y-4">
@@ -512,7 +512,7 @@ export default function CarnetSantePresentationScreen({ onStart }: Props) {
               ].map((t) => (
                 <li key={t} className="flex items-start gap-3 border-b border-white/10 pb-3">
                   <CheckCircle2 className="w-5 h-5 text-teal-300 flex-shrink-0 mt-0.5" />
-                  <span className="text-white/90 text-sm leading-relaxed">{t}</span>
+                  <span className="text-white text-sm leading-relaxed">{t}</span>
                 </li>
               ))}
             </ul>
@@ -524,7 +524,7 @@ export default function CarnetSantePresentationScreen({ onStart }: Props) {
               <p className="mt-4 text-xl tracking-tight leading-snug">
                 « Aucune donnée de santé ne quitte votre appareil sans votre accord explicite. »
               </p>
-              <div className="mt-6 pt-6 border-t border-white/10 text-sm text-white/60">
+              <div className="mt-6 pt-6 border-t border-white/10 text-sm text-white">
                 Politique de confidentialité <HealthyPage /> · 2026
               </div>
             </div>
@@ -611,7 +611,7 @@ export default function CarnetSantePresentationScreen({ onStart }: Props) {
                 <h2 className="mt-3 text-3xl sm:text-5xl tracking-tight leading-[1.05]">
                   Commencez votre <span className="italic font-serif text-teal-200">carnet de santé</span> aujourd'hui.
                 </h2>
-                <p className="mt-5 text-white/85 leading-relaxed">
+                <p className="mt-5 text-white leading-relaxed">
                   Quelques minutes suffisent. Vous gardez la main sur vos données, à vie.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">

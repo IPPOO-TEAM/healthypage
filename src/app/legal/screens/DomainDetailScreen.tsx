@@ -25,7 +25,7 @@ export default function DomainDetailScreen() {
             </span>
           </div>
           <h1 className="mt-3 text-3xl font-bold tracking-tight">{dom.label}</h1>
-          <p className="text-sm text-white/85 mt-1">{dom.tagline}</p>
+          <p className="text-sm text-white mt-1">{dom.tagline}</p>
         </div>
       </section>
 
@@ -83,7 +83,7 @@ export default function DomainDetailScreen() {
         <div className="rounded-3xl bg-stone-900 text-white p-5">
           <Scale className="w-7 h-7 text-amber-300" />
           <div className="font-bold tracking-tight mt-2 text-lg">Besoin d'aide sur ce domaine ?</div>
-          <p className="text-sm text-white/80 mt-1">Décris ta situation, on te recontacte sous 24h avec un plan d'action.</p>
+          <p className="text-sm text-white mt-1">Décris ta situation, on te recontacte sous 24h avec un plan d'action.</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <button className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white text-stone-900 text-sm font-semibold">
               <MessageSquare className="w-4 h-4" /> Décrire ma situation

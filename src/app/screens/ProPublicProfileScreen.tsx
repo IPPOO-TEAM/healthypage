@@ -164,7 +164,7 @@ export default function ProPublicProfileScreen({ proId, onBack, patientName }: P
   return (
     <div className="space-y-5">
       <div className="relative overflow-hidden rounded-3xl shadow-lg bg-gradient-to-br from-emerald-700 via-teal-600 to-cyan-600 p-6 text-white">
-        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
           <ArrowLeft className="w-5 h-5" /> Retour
         </button>
         <div className="flex items-center gap-4">
@@ -176,12 +176,12 @@ export default function ProPublicProfileScreen({ proId, onBack, patientName }: P
               <h2 className="text-xl font-bold truncate">{proLabel(pro)}</h2>
               {pro.licence && <BadgeCheck className="w-5 h-5 text-emerald-200" />}
             </div>
-            <p className="text-sm text-white/90">{pro.specialty ?? '—'}</p>
-            <div className="flex items-center gap-3 mt-1 text-xs text-white/80">
+            <p className="text-sm text-white">{pro.specialty ?? '—'}</p>
+            <div className="flex items-center gap-3 mt-1 text-xs text-white">
               {cityOf(pro) && <span className="inline-flex items-center gap-1"><MapPin className="w-3 h-3" /> {cityOf(pro)}</span>}
               {avgRating > 0 && (
                 <span className="inline-flex items-center gap-1 font-semibold">
-                  <Star className="w-3 h-3 fill-amber-300 text-amber-300" /> {avgRating.toFixed(1)} <span className="font-normal opacity-80">({reviews.length})</span>
+                  <Star className="w-3 h-3 fill-amber-300 text-amber-300" /> {avgRating.toFixed(1)} <span className="font-normal">({reviews.length})</span>
                 </span>
               )}
             </div>
@@ -203,7 +203,7 @@ export default function ProPublicProfileScreen({ proId, onBack, patientName }: P
           {waitlistBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : waitlistEntry ? <BellOff className="w-4 h-4" /> : <BellRing className="w-4 h-4" />}
           {waitlistEntry ? 'Quitter la liste d\'attente' : 'Me prévenir si un créneau se libère'}
         </button>
-        {waitlistMsg && <p className="mt-2 text-xs text-white/95 text-center">{waitlistMsg}</p>}
+        {waitlistMsg && <p className="mt-2 text-xs text-white text-center">{waitlistMsg}</p>}
       </div>
 
       <div className="bg-white rounded-2xl shadow-sm p-4 space-y-3">

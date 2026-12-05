@@ -34,9 +34,9 @@ export default function PatientsProScreen({ proId, onOpenPatient }: Props) {
         <div className="flex items-center gap-3">
           <div className="bg-white/20 p-2.5 rounded-2xl"><Users className="w-6 h-6" /></div>
           <div>
-            <p className="text-xs text-white/80 uppercase tracking-widest">Patients</p>
+            <p className="text-xs text-white uppercase tracking-widest">Patients</p>
             <h1 className="font-bold text-lg">Mes patients</h1>
-            <p className="text-xs text-white/80">{patients.length} dossier(s)</p>
+            <p className="text-xs text-white">{patients.length} dossier(s)</p>
           </div>
         </div>
       </header>

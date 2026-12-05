@@ -59,7 +59,7 @@ export function Dashboard({ onGo }: { onGo: (tab: 'train' | 'nutrition' | 'stats
         </div>
         <div className="relative flex items-center justify-between">
           <div>
-            <p className="text-white/85 text-sm">{greeting},</p>
+            <p className="text-white text-sm">{greeting},</p>
             <h1 className="tracking-tight inline-flex items-center gap-2" style={{ fontSize: 26, fontWeight: 800 }}>
               {profile.name}
               <Hand className="w-6 h-6 text-amber-200" />
@@ -78,9 +78,9 @@ export function Dashboard({ onGo }: { onGo: (tab: 'train' | 'nutrition' | 'stats
         >
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-xs uppercase tracking-wide text-white/75">Aujourd’hui</div>
+              <div className="text-xs uppercase tracking-wide text-white">Aujourd’hui</div>
               <div className="mt-1 font-semibold">{program?.title || 'Aucun programme'}</div>
-              {program && <div className="text-sm text-white/80">{program.days[0].name} · {profile.minutesPerDay} min</div>}
+              {program && <div className="text-sm text-white">{program.days[0].name} · {profile.minutesPerDay} min</div>}
             </div>
             <button
               onClick={() => onGo('train')}
@@ -236,7 +236,7 @@ function InsightCard({ profile, streak }: { profile: State['profile']; streak: n
   if (messages.length === 0) messages.push('Garde le cap : un effort par jour et la progression suivra.');
   return (
     <div className="rounded-2xl p-4 bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white">
-      <div className="flex items-center gap-2 text-xs uppercase tracking-wide opacity-90"><Sparkles className="w-4 h-4" /> Coach IA</div>
+      <div className="flex items-center gap-2 text-xs uppercase tracking-wide"><Sparkles className="w-4 h-4" /> Coach IA</div>
       <div className="mt-2 text-sm">{messages[0]}</div>
     </div>
   );

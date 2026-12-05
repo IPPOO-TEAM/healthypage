@@ -46,7 +46,7 @@ export default function PodcastForYouScreen() {
             <h1 className="mt-1.5 font-black leading-tight" style={{ fontSize: 'clamp(1.5rem, 5vw, 2.1rem)' }}>
               Pour vous, aujourd'hui
             </h1>
-            <p className="text-sm text-white/75 mt-1">{top.reasonLabel}</p>
+            <p className="text-sm text-white mt-1">{top.reasonLabel}</p>
 
             <button onClick={() => play(top.ep)} className="mt-5 w-full text-left rounded-2xl bg-white text-[#1A0B3D] shadow-lg overflow-hidden flex">
               <div className="relative w-32 h-32 shrink-0">
@@ -94,7 +94,7 @@ export default function PodcastForYouScreen() {
                 <ImageWithFallback src={m.img} alt={m.title} className="w-full h-full object-cover" />
                 <div className={`absolute inset-0 bg-gradient-to-tr ${m.tint} opacity-65`} />
                 <div className="absolute inset-x-0 bottom-0 p-3 text-white">
-                  <div className="text-[10px] font-bold opacity-90">QUOTIDIEN</div>
+                  <div className="text-[10px] font-bold">QUOTIDIEN</div>
                   <div className="font-black leading-tight">{m.title}</div>
                 </div>
                 <div className="absolute top-2 right-2 w-9 h-9 rounded-full bg-white grid place-items-center shadow-md">
@@ -117,7 +117,7 @@ export default function PodcastForYouScreen() {
               <div className={`absolute inset-0 bg-gradient-to-tr ${m.tint} opacity-75`} />
               <div className="relative h-full p-3 flex flex-col justify-end">
                 <div className="font-black text-sm leading-tight">{m.title}</div>
-                <div className="text-[11px] opacity-90">{m.subtitle}</div>
+                <div className="text-[11px]">{m.subtitle}</div>
               </div>
             </button>
           ))}
@@ -173,7 +173,7 @@ export default function PodcastForYouScreen() {
               <div className={`absolute inset-0 bg-gradient-to-t ${t.tint} via-[#1A0B3D]/40 to-transparent`} />
               <div className="relative h-full p-2.5 flex flex-col justify-end">
                 <div className="font-black text-sm leading-tight">{t.title}</div>
-                <div className="text-[11px] opacity-90">{t.subtitle}</div>
+                <div className="text-[11px]">{t.subtitle}</div>
               </div>
             </button>
           ))}
@@ -215,7 +215,7 @@ export default function PodcastForYouScreen() {
                 <Quote className="w-5 h-5 text-[#FFD24C]" />
                 <div>
                   <p className="text-sm leading-snug font-bold">"{q.quote}"</p>
-                  <div className="text-[11px] text-white/75 mt-2">— {q.author}</div>
+                  <div className="text-[11px] text-white mt-2">— {q.author}</div>
                 </div>
               </div>
             </article>
@@ -271,7 +271,7 @@ export default function PodcastForYouScreen() {
 function ProfileStat({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
     <div className="rounded-2xl bg-white/15 ring-1 ring-white/20 px-3 py-2 backdrop-blur">
-      <div className="flex items-center gap-1 text-[10px] text-white/80">
+      <div className="flex items-center gap-1 text-[10px] text-white">
         {icon} {label}
       </div>
       <div className="font-black text-lg mt-0.5">{value}</div>

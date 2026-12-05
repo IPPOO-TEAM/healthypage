@@ -373,9 +373,9 @@ export default function BoxAlimentairesScreen({ onBack }: Props) {
 
               <div className="bg-gradient-to-r from-teal-600 to-cyan-600 text-white rounded-2xl p-4 flex items-center justify-between">
                 <div>
-                  <p className="text-xs opacity-90">Total hebdomadaire</p>
+                  <p className="text-xs">Total hebdomadaire</p>
                   <p className="text-2xl font-bold">{totalWeekly.toLocaleString('fr-FR')} F CFA</p>
-                  <p className="text-xs opacity-80 mt-0.5 flex items-center gap-1"><Calendar className="w-3 h-3" /> Renouvellement automatique chaque semaine</p>
+                  <p className="text-xs mt-0.5 flex items-center gap-1"><Calendar className="w-3 h-3" /> Renouvellement automatique chaque semaine</p>
                 </div>
                 <button onClick={() => setCheckout(true)} disabled={!canCheckout} className="bg-white text-teal-700 font-semibold px-5 py-2.5 rounded-xl shadow disabled:opacity-50">Valider</button>
               </div>

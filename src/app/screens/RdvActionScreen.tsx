@@ -75,7 +75,7 @@ export default function RdvActionScreen({ token, onDone }: Props) {
             <p className="text-[11px] uppercase tracking-widest font-semibold">Healthy Page · Confirmation RDV</p>
           </div>
           <h1 className="text-xl font-bold">Bonjour {data.patientName.split(' ')[0]}</h1>
-          <p className="text-sm text-white/85 mt-1">Confirmez ou annulez ce rendez-vous en un clic.</p>
+          <p className="text-sm text-white mt-1">Confirmez ou annulez ce rendez-vous en un clic.</p>
         </div>
 
         <div className="p-6 space-y-4">

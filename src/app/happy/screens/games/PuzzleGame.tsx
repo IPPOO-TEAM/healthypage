@@ -86,7 +86,7 @@ export default function PuzzleGame() {
           <div className="absolute inset-0 bg-stone-950/70 flex flex-col items-center justify-center text-white">
             <Trophy className="w-10 h-10 text-amber-400" />
             <div className="mt-2 text-xl font-bold">Bravo !</div>
-            <div className="text-sm opacity-85">Résolu en {moves} coups</div>
+            <div className="text-sm">Résolu en {moves} coups</div>
           </div>
         )}
       </div>

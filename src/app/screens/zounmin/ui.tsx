@@ -37,12 +37,12 @@ export const tone = (k: ThemeKey) => `${THEME[k]} bg-[var(--paper)] text-[var(--
 
 export const FONT = '[font-family:Urbanist,ui-sans-serif,system-ui,sans-serif]';
 export const INK = 'text-[var(--ink)]';
-export const MUTED = 'text-[color-mix(in_srgb,var(--ink)_62%,transparent)]';
+export const MUTED = 'text-[var(--ink)]';
 export const LINE = 'border-[color-mix(in_srgb,var(--ink)_15%,transparent)]';
 export const H2 = 'uppercase font-light text-[2rem] sm:text-[2.6rem] leading-[1.06] tracking-[-0.005em] text-[var(--ink)]';
 export const H3 = 'uppercase font-light text-[1.55rem] sm:text-[1.9rem] leading-[1.1] text-[var(--ink)]';
 export const LEAD = 'text-[17px] leading-relaxed text-[var(--ink)]';
-export const BODY = 'text-[15px] leading-relaxed text-[color-mix(in_srgb,var(--ink)_80%,transparent)]';
+export const BODY = 'text-[15px] leading-relaxed text-[var(--ink)]';
 export const RAIL = 'flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
 export const IMG_BG = 'bg-[color-mix(in_srgb,var(--ink)_12%,transparent)]';
 export const pad = (n: number) => String(n).padStart(2, '0');

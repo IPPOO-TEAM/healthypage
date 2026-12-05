@@ -608,7 +608,7 @@ function EmailPanel({ onError, onSuccess }: { onError: (m: string | null) => voi
         </button>
         <div className="rounded-2xl bg-gradient-to-br from-emerald-50 via-teal-50 to-emerald-100/60 ring-1 ring-emerald-100 px-4 py-3">
           <div className="font-bold text-emerald-900 text-sm">Mot de passe oublié</div>
-          <div className="text-[12px] text-emerald-900/80 mt-0.5">
+          <div className="text-[12px] text-emerald-900 mt-0.5">
             Recevez un code à usage unique par email/SMS pour définir un nouveau mot de passe.
           </div>
         </div>

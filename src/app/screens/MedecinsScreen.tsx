@@ -93,14 +93,14 @@ export default function MedecinsScreen({ onBack, onBook, initialQuery }: Props) 
           <button onClick={onBack} className="w-10 h-10 rounded-full bg-white/80 backdrop-blur flex items-center justify-center text-slate-800 shadow-sm">
             <ArrowLeft className="w-4 h-4" />
           </button>
-          <span className="text-[11px] font-semibold tracking-[0.2em] text-emerald-800/80 uppercase">Healthy · Médecins</span>
+          <span className="text-[11px] font-semibold tracking-[0.2em] text-emerald-800 uppercase">Healthy · Médecins</span>
           <div className="w-10 h-10 rounded-full bg-white/80 backdrop-blur flex items-center justify-center text-emerald-700 shadow-sm">
             <Stethoscope className="w-4 h-4" />
           </div>
         </div>
         <div className="relative">
           <h2 className="text-[26px] leading-tight text-slate-900">Connectez-vous à des médecins de confiance</h2>
-          <p className="text-sm text-slate-700/80 mt-2">{DOCTORS.length} professionnels vérifiés, classés par spécialité et ville.</p>
+          <p className="text-sm text-slate-700 mt-2">{DOCTORS.length} professionnels vérifiés, classés par spécialité et ville.</p>
           <div className="mt-3 flex items-center gap-2">
             <div className="bg-white/80 backdrop-blur text-slate-800 text-xs px-3 py-1.5 rounded-full shadow-sm inline-flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Disponibles aujourd'hui
@@ -344,7 +344,7 @@ function DoctorSheet({ doctor, onClose, onBook }: { doctor: Doctor; onClose: () 
                   <button key={i} onClick={() => setSelectedDay(i)}
                     className={`min-w-[60px] py-2.5 px-3 rounded-2xl text-center transition ${active ? 'bg-sky-200 text-slate-900' : 'bg-slate-50 text-slate-600'}`}>
                     <div className="text-base">{d.day}</div>
-                    <div className="text-[10px] capitalize opacity-80">{d.weekday}</div>
+                    <div className="text-[10px] capitalize">{d.weekday}</div>
                   </button>
                 );
               })}

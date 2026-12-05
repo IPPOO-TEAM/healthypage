@@ -26,7 +26,7 @@ export default function CollectionScreen() {
             Collection HEALTHY PAGE
           </span>
           <h1 className="mt-2 text-[30px] sm:text-[36px] leading-[1.1] font-bold tracking-[-0.03em]">{collection.title}</h1>
-          <div className="text-xs text-white/85 mt-1">{lieux.length} lieux sélectionnés</div>
+          <div className="text-xs text-white mt-1">{lieux.length} lieux sélectionnés</div>
         </div>
       </div>
 

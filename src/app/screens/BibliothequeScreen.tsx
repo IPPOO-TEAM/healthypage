@@ -230,14 +230,14 @@ export default function BibliothequeScreen({ onBack }: Props) {
         <ImageWithFallback src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1080" alt="Bibliothèque" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-teal-700/90 via-teal-600/80 to-cyan-600/70"></div>
         <div className="relative p-6 text-white">
-          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
             <ArrowLeft className="w-5 h-5" /> Retour
           </button>
-          <div className="flex items-center gap-2 text-white/90 text-sm">
+          <div className="flex items-center gap-2 text-white text-sm">
             <BookOpen className="w-5 h-5" /> Bibliothèque éducative
           </div>
           <h2 className="text-2xl font-bold mt-1">Apprendre la santé, dans votre langue</h2>
-          <p className="text-sm text-white/85 mt-1">Articles · vidéos · audios · fiches en 5 langues</p>
+          <p className="text-sm text-white mt-1">Articles · vidéos · audios · fiches en 5 langues</p>
         </div>
       </div>
 
@@ -483,9 +483,9 @@ export default function BibliothequeScreen({ onBack }: Props) {
                   <X className="w-4 h-4 text-gray-800" />
                 </button>
                 <div className="absolute bottom-3 left-4 right-4 text-white">
-                  <p className="text-xs font-semibold uppercase tracking-wide opacity-90">{reading.topic} · {reading.format}</p>
+                  <p className="text-xs font-semibold uppercase tracking-wide">{reading.topic} · {reading.format}</p>
                   <h2 className="font-bold text-lg leading-tight mt-0.5">{reading.title}</h2>
-                  <p className="text-xs opacity-85 mt-1 flex items-center gap-2">
+                  <p className="text-xs mt-1 flex items-center gap-2">
                     <Clock className="w-3 h-3" /> {reading.duration} · {reading.level} · {reading.audience}
                   </p>
                 </div>

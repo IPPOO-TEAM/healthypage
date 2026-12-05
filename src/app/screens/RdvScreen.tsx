@@ -263,7 +263,7 @@ export default function RdvScreen({ onSelectCenter, onNavigate }: RdvScreenProps
           <div className="bg-white/20 p-3 rounded-xl"><Stethoscope className="w-6 h-6" /></div>
           <div>
             <p className="font-semibold">Annuaire des praticiens</p>
-            <p className="text-xs text-white/85">Avis vérifiés, dispos en temps réel</p>
+            <p className="text-xs text-white">Avis vérifiés, dispos en temps réel</p>
           </div>
         </div>
         <ChevronRight className="w-5 h-5" />
@@ -280,7 +280,7 @@ export default function RdvScreen({ onSelectCenter, onNavigate }: RdvScreenProps
           <div className="bg-white/20 p-3 rounded-xl"><Stethoscope className="w-6 h-6" /></div>
           <div>
             <p className="font-semibold">Voir les médecins enregistrés</p>
-            <p className="text-xs text-white/85">Liste complète classée par catégorie</p>
+            <p className="text-xs text-white">Liste complète classée par catégorie</p>
           </div>
         </div>
         <ChevronRight className="w-5 h-5" />

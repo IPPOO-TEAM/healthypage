@@ -156,7 +156,7 @@ function Header({ onBack, balance, level, totalEarned }: { onBack: () => void; b
 function Stat({ icon: Icon, label, value }: any) {
   return (
     <div className="bg-white/15 backdrop-blur rounded-2xl px-3 py-3 ring-1 ring-white/25 text-center hover:bg-white/20 transition">
-      <div className="text-[10px] uppercase tracking-[0.2em] text-white/80 font-semibold">{label}</div>
+      <div className="text-[10px] uppercase tracking-[0.2em] text-white font-semibold">{label}</div>
       <div className="text-2xl font-bold flex items-center justify-center gap-1.5 mt-1"><Icon className="w-4 h-4 text-amber-200" /> {value}</div>
     </div>
   );
@@ -179,7 +179,7 @@ function Accueil({ onJump, balance }: { onJump: (t: Tab) => void; balance: numbe
               <div className="absolute -top-4 -right-4 w-20 h-20 bg-white/15 rounded-full blur-2xl" />
               <Icon className="w-9 h-9 relative" />
               <h3 className="text-lg font-bold mt-3 relative">{tile.title}</h3>
-              <p className="text-xs text-white/85 mt-1 relative">{tile.desc}</p>
+              <p className="text-xs text-white mt-1 relative">{tile.desc}</p>
             </motion.button>
           );
         })}
@@ -589,7 +589,7 @@ function MiniJeux({ onComplete }: { onComplete: (pts: number, reason: string) =>
               <div className="absolute -top-6 -right-6 w-24 h-24 bg-white/15 rounded-full blur-2xl" />
               <Icon className="w-10 h-10 relative" />
               <h3 className="text-lg font-bold mt-4 relative">{g.title}</h3>
-              <p className="text-xs text-white/85 mt-1 relative">{g.desc}</p>
+              <p className="text-xs text-white mt-1 relative">{g.desc}</p>
               <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold bg-white/20 backdrop-blur px-2.5 py-1 rounded-full relative">
                 <Coins className="w-3 h-3" /> {g.max}
               </div>
@@ -768,7 +768,7 @@ function ReflexGame({ onClose, onScore }: { onClose: () => void; onScore: (pts: 
           {state === 'go' ? <Target className="w-16 h-16 mx-auto mb-2" /> : null}
           <div>{label}</div>
           {state === 'result' && ms != null && (
-            <div className="text-sm font-medium text-white/85 mt-2">
+            <div className="text-sm font-medium text-white mt-2">
               {ms < 250 ? 'Excellent !' : ms < 350 ? 'Très bien' : ms < 500 ? 'Bien' : 'Continuez'}
             </div>
           )}
@@ -897,8 +897,8 @@ function Flash() {
           <div key={i} className={`relative overflow-hidden rounded-2xl p-5 bg-gradient-to-br ${p.color} text-white shadow-sm`}>
             <Sparkles className="w-7 h-7 mb-2" />
             <h3 className="font-bold">{p.t}</h3>
-            <p className="text-xs text-white/85 mt-1">{p.d}</p>
-            <p className="text-xs text-white/80 mt-2">⏱ {p.when}</p>
+            <p className="text-xs text-white mt-1">{p.d}</p>
+            <p className="text-xs text-white mt-2">⏱ {p.when}</p>
           </div>
         ))}
       </div>

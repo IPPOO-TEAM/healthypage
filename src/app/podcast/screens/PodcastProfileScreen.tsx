@@ -34,7 +34,7 @@ export default function PodcastProfileScreen() {
       <header className="rounded-3xl bg-[#2E1065] text-white p-5">
         <Headphones className="w-7 h-7" />
         <h1 className="font-black text-2xl mt-2">Profil podcast</h1>
-        <p className="text-white/80 text-sm mt-1">Préférences d'écoute, hors-ligne et historique.</p>
+        <p className="text-white text-sm mt-1">Préférences d'écoute, hors-ligne et historique.</p>
       </header>
 
       <Section icon={<Gauge className="w-4 h-4" />} title="Vitesse de lecture">
@@ -58,7 +58,7 @@ export default function PodcastProfileScreen() {
               <span className="text-base">{l.flag}</span>
               <div className="flex-1 min-w-0">
                 <div className="font-bold leading-tight">{l.native}</div>
-                <div className={`text-[11px] ${l.id === locale ? 'text-white/80' : 'text-slate-400'}`}>{l.label}</div>
+                <div className={`text-[11px] ${l.id === locale ? 'text-white' : 'text-slate-400'}`}>{l.label}</div>
               </div>
             </button>
           ))}

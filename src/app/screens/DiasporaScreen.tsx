@@ -133,7 +133,7 @@ export default function DiasporaScreen({ onBack }: Props) {
                 <Globe className="w-5 h-5" />
                 <h1 className="text-xl font-bold">Diaspora</h1>
               </div>
-              <p className="text-xs text-teal-50/95 mt-0.5">Le lien qui soigne · soutenir les siens à distance</p>
+              <p className="text-xs text-teal-50 mt-0.5">Le lien qui soigne · soutenir les siens à distance</p>
             </div>
           </div>
         </div>

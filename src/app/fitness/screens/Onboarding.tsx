@@ -64,7 +64,7 @@ export function Onboarding() {
                 <Icon className="w-12 h-12" />
               </div>
               <h1 className="mt-8 tracking-tight" style={{ fontSize: 32, fontWeight: 800 }}>{S.title}</h1>
-              <p className="mt-3 text-white/85">{S.text}</p>
+              <p className="mt-3 text-white">{S.text}</p>
             </motion.div>
           </AnimatePresence>
         </div>
@@ -81,7 +81,7 @@ export function Onboarding() {
             {slide < slides.length - 1 ? 'Suivant' : 'Commencer'} <ChevronRight className="w-5 h-5" />
           </button>
           {slide < slides.length - 1 && (
-            <button onClick={next} className="w-full text-white/70 text-sm">Passer</button>
+            <button onClick={next} className="w-full text-white text-sm">Passer</button>
           )}
         </div>
       </div>

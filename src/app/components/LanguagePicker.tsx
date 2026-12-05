@@ -51,7 +51,7 @@ export function LanguagePicker({ compact = false }: { compact?: boolean }) {
             <span className="text-base">{l.flag}</span>
             <div className="flex-1 min-w-0">
               <div className="font-bold leading-tight">{l.native}</div>
-              <div className={`text-[11px] ${l.id === locale ? 'text-white/80' : 'text-slate-400'}`}>{l.label}</div>
+              <div className={`text-[11px] ${l.id === locale ? 'text-white' : 'text-slate-400'}`}>{l.label}</div>
             </div>
             {l.id === locale && <Check className="w-4 h-4" />}
           </button>

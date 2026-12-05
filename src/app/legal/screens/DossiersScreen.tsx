@@ -22,11 +22,11 @@ export default function DossiersScreen() {
         <ImageWithFallback src={LEGAL.reviewDocs} alt="" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-blue-900/85 via-stone-900/85 to-amber-900/85" />
         <div className="absolute inset-0 px-5 py-6 text-white flex flex-col justify-center">
-          <div className="text-xs font-medium opacity-90 inline-flex items-center gap-1.5">
+          <div className="text-xs font-medium inline-flex items-center gap-1.5">
             <FolderClosed className="w-4 h-4" /> Mes dossiers
           </div>
           <div className="mt-1 text-3xl font-bold tracking-tight">{dossiers.length} affaire{dossiers.length > 1 ? 's' : ''}</div>
-          <div className="text-sm text-white/85 mt-0.5">{ouvert} en cours · {dossiers.length - ouvert} résolue{dossiers.length - ouvert > 1 ? 's' : ''}</div>
+          <div className="text-sm text-white mt-0.5">{ouvert} en cours · {dossiers.length - ouvert} résolue{dossiers.length - ouvert > 1 ? 's' : ''}</div>
         </div>
       </section>
 

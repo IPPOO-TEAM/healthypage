@@ -246,14 +246,14 @@ export default function CarnetFamilialScreen({ onBack }: Props) {
         <ImageWithFallback src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1080" alt="Famille" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-teal-700/90 via-teal-600/80 to-cyan-600/70"></div>
         <div className="relative p-6 text-white">
-          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
             <ArrowLeft className="w-5 h-5" /> Retour
           </button>
-          <div className="flex items-center gap-2 text-white/90 text-sm">
+          <div className="flex items-center gap-2 text-white text-sm">
             <Users className="w-5 h-5" /> Carnet familial unifié
           </div>
           <h2 className="text-2xl font-bold mt-1">Ma famille santé</h2>
-          <p className="text-sm text-white/85 mt-1">Jusqu'à {MAX_MEMBERS} proches · suivi & alertes partagés</p>
+          <p className="text-sm text-white mt-1">Jusqu'à {MAX_MEMBERS} proches · suivi & alertes partagés</p>
         </div>
       </div>
 
@@ -496,9 +496,9 @@ export default function CarnetFamilialScreen({ onBack }: Props) {
               <motion.div className="bg-white w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden" initial={{ scale: 0.9 }} animate={{ scale: 1 }} exit={{ scale: 0.9 }} onClick={(e) => e.stopPropagation()}>
                 <div className="bg-gradient-to-br from-red-600 to-rose-700 text-white p-5 relative">
                   <button onClick={() => setEmergencyId(null)} className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/20 flex items-center justify-center"><X className="w-4 h-4" /></button>
-                  <p className="text-xs uppercase tracking-wide opacity-90">Fiche d'urgence</p>
+                  <p className="text-xs uppercase tracking-wide">Fiche d'urgence</p>
                   <h3 className="font-bold text-xl mt-0.5">{m.name}</h3>
-                  <p className="text-sm opacity-90">{ageOf(m.dob)} · {m.sex} · {m.blood || 'sang ?'}</p>
+                  <p className="text-sm">{ageOf(m.dob)} · {m.sex} · {m.blood || 'sang ?'}</p>
                 </div>
                 <div className="p-5 space-y-3 text-sm">
                   <div><p className="text-[10px] uppercase tracking-wide text-gray-500">Allergies</p><p className="text-gray-900 font-semibold">{m.allergies || 'Aucune connue'}</p></div>

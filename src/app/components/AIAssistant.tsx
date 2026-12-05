@@ -2333,7 +2333,7 @@ export function AIAssistant() {
                 <div className="text-base font-semibold">
                   {thinking ? 'Je réfléchis…' : speaking ? 'Je vous réponds' : muted ? 'Micro coupé' : listening ? 'Je vous écoute' : 'Un instant…'}
                 </div>
-                <div className="mt-1 text-sm text-white/60 max-w-sm mx-auto">
+                <div className="mt-1 text-sm text-white max-w-sm mx-auto">
                   {speaking
                     ? "Vous pouvez m'interrompre à tout moment."
                     : "Parlez librement, je m'adapte à votre rythme."}
@@ -2345,13 +2345,13 @@ export function AIAssistant() {
                   <div key={m.id} className={`text-[13px] leading-snug rounded-2xl px-3 py-2 ${
                     m.role === 'user'
                       ? 'bg-white/15 text-white ml-auto max-w-[85%] rounded-br-sm'
-                      : 'bg-white/5 ring-1 ring-white/10 text-white/90 max-w-[85%] rounded-bl-sm'
+                      : 'bg-white/5 ring-1 ring-white/10 text-white max-w-[85%] rounded-bl-sm'
                   }`}>
                     {m.text}
                   </div>
                 ))}
                 {interim && (
-                  <div className="text-[13px] leading-snug rounded-2xl px-3 py-2 bg-white/10 ring-1 ring-white/10 text-white/70 ml-auto max-w-[85%] rounded-br-sm italic">
+                  <div className="text-[13px] leading-snug rounded-2xl px-3 py-2 bg-white/10 ring-1 ring-white/10 text-white ml-auto max-w-[85%] rounded-br-sm italic">
                     {interim}<span className="ml-0.5 inline-block w-1 h-3 align-middle bg-white/60 animate-pulse" />
                   </div>
                 )}
@@ -2567,7 +2567,7 @@ export function AIAssistant() {
                         <div key={g.topic} className="flex flex-wrap items-center gap-1.5">
                           <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold ring-1 ${meta.tone}`}>
                             {meta.label}
-                            <span className="opacity-70 ml-1">· {g.items.length}</span>
+                            <span className="ml-1">· {g.items.length}</span>
                           </span>
                           {g.items.slice(0, 3).map((it) => (
                             <button

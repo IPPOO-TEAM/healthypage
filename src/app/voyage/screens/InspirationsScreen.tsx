@@ -26,7 +26,7 @@ export default function InspirationsScreen() {
             <Sparkles className="w-3 h-3" /> Inspirations
           </div>
           <h1 className="mt-1 text-[30px] sm:text-[36px] leading-[1.1] font-bold tracking-[-0.03em]">Histoires d'Afrique apaisée</h1>
-          <p className="text-xs text-white/80 mt-1">Lectures courtes pour rêver et préparer le voyage.</p>
+          <p className="text-xs text-white mt-1">Lectures courtes pour rêver et préparer le voyage.</p>
         </div>
       </div>
 

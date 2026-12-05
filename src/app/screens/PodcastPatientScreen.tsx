@@ -194,12 +194,12 @@ export default function PodcastPatientScreen({ onBack, onOpenBibliotheque, initi
           <h1 className="mt-5 font-black leading-tight" style={{ fontSize: 'clamp(1.75rem, 6vw, 2.5rem)' }}>
             La santé africaine,<br /><span className="text-[#FFD400]">à hauteur d'oreille.</span>
           </h1>
-          <p className="mt-3 text-white/90 leading-relaxed">
+          <p className="mt-3 text-white leading-relaxed">
             Écoutez des médecins, sages-femmes et thérapeutes parler simplement des sujets qui comptent. Un épisode, un sujet, des conseils prêts à appliquer.
           </p>
 
           <div className="mt-4 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/70" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -281,11 +281,11 @@ export default function PodcastPatientScreen({ onBack, onOpenBibliotheque, initi
 
       <section className="px-4 mt-5">
         <button onClick={onOpenBibliotheque} className="w-full rounded-2xl p-4 bg-gradient-to-r from-[#FFD400] via-[#FF8A00] to-[#FF4D8D] text-[#0B1220] shadow-md text-left">
-          <span className="text-[10px] font-bold uppercase tracking-widest opacity-70">Votre espace</span>
+          <span className="text-[10px] font-bold uppercase tracking-widest">Votre espace</span>
           <div className="font-black text-lg mt-1 leading-tight flex items-center gap-2">
             <Library className="w-5 h-5" /> Bibliothèque podcast
           </div>
-          <p className="text-sm mt-1 opacity-90">{favs.length} favoris · {downloads.length} téléchargés · {history.length} écoutes — synchronisés sur tous vos appareils.</p>
+          <p className="text-sm mt-1">{favs.length} favoris · {downloads.length} téléchargés · {history.length} écoutes — synchronisés sur tous vos appareils.</p>
         </button>
       </section>
 
@@ -351,7 +351,7 @@ export default function PodcastPatientScreen({ onBack, onOpenBibliotheque, initi
                 <ImageWithFallback src={current.cover} alt="" className="w-11 h-11 rounded-lg object-cover" />
                 <div className="flex-1 min-w-0">
                   <div className="font-bold text-sm truncate">{current.title}</div>
-                  <div className="text-[11px] text-white/70 truncate">{current.host} • {fmt(time)} / {fmt(dur)}</div>
+                  <div className="text-[11px] text-white truncate">{current.host} • {fmt(time)} / {fmt(dur)}</div>
                 </div>
                 <button onClick={(ev) => { ev.stopPropagation(); togglePlay(); }} className="w-10 h-10 rounded-full bg-[#FFD400] text-[#0B1220] grid place-items-center shadow">
                   {playing ? <Pause className="w-5 h-5 fill-current" /> : <Play className="w-5 h-5 fill-current ml-0.5" />}
@@ -371,7 +371,7 @@ export default function PodcastPatientScreen({ onBack, onOpenBibliotheque, initi
             <div className="h-full overflow-y-auto px-5 pt-5 pb-10 flex flex-col">
               <div className="flex items-center justify-between">
                 <button onClick={() => setExpanded(false)} className="p-2 rounded-full bg-white/15 hover:bg-white/25"><ArrowLeft className="w-5 h-5" /></button>
-                <span className="text-xs font-bold tracking-widest uppercase opacity-80">En lecture</span>
+                <span className="text-xs font-bold tracking-widest uppercase">En lecture</span>
                 <button onClick={() => { setCurrent(null); setPlaying(false); setExpanded(false); }} className="p-2 rounded-full bg-white/15 hover:bg-white/25"><X className="w-5 h-5" /></button>
               </div>
 
@@ -382,14 +382,14 @@ export default function PodcastPatientScreen({ onBack, onOpenBibliotheque, initi
               <div className="mt-6 text-center">
                 <span className={`inline-block px-2.5 py-1 rounded-full text-[11px] font-bold ${current.tag}`}>{current.cat}</span>
                 <h3 className="mt-3 font-black text-2xl leading-tight">{current.title}</h3>
-                <p className="text-white/80 text-sm mt-1">{current.host} • {current.duration}</p>
+                <p className="text-white text-sm mt-1">{current.host} • {current.duration}</p>
               </div>
 
               <div className="mt-6">
                 <input type="range" min={0} max={dur || 0} value={time}
                   onChange={(e) => { if (audioRef.current) audioRef.current.currentTime = Number(e.target.value); }}
                   className="w-full accent-[#FFD400]" />
-                <div className="flex justify-between text-xs text-white/80 mt-1">
+                <div className="flex justify-between text-xs text-white mt-1">
                   <span>{fmt(time)}</span><span>{fmt(dur)}</span>
                 </div>
               </div>
@@ -416,34 +416,34 @@ export default function PodcastPatientScreen({ onBack, onOpenBibliotheque, initi
 
               <div className="mt-6 rounded-2xl bg-white/10 ring-1 ring-white/20 p-4">
                 <div className="font-bold mb-1">Résumé</div>
-                <p className="text-sm text-white/90 leading-relaxed">{current.desc}</p>
+                <p className="text-sm text-white leading-relaxed">{current.desc}</p>
               </div>
 
               <button onClick={() => setShowTranscript((v) => !v)} className="mt-4 w-full inline-flex items-center justify-between px-4 py-3 rounded-2xl bg-white/10 ring-1 ring-white/20 hover:bg-white/15 transition">
                 <span className="font-bold">Transcription cherchable</span>
-                <span className="text-xs opacity-80">{showTranscript ? 'Masquer' : 'Afficher'}</span>
+                <span className="text-xs">{showTranscript ? 'Masquer' : 'Afficher'}</span>
               </button>
 
               {showTranscript && (
                 <div className="mt-3 rounded-2xl bg-white/10 ring-1 ring-white/20 p-4">
                   <div className="relative mb-3">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/70" />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white" />
                     <input value={transcriptQuery} onChange={(e) => setTranscriptQuery(e.target.value)}
                       placeholder="Chercher un mot dans la transcription…"
                       className="w-full pl-10 pr-4 py-2 rounded-full bg-white/15 ring-1 ring-white/30 text-sm placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-[#FFD400]" />
                   </div>
                   {transcriptLoading && (
-                    <div className="flex items-center gap-2 text-sm text-white/80 py-2">
+                    <div className="flex items-center gap-2 text-sm text-white py-2">
                       <Loader2 className="w-4 h-4 animate-spin" /> Génération via Whisper…
                     </div>
                   )}
                   {!transcriptLoading && transcript.length === 0 && (
-                    <div className="text-sm text-white/70 py-2">Transcription indisponible pour cet épisode.</div>
+                    <div className="text-sm text-white py-2">Transcription indisponible pour cet épisode.</div>
                   )}
                   {!transcriptLoading && transcript.length > 0 && (
                     <>
                       {transcriptQuery && (
-                        <div className="text-xs text-white/70 mb-2">{transcriptHits.size} résultat{transcriptHits.size > 1 ? 's' : ''}</div>
+                        <div className="text-xs text-white mb-2">{transcriptHits.size} résultat{transcriptHits.size > 1 ? 's' : ''}</div>
                       )}
                       <div className="text-sm leading-relaxed max-h-72 overflow-y-auto pr-1">
                         {transcript.map((tw, i) => {
@@ -455,7 +455,7 @@ export default function PodcastPatientScreen({ onBack, onOpenBibliotheque, initi
                               className={`px-0.5 rounded transition ${
                                 isActive ? 'bg-[#FFD400] text-[#0B1220] font-bold' :
                                 isHit ? 'bg-white/30 text-white font-bold' :
-                                'text-white/90 hover:bg-white/15'
+                                'text-white hover:bg-white/15'
                               }`}>
                               {tw.w}{' '}
                             </button>

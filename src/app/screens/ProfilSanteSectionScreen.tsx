@@ -135,7 +135,7 @@ export default function ProfilSanteSectionScreen({ onBack }: Props) {
         <div className="flex items-center justify-between">
           <button onClick={onBack} className="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center"><ArrowLeft className="w-5 h-5" /></button>
           <div className="text-right">
-            <p className="text-[10px] uppercase tracking-widest opacity-80">Profil santé</p>
+            <p className="text-[10px] uppercase tracking-widest">Profil santé</p>
             <h1 className="font-bold text-lg">{cfg.title}</h1>
           </div>
         </div>

@@ -72,9 +72,9 @@ export default function AvantagesScreen() {
           <div className="px-5 sm:px-10 lg:px-0 pb-14 pt-2 lg:py-0">
             <SectionTitle as="h1" light>Offrez un séjour <Serif className="whitespace-nowrap">bien-être</Serif></SectionTitle>
             <dl className="mt-7 space-y-4 text-[16px]">
-              <div><dt className="font-bold">Laissez le choix</dt><dd className="text-[#f0fdf4]/90">Valable sur tous nos lieux, avec ou sans dates.</dd></div>
-              <div><dt className="font-bold">Faites vraiment plaisir</dt><dd className="text-[#f0fdf4]/90">Personnalisez votre message et la date d’envoi.</dd></div>
-              <div><dt className="font-bold">Et soutenez l’économie locale</dt><dd className="text-[#f0fdf4]/90">100 % au bénéfice des hôtes et des communautés.</dd></div>
+              <div><dt className="font-bold">Laissez le choix</dt><dd className="text-[#f0fdf4]">Valable sur tous nos lieux, avec ou sans dates.</dd></div>
+              <div><dt className="font-bold">Faites vraiment plaisir</dt><dd className="text-[#f0fdf4]">Personnalisez votre message et la date d’envoi.</dd></div>
+              <div><dt className="font-bold">Et soutenez l’économie locale</dt><dd className="text-[#f0fdf4]">100 % au bénéfice des hôtes et des communautés.</dd></div>
             </dl>
             <div className="mt-7 flex flex-wrap gap-2">
               {AMOUNTS.map((a) => (

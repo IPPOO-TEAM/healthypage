@@ -36,7 +36,7 @@ export default function GuideDetailScreen() {
         <div className="absolute bottom-6 left-5 right-5 text-white">
           <div className="text-3xl">{guide.flag}</div>
           <h1 className="mt-1 text-[36px] sm:text-[44px] leading-[1.05] font-bold tracking-[-0.03em]">{guide.country}</h1>
-          <p className="mt-2 text-sm text-white/85 max-w-md">{guide.intro}</p>
+          <p className="mt-2 text-sm text-white max-w-md">{guide.intro}</p>
         </div>
       </section>
 

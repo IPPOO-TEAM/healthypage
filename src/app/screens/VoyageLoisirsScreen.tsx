@@ -418,7 +418,7 @@ function ExplorerHome({
           <h1 className="text-white font-bold text-3xl leading-tight max-w-md">
             Où souhaitez-vous respirer, ralentir, vous ressourcer ?
           </h1>
-          <p className="text-stone-100/90 text-sm mt-2 max-w-lg">
+          <p className="text-stone-100 text-sm mt-2 max-w-lg">
             Une sélection de séjours bien-être choisie pour leur calme,
             leur lumière et leur authenticité.
           </p>
@@ -538,7 +538,7 @@ function CollectionPage({
           <span className="inline-block bg-amber-50/90 text-amber-900 px-3 py-1 rounded-full text-xs font-semibold mb-3">Collection</span>
           <h1 className="text-3xl font-bold">{collection.title}</h1>
           <p className="italic text-amber-100 mt-2">{collection.hook}</p>
-          <p className="text-stone-100/90 mt-1 text-sm">{collection.desc}</p>
+          <p className="text-stone-100 mt-1 text-sm">{collection.desc}</p>
         </div>
       </div>
       <div className="px-4">
@@ -648,8 +648,8 @@ function PlaceDetail({
           </div>
           <h1 className="text-3xl font-bold mt-1">{place.name}</h1>
           <div className="flex items-center gap-3 mt-2 text-sm">
-            <span className="inline-flex items-center gap-1"><Star className="w-4 h-4 fill-amber-400 text-amber-400" /> {place.rating} <span className="opacity-80">({place.reviews} avis)</span></span>
-            <span className="opacity-50">·</span>
+            <span className="inline-flex items-center gap-1"><Star className="w-4 h-4 fill-amber-400 text-amber-400" /> {place.rating} <span className="">({place.reviews} avis)</span></span>
+            <span className="">·</span>
             <span className="font-semibold">{place.price} € / nuit</span>
           </div>
         </div>
@@ -893,7 +893,7 @@ function AvantagesPage({
           <div key={p.id} className={`relative overflow-hidden rounded-2xl p-5 bg-gradient-to-br ${p.color} text-white shadow-md`}>
             <Ticket className="w-7 h-7 mb-2 opacity-90" />
             <h3 className="font-bold text-lg">{p.title}</h3>
-            <p className="text-xs text-white/85 mt-1">{p.sub}</p>
+            <p className="text-xs text-white mt-1">{p.sub}</p>
             <button onClick={() => onUseTicket(p.title)} className="mt-3 inline-flex items-center gap-1 bg-white text-stone-900 px-3 py-1.5 rounded-full text-xs font-semibold hover:bg-stone-50">
               Activer <ChevronRight className="w-3 h-3" />
             </button>

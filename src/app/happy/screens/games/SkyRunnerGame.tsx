@@ -168,7 +168,7 @@ export default function SkyRunnerGame() {
           <div className="absolute inset-0 bg-stone-950/70 flex flex-col items-center justify-center text-white">
             <Trophy className="w-10 h-10 text-amber-400" />
             <div className="mt-2 text-xl font-bold">{score} points</div>
-            <div className="text-sm opacity-85">Tape pour sauter et esquiver les obstacles</div>
+            <div className="text-sm">Tape pour sauter et esquiver les obstacles</div>
           </div>
         )}
         {!running && !over && (

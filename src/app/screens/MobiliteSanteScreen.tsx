@@ -77,26 +77,26 @@ export default function MobiliteSanteScreen({ onBack }: Props) {
         <ImageWithFallback src="https://images.unsplash.com/photo-1647446732151-5b0cdc252b4d?w=1080" alt="Ambulance" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-teal-700/90 via-teal-600/80 to-cyan-600/70"></div>
         <div className="relative p-6 text-white">
-          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+          <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
             <ArrowLeft className="w-5 h-5" /> Retour
           </button>
-          <div className="flex items-center gap-2 text-white/90 text-sm">
+          <div className="flex items-center gap-2 text-white text-sm">
             <Ambulance className="w-5 h-5" /> Mobilité sanitaire
           </div>
           <h2 className="text-2xl font-bold mt-1">Transport santé à la demande</h2>
-          <p className="text-sm text-white/85 mt-1">Ambulance · VSL · Taxi-santé partagé</p>
+          <p className="text-sm text-white mt-1">Ambulance · VSL · Taxi-santé partagé</p>
         </div>
       </div>
 
       {active && active.status !== 'terminée' && (
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="bg-gradient-to-br from-teal-600 to-cyan-600 rounded-2xl p-4 text-white shadow-lg">
-          <div className="flex items-center gap-2 text-xs opacity-90 mb-2">
+          <div className="flex items-center gap-2 text-xs mb-2">
             <Navigation className="w-4 h-4" /> Course en cours
           </div>
           <div className="flex items-start justify-between gap-3">
             <div className="flex-1 min-w-0">
               <p className="font-semibold truncate">{VEHICLES.find((v) => v.id === active.vehicle)?.label}</p>
-              <p className="text-xs text-white/85 truncate">{active.pickup} → {active.destination}</p>
+              <p className="text-xs text-white truncate">{active.pickup} → {active.destination}</p>
               <div className="mt-2 flex items-center gap-3 text-xs">
                 <span className="inline-flex items-center gap-1 bg-white/15 px-2 py-1 rounded-full">
                   <Clock className="w-3 h-3" /> ETA {active.eta} min
@@ -209,7 +209,7 @@ export default function MobiliteSanteScreen({ onBack }: Props) {
           </div>
           <div className="text-right text-xs text-teal-700 dark:text-teal-300">
             <p>ETA ~{cfg.etaMin} min</p>
-            <p className="opacity-75">tarif partenaire</p>
+            <p className="">tarif partenaire</p>
           </div>
         </div>
 

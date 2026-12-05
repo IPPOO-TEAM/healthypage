@@ -130,14 +130,14 @@ export default function MaCarteScreen({ subject, onBack }: Props) {
         <ImageWithFallback src="https://images.unsplash.com/photo-1678225894316-b6e83cd06242?w=1080&q=80" alt="" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-teal-700/90 via-teal-600/80 to-cyan-600/70"></div>
         <div className="relative">
-        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
           <ArrowLeft className="w-5 h-5" /> Retour
         </button>
         <div className="flex items-center gap-3">
           <div className="bg-white/20 p-3 rounded-2xl"><CreditCard className="w-7 h-7" /></div>
           <div>
             <h2 className="text-2xl font-bold">Ma carte Healthy Page</h2>
-            <p className="text-sm text-white/85">Identifiant numérique avec QR Code</p>
+            <p className="text-sm text-white">Identifiant numérique avec QR Code</p>
           </div>
         </div>
         </div>
@@ -182,21 +182,21 @@ export default function MaCarteScreen({ subject, onBack }: Props) {
         <div className="relative h-full p-5 flex">
           <div className="flex-1 flex flex-col justify-between">
             <div>
-              <p className="text-[10px] tracking-[0.3em] uppercase opacity-80">Healthy Page</p>
-              <p className="text-xs opacity-90 mt-0.5">{subject.role}</p>
+              <p className="text-[10px] tracking-[0.3em] uppercase">Healthy Page</p>
+              <p className="text-xs mt-0.5">{subject.role}</p>
             </div>
             <div>
-              <p className="text-xs opacity-80">Titulaire</p>
+              <p className="text-xs">Titulaire</p>
               <p className="font-bold text-lg leading-tight">{subject.fullName}</p>
-              {subject.subtitle && <p className="text-xs opacity-90">{subject.subtitle}</p>}
+              {subject.subtitle && <p className="text-xs">{subject.subtitle}</p>}
             </div>
-            <div className="grid grid-cols-2 gap-1 text-[10px] opacity-90">
+            <div className="grid grid-cols-2 gap-1 text-[10px]">
               <div>
-                <p className="opacity-70">N° carte</p>
+                <p className="">N° carte</p>
                 <p className="font-mono">{cardNumber}</p>
               </div>
               <div>
-                <p className="opacity-70">Expire</p>
+                <p className="">Expire</p>
                 <p>{expiryStr}</p>
               </div>
             </div>

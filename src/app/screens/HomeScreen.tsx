@@ -83,9 +83,9 @@ export default function HomeScreen({ onNavigate }: HomeScreenProps) {
       <CmsBanner />
       {cms.hero.active && (cms.hero.title || cms.hero.subtitle) && (
         <div className="bg-gradient-to-br from-slate-900 to-slate-700 text-white rounded-3xl p-6 shadow-lg">
-          {cms.hero.eyebrow && <p className="text-xs uppercase tracking-widest text-white/80">{cms.hero.eyebrow}</p>}
+          {cms.hero.eyebrow && <p className="text-xs uppercase tracking-widest text-white">{cms.hero.eyebrow}</p>}
           {cms.hero.title && <h2 className="text-2xl font-bold mt-1">{cms.hero.title}</h2>}
-          {cms.hero.subtitle && <p className="text-sm text-white/85 mt-1">{cms.hero.subtitle}</p>}
+          {cms.hero.subtitle && <p className="text-sm text-white mt-1">{cms.hero.subtitle}</p>}
         </div>
       )}
       {/* Hero Welcome Section */}
@@ -294,7 +294,7 @@ export default function HomeScreen({ onNavigate }: HomeScreenProps) {
             <UserIcon className="w-6 h-6" />
             <div className="flex-1 text-left">
               <p className="text-sm font-semibold">Mon profil santé</p>
-              <p className="text-[11px] opacity-90">Documents, antécédents, allergies, vaccins…</p>
+              <p className="text-[11px]">Documents, antécédents, allergies, vaccins…</p>
             </div>
             <span className="text-lg">›</span>
           </button>

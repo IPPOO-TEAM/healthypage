@@ -44,7 +44,7 @@ export default function PodcastHomeScreen() {
             <div className="mt-4 flex items-center gap-3">
               <div className="flex-1 min-w-0">
                 <div className="text-sm font-bold truncate">{top?.host}</div>
-                <div className="text-[12px] text-white/70 truncate">{top?.duration} • {top?.cat}</div>
+                <div className="text-[12px] text-white truncate">{top?.duration} • {top?.cat}</div>
               </div>
               <button onClick={() => top && play(top)} aria-label="Lire"
                 className="pl-5 pr-6 h-12 rounded-full bg-white text-[#2E1065] font-black inline-flex items-center gap-2 shadow-lg active:scale-95 transition">
@@ -185,7 +185,7 @@ export default function PodcastHomeScreen() {
                 <ImageWithFallback src={c.img} alt={c.title} className="w-full h-full object-cover" />
                 <div className={`absolute inset-0 bg-gradient-to-t ${c.tone} opacity-60`} />
                 <div className="absolute inset-x-0 bottom-0 p-3 text-white">
-                  <div className="text-[10px] font-bold opacity-90">{c.episodes} épisodes</div>
+                  <div className="text-[10px] font-bold">{c.episodes} épisodes</div>
                   <div className="font-black text-sm leading-tight mt-0.5 line-clamp-2">{c.title}</div>
                 </div>
               </div>
@@ -208,7 +208,7 @@ export default function PodcastHomeScreen() {
               <div className={`absolute inset-0 bg-gradient-to-tr ${m.tint} opacity-75`} />
               <div className="relative h-full p-3 flex flex-col justify-end">
                 <div className="font-black text-sm leading-tight">{m.title}</div>
-                <div className="text-[11px] opacity-90">{m.subtitle}</div>
+                <div className="text-[11px]">{m.subtitle}</div>
               </div>
             </button>
           ))}
@@ -230,7 +230,7 @@ export default function PodcastHomeScreen() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1A0B3D]/85 via-[#1A0B3D]/30 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-3 text-white">
                   <div className="font-black text-sm leading-tight line-clamp-1">{x.name}</div>
-                  <div className="text-[11px] opacity-90">{x.role}</div>
+                  <div className="text-[11px]">{x.role}</div>
                 </div>
               </div>
               <div className="px-3 py-2 text-[11px] text-slate-500">{x.episodes} épisodes</div>
@@ -323,7 +323,7 @@ export default function PodcastHomeScreen() {
                 <div className={`absolute inset-0 bg-gradient-to-t ${s.tone} opacity-65`} />
                 <div className="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-white/95 text-[#1A0B3D] text-[10px] font-black">{s.days}j</div>
                 <div className="absolute inset-x-0 bottom-0 p-3 text-white">
-                  <div className="text-[10px] font-bold opacity-90">{s.episodes} épisodes</div>
+                  <div className="text-[10px] font-bold">{s.episodes} épisodes</div>
                   <div className="font-black text-sm leading-tight mt-0.5 line-clamp-2">{s.title}</div>
                 </div>
               </div>
@@ -346,7 +346,7 @@ export default function PodcastHomeScreen() {
               <div className={`absolute inset-0 bg-gradient-to-t ${t.tint} via-[#1A0B3D]/40 to-transparent`} />
               <div className="relative h-full p-2.5 flex flex-col justify-end">
                 <div className="font-black text-sm leading-tight">{t.title}</div>
-                <div className="text-[11px] opacity-90">{t.subtitle}</div>
+                <div className="text-[11px]">{t.subtitle}</div>
               </div>
             </button>
           ))}
@@ -367,7 +367,7 @@ export default function PodcastHomeScreen() {
                 <div className={`absolute inset-0 bg-gradient-to-t ${c.tint} via-[#1A0B3D]/40 to-transparent`} />
                 <div className="absolute inset-x-0 bottom-0 p-3 text-white">
                   <div className="font-black text-sm leading-tight">{c.title}</div>
-                  <div className="text-[11px] opacity-90 mt-0.5">{c.subtitle}</div>
+                  <div className="text-[11px] mt-0.5">{c.subtitle}</div>
                 </div>
               </div>
             </button>
@@ -386,7 +386,7 @@ export default function PodcastHomeScreen() {
               <div className={`absolute inset-0 bg-gradient-to-t ${a.tint} via-[#1A0B3D]/40 to-transparent`} />
               <div className="relative h-full p-2.5 flex flex-col justify-end">
                 <div className="font-black text-sm leading-tight">{a.label}</div>
-                <div className="text-[11px] opacity-90">{a.subtitle}</div>
+                <div className="text-[11px]">{a.subtitle}</div>
               </div>
             </button>
           ))}
@@ -406,7 +406,7 @@ export default function PodcastHomeScreen() {
                 <Quote className="w-5 h-5 text-[#FFD24C]" />
                 <div>
                   <p className="text-sm leading-snug font-bold">"{q.quote}"</p>
-                  <div className="text-[11px] text-white/75 mt-2">— {q.author}</div>
+                  <div className="text-[11px] text-white mt-2">— {q.author}</div>
                 </div>
               </div>
             </article>

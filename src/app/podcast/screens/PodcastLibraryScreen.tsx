@@ -49,7 +49,7 @@ export default function PodcastLibraryScreen() {
             <Library className="w-3.5 h-3.5" /> Bibliothèque
           </div>
           <h1 className="font-black mt-1.5" style={{ fontSize: 'clamp(1.6rem, 5.5vw, 2.1rem)' }}>Vos écoutes</h1>
-          <p className="text-white/75 text-sm mt-1">Synchronisé sur tous vos appareils.</p>
+          <p className="text-white text-sm mt-1">Synchronisé sur tous vos appareils.</p>
 
           <div className="mt-5 grid grid-cols-4 gap-2">
             <Stat label="Favoris" value={favs.length} />
@@ -59,7 +59,7 @@ export default function PodcastLibraryScreen() {
           </div>
 
           <div className="mt-5 relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/70" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white" />
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Filtrer la bibliothèque…"
               className="w-full pl-11 pr-4 py-3 rounded-xl bg-white/15 ring-1 ring-white/20 placeholder:text-white/70 text-white focus:outline-none focus:ring-2 focus:ring-[#FFD24C]" />
           </div>
@@ -149,7 +149,7 @@ export default function PodcastLibraryScreen() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1A0B3D]/85 via-[#1A0B3D]/30 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-2.5 text-white">
                   <div className="font-black text-sm leading-tight line-clamp-1">{x.name}</div>
-                  <div className="text-[11px] opacity-90">{x.role}</div>
+                  <div className="text-[11px]">{x.role}</div>
                 </div>
               </div>
               <div className="px-2.5 py-2 text-[11px] text-slate-500">{x.episodes} épisodes</div>
@@ -183,7 +183,7 @@ function Stat({ label, value }: { label: string; value: number }) {
   return (
     <div className="rounded-2xl bg-white/10 ring-1 ring-white/15 px-2 py-2 text-center backdrop-blur">
       <div className="font-black text-lg leading-none">{value}</div>
-      <div className="text-[10px] text-white/80 mt-1">{label}</div>
+      <div className="text-[10px] text-white mt-1">{label}</div>
     </div>
   );
 }

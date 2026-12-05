@@ -250,7 +250,7 @@ export default function CarnetSanteScreen({ onBack }: Props) {
         className="relative overflow-hidden rounded-3xl shadow-lg bg-gradient-to-br from-emerald-700 via-teal-600 to-cyan-600 p-6 text-white">
         <ImageWithFallback src="https://images.unsplash.com/photo-1576089235406-0612d7bb033e?w=1080&q=80" alt="" className="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-overlay pointer-events-none" />
         <div className="relative">
-        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">
+        <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white hover:text-white">
           <ArrowLeft className="w-5 h-5" /> Retour
         </button>
         <div className="flex items-center justify-between gap-3">
@@ -258,7 +258,7 @@ export default function CarnetSanteScreen({ onBack }: Props) {
             <div className="bg-white/20 p-3 rounded-2xl"><BookHeart className="w-7 h-7" /></div>
             <div>
               <h2 className="text-2xl font-bold">Carnet de santé</h2>
-              <p className="text-sm text-white/85">{patientName ?? 'Synchronisé avec votre carnet physique'}</p>
+              <p className="text-sm text-white">{patientName ?? 'Synchronisé avec votre carnet physique'}</p>
             </div>
           </div>
           <button
