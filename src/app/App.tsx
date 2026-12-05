@@ -13,11 +13,11 @@ import { installPWA } from './components/pwa';
 import { replayMutation } from './components/api';
 
 // Installer la CSP avant tout rendu (idempotent, no-op côté Node).
-installCSP();
+try { installCSP(); } catch { /* noop */ }
 // Rejeu automatique des mutations enfilées hors-ligne à la reconnexion.
-installAutoFlush(replayMutation);
+try { installAutoFlush(replayMutation); } catch { /* noop */ }
 // Manifest + service worker + auto-update (no-op côté Node).
-installPWA();
+try { installPWA(); } catch { /* noop */ }
 
 export default function App() {
   return (

@@ -112,22 +112,37 @@ function activateWaitingWorker(reg: ServiceWorkerRegistration) {
   }
 }
 
+function shouldRegisterSW(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    if (window.top !== window.self) return false;
+  } catch { return false; }
+  const proto = window.location.protocol;
+  const host = window.location.hostname;
+  if (proto !== 'https:' && host !== 'localhost' && host !== '127.0.0.1') return false;
+  return true;
+}
+
 export function installPWA(): void {
   if (typeof window === 'undefined') return;
 
-  injectManifest();
+  try { injectManifest(); } catch { /* noop */ }
 
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e as DeferredPromptLike;
-    emit();
-  });
+  try {
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e as DeferredPromptLike;
+      emit();
+    });
 
-  window.addEventListener('appinstalled', () => {
-    deferredPrompt = null;
-    try { window.localStorage.setItem(DISMISSED_KEY, '1'); } catch { /* noop */ }
-    emit();
-  });
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      try { window.localStorage.setItem(DISMISSED_KEY, '1'); } catch { /* noop */ }
+      emit();
+    });
+  } catch { /* noop */ }
+
+  if (!shouldRegisterSW()) return;
 
   registerServiceWorker().then((reg) => {
     if (!reg) return;
