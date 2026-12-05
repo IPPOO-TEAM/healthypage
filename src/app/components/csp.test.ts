@@ -7,9 +7,9 @@ describe('csp – buildPolicy', () => {
   it('contient default-src self', () => {
     expect(policy).toMatch(/default-src 'self'/);
   });
-  it('autorise Supabase REST + WebSocket', () => {
-    expect(policy).toMatch(/https:\/\/\*\.supabase\.co/);
-    expect(policy).toMatch(/wss:\/\/\*\.supabase\.co/);
+  it('autorise les connexions HTTPS et WebSocket', () => {
+    expect(policy).toMatch(/connect-src[^;]*https:/);
+    expect(policy).toMatch(/connect-src[^;]*wss:/);
   });
   it('interdit frame-src et object-src', () => {
     expect(policy).toMatch(/frame-src 'none'/);

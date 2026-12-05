@@ -24,14 +24,11 @@ const DIRECTIVES: Record<string, string[]> = {
   // Fonts Google + data:.
   'font-src': ["'self'", 'data:', 'https:'],
 
-  // API Supabase + WebSocket (Realtime) + Unsplash si utilisé.
-  'connect-src': [
-    "'self'",
-    'https://*.supabase.co',
-    'wss://*.supabase.co',
-    'https://api.unsplash.com',
-    'https://images.unsplash.com',
-  ],
+  // API Supabase + WebSocket (Realtime) + Unsplash + tout endpoint HTTPS.
+  // On garde large pour ne pas casser les fetches dans des environnements où
+  // le projectId Supabase est résolu dynamiquement (Figma Make preview, etc.).
+  // Le durcissement fin se fera côté header HTTP en prod.
+  'connect-src': ["'self'", 'https:', 'wss:', 'data:', 'blob:'],
 
   // Audio/vidéo : podcasts + uploads + blob:.
   'media-src': ["'self'", 'blob:', 'https:'],
