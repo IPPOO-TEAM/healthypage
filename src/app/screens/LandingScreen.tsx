@@ -255,7 +255,7 @@ export default function LandingScreen({ onStart }: Props) {
               <span className="bg-gradient-to-r from-teal-600 via-cyan-500 to-emerald-500 bg-clip-text text-transparent">enfin réunie.</span>
             </h1>
             <p className="mt-4 sm:mt-6 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-              Téléconsultation, ordonnances, suivi des cycles, pédiatrie, nutrition africaine, urgences, diaspora. Une plateforme bienveillante, pensée par et pour l'Afrique francophone, du Bénin à Paris, d'Abidjan à Dakar.
+              Téléconsultation, ordonnances, suivi des cycles, pédiatrie, nutrition africaine, urgences, diaspora. Une plateforme bienveillante, pensée par et pour l'Afrique francophone et ses diasporas..
             </p>
             <div className="mt-6 sm:mt-8 flex flex-wrap gap-2.5 sm:gap-3">
               <button onClick={onStart} className="flex-1 sm:flex-none px-5 sm:px-7 py-3.5 sm:py-4 bg-rose-600 hover:bg-rose-700 text-white rounded-full font-medium inline-flex items-center justify-center gap-2 shadow-lg shadow-rose-600/30 transition text-sm sm:text-base">
