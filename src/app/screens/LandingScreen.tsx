@@ -402,7 +402,7 @@ export default function LandingScreen({ onStart }: Props) {
       </section>
 
       {/* Modules */}
-      <section id="modules" className="bg-gradient-to-br from-slate-50 to-rose-50/30 border-y border-slate-100">
+      <section id="modules" className="bg-gradient-to-br from-amber-50 via-yellow-50/50 to-orange-50/40 border-y border-amber-100">
         <div className="max-w-6xl mx-auto px-4 py-12 sm:py-24">
           <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-12">
             <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-teal-800">Tout ce dont une famille africaine a besoin</h2>
@@ -634,7 +634,7 @@ export default function LandingScreen({ onStart }: Props) {
       </section>
 
       {/* Deep features */}
-      <section className="bg-slate-50/80 border-y border-slate-100">
+      <section className="bg-gradient-to-br from-sky-50 via-blue-50/50 to-cyan-50/40 border-y border-sky-100">
         <div className="max-w-6xl mx-auto px-4 py-14">
           <div className="text-center mb-10">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-teal-800">Pensée pour les réalités africaines</h2>
@@ -682,7 +682,7 @@ export default function LandingScreen({ onStart }: Props) {
       </section>
 
       {/* Audiences */}
-      <section id="qui" className="bg-gradient-to-br from-slate-50 to-rose-50/30 border-y border-slate-100">
+      <section id="qui" className="bg-gradient-to-br from-violet-50 via-purple-50/50 to-fuchsia-50/40 border-y border-violet-100">
         <div className="max-w-6xl mx-auto px-4 py-12 sm:py-24">
           <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-12">
             <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-teal-800">Pour qui est <HealthyPage /> ?</h2>
@@ -1004,7 +1004,7 @@ export default function LandingScreen({ onStart }: Props) {
       </section>
 
       {/* Carte d'abonné — QR code */}
-      <section id="carte-abonne" className="relative bg-gradient-to-b from-slate-50 to-white border-y border-slate-100">
+      <section id="carte-abonne" className="relative bg-gradient-to-b from-pink-50 via-rose-50/50 to-white border-y border-pink-100">
         <div className="max-w-6xl mx-auto px-4 py-14 sm:py-24 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-7 order-2 lg:order-1">
             <p className="inline-flex items-center gap-2 text-xs text-rose-700 font-medium uppercase tracking-wide">
@@ -1123,7 +1123,7 @@ export default function LandingScreen({ onStart }: Props) {
       </section>
 
       {/* Partners */}
-      <section className="relative bg-slate-50/80 border-y border-slate-100 overflow-hidden">
+      <section className="relative bg-gradient-to-br from-cyan-50 via-teal-50/50 to-emerald-50/40 border-y border-cyan-100 overflow-hidden">
         <div className="absolute right-0 top-1/2 -translate-y-1/2 w-40 h-40 opacity-10 pointer-events-none">
           <ImageWithFallback src={IMG.heartStetho} alt="" className="w-full h-full object-contain" />
         </div>
@@ -1295,7 +1295,7 @@ export default function LandingScreen({ onStart }: Props) {
 
       {/* FAQ */}
       {/* Univers complémentaires : Voyage / Urgences / Jeux */}
-      <section id="univers" className="bg-gradient-to-br from-slate-50 to-rose-50/20 border-y border-slate-100">
+      <section id="univers" className="bg-gradient-to-br from-orange-50 via-amber-50/50 to-red-50/30 border-y border-orange-100">
         <div className="max-w-6xl mx-auto px-4 py-14 sm:py-20">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <p className="inline-flex items-center gap-2 text-xs text-rose-800 font-medium uppercase tracking-wide">
