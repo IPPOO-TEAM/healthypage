@@ -2,6 +2,8 @@ import { useState, useRef, useEffect } from 'react';
 import { ArrowLeft, Send, Paperclip, Stethoscope } from 'lucide-react';
 import { motion } from 'motion/react';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
+import { api } from '../components/api';
+import { getPatientId } from '../components/usePatientId';
 
 interface Props {
   onBack: () => void;
@@ -9,11 +11,24 @@ interface Props {
 }
 
 interface Msg {
-  id: number;
+  id: number | string;
   from: 'me' | 'doc';
   text?: string;
   image?: string;
   time: string;
+}
+
+const fmtTime = (iso?: string) =>
+  new Date(iso ?? Date.now()).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+
+function toMsg(raw: any): Msg {
+  return {
+    id: raw?.id ?? raw?.kv_key ?? crypto.randomUUID(),
+    from: raw?.fromRole === 'patient' || raw?.from === 'me' ? 'me' : 'doc',
+    text: raw?.text,
+    image: raw?.image,
+    time: fmtTime(raw?.createdAt),
+  };
 }
 
 export default function ChatMedicalScreen({ onBack, onNavigate }: Props) {
@@ -22,21 +37,48 @@ export default function ChatMedicalScreen({ onBack, onNavigate }: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
+  const pid = getPatientId();
+  // Canal de coordination stable par patient (cellule Healthy ↔ patient).
+  const conv = pid ? `coordination__${pid}` : null;
+
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [msgs]);
 
-  const send = () => {
-    if (!text.trim()) return;
-    const time = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-    setMsgs((m) => [...m, { id: Date.now(), from: 'me', text, time }]);
+  useEffect(() => {
+    if (!conv) return;
+    let alive = true;
+    const load = () => api.listMessages(conv)
+      .then((items) => { if (alive) setMsgs((items ?? []).map(toMsg)); })
+      .catch(() => {});
+    load();
+    const t = setInterval(load, 8000);
+    return () => { alive = false; clearInterval(t); };
+  }, [conv]);
+
+  const send = async () => {
+    const body = text.trim();
+    if (!body || !conv) return;
+    const optimistic: Msg = { id: `tmp-${Date.now()}`, from: 'me', text: body, time: fmtTime() };
+    setMsgs((m) => [...m, optimistic]);
     setText('');
+    try {
+      await api.sendMessage(conv, { fromRole: 'patient', text: body });
+    } catch { /* la file offline retentera; message optimiste conservé */ }
   };
 
-  const onFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const onFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
-    if (!f) return;
+    if (!f || !conv) return;
     const url = URL.createObjectURL(f);
-    const time = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-    setMsgs((m) => [...m, { id: Date.now(), from: 'me', image: url, time }]);
+    setMsgs((m) => [...m, { id: `tmp-${Date.now()}`, from: 'me', image: url, time: fmtTime() }]);
+    try {
+      const dataUrl = await new Promise<string>((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(String(r.result));
+        r.onerror = rej;
+        r.readAsDataURL(f);
+      });
+      await api.sendMessage(conv, { fromRole: 'patient', image: dataUrl });
+    } catch { /* conservé localement */ }
   };
 
   return (

@@ -130,8 +130,19 @@ export default function MedicamentsScreen({ onNavigate }: MedicamentsProps = {})
       api.listOrdonnance(pid).catch(() => [] as any[])
     ]).then(([t, o]) => {
       if (!active) return;
-      const tList = (t as any[]).filter((x) => !x?._deleted);
-      setTraitements(tList.length ? (tList as Traitement[]) : (demo ? DEMO_TRAITEMENTS : []));
+      // Normalise les deux schémas historiques (nom/posologie/horaires vs
+      // name/dosage/schedule issus de l'import OCR) vers le schéma FR.
+      const tList = (t as any[])
+        .filter((x) => !x?._deleted)
+        .map((x): Traitement => ({
+          ...x,
+          nom: x.nom ?? x.name ?? '',
+          posologie: x.posologie ?? x.dosage ?? '',
+          horaires: Array.isArray(x.horaires) ? x.horaires : Array.isArray(x.schedule) ? x.schedule : [],
+          duree: x.duree ?? x.duration ?? '',
+          takenLog: x.takenLog ?? {},
+        }));
+      setTraitements(tList.length ? tList : (demo ? DEMO_TRAITEMENTS : []));
       setOrdonnances((o as any[]).length ? (o as Ordonnance[]) : (demo ? DEMO_ORDONNANCES : []));
     }).finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
@@ -213,12 +224,10 @@ export default function MedicamentsScreen({ onNavigate }: MedicamentsProps = {})
       const target = ordonnances.find((o) => o.id === oId);
       if (target) {
         try {
-          await api.createOrdonnance(pid, {
-            type: 'renewal_request',
-            ordonnanceId: oId,
-            requestedAt: ts,
-            medecin: target.medecin,
-            originalDate: target.date
+          await api.updateOrdonnance(pid, oId, {
+            ...target,
+            renewalRequestedAt: ts,
+            statut: 'active',
           });
         } catch (e: any) { setError(e?.message ?? 'Demande impossible'); }
       }
@@ -234,7 +243,7 @@ export default function MedicamentsScreen({ onNavigate }: MedicamentsProps = {})
     .filter((x) => /^\d{1,2}:\d{2}$/.test(x.h) && !x.log)
     .map((x) => ({ ...x, delta: minutesUntil(x.h) }))
     .filter((x) => x.delta != null && x.delta >= 0)
-    .sort((a, b) => (a.delta!, b.delta!))[0];
+    .sort((a, b) => a.delta! - b.delta!)[0];
 
   return (
     <div className="space-y-6">
@@ -251,8 +260,8 @@ export default function MedicamentsScreen({ onNavigate }: MedicamentsProps = {})
         <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
           {Array.from({ length: 7 }, (_, i) => {
             const d = new Date();
-            d.setDate(d.getDate() + i, 2);
-            const active = i === 2;
+            d.setDate(d.getDate() + i);
+            const active = i === 0;
             return (
               <div key={i} className={`min-w-[44px] py-2 rounded-2xl text-center ${active ? 'bg-emerald-500 text-white' : 'bg-slate-50 text-slate-600'}`}>
                 <div className="text-[10px] uppercase opacity-80">{d.toLocaleDateString('fr-FR', { weekday: 'short' }).replace('.', '')}</div>

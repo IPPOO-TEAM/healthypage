@@ -16,7 +16,7 @@ interface Props {
   rdvId?: string;
   ordonnanceId?: string;
   proId?: string;
-  ref?: string;
+  paymentRef?: string;
   onSettled?: (status: 'succeeded' | 'failed' | 'cancelled' | 'pending', record: any) => void;
 }
 
@@ -40,7 +40,7 @@ const TONE: Record<string, string> = {
 
 const fmtAmount = (n: number, ccy: string) => `${new Intl.NumberFormat('fr-FR').format(n)} ${ccy}`;
 
-export default function PaymentModal({ open, onClose, amount, currency = 'XOF', purpose, rdvId, ordonnanceId, proId, ref, onSettled }: Props) {
+export default function PaymentModal({ open, onClose, amount, currency = 'XOF', purpose, rdvId, ordonnanceId, proId, paymentRef, onSettled }: Props) {
   const [step, setStep] = useState<'method' | 'details' | 'processing' | 'success' | 'failed' | 'bank'>('method');
   const [method, setMethod] = useState<PaymentMethod | null>(null);
   const [phone, setPhone] = useState('');
@@ -111,7 +111,7 @@ export default function PaymentModal({ open, onClose, amount, currency = 'XOF', 
         patientId: pid, amount, currency, method, purpose,
         phone: isMomo ? phone : undefined,
         cardLast4: method === 'card' ? cardNumber.replace(/\s/g, '').slice(-4) : undefined,
-        rdvId, ordonnanceId, proId, ref,
+        rdvId, ordonnanceId, proId, ref: paymentRef,
       });
       setRecord(rec);
       if (method === 'bank_transfer') {

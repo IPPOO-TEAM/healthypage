@@ -124,7 +124,7 @@ export default function ParrainageScreen({ onBack }: Props) {
         <div className="flex items-center justify-between mb-4">
           <h3 className="font-semibold text-gray-900 flex items-center gap-2">
             <Heart className="w-5 h-5 text-teal-600" />
-            Mes filleuls ({filleuls.length}/2)
+            Mes filleuls ({filleuls.filter((f) => f.status !== 'rejected').length}/2)
           </h3>
           {remaining > 0 ? (
             <button

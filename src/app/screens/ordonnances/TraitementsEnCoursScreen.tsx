@@ -26,6 +26,31 @@ const INITIAL: Med[] = [
   { id: 3, name: 'Doliprane 500mg', dosage: 'si douleur', schedule: ['08:00', '14:00', '20:00'], taken: [true, true, false] }
 ];
 
+// Normalise les deux schémas historiques (EN/FR) vers la forme Med.
+function normalizeMed(raw: any): Med {
+  const schedule: string[] = Array.isArray(raw?.schedule)
+    ? raw.schedule
+    : Array.isArray(raw?.horaires)
+      ? raw.horaires
+      : [];
+  let taken: boolean[] = Array.isArray(raw?.taken)
+    ? raw.taken
+    : Array.isArray(raw?.takenLog)
+      ? raw.takenLog.map(Boolean)
+      : [];
+  // Aligne la longueur de taken sur schedule.
+  if (taken.length !== schedule.length) {
+    taken = schedule.map((_, i) => Boolean(taken[i]));
+  }
+  return {
+    id: raw?.id ?? raw?.kv_key ?? crypto.randomUUID(),
+    name: raw?.name ?? raw?.nom ?? 'Traitement',
+    dosage: raw?.dosage ?? raw?.posologie ?? '',
+    schedule,
+    taken,
+  };
+}
+
 export default function TraitementsEnCoursScreen({ onBack, onNavigate }: Props) {
   const [meds, setMeds] = useState<Med[]>([]);
   const [ocrOpen, setOcrOpen] = useState(false);
@@ -33,14 +58,16 @@ export default function TraitementsEnCoursScreen({ onBack, onNavigate }: Props) 
   const reload = () => {
     const pid = getPatientId();
     if (!pid) return;
-    api.listTraitement(pid).then(setMeds).catch(() => {});
+    api.listTraitement(pid)
+      .then((items) => setMeds((items ?? []).map(normalizeMed)))
+      .catch(() => {});
   };
 
   useEffect(() => {
     const pid = getPatientId();
     if (!pid) { setMeds([]); return; }
     api.listTraitement(pid)
-      .then((items) => setMeds(items ?? []))
+      .then((items) => setMeds((items ?? []).map(normalizeMed)))
       .catch((e) => { console.error('Load traitement:', e); setMeds([]); });
   }, []);
 

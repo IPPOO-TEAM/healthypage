@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Users, Plus, Trash2, Heart, Baby, User as UserIcon, UserCog, Pill, Calendar, AlertCircle, ShieldCheck, Phone, Edit3, Syringe, Stethoscope, Bell, X, Download, ChevronDown, ChevronUp, Activity, BookOpen } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
+import { api } from '../components/api';
+import { getPatientId } from '../components/usePatientId';
 
 interface Props { onBack: () => void }
 
@@ -95,7 +97,37 @@ export default function CarnetFamilialScreen({ onBack }: Props) {
   const [openSection, setOpenSection] = useState<Record<string, 'vac' | 'rdv' | 'med' | 'mes' | null>>({});
   const [emergencyId, setEmergencyId] = useState<string | null>(null);
 
+  // Cache local hors-ligne uniquement ; la source de vérité est le backend.
   useEffect(() => { save(members); }, [members]);
+
+  // Chargement initial depuis le backend (repli sur le cache local).
+  useEffect(() => {
+    const pid = getPatientId();
+    if (!pid) return;
+    let alive = true;
+    api.listFamille(pid)
+      .then((items) => {
+        if (!alive || !Array.isArray(items) || items.length === 0) return;
+        const norm = items.map((m: any) => ({
+          ...blankMember(),
+          ...m,
+          id: m.id ?? m.kv_key ?? newId(),
+          vaccinations: m.vaccinations || [],
+          appointments: m.appointments || [],
+          medications: m.medications || [],
+          measures: m.measures || [],
+        }));
+        setMembers(norm);
+      })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
+
+  const persistMember = (m: Member) => {
+    const pid = getPatientId();
+    if (!pid) return;
+    api.updateFamille(pid, m.id, m).catch(() => {});
+  };
 
   const slotsLeft = MAX_MEMBERS - members.length;
 
@@ -115,9 +147,13 @@ export default function CarnetFamilialScreen({ onBack }: Props) {
   const submit = () => {
     if (!draft.name.trim() || !draft.dob.trim()) return;
     if (editingId) {
-      setMembers((arr) => arr.map((x) => x.id === editingId ? { ...draft, id: editingId } : x));
+      const updated: Member = { ...draft, id: editingId };
+      setMembers((arr) => arr.map((x) => x.id === editingId ? updated : x));
+      persistMember(updated);
     } else {
-      setMembers((arr) => [{ ...draft, id: newId() }, ...arr]);
+      const created: Member = { ...draft, id: newId() };
+      setMembers((arr) => [created, ...arr]);
+      persistMember(created);
     }
     setEditorOpen(false);
     setEditingId(null);
@@ -127,10 +163,17 @@ export default function CarnetFamilialScreen({ onBack }: Props) {
   const remove = (id: string) => {
     if (!confirm('Retirer ce membre du carnet familial ?')) return;
     setMembers((arr) => arr.filter((m) => m.id !== id));
+    const pid = getPatientId();
+    if (pid) api.deleteFamille(pid, id).catch(() => {});
   };
 
   const updateMember = (id: string, patch: Partial<Member>) => {
-    setMembers((arr) => arr.map((m) => m.id === id ? { ...m, ...patch } : m));
+    setMembers((arr) => {
+      const next = arr.map((m) => m.id === id ? { ...m, ...patch } : m);
+      const changed = next.find((m) => m.id === id);
+      if (changed) persistMember(changed);
+      return next;
+    });
   };
 
   const addVaccination = (m: Member, label: string, date: string, nextAt?: string) => {
@@ -354,7 +397,7 @@ export default function CarnetFamilialScreen({ onBack }: Props) {
 
       <div className="bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl p-4 text-xs text-gray-600 dark:text-slate-300 flex items-start gap-2">
         <ShieldCheck className="w-4 h-4 text-teal-600 flex-shrink-0 mt-0.5" />
-        <span>Les données partagées sont chiffrées. Vous pouvez modifier ou retirer un membre à tout moment.</span>
+        <span>Les données sont enregistrées sur votre compte sécurisé. Vous pouvez modifier ou retirer un membre à tout moment.</span>
       </div>
 
       <AnimatePresence>

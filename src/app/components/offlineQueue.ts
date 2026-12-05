@@ -83,6 +83,21 @@ export async function flush(runner: Runner): Promise<{ flushed: number; failed: 
       writeQueue(fresh);
       flushed++;
     } catch (e) {
+      // Erreur PERMANENTE (4xx applicatif, {ok:false}, payload invalide) :
+      // réessayer ne servira jamais. On retire l'item et on CONTINUE pour ne
+      // pas bloquer la file derrière une mutation définitivement rejetée.
+      const isTransient = e instanceof Error && (e as any).isNetwork === true;
+      if (!isTransient) {
+        const fresh = readQueue();
+        fresh.shift();
+        writeQueue(fresh);
+        dropped++;
+        log.error('offlineQueue: mutation rejetée (erreur permanente), abandon', {
+          kind: head.kind, id: head.id, err: String(e),
+        });
+        continue;
+      }
+      // Erreur TRANSITOIRE (réseau/5xx) : compteur + backoff via MAX_ATTEMPTS.
       head.attempts += 1;
       const fresh = readQueue();
       if (head.attempts >= MAX_ATTEMPTS) {
@@ -92,7 +107,7 @@ export async function flush(runner: Runner): Promise<{ flushed: number; failed: 
         log.error('offlineQueue: mutation abandonnée après MAX_ATTEMPTS', { kind: head.kind, id: head.id });
         continue;
       }
-      // Persiste le compteur d'attempts et stoppe — on retentera plus tard.
+      // Persiste le compteur d'attempts et stoppe — on retentera à la reconnexion.
       if (fresh[0]?.id === head.id) {
         fresh[0] = head;
         writeQueue(fresh);

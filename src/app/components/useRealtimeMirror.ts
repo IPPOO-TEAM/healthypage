@@ -16,9 +16,9 @@ interface State<T> {
   error: string | null;
 }
 
-export function useRealtimeMirror<T = any>(
+export function useRealtimeMirror<T = Record<string, any>>(
   table: PublicMirrorTable,
-  opts?: { filter?: { column: "patient_id" | "id"; value: string }; limit?: number },
+  opts?: { filter?: { column: string; value: string }; limit?: number },
 ): State<T> {
   const [state, setState] = useState<State<T>>({ rows: [], loading: true, error: null });
   const filterKey = opts?.filter ? `${opts.filter.column}:${opts.filter.value}` : "";
@@ -36,7 +36,7 @@ export function useRealtimeMirror<T = any>(
         if (!alive) return;
         setState((prev) => {
           const rows = prev.rows.slice();
-          const idx = rows.findIndex((r) => r.key === change.key);
+          const idx = rows.findIndex((r) => r.kv_key === change.key);
           if (change.type === "DELETE") {
             if (idx >= 0) rows.splice(idx, 1);
           } else if (change.row) {

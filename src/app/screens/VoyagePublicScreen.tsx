@@ -603,7 +603,7 @@ export default function VoyagePublicScreen({ onBack, onStart }: Props) {
               <button onClick={start} className="px-6 py-3 bg-white text-sky-700 hover:bg-sky-50 rounded-full font-semibold inline-flex items-center gap-2">
                 Commencer <ArrowRight className="w-4 h-4" />
               </button>
-              <a href="/landing#offres-dediees" className="px-6 py-3 bg-white/15 hover:bg-white/25 backdrop-blur rounded-full font-semibold border border-white/20">
+              <a href="/#offres-dediees" className="px-6 py-3 bg-white/15 hover:bg-white/25 backdrop-blur rounded-full font-semibold border border-white/20">
                 Découvrir les offres
               </a>
             </div>

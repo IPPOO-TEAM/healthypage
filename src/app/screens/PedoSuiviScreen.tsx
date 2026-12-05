@@ -66,18 +66,23 @@ export default function PedoSuiviScreen({ onBack }: Props) {
   const [showAddMeas, setShowAddMeas] = useState(false);
   const [milestones, setMilestones] = useState<Record<string, true>>({});
 
+  // Clés locales isolées par patient (évite la fuite d'enfants entre comptes).
+  const childrenKey = `healthy-page:pedo:children:${pid ?? 'anon'}`;
+  const milestonesKey = `healthy-page:pedo:milestones:${pid ?? 'anon'}`;
+
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem('healthy-page:pedo:children');
+      const raw = window.localStorage.getItem(childrenKey);
       if (raw) {
         const list: Child[] = JSON.parse(raw);
         setChildren(list);
         if (list[0]) setActiveChildId(list[0].id);
       }
-      const ms = window.localStorage.getItem('healthy-page:pedo:milestones');
+      const ms = window.localStorage.getItem(milestonesKey);
       if (ms) setMilestones(JSON.parse(ms));
     } catch {}
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [childrenKey, milestonesKey]);
 
   useEffect(() => {
     if (!pid || !activeChildId) return;
@@ -88,12 +93,12 @@ export default function PedoSuiviScreen({ onBack }: Props) {
 
   const persistChildren = (list: Child[]) => {
     setChildren(list);
-    try { window.localStorage.setItem('healthy-page:pedo:children', JSON.stringify(list)); } catch {}
+    try { window.localStorage.setItem(childrenKey, JSON.stringify(list)); } catch {}
   };
 
   const persistMilestones = (m: Record<string, true>) => {
     setMilestones(m);
-    try { window.localStorage.setItem('healthy-page:pedo:milestones', JSON.stringify(m)); } catch {}
+    try { window.localStorage.setItem(milestonesKey, JSON.stringify(m)); } catch {}
   };
 
   const addChild = (c: Omit<Child, 'id'>) => {
@@ -363,7 +368,7 @@ const LIFE_STAGES: { id: string; minM: number; maxM: number; icon: any; title: s
 
 function PlanificationDeVie({ ageMonths, childName }: { ageMonths: number; childName: string }) {
   const currentStage = LIFE_STAGES.find(s => ageMonths >= s.minM && ageMonths <= s.maxM) ?? LIFE_STAGES[0];
-  const monthsToNext = currentStage.maxM === 9999 ? 0 : (currentStage.maxM + 1, ageMonths);
+  const monthsToNext = currentStage.maxM === 9999 ? 0 : Math.max(0, currentStage.maxM + 1 - ageMonths);
   return (
     <div className="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-teal-100 dark:border-slate-700">
       <h3 className="font-semibold text-gray-900 dark:text-slate-100 mb-1 flex items-center gap-2">
@@ -521,7 +526,7 @@ function monthsSince(dob: string): number {
   if (!dob) return 0;
   const d = new Date(dob);
   const now = new Date();
-  return Math.max(0, (now.getFullYear(), d.getFullYear()) * 12 + (now.getMonth(), d.getMonth()));
+  return Math.max(0, (now.getFullYear() - d.getFullYear()) * 12 + (now.getMonth() - d.getMonth()));
 }
 
 function formatDate(iso: string): string {

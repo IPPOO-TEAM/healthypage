@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate, Outlet, useLocation, useNavigate, useParams, RouterProvider } from 'react-router';
+import { createBrowserRouter, Navigate, Outlet, useLocation, useNavigate, useParams, useRouteError, RouterProvider } from 'react-router';
 import { ComponentType, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import Layout from './components/Layout';
@@ -823,7 +823,56 @@ function ScarificationRoute() {
 }
 
 // ---------- Router ----------
+/**
+ * Écran d'erreur de route. Cas principal : après un redéploiement, un client
+ * PWA garde un index.html périmé et un `import()` lazy échoue
+ * ("Failed to fetch dynamically imported module"). On recharge alors une
+ * seule fois pour récupérer les nouveaux chunks ; sinon on affiche un repli.
+ */
+function RouteError() {
+  const error = useRouteError() as any;
+  const msg = String(error?.message ?? error ?? '');
+  const isChunkError = /dynamically imported module|Importing a module script failed|ChunkLoadError|Failed to fetch/i.test(msg);
+
+  if (isChunkError && typeof window !== 'undefined') {
+    const KEY = 'hp:chunk-reload';
+    const already = sessionStorage.getItem(KEY);
+    if (!already) {
+      sessionStorage.setItem(KEY, String(Date.now()));
+      window.location.reload();
+      return null;
+    }
+    // Déjà rechargé une fois sans succès : on nettoie le drapeau pour la prochaine visite.
+    sessionStorage.removeItem(KEY);
+  }
+
+  return (
+    <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4 px-6 text-center">
+      <h1 className="text-lg font-semibold text-slate-900">Une erreur est survenue</h1>
+      <p className="text-sm text-slate-600 max-w-sm">
+        {isChunkError
+          ? "L'application a été mise à jour. Rechargez la page pour continuer."
+          : "Impossible d'afficher cette page pour le moment."}
+      </p>
+      <div className="flex gap-2">
+        <button
+          onClick={() => window.location.reload()}
+          className="px-4 py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-sm font-medium"
+        >
+          Recharger
+        </button>
+        <a href="/" className="px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium">
+          Accueil
+        </a>
+      </div>
+    </div>
+  );
+}
+
 export const router = createBrowserRouter([
+ {
+  errorElement: <RouteError />,
+  children: [
   {
     path: '/',
     index: true,
@@ -1056,6 +1105,8 @@ export const router = createBrowserRouter([
   { path: '/admin/login', Component: AdminLoginRoute },
   { path: '/admin', Component: AdminRoute },
   { path: '*', element: <Navigate to="/" replace /> }
+  ],
+ },
 ]);
 
 export function AppRouter() {

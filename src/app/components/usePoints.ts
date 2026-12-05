@@ -1,7 +1,9 @@
 import { useEffect, useState, useCallback } from 'react';
+import { getPatientId } from './usePatientId';
 
-const STORAGE_KEY = 'healthy-page:points';
 const EVENT = 'healthy-page:points-changed';
+// Le solde de points est propre à chaque patient (isolé par compte sur l'appareil).
+const storageKey = () => `healthy-page:points:${getPatientId() ?? 'anon'}`;
 
 export type PointsLedgerEntry = {
   id: string;
@@ -24,13 +26,14 @@ const empty: PointsState = { balance: 0, totalEarned: 0, totalSpent: 0, level: 1
 
 function readState(): PointsState {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const key = storageKey();
+    const raw = window.localStorage.getItem(key);
     if (!raw) {
       const seeded: PointsState = {
         balance: 50, totalEarned: 50, totalSpent: 0, level: 1,
         ledger: [{ id: `pt-init-${Date.now()}`, delta: 50, reason: 'Bienvenue HEALTHY PAGE', source: 'other', at: new Date().toISOString() }],
       };
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
+      window.localStorage.setItem(key, JSON.stringify(seeded));
       return seeded;
     }
     const parsed = JSON.parse(raw);
@@ -42,7 +45,7 @@ function readState(): PointsState {
 
 function writeState(s: PointsState) {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+    window.localStorage.setItem(storageKey(), JSON.stringify(s));
     window.dispatchEvent(new CustomEvent(EVENT, { detail: s }));
   } catch {}
 }
@@ -94,7 +97,7 @@ export function usePoints(): PointsState & {
 
   useEffect(() => {
     const onChange = (e: any) => setState(e.detail ?? readState());
-    const onStorage = (e: StorageEvent) => { if (e.key === STORAGE_KEY) setState(readState()); };
+    const onStorage = (e: StorageEvent) => { if (e.key === storageKey()) setState(readState()); };
     window.addEventListener(EVENT, onChange as any);
     window.addEventListener('storage', onStorage);
     return () => {

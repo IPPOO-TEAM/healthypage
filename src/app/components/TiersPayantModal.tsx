@@ -210,7 +210,7 @@ export default function TiersPayantModal({ open, onClose, policies, categories, 
             onClose={() => setPayOpen(false)}
             amount={Math.round(split.patientCents / 100)}
             purpose={`Tiers-payant · ${type || 'prestation'}`}
-            ref={`tp-${policy.cardNumber}`}
+            paymentRef={`tp-${policy.cardNumber}`}
             onSettled={(status, record) => {
               if (status === 'succeeded' || status === 'pending') {
                 onAccepted({

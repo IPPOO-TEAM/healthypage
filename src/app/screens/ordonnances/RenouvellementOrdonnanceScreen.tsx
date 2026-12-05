@@ -1,19 +1,74 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowLeft, RefreshCw, CheckCircle2, FileUp, Stethoscope } from 'lucide-react';
 import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
 import { motion } from 'motion/react';
+import { api } from '../../components/api';
+import { getPatientId } from '../../components/usePatientId';
 
 interface Props { onBack: () => void; }
 
-const ORDS = [
-  { id: 1, name: 'Amlodipine 5mg', issued: 'Dr. Diop', expires: '5 Mai 2026' },
-  { id: 2, name: 'Vitamine D', issued: 'Dr. Konan', expires: '20 Juillet 2026' }
-];
+interface Ord {
+  id: string;
+  name: string;
+  issued: string;
+  expires: string;
+  raw: any;
+}
+
+function toOrd(raw: any): Ord {
+  return {
+    id: String(raw?.id ?? raw?.kv_key ?? ''),
+    name: raw?.name ?? raw?.titre ?? raw?.medicaments?.[0]?.nom ?? `Ordonnance ${raw?.date ?? ''}`.trim(),
+    issued: raw?.medecin ?? raw?.issued ?? 'Praticien',
+    expires: raw?.expiresAt ?? raw?.expires ?? raw?.date ?? '',
+    raw,
+  };
+}
 
 export default function RenouvellementOrdonnanceScreen({ onBack }: Props) {
-  const [selected, setSelected] = useState<number | null>(null);
+  const pid = getPatientId();
+  const [ords, setOrds] = useState<Ord[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [selected, setSelected] = useState<string | null>(null);
   const [mode, setMode] = useState<'doc' | 'photo'>('doc');
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!pid) { setLoading(false); return; }
+    let alive = true;
+    api.listOrdonnance(pid)
+      .then((items) => {
+        if (!alive) return;
+        // Ne propose que les ordonnances renouvelables / actives non expirées.
+        const list = (items ?? [])
+          .filter((o: any) => o?.statut !== 'archivee' && o?.type !== 'renewal_request')
+          .map(toOrd);
+        setOrds(list);
+      })
+      .catch(() => {})
+      .finally(() => alive && setLoading(false));
+    return () => { alive = false; };
+  }, [pid]);
+
+  const submit = async () => {
+    if (!selected) return;
+    const target = ords.find((o) => o.id === selected);
+    if (pid && target) {
+      try {
+        await api.updateOrdonnance(pid, target.id, {
+          ...target.raw,
+          renewalRequestedAt: new Date().toISOString(),
+          renewalMode: mode,
+          statut: 'active',
+        });
+      } catch (e: any) {
+        setError(e?.message ?? "La demande n'a pas pu être envoyée.");
+        return;
+      }
+    }
+    setSubmitted(true);
+  };
 
   return (
     <div className="space-y-6">
@@ -55,27 +110,36 @@ export default function RenouvellementOrdonnanceScreen({ onBack }: Props) {
         </motion.div>
       ) : (
         <>
+          {error && (
+            <div className="bg-red-50 border border-red-200 text-red-800 text-sm rounded-xl p-3">{error}</div>
+          )}
           <div className="bg-white rounded-2xl p-5 shadow-sm">
             <h3 className="font-semibold text-gray-900 mb-3">1. Choisir une ordonnance</h3>
-            <div className="space-y-2">
-              {ORDS.map((o) => (
-                <button
-                  key={o.id}
-                  onClick={() => setSelected(o.id)}
-                  className={`w-full text-left p-4 rounded-xl border-2 transition ${
-                    selected === o.id ? 'border-teal-500 bg-teal-50' : 'border-gray-200 hover:border-gray-300'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="font-semibold text-gray-900">{o.name}</p>
-                      <p className="text-xs text-gray-500">{o.issued} • Expire {o.expires}</p>
+            {loading ? (
+              <p className="text-sm text-gray-500">Chargement…</p>
+            ) : ords.length === 0 ? (
+              <p className="text-sm text-gray-500">Aucune ordonnance renouvelable pour le moment.</p>
+            ) : (
+              <div className="space-y-2">
+                {ords.map((o) => (
+                  <button
+                    key={o.id}
+                    onClick={() => setSelected(o.id)}
+                    className={`w-full text-left p-4 rounded-xl border-2 transition ${
+                      selected === o.id ? 'border-teal-500 bg-teal-50' : 'border-gray-200 hover:border-gray-300'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="font-semibold text-gray-900">{o.name}</p>
+                        <p className="text-xs text-gray-500">{o.issued}{o.expires ? ` • Expire ${o.expires}` : ''}</p>
+                      </div>
+                      {selected === o.id && <CheckCircle2 className="w-5 h-5 text-teal-600" />}
                     </div>
-                    {selected === o.id && <CheckCircle2 className="w-5 h-5 text-teal-600" />}
-                  </div>
-                </button>
-              ))}
-            </div>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="bg-white rounded-2xl p-5 shadow-sm">
@@ -100,7 +164,7 @@ export default function RenouvellementOrdonnanceScreen({ onBack }: Props) {
 
           <button
             disabled={!selected}
-            onClick={() => setSubmitted(true)}
+            onClick={submit}
             className="w-full bg-gradient-to-r from-teal-600 to-cyan-600 text-white py-4 rounded-2xl font-semibold shadow-md disabled:opacity-50"
           >
             Envoyer la demande

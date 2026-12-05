@@ -16,16 +16,39 @@ const BASE = `https://${projectId}.supabase.co/functions/v1/${fnName}`;
  */
 export async function replayMutation(m: { url: string; method: string; body?: unknown; headers?: Record<string, string> }): Promise<void> {
   const isAbsolute = /^https?:\/\//i.test(m.url);
-  const res = await fetch(isAbsolute ? m.url : `${BASE}${m.url}`, {
-    method: m.method,
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${publicAnonKey}`,
-      ...(m.headers ?? {}),
-    },
-    body: m.body !== undefined ? JSON.stringify(m.body) : undefined,
-  });
-  if (!res.ok) throw new ApiError(`Rejeu HTTP ${res.status}`, { status: res.status });
+  let res: Response;
+  try {
+    res = await fetch(isAbsolute ? m.url : `${BASE}${m.url}`, {
+      method: m.method,
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${publicAnonKey}`,
+        ...(m.headers ?? {}),
+      },
+      body: m.body !== undefined ? JSON.stringify(m.body) : undefined,
+    });
+  } catch (e) {
+    // Échec réseau pur → transitoire, on retentera.
+    throw new ApiError(`Rejeu réseau échoué`, { isNetwork: true, payload: String(e) });
+  }
+  // Erreur HTTP → transitoire seulement si retryable (5xx/429…), sinon permanente.
+  if (!res.ok) {
+    throw new ApiError(`Rejeu HTTP ${res.status}`, {
+      status: res.status,
+      isNetwork: RETRYABLE_STATUS.has(res.status),
+    });
+  }
+  // Même en 200, l'enveloppe peut porter {ok:false} → rejet applicatif permanent.
+  // (Sinon la mutation serait droppée silencieusement en croyant avoir réussi.)
+  let json: ApiEnvelope | undefined;
+  try {
+    json = (await res.clone().json()) as ApiEnvelope;
+  } catch {
+    json = undefined; // réponse non-JSON : on considère le rejeu réussi.
+  }
+  if (json && json.ok === false) {
+    throw new ApiError(json.error ?? 'Rejeu rejeté par le serveur', { status: 422, payload: json });
+  }
 }
 
 /** Réponse enveloppe renvoyée par toutes les Edge Functions Healthy Page. */

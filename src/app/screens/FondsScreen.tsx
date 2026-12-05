@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Wallet, HeartHandshake, Globe, ShieldCheck, TrendingUp, Users, FileText } from "lucide-react";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { api } from "../components/api";
+import { getPatientId } from "../components/usePatientId";
 
 type Tab = "cotisation" | "solidarite" | "diaspora" | "gouvernance";
 
@@ -49,6 +51,38 @@ export default function FondsScreen({ onBack }: { onBack: () => void }) {
 
   useEffect(() => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch {} }, [data]);
 
+  // Chargement initial depuis le backend : total ponctuel + dernier niveau d'adhésion.
+  useEffect(() => {
+    const pid = getPatientId();
+    if (!pid) return;
+    let alive = true;
+    api.listContributions(pid)
+      .then((items) => {
+        if (!alive || !Array.isArray(items) || items.length === 0) return;
+        const sorted = [...items].sort((a, b) =>
+          (a.createdAt ?? "").localeCompare(b.createdAt ?? ""));
+        const contribution = sorted
+          .filter((i) => i.type === "ponctuelle")
+          .reduce((s, i) => s + (Number(i.amount) || 0), 0);
+        const lastNiveau = [...sorted].reverse().find((i) => i.type === "adhesion");
+        setData({ niveau: lastNiveau?.niveau ?? null, contribution });
+      })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
+
+  const selectNiveau = (n: (typeof NIVEAUX)[number]) => {
+    setData((d) => ({ ...d, niveau: n.id }));
+    const pid = getPatientId();
+    if (pid) api.createContribution(pid, { type: "adhesion", niveau: n.id, monthly: n.monthly, currency: "XOF" }).catch(() => {});
+  };
+
+  const addPonctuelle = () => {
+    setData((d) => ({ ...d, contribution: d.contribution + extra }));
+    const pid = getPatientId();
+    if (pid) api.createContribution(pid, { type: "ponctuelle", amount: extra, currency: "XOF" }).catch(() => {});
+  };
+
   const niveau = useMemo(() => NIVEAUX.find(n => n.id === data.niveau), [data.niveau]);
 
   // Mock totals
@@ -94,7 +128,7 @@ export default function FondsScreen({ onBack }: { onBack: () => void }) {
               <h2 className="text-emerald-900 mb-3">Choisir mon niveau d'adhésion</h2>
               <div className="space-y-2">
                 {NIVEAUX.map(n => (
-                  <button key={n.id} onClick={() => setData(d => ({ ...d, niveau: n.id }))}
+                  <button key={n.id} onClick={() => selectNiveau(n)}
                     className={`w-full text-left p-3 rounded-xl border transition ${data.niveau === n.id ? "bg-emerald-50 border-emerald-300" : "border-emerald-100 hover:bg-emerald-50/40"}`}>
                     <div className="flex items-center justify-between mb-1">
                       <span className={`px-2 py-0.5 rounded-full text-xs ${n.color}`}>{n.title}</span>
@@ -118,7 +152,7 @@ export default function FondsScreen({ onBack }: { onBack: () => void }) {
                 <input type="number" min={500} step={500} value={extra} onChange={e => setExtra(Number(e.target.value))}
                   className="flex-1 px-3 py-2 rounded-xl border border-emerald-100 bg-emerald-50/30 text-sm" />
                 <span className="text-sm text-emerald-700">FCFA</span>
-                <button onClick={() => { setData(d => ({ ...d, contribution: d.contribution + extra })); }}
+                <button onClick={addPonctuelle}
                   className="px-4 py-2 bg-emerald-600 text-white rounded-xl text-sm">Donner</button>
               </div>
               <div className="text-xs text-emerald-700 mt-2">Total contribué : <strong>{data.contribution.toLocaleString()} FCFA</strong></div>

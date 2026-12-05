@@ -77,8 +77,21 @@ export default function MesPaiementsScreen({ onBack }: Props) {
     return () => { clearInterval(t); window.removeEventListener('focus', onFocus); };
   }, []);
 
-  const totalPaid = payments.filter((p) => p.status === 'succeeded').reduce((sum, p) => sum + p.amount, 0);
-  const totalPending = payments.filter((p) => p.status === 'pending' || p.status === 'processing').reduce((sum, p) => sum + p.amount, 0);
+  // Regroupe les totaux par devise (on ne mélange jamais XOF, EUR, etc.).
+  const sumByCurrency = (list: Payment[]) => {
+    const map = new Map<string, number>();
+    for (const p of list) {
+      const ccy = p.currency || 'XOF';
+      map.set(ccy, (map.get(ccy) ?? 0) + p.amount);
+    }
+    return map;
+  };
+  const fmtTotals = (map: Map<string, number>) =>
+    map.size === 0 ? fmtAmount(0, 'XOF')
+      : [...map.entries()].map(([ccy, n]) => fmtAmount(n, ccy)).join(' + ');
+
+  const totalPaid = sumByCurrency(payments.filter((p) => p.status === 'succeeded'));
+  const totalPending = sumByCurrency(payments.filter((p) => p.status === 'pending' || p.status === 'processing'));
 
   const downloadReceipt = (p: Payment) => {
     const txt = [
@@ -117,11 +130,11 @@ export default function MesPaiementsScreen({ onBack }: Props) {
         <div className="grid grid-cols-2 gap-2 mt-4">
           <div className="bg-white/15 backdrop-blur rounded-2xl p-3">
             <p className="text-[11px] uppercase tracking-widest text-white/70">Payé</p>
-            <p className="font-bold text-lg">{fmtAmount(totalPaid, 'XOF')}</p>
+            <p className="font-bold text-lg">{fmtTotals(totalPaid)}</p>
           </div>
           <div className="bg-white/15 backdrop-blur rounded-2xl p-3">
             <p className="text-[11px] uppercase tracking-widest text-white/70">En attente</p>
-            <p className="font-bold text-lg">{fmtAmount(totalPending, 'XOF')}</p>
+            <p className="font-bold text-lg">{fmtTotals(totalPending)}</p>
           </div>
         </div>
       </div>

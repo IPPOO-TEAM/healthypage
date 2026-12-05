@@ -44,6 +44,17 @@ const SCHEDULE: ScheduleEntry[] = [
 ];
 
 const today = () => new Date().toISOString().slice(0, 10);
+// Ajoute un nombre (éventuellement fractionnaire) de mois à une date ISO (yyyy-mm-dd).
+const addMonthsIso = (iso: string, months?: number): string => {
+  if (!months || !iso) return '';
+  const base = new Date(iso);
+  if (isNaN(base.getTime())) return '';
+  const whole = Math.floor(months);
+  const fracDays = Math.round((months - whole) * 30.44);
+  base.setMonth(base.getMonth() + whole);
+  base.setDate(base.getDate() + fracDays);
+  return base.toISOString().slice(0, 10);
+};
 const fmtDate = (iso?: string | null) => iso ? new Date(iso).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
 const daysUntil = (iso?: string | null) => {
   if (!iso) return null;
@@ -64,7 +75,7 @@ export default function RappelsVaccinScreen({ onBack }: Props) {
   const [list, setList] = useState<Vaccin[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [showForm, setShowForm] = useState<null | { editing?: Vaccin; preset?: string }>(null);
+  const [showForm, setShowForm] = useState<null | { editing?: Vaccin; preset?: string; presetDose?: { label?: string; offsetMonths?: number; recurrenceMonths?: number } }>(null);
   const [saving, setSaving] = useState(false);
 
   const refresh = async () => {
@@ -217,7 +228,7 @@ export default function RappelsVaccinScreen({ onBack }: Props) {
               {SCHEDULE.filter((s) => s.group === g).map((s) => (
                 <button
                   key={s.name}
-                  onClick={() => setShowForm({ preset: s.name })}
+                  onClick={() => setShowForm({ preset: s.name, presetDose: s.doses[0] })}
                   className="px-2.5 py-1.5 rounded-full text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-100 hover:bg-emerald-100"
                   title={s.doses.map((d) => d.label).join(' / ')}
                 >
@@ -234,6 +245,7 @@ export default function RappelsVaccinScreen({ onBack }: Props) {
           <VaccinForm
             initial={showForm.editing}
             preset={showForm.preset}
+            presetDose={showForm.presetDose}
             saving={saving}
             onClose={() => setShowForm(null)}
             onSave={save}
@@ -247,20 +259,27 @@ export default function RappelsVaccinScreen({ onBack }: Props) {
 function VaccinForm({
   initial,
   preset,
+  presetDose,
   saving,
   onClose,
   onSave,
 }: {
   initial?: Vaccin;
   preset?: string;
+  presetDose?: { label?: string; offsetMonths?: number; recurrenceMonths?: number };
   saving: boolean;
   onClose: () => void;
   onSave: (b: { id?: string; name: string; doseLabel?: string; doseDate: string; nextDueDate?: string | null; notes?: string; lot?: string }) => void;
 }) {
+  const initialDoseDate = initial?.doseDate ?? today();
+  // Pré-calcule le prochain rappel depuis le calendrier de référence.
+  const presetNext = presetDose
+    ? addMonthsIso(initialDoseDate, presetDose.recurrenceMonths ?? presetDose.offsetMonths)
+    : '';
   const [name, setName] = useState(initial?.name ?? preset ?? '');
-  const [doseLabel, setDoseLabel] = useState(initial?.doseLabel ?? '');
-  const [doseDate, setDoseDate] = useState(initial?.doseDate ?? today());
-  const [nextDueDate, setNextDueDate] = useState(initial?.nextDueDate ?? '');
+  const [doseLabel, setDoseLabel] = useState(initial?.doseLabel ?? presetDose?.label ?? '');
+  const [doseDate, setDoseDate] = useState(initialDoseDate);
+  const [nextDueDate, setNextDueDate] = useState(initial?.nextDueDate ?? presetNext ?? '');
   const [lot, setLot] = useState(initial?.lot ?? '');
   const [notes, setNotes] = useState(initial?.notes ?? '');
 
@@ -293,7 +312,12 @@ function VaccinForm({
           </Field>
           <div className="grid grid-cols-2 gap-2">
             <Field label="Date de la dose">
-              <input type="date" value={doseDate} onChange={(e) => setDoseDate(e.target.value)} className={cls} />
+              <input type="date" value={doseDate} onChange={(e) => {
+                const v = e.target.value;
+                setDoseDate(v);
+                const rec = presetDose?.recurrenceMonths ?? presetDose?.offsetMonths;
+                if (rec) setNextDueDate(addMonthsIso(v, rec));
+              }} className={cls} />
             </Field>
             <Field label="Prochain rappel">
               <input type="date" value={nextDueDate ?? ''} onChange={(e) => setNextDueDate(e.target.value)} className={cls} />

@@ -3,7 +3,7 @@ import { cors } from "npm:hono/cors";
 import { logger } from "npm:hono/logger";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import * as kv from "./kv.tsx";
-import { backfillAll, MIRROR_DOMAINS, tableFor } from "./db_mirror.tsx";
+import { backfillAll, MIRROR_TABLES } from "./db_mirror.tsx";
 
 const app = new Hono();
 
@@ -45,10 +45,7 @@ app.get(`${BASE}/health`, (c) => c.json({ status: "ok" }));
 // ---------- Miroir KV -> tables SQL (hp_*) ----------
 // Liste des domaines/tables miroir.
 app.get(`${BASE}/admin/mirror/domains`, (c) =>
-  c.json(ok({
-    domains: MIRROR_DOMAINS,
-    tables: MIRROR_DOMAINS.map((d) => tableFor(d)),
-  })),
+  c.json(ok({ tables: MIRROR_TABLES })),
 );
 
 // Backfill : recopie tout le KV existant vers les tables hp_*.
@@ -379,8 +376,12 @@ for (const domain of PATIENT_SCOPED) {
       const body = await c.req.json();
       const key = `${domain}:${pid}:${id}`;
       const existing = await kv.get(key);
-      if (!existing) return c.json(err(`${domain} not found`, 404), 404);
-      const updated = { ...existing, ...body, id, patientId: pid, updatedAt: new Date().toISOString() };
+      // PUT = upsert idempotent : si la ressource n'existe pas encore, on la crée
+      // (le front utilise PUT pour créer traitements/vaccins/profil santé).
+      const now = new Date().toISOString();
+      const updated = existing
+        ? { ...existing, ...body, id, patientId: pid, updatedAt: now }
+        : { ...body, id, patientId: pid, createdAt: now, updatedAt: now };
       await kv.set(key, updated);
       if (domain === 'rdv' && body?.status === 'cancelled' && (existing as any)?.status !== 'cancelled' && (updated as any)?.proId) {
         await freeProSlotForRdv(updated);
@@ -767,6 +768,40 @@ interface PaymentRecord {
   updatedAt: string;
 }
 
+// Vérifie la signature HMAC-SHA256 d'un webhook FedaPay.
+// En-tête `x-fedapay-signature` : "t=<timestamp>,s=<hex>" avec s = HMAC(secret, `${t}.${rawBody}`).
+async function verifyFedaPaySignature(rawBody: string, header: string | null, secret: string): Promise<boolean> {
+  if (!header) return false;
+  const parts = Object.fromEntries(
+    header.split(',').map((kv) => {
+      const [k, v] = kv.split('=');
+      return [k?.trim(), v?.trim()];
+    }),
+  ) as Record<string, string>;
+  const t = parts['t'];
+  const sig = parts['s'];
+  if (!t || !sig) return false;
+  try {
+    const key = await crypto.subtle.importKey(
+      'raw',
+      new TextEncoder().encode(secret),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['sign'],
+    );
+    const mac = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${t}.${rawBody}`));
+    const expected = Array.from(new Uint8Array(mac)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    // Comparaison à temps constant.
+    if (expected.length !== sig.length) return false;
+    let diff = 0;
+    for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ sig.charCodeAt(i);
+    return diff === 0;
+  } catch (e) {
+    console.log('fedapay signature verify error', e);
+    return false;
+  }
+}
+
 function methodLabel(m: PaymentMethod) {
   return ({
     mtn_momo: 'MTN Mobile Money',
@@ -848,18 +883,30 @@ app.post(`${BASE}/payments/initiate`, async (c) => {
         callbackUrl: `${c.req.url.split('/payments/')[0]}/payments/webhook/fedapay?pid=${patientId}&id=${id}`,
       });
     }
-    const status: PaymentStatus = method === 'bank_transfer' ? 'pending' : (providerInfo?.providerUrl || providerInfo?.mocked ? 'processing' : 'pending');
+    // Fail-closed : un paiement « mock » ne doit jamais accorder un service gratuit
+    // en production. Il n'est simulé que si ALLOW_MOCK_PAYMENTS=true (démo/dev).
+    const mockAllowed = Deno.env.get('ALLOW_MOCK_PAYMENTS') === 'true';
+    const isBlockedMock = !!providerInfo?.mocked && !mockAllowed;
+
+    let status: PaymentStatus;
+    if (method === 'bank_transfer') status = 'pending';
+    else if (isBlockedMock) status = 'failed';
+    else if (providerInfo?.providerUrl || providerInfo?.mocked) status = 'processing';
+    else status = 'pending';
+
     const now = new Date().toISOString();
     const record: PaymentRecord = {
       id, patientId, amount: Number(amount), currency, method, status, purpose,
       rdvId, ordonnanceId, proId, phone: customer.phone, bankIban, cardLast4,
       providerRef: providerInfo?.providerRef, providerUrl: providerInfo?.providerUrl,
       provider: providerInfo?.provider, mocked: !!providerInfo?.mocked, ref,
-      failureReason: providerInfo?.error,
+      failureReason: isBlockedMock
+        ? 'Fournisseur de paiement non configuré (FEDAPAY_SECRET_KEY manquant)'
+        : providerInfo?.error,
       createdAt: now, updatedAt: now,
     };
     await kv.set(`payment:${patientId}:${id}`, record);
-    if (providerInfo?.mocked) {
+    if (providerInfo?.mocked && mockAllowed) {
       setTimeout(async () => {
         try {
           const cur: any = await kv.get(`payment:${patientId}:${id}`);
@@ -911,8 +958,24 @@ app.post(`${BASE}/payments/webhook/:provider`, async (c) => {
     const url = new URL(c.req.url);
     const pid = url.searchParams.get('pid');
     const id = url.searchParams.get('id');
-    const body = await c.req.json().catch(() => ({} as any));
+    const raw = await c.req.text();
+    const body = (() => { try { return raw ? JSON.parse(raw) : {}; } catch { return {}; } })() as any;
     if (!pid || !id) return c.json(err('missing pid/id'), 400);
+
+    // Vérification de signature : obligatoire pour FedaPay en production (fail-closed).
+    const webhookSecret = Deno.env.get('FEDAPAY_WEBHOOK_SECRET');
+    if (provider === 'fedapay') {
+      if (!webhookSecret) {
+        console.log('SECURITY: FEDAPAY_WEBHOOK_SECRET absent — webhook rejeté');
+        return c.json(err('webhook secret not configured'), 503);
+      }
+      const valid = await verifyFedaPaySignature(raw, c.req.header('x-fedapay-signature') ?? null, webhookSecret);
+      if (!valid) {
+        console.log('SECURITY: signature FedaPay invalide — webhook rejeté', { pid, id });
+        return c.json(err('invalid signature'), 401);
+      }
+    }
+
     const rec: any = await kv.get(`payment:${pid}:${id}`);
     if (!rec) return c.json(err('payment not found'), 404);
     const evt = String(body?.event ?? body?.entity?.status ?? '').toLowerCase();
@@ -996,6 +1059,12 @@ app.post(`${BASE}/reminders/scan/:pid`, async (c) => {
   try {
     const pid = c.req.param("pid");
     const body = await c.req.json().catch(() => ({} as any));
+    // Gate anti-abus : l'envoi de SMS n'est déclenchable qu'avec le jeton cron.
+    const adminToken = Deno.env.get("ADMIN_CRON_TOKEN");
+    if (adminToken) {
+      const provided = c.req.header("x-cron-token") ?? body?.token ?? "";
+      if (provided !== adminToken) return c.json(err("forbidden", 403), 403);
+    }
     const channels: string[] = Array.isArray(body?.channels) && body.channels.length
       ? body.channels
       : ["sms", "push", "inapp"];
@@ -1549,13 +1618,51 @@ type TimedWord = { w: string; t: number };
 type TranscriptCache = { words: TimedWord[]; lang: string; cachedAt: number };
 const transcriptKey = (episodeId: string) => `podcast:${episodeId}:transcript`;
 
+// Taille max d'un fichier audio accepté pour transcription (25 Mo = limite Whisper).
+const MAX_AUDIO_BYTES = 25 * 1024 * 1024;
+
+// Refuse les URL non-https ou pointant vers des hôtes internes/privés (anti-SSRF).
+function assertSafeAudioUrl(raw: string): URL {
+  let u: URL;
+  try { u = new URL(raw); } catch { throw new Error("audioUrl invalide"); }
+  if (u.protocol !== "https:") throw new Error("audioUrl doit être en https");
+  const host = u.hostname.toLowerCase();
+  const blocked =
+    host === "localhost" ||
+    host === "0.0.0.0" ||
+    host.endsWith(".internal") ||
+    host.endsWith(".local") ||
+    host === "metadata.google.internal" ||
+    /^127\./.test(host) ||
+    /^10\./.test(host) ||
+    /^192\.168\./.test(host) ||
+    /^169\.254\./.test(host) ||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(host) ||
+    host === "::1" ||
+    host.startsWith("fc") || host.startsWith("fd") || // ULA IPv6
+    host.startsWith("fe80"); // link-local IPv6
+  if (blocked) throw new Error("audioUrl pointe vers un hôte non autorisé");
+  return u;
+}
+
 async function callWhisper(audioUrl: string): Promise<{ words: TimedWord[]; lang: string }> {
   const apiKey = Deno.env.get("OPENAI_API_KEY");
   if (!apiKey) throw new Error("OPENAI_API_KEY not configured");
 
-  const audioRes = await fetch(audioUrl);
+  assertSafeAudioUrl(audioUrl);
+  const audioRes = await fetch(audioUrl, { redirect: "error" });
   if (!audioRes.ok) throw new Error(`audio fetch failed: ${audioRes.status}`);
-  const audioBlob = await audioRes.blob();
+
+  // Refus rapide si la taille annoncée dépasse la limite.
+  const declared = Number(audioRes.headers.get("content-length") ?? "0");
+  if (declared && declared > MAX_AUDIO_BYTES) {
+    throw new Error(`audio trop volumineux (${declared} octets > ${MAX_AUDIO_BYTES})`);
+  }
+  const audioBuf = await audioRes.arrayBuffer();
+  if (audioBuf.byteLength > MAX_AUDIO_BYTES) {
+    throw new Error(`audio trop volumineux (${audioBuf.byteLength} octets > ${MAX_AUDIO_BYTES})`);
+  }
+  const audioBlob = new Blob([audioBuf], { type: audioRes.headers.get("content-type") ?? "audio/mpeg" });
 
   const guessedName = audioUrl.split("?")[0].split("/").pop() || "audio.mp3";
   const form = new FormData();
@@ -1599,6 +1706,12 @@ app.post(`${BASE}/podcast/:id/transcribe`, async (c) => {
     const episodeId = c.req.param("id");
     const { audioUrl, force } = await c.req.json().catch(() => ({}));
     if (!audioUrl || typeof audioUrl !== "string") return c.json(err("audioUrl required"), 400);
+
+    // Anti-abus : 10 transcriptions / heure par IP (coût OpenAI + fetch réseau).
+    const ip = (c.req.header("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
+    if (!(await rateLimit(`transcribe:${ip}`, 10, 60 * 60 * 1000))) {
+      return c.json(err("Trop de requêtes, réessayez plus tard.", 429), 429);
+    }
 
     if (!force) {
       const cached = (await kv.get(transcriptKey(episodeId))) as TranscriptCache | undefined;
@@ -1708,10 +1821,30 @@ Tu dois renvoyer STRICTEMENT un objet JSON avec ces champs:
 - followUpQuestions: 2 à 4 questions précises à poser pour affiner le triage.
 Sois prudent: en cas de doute sérieux (douleur thoracique, signe AVC, dyspnée brutale, perte de conscience, fièvre + raideur de nuque, hémorragie), classe en "urgence". Ne donne JAMAIS de diagnostic définitif ni de prescription.`;
 
+// Limiteur de débit simple basé sur le KV (fenêtre glissante grossière).
+async function rateLimit(bucket: string, max: number, windowMs: number): Promise<boolean> {
+  const key = `ratelimit:${bucket}`;
+  const now = Date.now();
+  const rec: any = await kv.get(key);
+  if (!rec || typeof rec !== "object" || Number(rec.resetAt) < now) {
+    await kv.set(key, { count: 1, resetAt: now + windowMs });
+    return true;
+  }
+  if (Number(rec.count) >= max) return false;
+  await kv.set(key, { count: Number(rec.count) + 1, resetAt: rec.resetAt });
+  return true;
+}
+
 app.post(`${BASE}/triage/ai`, async (c) => {
   try {
     const apiKey = Deno.env.get("ANTHROPIC_API_KEY");
     if (!apiKey) return c.json(err("ANTHROPIC_API_KEY manquant côté serveur.", 500), 500);
+
+    // Anti-abus : 20 requêtes / heure par IP (l'IA a un coût par appel).
+    const ip = (c.req.header("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
+    const allowed = await rateLimit(`triage:${ip}`, 20, 60 * 60 * 1000);
+    if (!allowed) return c.json(err("Trop de requêtes, réessayez plus tard.", 429), 429);
+
     const body = await c.req.json().catch(() => ({}));
     const description = String(body?.description ?? "").trim();
     const age = body?.age ? `Âge: ${body.age}. ` : "";
@@ -1824,11 +1957,29 @@ app.post(`${BASE}/otp/send`, async (c) => {
       lastSentAt: Date.now(),
     });
 
-    // En l'absence de fournisseur SMS configuré, on retourne le code dans la
-    // réponse uniquement si DEMO_OTP=1 (variable d'env). Sinon, le code n'est
-    // jamais exposé au client — il faudra brancher un provider SMS réel.
+    // Livraison réelle par SMS (Twilio) lorsque le provider est configuré.
+    const sms = await sendSmsTwilio(
+      normalized,
+      `Healthy Page · Votre code de vérification est ${code}. Il expire dans ${Math.round(OTP_TTL_MS / 60000)} min.`,
+    );
+
+    // Le code n'est renvoyé au client qu'en mode démo (DEMO_OTP=1) : jamais en
+    // production. Si aucun provider n'est configuré, sendSmsTwilio renvoie mocked.
     const demo = Deno.env.get("DEMO_OTP") === "1";
-    return c.json(ok({ sent: true, ttlSeconds: OTP_TTL_MS / 1000, scope: allowedScope, demoCode: demo ? code : null }));
+    const delivered = sms.ok && !sms.mocked; // mocked = provider non configuré
+    if (!delivered && !demo) {
+      // Fail-closed : sans canal de livraison réel ni mode démo, on n'annonce
+      // pas un envoi fictif — on invalide le code émis.
+      await kv.del(key);
+      return c.json(err("Service SMS indisponible, réessayez plus tard", 503), 503);
+    }
+    return c.json(ok({
+      sent: true,
+      ttlSeconds: OTP_TTL_MS / 1000,
+      scope: allowedScope,
+      channel: delivered ? "sms" : "mock",
+      demoCode: demo ? code : null,
+    }));
   } catch (e) {
     return c.json(err(`OTP send failed: ${(e as Error).message}`, 500), 500);
   }
