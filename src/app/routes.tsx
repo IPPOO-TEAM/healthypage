@@ -122,6 +122,8 @@ const SpecialitesScreen                   = lazy(() => import('./screens/Special
 const KitGrossesseScreen                  = lazy(() => import('./screens/KitGrossesseScreen'));
 const ScarificationScreen                 = lazy(() => import('./screens/ScarificationScreen'));
 const ZounMinScreen                       = lazy(() => import('./screens/ZounMinScreen'));
+const ZounMinPlantesScreen                = lazy(() => import('./screens/ZounMinPlantesScreen'));
+const ZounMinPlanteScreen                 = lazy(() => import('./screens/ZounMinPlanteScreen'));
 const CarnetSantePresentationScreen       = lazy(() => import('./screens/CarnetSantePresentationScreen'));
 const PodcastSanteScreen                  = lazy(() => import('./screens/PodcastSanteScreen'));
 const VoyagePublicScreen                  = lazy(() => import('./screens/VoyagePublicScreen'));
@@ -858,6 +860,27 @@ function ZounMinRoute() {
     </div>
   );
 }
+function ZounMinPlantesRoute() {
+  const navigate = useNavigate();
+  return (
+    <div className="h-screen overflow-y-auto">
+      <SafeSuspense fallback={<ScreenFallback />}>
+        <ZounMinPlantesScreen onStart={() => navigate('/')} />
+      </SafeSuspense>
+    </div>
+  );
+}
+function ZounMinPlanteRoute() {
+  const navigate = useNavigate();
+  const { slug = '' } = useParams();
+  return (
+    <div className="h-screen overflow-y-auto">
+      <SafeSuspense fallback={<ScreenFallback />}>
+        <ZounMinPlanteScreen slug={slug} onStart={() => navigate('/')} />
+      </SafeSuspense>
+    </div>
+  );
+}
 
 // ---------- Router ----------
 /**
@@ -944,6 +967,8 @@ export const router = createBrowserRouter([
   { path: '/kit-grossesse', Component: KitGrossesseRoute },
   { path: '/scarification-tradition', Component: ScarificationRoute },
   { path: '/zoun-min', Component: ZounMinRoute },
+  { path: '/zoun-min/plantes-medicinales', Component: ZounMinPlantesRoute },
+  { path: '/zoun-min/plantes-medicinales/:slug', Component: ZounMinPlanteRoute },
   { path: '/carnet-sante', Component: CarnetSantePresentationRoute },
   { path: '/podcast-sante', Component: PodcastSanteRoute },
   {

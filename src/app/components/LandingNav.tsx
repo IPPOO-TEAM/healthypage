@@ -39,6 +39,7 @@ const DRAWER_LINKS = [
   { href: "/#seniors", label: "Programme Séniors", Icon: HeartHandshake },
   { href: "/#heritage", label: "Pharmacopée & traditions", Icon: Leaf },
   { href: "/zoun-min", label: "ZOUN-MIN — Forêts de vie & botanique", Icon: Trees },
+  { href: "/zoun-min/plantes-medicinales", label: "Médecines douces africaines", Icon: Leaf },
   { href: "/#offres-dediees", label: "Offres dédiées", Icon: GraduationCap },
   { href: "/kit-grossesse", label: "Kit Préparation Grossesse", Icon: Baby },
   { href: "/scarification-tradition", label: "Tradition & Tattoo-thérapie", Icon: Leaf },
