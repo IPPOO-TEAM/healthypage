@@ -1,177 +1,129 @@
 import { useNavigate } from 'react-router';
 import {
-  User, Bell, CreditCard, Shield, HelpCircle, Globe, ChevronRight,
-  Sparkles, LogOut, Languages, Hand, Plane, MessageCircle, Star,
+  Bell, CreditCard, Shield, HelpCircle, Globe, ChevronRight, Sparkles, LogOut, Languages,
+  Luggage, MessageCircle, Star, User, BadgeCheck, Map, Gift,
 } from 'lucide-react';
-import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
-import { AFR } from '../images';
-import { usePatientPreferences } from '../../components/useStoredState';
+import type { LucideIcon } from 'lucide-react';
+import { usePatientPreferences, useStoredState } from '../../components/useStoredState';
 import { INTENT_LABEL, Intent } from '../data';
+import { Container, SubTitle, Serif, OutlineButton, cx } from '../ui';
 
 const INTENTS: Intent[] = ['souffler', 'nature', 'spa', 'meditation', 'detox', 'famille', 'senior', 'cure'];
 
 export default function ProfilScreen() {
   const navigate = useNavigate();
   const { prefs, update } = usePatientPreferences();
+  const [points] = useStoredState<number>('voyage:points', 1240);
 
-  const groups = [
-    {
-      title: 'Mon espace voyageur',
-      items: [
-        { Icon: Plane, label: 'Mes voyages', sub: 'Réservations à venir, passées, annulées', onClick: () => navigate('/voyage-loisirs/mes-voyages') },
-        { Icon: MessageCircle, label: 'Messagerie', sub: 'Discutez avec vos hôtes', onClick: () => navigate('/voyage-loisirs/messages') },
-        { Icon: Star, label: 'Mes avis', sub: 'Partagez votre expérience', onClick: () => navigate('/voyage-loisirs/mes-voyages') },
-      ],
-    },
-    {
-      title: 'Mes préférences',
-      items: [
-        { Icon: Sparkles, label: 'Préférences bien-être', sub: 'Intentions, rythme, besoins', onClick: () => {} },
-        { Icon: Bell, label: 'Notifications', sub: 'Offres flash, baisse de prix, rappels', onClick: () => {} },
-        { Icon: Languages, label: 'Langue', sub: prefs.language ?? 'Français', onClick: () => {} },
-      ],
-    },
+  const groups: { title: string; items: { Icon: LucideIcon; label: string; sub: string; onClick: () => void }[] }[] = [
     {
       title: 'Paiement & sécurité',
       items: [
-        { Icon: CreditCard, label: 'Moyens de paiement', sub: 'Mobile money, carte', onClick: () => {} },
-        { Icon: Shield, label: 'Sécurité du compte', sub: 'Mot de passe, 2FA', onClick: () => {} },
+        { Icon: CreditCard, label: 'Moyens de paiement', sub: 'Mobile money, carte bancaire', onClick: () => {} },
+        { Icon: Shield, label: 'Sécurité du compte', sub: 'Mot de passe, double authentification', onClick: () => {} },
+        { Icon: Languages, label: 'Langue', sub: prefs.language ?? 'Français', onClick: () => {} },
       ],
     },
     {
       title: 'Aide',
       items: [
-        { Icon: HelpCircle, label: 'Centre d\'aide', sub: 'Articles & contact support', onClick: () => {} },
+        { Icon: HelpCircle, label: 'Besoin d’aide ?', sub: 'Articles & contact du support', onClick: () => navigate('/voyage-loisirs/conciergerie') },
+        { Icon: Map, label: 'Carte des lieux', sub: 'Tous nos lieux autour de l’Afrique', onClick: () => navigate('/voyage-loisirs/carte') },
         { Icon: Globe, label: 'À propos de HEALTHY PAGE', sub: 'Mission & contacts', onClick: () => navigate('/a-propos') },
       ],
     },
   ];
 
   return (
-    <div>
-      {/* Header avec photo */}
-      <section className="relative h-44 overflow-hidden">
-        <ImageWithFallback src={AFR.africanGreenDress} alt="Profil" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-stone-900/55" />
-        <div className="absolute bottom-4 left-5 right-5 text-white flex items-center gap-3">
-          <div className="w-16 h-16 rounded-full bg-rose-400 ring-4 ring-white/30 flex items-center justify-center">
-            <User className="w-7 h-7 text-white" />
-          </div>
-          <div className="flex-1">
-            <div className="font-bold text-lg leading-tight inline-flex items-center gap-2">Bonjour <Hand className="w-4 h-4" /></div>
-            <div className="text-xs text-white/80">Niveau Or · 1 240 points</div>
-          </div>
+    <Container className="pb-16 max-w-[960px]">
+      {/* Identité */}
+      <section className="pt-8 flex items-center gap-4">
+        <span className="w-20 h-20 rounded-full bg-gg-mist text-gg-muted flex items-center justify-center flex-shrink-0"><User className="w-9 h-9" /></span>
+        <div className="min-w-0 flex-1">
+          <h1 className="font-gg font-bold text-[32px] sm:text-[40px] leading-[1.05] tracking-[-0.03em] text-gg-forest">Bonjour <Serif>voyageur</Serif></h1>
+          <div className="mt-1 inline-flex items-center gap-1.5 text-[14px] text-gg-text"><BadgeCheck className="w-4 h-4 text-gg-green" /> Niveau Or · {(points ?? 0).toLocaleString('fr-FR')} points</div>
         </div>
       </section>
 
-      <div className="px-6 -mt-4 relative z-10">
-        {/* Préférences bien-être rapides */}
-        <div className="bg-white rounded-2xl border border-stone-200 shadow-md p-5">
-          <div className="flex items-center justify-between mb-3">
-            <div>
-              <div className="font-semibold text-stone-900">Préférences bien-être</div>
-              <div className="text-xs text-stone-500">Personnalise Explorer et les résultats.</div>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {INTENTS.map((i) => {
-              const active = prefs.preferredFormule === i;
-              return (
-                <button
-                  key={i}
-                  onClick={() => update({ preferredFormule: active ? undefined : i })}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${
-                    active
-                      ? 'bg-rose-600 text-white border-rose-600 shadow'
-                      : 'bg-white text-stone-700 border-stone-200 hover:border-rose-300'
-                  }`}
-                >
-                  {INTENT_LABEL[i]}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="mt-5 grid grid-cols-2 gap-3 text-sm">
-            <Toggle
-              label="Notifications email"
-              value={!!prefs.notificationsEmail}
-              onChange={(v) => update({ notificationsEmail: v })}
-            />
-            <Toggle
-              label="Notifications SMS"
-              value={!!prefs.notificationsSms}
-              onChange={(v) => update({ notificationsSms: v })}
-            />
-            <Toggle
-              label="Mouvement réduit"
-              value={!!prefs.reducedMotion}
-              onChange={(v) => update({ reducedMotion: v })}
-            />
-            <Toggle
-              label="Mode sombre"
-              value={false}
-              onChange={() => {}}
-              disabled
-            />
-          </div>
-        </div>
-
-        {/* Groups */}
-        {groups.map((g) => (
-          <section key={g.title} className="mt-6">
-            <div className="text-xs uppercase tracking-wider text-stone-500 mb-2 px-1">{g.title}</div>
-            <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
-              {g.items.map((it, i) => (
-                <button
-                  key={it.label}
-                  onClick={it.onClick}
-                  className={`w-full flex items-center gap-4 px-4 py-3 text-left hover:bg-stone-50 transition ${
-                    i > 0 ? 'border-t border-stone-100' : ''
-                  }`}
-                >
-                  <div className="w-9 h-9 rounded-xl bg-stone-100 flex items-center justify-center">
-                    <it.Icon className="w-4 h-4 text-stone-700" />
-                  </div>
-                  <div className="flex-1">
-                    <div className="font-medium text-sm text-stone-900">{it.label}</div>
-                    <div className="text-xs text-stone-500">{it.sub}</div>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-stone-400" />
-                </button>
-              ))}
-            </div>
-          </section>
+      {/* Raccourcis */}
+      <section className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {[
+          { Icon: Luggage, label: 'Mes voyages', to: '/voyage-loisirs/mes-voyages' },
+          { Icon: MessageCircle, label: 'Messagerie', to: '/voyage-loisirs/messages' },
+          { Icon: Star, label: 'Mes avis', to: '/voyage-loisirs/mes-voyages' },
+          { Icon: Gift, label: 'Carte cadeau', to: '/voyage-loisirs/avantages' },
+        ].map(({ Icon, label, to }) => (
+          <button key={label} onClick={() => navigate(to)} className="group text-left rounded-[6px] bg-gg-mist p-4 hover:bg-gg-mint-soft transition">
+            <span className="w-10 h-10 rounded-full bg-gg-mint text-gg-forest flex items-center justify-center"><Icon className="w-5 h-5" /></span>
+            <div className="mt-3 font-bold text-[15px] text-gg-forest inline-flex items-center gap-1">{label} <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition" /></div>
+          </button>
         ))}
+      </section>
 
-        <button
-          onClick={() => navigate('/landing')}
-          className="mt-6 mb-4 w-full py-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold inline-flex items-center justify-center gap-2"
-        >
-          <LogOut className="w-4 h-4" /> Quitter l'app Voyage
-        </button>
-      </div>
-    </div>
+      {/* Préférences bien-être */}
+      <section className="mt-12">
+        <SubTitle>Mon intention du moment</SubTitle>
+        <p className="mt-1 text-[14px] text-gg-text">Elle personnalise Explorer et les résultats de recherche.</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {INTENTS.map((i) => {
+            const active = prefs.preferredFormule === i;
+            return (
+              <button
+                key={i}
+                aria-pressed={active}
+                onClick={() => update({ preferredFormule: active ? undefined : i })}
+                className={cx('h-10 px-4 rounded-full text-[14px] font-bold border transition inline-flex items-center gap-1.5', active ? 'bg-gg-green text-white border-gg-green' : 'bg-white text-gg-forest border-gg-line hover:border-gg-forest')}
+              >
+                {active && <Sparkles className="w-3.5 h-3.5" />}
+                {INTENT_LABEL[i]}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="mt-12">
+        <SubTitle>Notifications</SubTitle>
+        <div className="mt-4 divide-y divide-gg-line border-y border-gg-line">
+          <Toggle Icon={Bell} label="Notifications email" sub="Offres flash, baisses de prix, rappels" value={!!prefs.notificationsEmail} onChange={(v) => update({ notificationsEmail: v })} />
+          <Toggle Icon={MessageCircle} label="Notifications SMS" sub="Confirmation et rappels de séjour" value={!!prefs.notificationsSms} onChange={(v) => update({ notificationsSms: v })} />
+          <Toggle Icon={Sparkles} label="Mouvement réduit" sub="Limiter les animations" value={!!prefs.reducedMotion} onChange={(v) => update({ reducedMotion: v })} />
+        </div>
+      </section>
+
+      {groups.map((g) => (
+        <section key={g.title} className="mt-12">
+          <SubTitle>{g.title}</SubTitle>
+          <div className="mt-4 divide-y divide-gg-line border-y border-gg-line">
+            {g.items.map((it) => (
+              <button key={it.label} onClick={it.onClick} className="group w-full flex items-center gap-4 py-4 text-left">
+                <it.Icon className="w-5 h-5 text-gg-forest flex-shrink-0" />
+                <span className="flex-1 min-w-0">
+                  <span className="block font-bold text-[15px] text-gg-ink">{it.label}</span>
+                  <span className="block text-[13px] text-gg-muted truncate">{it.sub}</span>
+                </span>
+                <ChevronRight className="w-5 h-5 text-gg-forest group-hover:translate-x-0.5 transition" />
+              </button>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <OutlineButton className="mt-10 w-full h-12" icon={<LogOut className="w-4 h-4" />} onClick={() => navigate('/landing')}>Quitter l’app Voyage</OutlineButton>
+    </Container>
   );
 }
 
-function Toggle({ label, value, onChange, disabled }: { label: string; value: boolean; onChange: (v: boolean) => void; disabled?: boolean }) {
+function Toggle({ Icon, label, sub, value, onChange }: { Icon: LucideIcon; label: string; sub: string; value: boolean; onChange: (v: boolean) => void }) {
   return (
-    <button
-      type="button"
-      onClick={() => !disabled && onChange(!value)}
-      className={`flex items-center justify-between rounded-xl px-3 py-2.5 border ${
-        disabled ? 'bg-stone-50 border-stone-100 opacity-60' : 'bg-white border-stone-200 hover:border-stone-300'
-      }`}
-    >
-      <span className="text-sm text-stone-700">{label}</span>
-      <span
-        className={`relative w-9 h-5 rounded-full transition ${value ? 'bg-rose-500' : 'bg-stone-300'}`}
-        aria-hidden
-      >
-        <span
-          className={`absolute top-0.5 w-4 h-4 rounded-full bg-white shadow transition ${value ? 'left-[18px]' : 'left-0.5'}`}
-        />
+    <button type="button" role="switch" aria-checked={value} onClick={() => onChange(!value)} className="w-full flex items-center gap-4 py-4 text-left">
+      <Icon className="w-5 h-5 text-gg-forest flex-shrink-0" />
+      <span className="flex-1 min-w-0">
+        <span className="block font-bold text-[15px] text-gg-ink">{label}</span>
+        <span className="block text-[13px] text-gg-muted">{sub}</span>
+      </span>
+      <span className={cx('relative w-12 h-7 rounded-full transition flex-shrink-0', value ? 'bg-gg-green' : 'bg-gg-line')} aria-hidden>
+        <span className={cx('absolute top-1 w-5 h-5 rounded-full bg-white shadow transition-all', value ? 'left-6' : 'left-1')} />
       </span>
     </button>
   );

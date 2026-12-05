@@ -72,7 +72,7 @@ export default function RechercheScreen() {
   return (
     <div className="px-6 sm:px-8 pt-4 pb-6">
       <div className="flex items-center gap-2">
-        <button onClick={() => navigate(-1)} aria-label="Retour" className="w-10 h-10 rounded-xl bg-stone-100 flex items-center justify-center">
+        <button onClick={() => navigate(-1)} aria-label="Retour" className="w-10 h-10 rounded-[10px] bg-stone-100 flex items-center justify-center">
           <ArrowLeft className="w-5 h-5" />
         </button>
         <div className="flex-1 relative">
@@ -82,7 +82,7 @@ export default function RechercheScreen() {
             value={q}
             onChange={(e) => setParam('q', e.target.value)}
             placeholder="Destination, ressenti, ambiance…"
-            className="w-full pl-9 pr-9 py-3 rounded-xl bg-stone-100 border border-stone-200 focus:border-rose-300 focus:bg-white outline-none text-sm"
+            className="w-full pl-9 pr-9 py-3 rounded-[10px] bg-stone-100 border border-stone-200 focus:border-rose-300 focus:bg-white outline-none text-sm"
           />
           {q && (
             <button onClick={() => setParam('q', null)} className="absolute right-3 top-1/2 -translate-y-1/2">
@@ -136,7 +136,7 @@ export default function RechercheScreen() {
         <div className="relative h-9 select-none">
           <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-1.5 rounded-full bg-stone-200" />
           <div
-            className="absolute top-1/2 -translate-y-1/2 h-1.5 rounded-full bg-amber-500"
+            className="absolute top-1/2 -translate-y-1/2 h-1.5 rounded-full bg-rose-500"
             style={{ left: `${pctLo}%`, right: `${100 - pctHi}%` }}
           />
           <input
@@ -147,7 +147,7 @@ export default function RechercheScreen() {
             value={priceMin}
             onChange={(e) => setRange(Math.min(Number(e.target.value), priceMax - PRICE_STEP), priceMax)}
             aria-label="Prix minimum"
-            className="absolute inset-0 w-full appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-moz-range-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-amber-500 [&::-webkit-slider-thumb]:shadow [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-amber-500"
+            className="absolute inset-0 w-full appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-moz-range-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-rose-500 [&::-webkit-slider-thumb]:shadow [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-rose-500"
           />
           <input
             type="range"
@@ -157,7 +157,7 @@ export default function RechercheScreen() {
             value={priceMax}
             onChange={(e) => setRange(priceMin, Math.max(Number(e.target.value), priceMin + PRICE_STEP))}
             aria-label="Prix maximum"
-            className="absolute inset-0 w-full appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-moz-range-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-amber-500 [&::-webkit-slider-thumb]:shadow [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-amber-500"
+            className="absolute inset-0 w-full appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-moz-range-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-rose-500 [&::-webkit-slider-thumb]:shadow [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-rose-500"
           />
         </div>
         <div className="mt-1 flex justify-between text-[11px] text-stone-400">
@@ -200,7 +200,7 @@ export default function RechercheScreen() {
           <button
             key={l.id}
             onClick={() => navigate(`/voyage-loisirs/lieu/${l.id}`)}
-            className="w-full flex bg-white rounded-xl border border-stone-100 overflow-hidden text-left hover:shadow-md transition"
+            className="w-full flex bg-white rounded-[10px] border border-stone-100 overflow-hidden text-left hover:shadow-md transition"
           >
             <ImageWithFallback src={AFR[l.hero]} alt={l.name} className="w-24 h-24 object-cover flex-shrink-0" />
             <div className="flex-1 p-3">

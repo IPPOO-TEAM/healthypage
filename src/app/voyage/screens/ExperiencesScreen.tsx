@@ -23,14 +23,14 @@ export default function ExperiencesScreen() {
       <section className="relative h-56 overflow-hidden">
         <ImageWithFallback src={AFR.expHammam} alt="Expériences" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-black/55" />
-        <button onClick={() => navigate(-1)} className="absolute top-4 left-4 w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/30">
+        <button onClick={() => navigate(-1)} className="absolute top-4 left-4 w-10 h-10 rounded-[10px] bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/30">
           <ArrowLeft className="w-5 h-5" />
         </button>
         <div className="absolute bottom-5 left-5 right-5 text-white">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[11px] font-medium uppercase tracking-[0.18em]">
             <Sparkles className="w-3.5 h-3.5 text-amber-200" /> Expériences
           </span>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight">Vivre, ressentir, savourer.</h1>
+          <h1 className="mt-3 text-[36px] sm:text-[44px] leading-[1.05] font-bold tracking-[-0.03em]">Vivre, ressentir, savourer.</h1>
           <p className="mt-1 text-sm text-white/80 max-w-md">Soins, nature, cuisine, sport : nos expériences sélectionnées avec soin.</p>
         </div>
       </section>
@@ -63,7 +63,7 @@ export default function ExperiencesScreen() {
         {list.map((e) => {
           const fav = isExperienceFavorite(e.id);
           return (
-            <article key={e.id} className="bg-white rounded-2xl shadow-md overflow-hidden border border-stone-100 hover:shadow-lg transition">
+            <article key={e.id} className="bg-white rounded-[12px] shadow-md overflow-hidden border border-stone-100 hover:shadow-lg transition">
               <div className="relative h-48">
                 <ImageWithFallback src={AFR[e.hero]} alt={e.title} className="absolute inset-0 w-full h-full object-cover" />
                 <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[11px] bg-white/90 backdrop-blur text-stone-700 font-semibold">
@@ -100,7 +100,7 @@ export default function ExperiencesScreen() {
                 {e.lieuId && (
                   <button
                     onClick={() => navigate(`/voyage-loisirs/lieu/${e.lieuId}`)}
-                    className="mt-3 w-full py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5"
+                    className="mt-3 w-full py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5"
                   >
                     Voir le lieu & réserver <ArrowRight className="w-3.5 h-3.5" />
                   </button>

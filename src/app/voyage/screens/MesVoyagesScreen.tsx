@@ -64,7 +64,7 @@ export default function MesVoyagesScreen() {
 
       <div className="px-6 sm:px-8 mt-5 space-y-3">
         {filtered.length === 0 && (
-          <div className="bg-white border border-dashed border-stone-300 rounded-2xl p-8 text-center">
+          <div className="bg-white border border-dashed border-stone-300 rounded-[12px] p-8 text-center">
             <Sparkles className="w-6 h-6 text-rose-400 mx-auto" />
             <div className="mt-2 font-semibold text-stone-800">
               {tab === 'a-venir' ? 'Aucun voyage à venir' : tab === 'passes' ? "Pas encore d'aventures" : 'Aucune annulation'}
@@ -80,7 +80,7 @@ export default function MesVoyagesScreen() {
           const lieu = LIEUX.find((l) => l.id === b.lieuId);
           if (!lieu) return null;
           return (
-            <article key={b.id} className="bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-sm">
+            <article key={b.id} className="bg-white border border-stone-200 rounded-[12px] overflow-hidden shadow-sm">
               <button onClick={() => navigate(`/voyage-loisirs/lieu/${lieu.id}`)} className="block w-full text-left">
                 <div className="flex">
                   <div className="relative w-28 sm:w-36 flex-shrink-0">

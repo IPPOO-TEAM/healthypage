@@ -12,21 +12,22 @@ function makePin(active: boolean, price: number): DivIcon {
   const html = `
     <div style="transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center;">
       <div style="
-        background: ${active ? '#e11d48' : '#ffffff'};
-        color: ${active ? '#ffffff' : '#9f1239'};
-        border: 2px solid ${active ? '#9f1239' : '#e11d48'};
-        font-size: 11px;
+        background: ${active ? '#053b1c' : '#ffffff'};
+        color: ${active ? '#ffffff' : '#053b1c'};
+        border: 1px solid ${active ? '#053b1c' : '#e5e7eb'};
+        font-family: 'Satoshi', system-ui, sans-serif;
+        font-size: 13px;
         font-weight: 700;
-        padding: 4px 9px;
+        padding: 5px 11px;
         border-radius: 9999px;
-        box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+        box-shadow: 0 6px 18px -6px rgba(0,0,0,0.35);
         white-space: nowrap;
       ">${(price / 1000).toFixed(0)}k</div>
       <div style="
         width: 0; height: 0;
         border-left: 6px solid transparent;
         border-right: 6px solid transparent;
-        border-top: 8px solid ${active ? '#9f1239' : '#e11d48'};
+        border-top: 8px solid ${active ? '#053b1c' : '#ffffff'};
         margin-top: -1px;
       "></div>
     </div>`;
@@ -62,7 +63,7 @@ export default function CarteScreen() {
   }, [activeId]);
 
   return (
-    <div className="relative h-[calc(100vh-3.5rem-4.5rem)] flex flex-col">
+    <div className="relative h-[calc(100dvh-8rem)] lg:h-[calc(100dvh-4rem)] flex flex-col lg:flex-row-reverse">
       {/* Carte Leaflet réelle */}
       <div className="relative flex-1 overflow-hidden">
         <MapContainer
@@ -76,8 +77,8 @@ export default function CarteScreen() {
           zoomControl={false}
         >
           <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-            url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+            attribution='Tiles &copy; Esri &mdash; Esri, HERE, Garmin, FAO, NOAA, USGS, &copy; OpenStreetMap contributors'
+            url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}"
           />
           {LIEUX.map((l) => (
             <Marker
@@ -91,11 +92,11 @@ export default function CarteScreen() {
             >
               <Popup closeButton={false}>
                 <div className="min-w-[180px]">
-                  <div className="font-semibold text-sm text-stone-900">{l.name}</div>
+                  <div className="font-bold text-[15px] text-gg-ink">{l.name}</div>
                   <div className="text-[11px] text-stone-500">{l.region}, {l.country}</div>
                   <button
                     onClick={() => navigate(`/voyage-loisirs/lieu/${l.id}`)}
-                    className="mt-2 w-full py-1.5 rounded-lg bg-rose-600 text-white text-xs font-semibold"
+                    className="mt-2 w-full h-9 rounded-full bg-gg-green text-white text-xs font-bold"
                   >
                     Voir la fiche
                   </button>
@@ -106,26 +107,22 @@ export default function CarteScreen() {
           <FlyTo lat={active.lat} lng={active.lng} />
         </MapContainer>
 
-        {/* Halos décoratifs */}
-        <div aria-hidden className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 w-[420px] h-[420px] rounded-full bg-rose-300/20 blur-3xl z-[400]" />
-        <div aria-hidden className="pointer-events-none absolute -bottom-20 right-0 w-[320px] h-[320px] rounded-full bg-amber-300/20 blur-3xl z-[400]" />
-
         {/* Top controls — glass */}
         <div className="absolute top-3 left-3 right-3 flex items-center gap-2 z-[500]">
-          <button className="px-3 py-2 rounded-xl bg-white/80 backdrop-blur-xl shadow-sm border border-white/60 text-sm font-medium inline-flex items-center gap-1.5">
+          <button onClick={() => navigate('/voyage-loisirs/recherche')} className="h-10 px-4 rounded-full bg-white shadow-md border border-gg-line text-[14px] font-bold text-gg-forest inline-flex items-center gap-1.5">
             <Filter className="w-4 h-4" /> Filtres
           </button>
-          <button className="px-3 py-2 rounded-xl bg-white/80 backdrop-blur-xl shadow-sm border border-white/60 text-sm font-medium inline-flex items-center gap-1.5">
+          <button className="h-10 px-4 rounded-full bg-white shadow-md border border-gg-line text-[14px] font-bold text-gg-forest inline-flex items-center gap-1.5">
             <ArrowUpDown className="w-4 h-4" /> Trier
           </button>
           <div className="ml-auto flex items-center gap-2">
             <button
               onClick={() => navigate('/voyage-loisirs/recherche')}
-              className="hidden sm:inline-flex px-3 py-2 rounded-xl bg-white/80 backdrop-blur-xl shadow-sm border border-white/60 text-sm font-medium"
+              className="hidden sm:inline-flex h-10 px-4 items-center rounded-full bg-gg-green text-white shadow-md text-[14px] font-bold"
             >
               Rechercher dans cette zone
             </button>
-            <button aria-label="Ma position" className="w-10 h-10 rounded-xl bg-white/80 backdrop-blur-xl shadow-sm border border-white/60 flex items-center justify-center">
+            <button aria-label="Ma position" className="w-10 h-10 rounded-full bg-white shadow-md border border-gg-line text-gg-forest flex items-center justify-center">
               <Locate className="w-4 h-4" />
             </button>
           </div>
@@ -133,13 +130,13 @@ export default function CarteScreen() {
       </div>
 
       {/* Bottom carousel of cards */}
-      <div className="flex-shrink-0 bg-white/95 pt-4 pb-3 px-1 sm:px-2 z-[500]">
+      <div className="flex-shrink-0 bg-white pt-4 pb-3 px-1 sm:px-2 z-[500] border-t border-gg-line lg:border-t-0 lg:border-r lg:w-[440px] lg:overflow-y-auto">
         <div className="px-4 mb-2 flex items-center justify-between">
-          <div className="text-sm text-stone-600">
-            <span className="font-semibold text-stone-900">{LIEUX.length} lieux</span> autour de l'Afrique
+          <div className="text-[20px] font-bold tracking-[-0.02em] text-gg-forest">
+            {LIEUX.length} lieux <em className="font-gg-serif italic font-normal">autour de l’Afrique</em>
           </div>
         </div>
-        <div ref={cardsRef} className="flex gap-3 overflow-x-auto px-4 snap-x scroll-smooth">
+        <div ref={cardsRef} className="gg-rail flex lg:flex-col gap-3 overflow-x-auto lg:overflow-visible px-4 pb-1 snap-x scroll-smooth">
           {LIEUX.map((l) => {
             const isActive = l.id === activeId;
             return (
@@ -150,30 +147,30 @@ export default function CarteScreen() {
                   if (isActive) navigate(`/voyage-loisirs/lieu/${l.id}`);
                   else setActiveId(l.id);
                 }}
-                className={`flex-shrink-0 snap-start w-72 rounded-xl overflow-hidden border bg-white/80 backdrop-blur-xl shadow-sm text-left transition ${
-                  isActive ? 'border-rose-300 ring-2 ring-rose-200 shadow-rose-200/50 shadow-lg' : 'border-stone-200/70'
+                className={`flex-shrink-0 snap-start w-72 lg:w-full rounded-[12px] overflow-hidden border bg-white text-left transition ${
+                  isActive ? 'border-gg-green ring-2 ring-gg-mint shadow-md' : 'border-gg-line hover:border-gg-forest/40'
                 }`}
               >
                 <div className="flex">
-                  <div className="relative w-24 h-24 flex-shrink-0">
+                  <div className="relative w-24 h-24 lg:w-28 lg:h-28 flex-shrink-0 bg-gg-mist">
                     <ImageWithFallback src={AFR[l.hero]} alt={l.name} className="absolute inset-0 w-full h-full object-cover" />
                   </div>
                   <div className="flex-1 p-3">
                     <div className="flex items-center gap-1 text-[11px] text-stone-500">
                       <MapPin className="w-3 h-3" /> {l.country}
                     </div>
-                    <div className="mt-0.5 font-semibold text-sm text-stone-900 truncate">{l.name}</div>
+                    <div className="mt-0.5 font-bold text-[15px] text-gg-ink truncate">{l.name}</div>
                     <div className="mt-1 flex items-center gap-2 text-[11px]">
                       <span className="inline-flex items-center gap-1 text-stone-700">
                         <Star className="w-3 h-3 text-amber-500 fill-amber-500" /> {l.rating}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-emerald-700">
+                      <span className="inline-flex items-center gap-1 text-gg-green">
                         <Wind className="w-3 h-3" /> Calme {l.calmLevel}/5
                       </span>
                     </div>
                     <div className="mt-1 text-[12px]">
-                      <span className="font-bold">{l.pricePerNight.toLocaleString('fr-FR')}</span>
-                      <span className="text-stone-500"> FCFA</span>
+                      <span className="text-stone-500">dès </span><span className="font-bold">{l.pricePerNight.toLocaleString('fr-FR')} FCFA</span>
+                      <span className="text-stone-500"> / nuit</span>
                     </div>
                   </div>
                 </div>

@@ -25,7 +25,7 @@ export default function CollectionScreen() {
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xl border border-white/30 text-[11px] font-medium uppercase tracking-[0.18em] text-amber-100">
             Collection HEALTHY PAGE
           </span>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight">{collection.title}</h1>
+          <h1 className="mt-2 text-[30px] sm:text-[36px] leading-[1.1] font-bold tracking-[-0.03em]">{collection.title}</h1>
           <div className="text-xs text-white/85 mt-1">{lieux.length} lieux sélectionnés</div>
         </div>
       </div>
@@ -35,7 +35,7 @@ export default function CollectionScreen() {
           <button
             key={l.id}
             onClick={() => navigate(`/voyage-loisirs/lieu/${l.id}`)}
-            className="w-full flex bg-white rounded-xl border border-stone-100 overflow-hidden text-left hover:shadow-md transition"
+            className="w-full flex bg-white rounded-[10px] border border-stone-100 overflow-hidden text-left hover:shadow-md transition"
           >
             <ImageWithFallback src={AFR[l.hero]} alt={l.name} className="w-28 h-28 object-cover flex-shrink-0" />
             <div className="flex-1 p-3">

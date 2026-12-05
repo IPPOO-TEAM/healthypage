@@ -124,10 +124,10 @@ export default function ReservationScreen() {
         <div className="mx-auto w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center">
           <Check className="w-8 h-8 text-emerald-600" />
         </div>
-        <h1 className="mt-4 text-2xl font-bold tracking-tight text-teal-900">Réservation confirmée</h1>
+        <h1 className="mt-4 text-[30px] sm:text-[36px] leading-[1.1] font-bold tracking-[-0.03em] text-teal-900">Réservation confirmée</h1>
         <p className="mt-2 text-stone-600">Référence <strong>{confirmed.reference}</strong> · un email a été envoyé à {confirmed.contactEmail}.</p>
 
-        <div className="mt-6 bg-white border border-stone-200 rounded-2xl overflow-hidden text-left">
+        <div className="mt-6 bg-white border border-stone-200 rounded-[12px] overflow-hidden text-left">
           <div className="relative h-40">
             <ImageWithFallback src={AFR[lieu.hero]} alt={lieu.name} className="absolute inset-0 w-full h-full object-cover" />
             <div className="absolute inset-0 bg-stone-900/35" />
@@ -146,10 +146,10 @@ export default function ReservationScreen() {
         </div>
 
         <div className="mt-6 flex gap-3">
-          <button onClick={() => navigate('/voyage-loisirs/mes-voyages')} className="flex-1 py-3 rounded-xl bg-rose-600 text-white font-semibold">
+          <button onClick={() => navigate('/voyage-loisirs/mes-voyages')} className="flex-1 py-3 rounded-full bg-rose-600 text-white font-semibold">
             Voir mes voyages
           </button>
-          <button onClick={() => navigate(`/voyage-loisirs/messages/${confirmed.lieuId}`)} className="flex-1 py-3 rounded-xl bg-stone-100 text-stone-800 font-semibold">
+          <button onClick={() => navigate(`/voyage-loisirs/messages/${confirmed.lieuId}`)} className="flex-1 py-3 rounded-[10px] bg-stone-100 text-stone-800 font-semibold">
             Contacter l'hôte
           </button>
         </div>
@@ -217,7 +217,7 @@ export default function ReservationScreen() {
                     <button
                       key={rt.id}
                       onClick={() => setRoomTypeId(rt.id)}
-                      className={`w-full text-left p-3 rounded-xl border transition flex items-center justify-between gap-3 mb-2 ${
+                      className={`w-full text-left p-3 rounded-[10px] border transition flex items-center justify-between gap-3 mb-2 ${
                         sel ? 'border-rose-300 bg-rose-50/60' : 'border-stone-200 bg-white'
                       }`}
                     >
@@ -242,7 +242,7 @@ export default function ReservationScreen() {
                 {OPTIONS_LIST.map((o) => {
                   const on = !!opts[o.id];
                   return (
-                    <label key={o.id} className={`flex items-center gap-3 p-3 rounded-xl border mb-2 cursor-pointer ${on ? 'border-rose-300 bg-rose-50/60' : 'border-stone-200 bg-white'}`}>
+                    <label key={o.id} className={`flex items-center gap-3 p-3 rounded-[10px] border mb-2 cursor-pointer ${on ? 'border-rose-300 bg-rose-50/60' : 'border-stone-200 bg-white'}`}>
                       <input type="checkbox" checked={on} onChange={(e) => setOpts((s) => ({ ...s, [o.id]: e.target.checked }))} className="accent-rose-600 w-4 h-4" />
                       <o.Icon className="w-5 h-5 text-rose-500" />
                       <div className="flex-1">
@@ -256,7 +256,7 @@ export default function ReservationScreen() {
                 })}
               </Card>
               <Card title="Annulation flexible">
-                <label className="flex items-center gap-3 p-3 rounded-xl border border-stone-200 cursor-pointer">
+                <label className="flex items-center gap-3 p-3 rounded-[10px] border border-stone-200 cursor-pointer">
                   <input type="checkbox" checked={insurance} onChange={(e) => setInsurance(e.target.checked)} className="accent-rose-600 w-4 h-4" />
                   <Shield className="w-5 h-5 text-emerald-600" />
                   <div className="flex-1">
@@ -290,7 +290,7 @@ export default function ReservationScreen() {
 
         {/* Récap latéral */}
         <aside className="lg:sticky lg:top-24 self-start">
-          <div className="bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-sm">
+          <div className="bg-white border border-stone-200 rounded-[12px] overflow-hidden shadow-sm">
             <div className="relative h-32">
               <ImageWithFallback src={AFR[lieu.hero]} alt={lieu.name} className="absolute inset-0 w-full h-full object-cover" />
               <div className="absolute inset-0 bg-stone-900/30" />
@@ -313,7 +313,7 @@ export default function ReservationScreen() {
       </div>
 
       {/* CTA fixe */}
-      <div className="fixed bottom-[4.5rem] inset-x-0 z-30 bg-white border-t border-stone-200 px-6 sm:px-8 py-3 flex items-center gap-3">
+      <div className="fixed bottom-16 lg:bottom-0 inset-x-0 z-30 bg-white border-t border-stone-200 px-6 sm:px-8 py-3 flex items-center gap-3 shadow-[0_-10px_30px_-20px_rgb(0_0_0/0.4)]">
         <div className="flex-1 hidden sm:block">
           <div className="text-[11px] text-stone-500">Total</div>
           <div className="font-bold text-stone-900">{total.toLocaleString('fr-FR')} FCFA</div>
@@ -321,7 +321,7 @@ export default function ReservationScreen() {
         <button
           disabled={!canNext}
           onClick={goNext}
-          className={`flex-1 sm:flex-initial sm:px-8 py-3 rounded-xl font-semibold inline-flex items-center justify-center gap-2 transition ${
+          className={`flex-1 sm:flex-initial sm:px-8 h-12 rounded-full font-bold inline-flex items-center justify-center gap-2 transition ${
             canNext ? 'bg-rose-600 text-white shadow-md shadow-rose-500/30 hover:bg-rose-700' : 'bg-stone-200 text-stone-500 cursor-not-allowed'
           }`}
         >
@@ -335,8 +335,8 @@ export default function ReservationScreen() {
 
 function Card({ title, children }: { title: React.ReactNode; children: React.ReactNode }) {
   return (
-    <section className="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 mb-4 shadow-sm">
-      <h2 className="text-sm font-bold text-stone-900 mb-3">{title}</h2>
+    <section className="bg-white border border-stone-200 rounded-[12px] p-4 sm:p-5 mb-4 shadow-sm">
+      <h2 className="text-[18px] font-bold tracking-[-0.02em] text-stone-900 mb-3">{title}</h2>
       {children}
     </section>
   );

@@ -27,14 +27,14 @@ export default function EvenementsScreen() {
       <section className="relative h-52 overflow-hidden">
         <ImageWithFallback src={AFR.eventFestival} alt="Événements" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-black/55" />
-        <button onClick={() => navigate(-1)} className="absolute top-4 left-4 w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/30">
+        <button onClick={() => navigate(-1)} className="absolute top-4 left-4 w-10 h-10 rounded-[10px] bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/30">
           <ArrowLeft className="w-5 h-5" />
         </button>
         <div className="absolute bottom-5 left-5 right-5 text-white">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[11px] font-medium uppercase tracking-[0.18em]">
             <Ticket className="w-3.5 h-3.5 text-amber-200" /> Agenda
           </span>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight">Événements à venir</h1>
+          <h1 className="mt-3 text-[36px] sm:text-[44px] leading-[1.05] font-bold tracking-[-0.03em]">Événements à venir</h1>
           <p className="mt-1 text-sm text-white/80 max-w-md">Festivals, retraites et ateliers — réservez votre place.</p>
         </div>
       </section>
@@ -43,7 +43,7 @@ export default function EvenementsScreen() {
         {sorted.map((e) => {
           const fav = isEventFavorite(e.id);
           return (
-          <article key={e.id} className="bg-white rounded-2xl shadow-md overflow-hidden border border-stone-100 flex relative">
+          <article key={e.id} className="bg-white rounded-[12px] shadow-md overflow-hidden border border-stone-100 flex relative">
             <div className="relative w-32 sm:w-40 flex-shrink-0">
               <ImageWithFallback src={AFR[e.hero]} alt={e.title} className="absolute inset-0 w-full h-full object-cover" />
             </div>

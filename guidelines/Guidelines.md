@@ -1,3 +1,15 @@
+# Voyage & Loisirs sub-app — "Pleine nature" (modelled on greengo.voyage)
+
+The `/voyage-loisirs/*` sub-app is scoped by the `.vy` class on its shell. Its tokens live in `src/styles/subapps.css` and are exposed to Tailwind through `@theme`.
+
+- **Stance:** full-bleed photo hero, centred bold headline whose last words are set in italic serif ("en *terre africaine.*"), white rounded search bar with a green pill button, portrait category rails, mist-coloured value cards with round mint icons, a deep forest-green gift section, and a white mobile tab bar (Explorer · Favoris · Carte cadeau · Voyages · Menu).
+- **Fonts:** `font-gg` (Satoshi, loaded from Fontshare) for all text. Titles are bold with -0.03em tracking. Add `<Serif>` (Newsreader italic, `font-gg-serif`) to the emphasised words of every section title.
+- **Colors:** `gg-forest` #053B1C (titles), `gg-green` #219653 (primary pill buttons and active states), `gg-deep` #042E16 (dark sections), `gg-mint` #D3EADD (icon circles), `gg-mint-soft` (tags, soft buttons), `gg-mist` #F1F6F6 (cards, footer), `gg-text`/`gg-muted` for body copy, `gg-line` for hairlines, `gg-sun` (logo dot), `gg-star` (ratings).
+- **Shapes:** images and listing cards use a 12px radius, value cards 6px, outline buttons 10px with a forest border, primary buttons `rounded-full`.
+- **Kit:** `src/app/voyage/ui.tsx` provides Logo, Serif, SectionTitle, SubTitle, Container, Rail, GreenButton, OutlineButton, FavButton, TagPill, Stars, CategoryCard, ListingCard, ValueCard, PageHeader, Tabs, EmptyState and Footer.
+- **Legacy screens:** inside `.vy`, the `rose`/`pink` scales are remapped to green, `teal` to forest and `stone` to neutral greys, so older screens inherit the identity automatically.
+- **Layout:** the mobile tab bar is 64px tall (`lg:hidden`). Fixed mobile CTAs sit at `bottom-16`. On desktop the navigation lives in the top header.
+
 **Add your own guidelines here**
 <!--
 

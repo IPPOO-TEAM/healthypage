@@ -49,7 +49,7 @@ export default function MessagesScreen() {
             <button
               key={t.id}
               onClick={() => navigate(`/voyage-loisirs/messages/${t.lieuId}`)}
-              className="w-full flex items-center gap-3 p-3 rounded-xl bg-white border border-stone-100 hover:bg-stone-50 text-left"
+              className="w-full flex items-center gap-3 p-3 rounded-[10px] bg-white border border-stone-100 hover:bg-stone-50 text-left"
             >
               <div className="relative w-12 h-12 rounded-full overflow-hidden flex-shrink-0">
                 {lieu && <ImageWithFallback src={AFR[lieu.hero]} alt="" className="absolute inset-0 w-full h-full object-cover" />}
@@ -126,7 +126,7 @@ function Conversation({ thread, onChange }: { thread: MessageThread; onChange: (
           const me = m.from === 'me';
           return (
             <div key={m.id} className={`flex ${me ? 'justify-end' : 'justify-start'}`}>
-              <div className={`max-w-[78%] px-3.5 py-2 rounded-2xl text-sm leading-snug ${
+              <div className={`max-w-[78%] px-3.5 py-2 rounded-[12px] text-sm leading-snug ${
                 me ? 'bg-rose-600 text-white rounded-br-sm' : 'bg-white text-stone-800 border border-stone-200 rounded-bl-sm'
               }`}>
                 <div>{m.body}</div>

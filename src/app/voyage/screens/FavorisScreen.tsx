@@ -1,171 +1,151 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Heart, Plus, ArrowRight, Star, MapPin, Sunrise, Flower2, Leaf, Users, Sparkles, Ticket, Calendar, Clock } from 'lucide-react';
+import { Heart, Plus, Sunrise, Flower2, Leaf, Users, Calendar, MapPin, Clock, ChevronRight, Sparkles, Ticket } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
 import { AFR } from '../images';
 import { LIEUX } from '../data';
 import { EXPERIENCES, EVENTS } from '../voyageContent';
 import { usePatientPreferences } from '../../components/useStoredState';
+import { Container, PageHeader, Tabs, ListingCard, EmptyState, TagPill, FavButton, SubTitle, fcfa } from '../ui';
 
-const LISTS = [
-  { id: 'weekend', label: 'Pour un week-end', Icon: Sunrise, tone: 'bg-amber-50 text-amber-600' },
-  { id: 'spa', label: 'Spa', Icon: Flower2, tone: 'bg-rose-50 text-rose-600' },
-  { id: 'nature', label: 'Nature', Icon: Leaf, tone: 'bg-emerald-50 text-emerald-600' },
-  { id: 'famille', label: 'Famille', Icon: Users, tone: 'bg-sky-50 text-sky-600' },
+const LISTS: { id: string; label: string; Icon: LucideIcon }[] = [
+  { id: 'weekend', label: 'Pour un week-end', Icon: Sunrise },
+  { id: 'spa', label: 'Spa & soins', Icon: Flower2 },
+  { id: 'nature', label: 'Nature', Icon: Leaf },
+  { id: 'famille', label: 'En famille', Icon: Users },
 ];
 
 type Tab = 'lieux' | 'experiences' | 'evenements';
-
-function fmtDate(iso: string) {
-  return new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-}
 
 export default function FavorisScreen() {
   const navigate = useNavigate();
   const {
     prefs,
     toggleSejourFavorite, isSejourFavorite,
-    toggleExperienceFavorite, isExperienceFavorite,
-    toggleEventFavorite, isEventFavorite,
+    toggleExperienceFavorite,
+    toggleEventFavorite,
   } = usePatientPreferences();
   const [tab, setTab] = useState<Tab>('lieux');
 
   const favLieux = (prefs.sejourFavorites ?? []).map((id) => LIEUX.find((l) => l.id === id)).filter(Boolean) as typeof LIEUX;
   const favExps = (prefs.experienceFavorites ?? []).map((id) => EXPERIENCES.find((e) => e.id === id)).filter(Boolean) as typeof EXPERIENCES;
   const favEvts = (prefs.eventFavorites ?? []).map((id) => EVENTS.find((e) => e.id === id)).filter(Boolean) as typeof EVENTS;
-
-  const counts = { lieux: favLieux.length, experiences: favExps.length, evenements: favEvts.length };
+  const suggestions = LIEUX.filter((l) => !(prefs.sejourFavorites ?? []).includes(l.id)).slice(0, 4);
 
   return (
-    <div className="px-6 sm:px-8 pt-5">
-      <header className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-teal-900">Favoris</h1>
-          <p className="text-sm text-stone-500 mt-0.5">Gardez vos envies prêtes pour le bon moment.</p>
-        </div>
-        <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
-          <Heart className="w-5 h-5 fill-rose-500" />
-        </div>
-      </header>
-
-      <div className="mt-5 inline-flex bg-stone-100 p-1 rounded-full">
-        {([
-          { id: 'lieux', label: 'Lieux', count: counts.lieux },
-          { id: 'experiences', label: 'Expériences', count: counts.experiences },
-          { id: 'evenements', label: 'Événements', count: counts.evenements },
-        ] as { id: Tab; label: string; count: number }[]).map((t) => (
-          <button
-            key={t.id}
-            onClick={() => setTab(t.id)}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition inline-flex items-center gap-1.5 ${
-              tab === t.id ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-500 hover:text-stone-800'
-            }`}
-          >
-            {t.label}
-            <span className={`px-1.5 rounded-full text-[10px] ${tab === t.id ? 'bg-rose-100 text-rose-600' : 'bg-stone-200 text-stone-600'}`}>{t.count}</span>
-          </button>
-        ))}
+    <Container className="pb-16">
+      <PageHeader title="Mes favoris" sub="Gardez vos envies prêtes pour le bon moment." />
+      <div className="mt-6">
+        <Tabs
+          value={tab}
+          onChange={setTab}
+          options={[
+            { id: 'lieux', label: 'Lieux', count: favLieux.length },
+            { id: 'experiences', label: 'Expériences', count: favExps.length },
+            { id: 'evenements', label: 'Événements', count: favEvts.length },
+          ]}
+        />
       </div>
 
       {tab === 'lieux' && (
         <>
-          <section className="mt-6">
-            <div className="flex items-center justify-between mb-3">
-              <div className="text-sm font-semibold text-stone-700">Mes listes</div>
-              <button className="text-xs text-rose-600 inline-flex items-center gap-1 font-semibold">
-                <Plus className="w-3.5 h-3.5" /> Nouvelle liste
-              </button>
+          <section className="mt-8">
+            <div className="flex items-center justify-between">
+              <SubTitle className="text-[20px]!">Mes listes</SubTitle>
+              <button className="inline-flex items-center gap-1 text-[14px] font-bold text-gg-green hover:underline underline-offset-4"><Plus className="w-4 h-4" /> Nouvelle liste</button>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3">
               {LISTS.map((l) => (
-                <button key={l.id} className="bg-white border border-stone-200 rounded-xl p-4 text-left hover:border-rose-300 transition flex items-center gap-3">
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${l.tone}`}><l.Icon className="w-5 h-5" /></div>
-                  <div className="flex-1">
-                    <div className="font-semibold text-sm text-stone-900">{l.label}</div>
-                    <div className="text-[11px] text-stone-500">0 lieux</div>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-stone-400" />
+                <button key={l.id} className="group text-left rounded-[6px] bg-gg-mist p-4 hover:bg-gg-mint-soft transition">
+                  <span className="w-10 h-10 rounded-full bg-gg-mint text-gg-forest flex items-center justify-center"><l.Icon className="w-5 h-5" /></span>
+                  <div className="mt-3 font-bold text-[15px] text-gg-forest inline-flex items-center gap-1">{l.label} <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition" /></div>
+                  <div className="text-[12px] text-gg-muted">0 lieu</div>
                 </button>
               ))}
             </div>
           </section>
 
-          <section className="mt-8">
-            <div className="text-sm font-semibold text-stone-700 mb-3">À réserver bientôt</div>
-            {favLieux.length === 0 ? (
-              <EmptyState
-                title="Aucun lieu en favori"
-                hint="Touchez le cœur sur les lieux qui vous parlent."
-                cta="Explorer"
-                onCta={() => navigate('/voyage-loisirs/explorer')}
-                image={AFR.indigoAnimals}
-              />
-            ) : (
-              <div className="space-y-3">
-                {favLieux.map((l) => (
-                  <article key={l.id} className="bg-white rounded-xl border border-stone-100 shadow-sm overflow-hidden flex">
-                    <button onClick={() => navigate(`/voyage-loisirs/lieu/${l.id}`)} className="flex-1 flex text-left">
-                      <ImageWithFallback src={AFR[l.hero]} alt={l.name} className="w-28 h-28 object-cover flex-shrink-0" />
-                      <div className="flex-1 p-3">
-                        <div className="flex items-center gap-1 text-[11px] text-stone-500">
-                          <MapPin className="w-3 h-3" /> {l.region}, {l.country}
-                        </div>
-                        <div className="font-semibold text-stone-900 mt-0.5">{l.name}</div>
-                        <div className="mt-1 flex items-center gap-2 text-[11px]">
-                          <span className="inline-flex items-center gap-1">
-                            <Star className="w-3 h-3 text-amber-500 fill-amber-500" /> {l.rating}
-                          </span>
-                          <span className="text-stone-700"><strong>{l.pricePerNight.toLocaleString('fr-FR')}</strong> FCFA</span>
-                        </div>
-                      </div>
-                    </button>
-                    <button onClick={() => toggleSejourFavorite(l.id)} aria-label="Retirer" className="px-4 flex items-center justify-center hover:bg-stone-50">
-                      <Heart className={`w-5 h-5 ${isSejourFavorite(l.id) ? 'text-rose-500 fill-rose-500' : 'text-stone-400'}`} />
-                    </button>
-                  </article>
+          <section className="mt-10">
+            <SubTitle className="text-[20px]!">À réserver bientôt</SubTitle>
+            <div className="mt-5">
+              {favLieux.length === 0 ? (
+                <EmptyState
+                  icon={<Heart className="w-7 h-7" />}
+                  title="Aucun lieu en favori… pour l’instant"
+                  hint="Touchez le cœur sur les lieux qui vous parlent pour les retrouver ici."
+                  cta="Explorer les lieux"
+                  onCta={() => navigate('/voyage-loisirs/explorer')}
+                />
+              ) : (
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-10">
+                  {favLieux.map((l) => (
+                    <ListingCard
+                      key={l.id}
+                      image={AFR[l.hero]}
+                      name={l.name}
+                      region={`${l.region}, ${l.country}`}
+                      rating={l.rating}
+                      price={l.pricePerNight}
+                      fav={isSejourFavorite(l.id)}
+                      onFav={() => toggleSejourFavorite(l.id)}
+                      onClick={() => navigate(`/voyage-loisirs/lieu/${l.id}`)}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+
+          {suggestions.length > 0 && (
+            <section className="mt-14">
+              <SubTitle className="text-[20px]!">Ils pourraient vous plaire</SubTitle>
+              <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-10">
+                {suggestions.map((l) => (
+                  <ListingCard
+                    key={l.id}
+                    image={AFR[l.hero]}
+                    name={l.name}
+                    region={`${l.region}, ${l.country}`}
+                    rating={l.rating}
+                    price={l.pricePerNight}
+                    fav={isSejourFavorite(l.id)}
+                    onFav={() => toggleSejourFavorite(l.id)}
+                    onClick={() => navigate(`/voyage-loisirs/lieu/${l.id}`)}
+                  />
                 ))}
               </div>
-            )}
-          </section>
+            </section>
+          )}
         </>
       )}
 
       {tab === 'experiences' && (
-        <section className="mt-6">
+        <section className="mt-8">
           {favExps.length === 0 ? (
             <EmptyState
+              icon={<Sparkles className="w-7 h-7" />}
               title="Aucune expérience en favori"
-              hint="Soins, cuisine, safari… cœurs prêts pour l'aventure."
+              hint="Soins, cuisine, safari… gardez vos coups de cœur ici."
               cta="Découvrir les expériences"
               onCta={() => navigate('/voyage-loisirs/experiences')}
-              image={AFR.expHammam}
-              Icon={Sparkles}
             />
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-10">
               {favExps.map((e) => (
-                <article key={e.id} className="bg-white rounded-xl border border-stone-100 shadow-sm overflow-hidden">
-                  <div className="relative h-36">
-                    <ImageWithFallback src={AFR[e.hero]} alt={e.title} className="absolute inset-0 w-full h-full object-cover" />
-                    <button onClick={() => toggleExperienceFavorite(e.id)} className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 backdrop-blur flex items-center justify-center shadow-sm">
-                      <Heart className={`w-4 h-4 ${isExperienceFavorite(e.id) ? 'text-rose-500 fill-rose-500' : 'text-stone-700'}`} />
-                    </button>
-                    <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] bg-white/90 backdrop-blur font-semibold text-stone-700">{e.category}</span>
-                  </div>
-                  <div className="p-3">
-                    <div className="text-[11px] text-stone-500 inline-flex items-center gap-1">
-                      <MapPin className="w-3 h-3" /> {e.country}<span className="mx-1">·</span><Clock className="w-3 h-3" /> {e.durationHours}h
+                <article key={e.id} className="relative">
+                  <button onClick={() => navigate('/voyage-loisirs/experiences')} className="block w-full text-left group">
+                    <div className="relative aspect-[4/3] rounded-[12px] overflow-hidden bg-gg-mist">
+                      <ImageWithFallback src={AFR[e.hero]} alt={e.title} className="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-[1.04]" />
                     </div>
-                    <div className="font-semibold text-stone-900 mt-0.5 line-clamp-1">{e.title}</div>
-                    <div className="mt-2 flex items-center justify-between text-[12px]">
-                      <span><strong>{e.pricePerPerson.toLocaleString('fr-FR')}</strong> <span className="text-stone-500">FCFA</span></span>
-                      {e.lieuId && (
-                        <button onClick={() => navigate(`/voyage-loisirs/lieu/${e.lieuId}`)} className="text-rose-600 font-semibold inline-flex items-center gap-1">
-                          Réserver <ArrowRight className="w-3 h-3" />
-                        </button>
-                      )}
-                    </div>
-                  </div>
+                    <div className="mt-3 flex items-center gap-2"><TagPill>{e.category}</TagPill><span className="text-[13px] text-gg-muted inline-flex items-center gap-1"><MapPin className="w-3.5 h-3.5" /> {e.country}</span></div>
+                    <h3 className="mt-2 text-[17px] font-bold text-gg-ink">{e.title}</h3>
+                    <p className="mt-1 text-[14px] text-gg-text inline-flex items-center gap-3">
+                      <span className="inline-flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {e.durationHours} h</span>
+                      <span><b className="text-gg-ink">{fcfa(e.pricePerPerson)}</b> / pers.</span>
+                    </p>
+                  </button>
+                  <FavButton active onClick={() => toggleExperienceFavorite(e.id)} className="absolute top-3 right-3" />
                 </article>
               ))}
             </div>
@@ -174,63 +154,39 @@ export default function FavorisScreen() {
       )}
 
       {tab === 'evenements' && (
-        <section className="mt-6">
+        <section className="mt-8">
           {favEvts.length === 0 ? (
             <EmptyState
+              icon={<Ticket className="w-7 h-7" />}
               title="Aucun événement en favori"
               hint="Festivals, retraites, ateliers : ne loupez plus rien."
-              cta="Voir l'agenda"
+              cta="Voir l’agenda"
               onCta={() => navigate('/voyage-loisirs/evenements')}
-              image={AFR.eventFestival}
-              Icon={Ticket}
             />
           ) : (
-            <div className="space-y-3">
-              {favEvts.map((e) => (
-                <article key={e.id} className="bg-white rounded-xl border border-stone-100 shadow-sm overflow-hidden flex">
-                  <div className="relative w-28 flex-shrink-0">
-                    <ImageWithFallback src={AFR[e.hero]} alt={e.title} className="absolute inset-0 w-full h-full object-cover" />
-                  </div>
-                  <div className="flex-1 p-3">
-                    <div className="text-[11px] text-stone-500 inline-flex items-center gap-1">
-                      <Calendar className="w-3 h-3" /> {fmtDate(e.date)}
+            <div className="divide-y divide-gg-line border-y border-gg-line">
+              {favEvts.map((e) => {
+                const d = new Date(e.date);
+                return (
+                  <article key={e.id} className="flex items-center gap-4 py-4">
+                    <div className="w-16 h-16 rounded-[8px] bg-gg-mint-soft text-gg-forest flex flex-col items-center justify-center flex-shrink-0">
+                      <span className="text-[22px] font-bold leading-none">{d.getDate()}</span>
+                      <span className="text-[11px] font-bold uppercase">{d.toLocaleDateString('fr-FR', { month: 'short' }).replace('.', '')}</span>
                     </div>
-                    <div className="font-semibold text-stone-900 mt-0.5">{e.title}</div>
-                    <div className="text-[11px] text-stone-500 inline-flex items-center gap-1 mt-0.5">
-                      <MapPin className="w-3 h-3" /> {e.location}, {e.country}
+                    <ImageWithFallback src={AFR[e.hero]} alt="" className="hidden sm:block w-24 h-16 rounded-[8px] object-cover bg-gg-mist" />
+                    <div className="flex-1 min-w-0">
+                      <div className="text-[12px] text-gg-muted inline-flex items-center gap-1"><Calendar className="w-3.5 h-3.5" /> {e.type}</div>
+                      <div className="font-bold text-[16px] text-gg-ink truncate">{e.title}</div>
+                      <div className="text-[13px] text-gg-text inline-flex items-center gap-1"><MapPin className="w-3.5 h-3.5" /> {e.location}, {e.country}</div>
                     </div>
-                  </div>
-                  <button onClick={() => toggleEventFavorite(e.id)} className="px-4 flex items-center justify-center hover:bg-stone-50">
-                    <Heart className={`w-5 h-5 ${isEventFavorite(e.id) ? 'text-rose-500 fill-rose-500' : 'text-stone-400'}`} />
-                  </button>
-                </article>
-              ))}
+                    <FavButton active onClick={() => toggleEventFavorite(e.id)} className="border border-gg-line" />
+                  </article>
+                );
+              })}
             </div>
           )}
         </section>
       )}
-
-      <div className="h-8" />
-    </div>
-  );
-}
-
-function EmptyState({
-  title, hint, cta, onCta, image, Icon = Heart,
-}: { title: string; hint: string; cta: string; onCta: () => void; image: string; Icon?: any }) {
-  return (
-    <div className="bg-amber-50 border border-stone-200 rounded-2xl p-8 text-center">
-      <ImageWithFallback src={image} alt="" className="w-20 h-20 rounded-xl object-cover mx-auto opacity-90" />
-      <div className="mt-4 font-semibold text-stone-900 inline-flex items-center gap-2 justify-center">
-        <Icon className="w-4 h-4 text-rose-500" /> {title}
-      </div>
-      <p className="text-sm text-stone-500 mt-1">{hint}</p>
-      <button
-        onClick={onCta}
-        className="mt-5 px-6 py-2.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold inline-flex items-center gap-2"
-      >
-        {cta} <ArrowRight className="w-4 h-4" />
-      </button>
-    </div>
+    </Container>
   );
 }

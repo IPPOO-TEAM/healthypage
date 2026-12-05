@@ -48,7 +48,7 @@ export default function AvisScreen() {
 
       {stats && (
         <section className="px-6 sm:px-8 pt-5">
-          <div className="bg-white border border-stone-200 rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="bg-white border border-stone-200 rounded-[12px] p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="flex items-center gap-4">
               <div className="text-5xl font-bold text-stone-900">{stats.overall.toFixed(1)}</div>
               <div>
@@ -84,7 +84,7 @@ export default function AvisScreen() {
           </div>
         )}
         {reviews.map((r) => (
-          <article key={r.id} className="bg-white border border-stone-100 rounded-2xl p-4 shadow-sm">
+          <article key={r.id} className="bg-white border border-stone-100 rounded-[12px] p-4 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
                 <div className="font-semibold text-sm text-stone-900">{r.author}</div>
@@ -164,7 +164,7 @@ function ReviewForm({ lieuId, onSubmitted }: { lieuId: string; onSubmitted: () =
 
   return (
     <section className="px-6 sm:px-8 mt-5">
-      <div className="bg-white border border-stone-200 rounded-2xl p-5 space-y-3">
+      <div className="bg-white border border-stone-200 rounded-[12px] p-5 space-y-3">
         <h2 className="font-bold text-stone-900">Votre expérience</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
           <Slider label="Note générale" v={overall} setV={setOverall} />
@@ -176,7 +176,7 @@ function ReviewForm({ lieuId, onSubmitted }: { lieuId: string; onSubmitted: () =
         <input value={author} onChange={(e) => setAuthor(e.target.value)} placeholder="Votre prénom" className="w-full px-3 py-2.5 rounded-lg border border-stone-200 outline-none text-sm focus:border-rose-300" />
         <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Un titre marquant" className="w-full px-3 py-2.5 rounded-lg border border-stone-200 outline-none text-sm focus:border-rose-300" />
         <textarea value={body} onChange={(e) => setBody(e.target.value)} placeholder="Racontez votre séjour…" rows={4} className="w-full px-3 py-2.5 rounded-lg border border-stone-200 outline-none text-sm focus:border-rose-300 resize-none" />
-        <button onClick={submit} className="w-full py-3 rounded-xl bg-rose-600 text-white font-semibold inline-flex items-center justify-center gap-2">
+        <button onClick={submit} className="w-full py-3 rounded-full bg-rose-600 text-white font-semibold inline-flex items-center justify-center gap-2">
           <Send className="w-4 h-4" /> Publier mon avis
         </button>
       </div>

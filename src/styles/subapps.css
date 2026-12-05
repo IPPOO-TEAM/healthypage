@@ -1,0 +1,139 @@
+/* ==========================================================================
+   VOYAGE & LOISIRS — système « Pleine nature » (inspiré de greengo.voyage)
+   Héros photo plein cadre, Satoshi gras + mots d'accent en italique serif,
+   vert forêt, cartes « brume », pills vertes, barre d'onglets blanche.
+   Tokens exposés à Tailwind : bg-gg-green, text-gg-forest, font-gg-serif…
+   ========================================================================== */
+
+@theme {
+  --color-gg-forest: #053b1c;
+  --color-gg-deep: #042e16;
+  --color-gg-green: #219653;
+  --color-gg-green-hover: #1b8247;
+  --color-gg-mint: #d3eadd;
+  --color-gg-mint-soft: #ecf7f0;
+  --color-gg-mist: #f1f6f6;
+  --color-gg-ink: #0d1410;
+  --color-gg-text: #374151;
+  --color-gg-muted: #6b7280;
+  --color-gg-line: #e5e7eb;
+  --color-gg-sun: #f6c915;
+  --color-gg-star: #fbbf24;
+
+  --font-gg: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-gg-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+}
+
+/* --------------------------------------------------------------------------
+   Le scope .vy remappe la palette Tailwind historique (rose / pink / teal /
+   stone) vers le vert GreenGo : les écrans secondaires héritent de la
+   nouvelle identité sans divergence.
+   -------------------------------------------------------------------------- */
+.vy {
+  /* rose → vert action */
+  --color-rose-50: #f0fdf4;
+  --color-rose-100: #dcf5e5;
+  --color-rose-200: #bce8cc;
+  --color-rose-300: #8dd5a8;
+  --color-rose-400: #4fb97b;
+  --color-rose-500: #219653;
+  --color-rose-600: #1d8349;
+  --color-rose-700: #176b3c;
+  --color-rose-800: #125530;
+  --color-rose-900: #0c4426;
+  /* pink → vert tendre */
+  --color-pink-50: #ecfdf5;
+  --color-pink-100: #d1fae5;
+  --color-pink-200: #a7f3d0;
+  --color-pink-300: #6ee7b7;
+  --color-pink-400: #4fb97b;
+  --color-pink-500: #34a36b;
+  --color-pink-600: #2a8c5a;
+  --color-pink-700: #1f6f46;
+  /* teal → forêt */
+  --color-teal-50: #eef7f2;
+  --color-teal-100: #d3eadd;
+  --color-teal-200: #a9d4bc;
+  --color-teal-300: #79b996;
+  --color-teal-400: #4a9b70;
+  --color-teal-500: #2a7f55;
+  --color-teal-600: #1c6642;
+  --color-teal-700: #135033;
+  --color-teal-800: #0b4126;
+  --color-teal-900: #053b1c;
+  /* stone → gris neutres, encre forêt */
+  --color-stone-50: #f9fafb;
+  --color-stone-100: #f1f6f6;
+  --color-stone-200: #e5e7eb;
+  --color-stone-300: #d1d5db;
+  --color-stone-400: #9ca3af;
+  --color-stone-500: #6b7280;
+  --color-stone-600: #4b5563;
+  --color-stone-700: #374151;
+  --color-stone-800: #1f2937;
+  --color-stone-900: #053b1c;
+  /* étoiles */
+  --color-amber-500: #fbbf24;
+}
+
+@layer base {
+  .vy {
+    font-family: var(--font-gg);
+    color: var(--color-gg-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .vy :where(h1, h2, h3) {
+    letter-spacing: -0.03em;
+  }
+  .vy ::selection { background: var(--color-gg-mint); color: var(--color-gg-forest); }
+}
+
+.vy :focus-visible { outline-color: var(--color-gg-green); }
+.vy input[type='range'] { accent-color: var(--color-gg-green); }
+
+/* Le mode sombre de l'app santé ne doit pas déteindre sur la sous-app Voyage */
+.dark .vy { color-scheme: light; }
+.dark .vy .bg-white { background-color: #ffffff !important; }
+.dark .vy .bg-slate-50,
+.dark .vy .bg-gray-50 { background-color: var(--color-stone-50) !important; }
+.dark .vy .bg-gray-100 { background-color: var(--color-stone-100) !important; }
+.dark .vy .bg-amber-50 { background-color: var(--color-amber-50) !important; }
+.dark .vy .bg-emerald-50 { background-color: var(--color-emerald-50) !important; }
+.dark .vy .bg-pink-50 { background-color: var(--color-pink-50) !important; }
+.dark .vy .bg-teal-50 { background-color: var(--color-teal-50) !important; }
+.dark .vy .bg-blue-50 { background-color: var(--color-blue-50) !important; }
+.dark .vy .bg-red-50 { background-color: var(--color-red-50) !important; }
+.dark .vy .bg-orange-50 { background-color: var(--color-orange-50) !important; }
+.dark .vy .bg-violet-50 { background-color: var(--color-violet-50) !important; }
+.dark .vy .bg-purple-50 { background-color: var(--color-purple-50) !important; }
+.dark .vy .bg-yellow-50 { background-color: var(--color-yellow-50) !important; }
+.dark .vy .bg-green-50 { background-color: var(--color-green-50) !important; }
+.dark .vy .text-teal-900 { color: var(--color-teal-900) !important; }
+.dark .vy .text-teal-800 { color: var(--color-teal-800) !important; }
+.dark .vy .text-amber-900 { color: var(--color-amber-900) !important; }
+.dark .vy .text-amber-800 { color: var(--color-amber-800) !important; }
+.dark .vy .text-green-800 { color: var(--color-green-800) !important; }
+.dark .vy .text-green-900 { color: var(--color-green-900) !important; }
+.dark .vy .text-gray-900 { color: var(--color-gray-900) !important; }
+.dark .vy .text-gray-700 { color: var(--color-gray-700) !important; }
+.dark .vy .text-gray-600 { color: var(--color-gray-600) !important; }
+.dark .vy .text-gray-500 { color: var(--color-gray-500) !important; }
+.dark .vy .border-gray-100 { border-color: var(--color-gray-100) !important; }
+.dark .vy .border-gray-200 { border-color: var(--color-gray-200) !important; }
+.dark .vy .border-amber-200 { border-color: var(--color-amber-200) !important; }
+.dark .vy .border-teal-200 { border-color: var(--color-teal-200) !important; }
+.dark .vy input {
+  background-color: revert-layer;
+  border-color: revert-layer;
+  color: revert-layer;
+}
+.dark .vy input::placeholder { color: revert-layer; }
+
+/* Rails horizontaux sans barre de défilement */
+.gg-rail { scrollbar-width: none; }
+.gg-rail::-webkit-scrollbar { display: none; }
+
+/* Accordéons du pied de page */
+.gg-details > summary { list-style: none; }
+.gg-details > summary::-webkit-details-marker { display: none; }
+.gg-details[open] .gg-chevron { transform: rotate(180deg); }

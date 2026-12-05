@@ -53,6 +53,8 @@ export interface PatientPreferences {
   reducedMotion?: boolean;
   lastBooking?: { sejourId: string; startISO: string; nights: number; guests: number } | null;
   sejourFavorites?: string[];
+  experienceFavorites?: string[];
+  eventFavorites?: string[];
 }
 
 const PREF_KEY = 'healthy-page:preferences';
@@ -61,6 +63,8 @@ const PREF_DEFAULTS: PatientPreferences = {
   notificationsSms: false,
   reducedMotion: false,
   sejourFavorites: [],
+  experienceFavorites: [],
+  eventFavorites: [],
 };
 
 export function usePatientPreferences() {
@@ -83,5 +87,29 @@ export function usePatientPreferences() {
     [prefs.sejourFavorites]
   );
 
-  return { prefs, update, toggleSejourFavorite, isSejourFavorite };
+  const toggleIn = useCallback((field: 'experienceFavorites' | 'eventFavorites', id: string) => {
+    setPrefs((p) => {
+      const list = p[field] ?? [];
+      const next = list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
+      return { ...p, [field]: next };
+    });
+  }, [setPrefs]);
+
+  const toggleExperienceFavorite = useCallback((id: string) => toggleIn('experienceFavorites', id), [toggleIn]);
+  const isExperienceFavorite = useCallback(
+    (id: string) => (prefs.experienceFavorites ?? []).includes(id),
+    [prefs.experienceFavorites]
+  );
+  const toggleEventFavorite = useCallback((id: string) => toggleIn('eventFavorites', id), [toggleIn]);
+  const isEventFavorite = useCallback(
+    (id: string) => (prefs.eventFavorites ?? []).includes(id),
+    [prefs.eventFavorites]
+  );
+
+  return {
+    prefs, update,
+    toggleSejourFavorite, isSejourFavorite,
+    toggleExperienceFavorite, isExperienceFavorite,
+    toggleEventFavorite, isEventFavorite,
+  };
 }
