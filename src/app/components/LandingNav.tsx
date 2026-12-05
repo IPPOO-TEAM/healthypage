@@ -2,7 +2,7 @@ import { useState } from "react";
 import {
   ArrowRight, Menu, X, Sparkles, Users, HeartHandshake, Leaf,
   GraduationCap, Baby, Star, Smartphone, BookOpen, FolderHeart,
-  Headphones, Dumbbell, Plane, Siren, Gamepad2, Scale,
+  Headphones, Dumbbell, Plane, Siren, Gamepad2, Scale, Trees,
 } from "lucide-react";
 import logo from "../../imports/1.png";
 import { LanguagePicker } from "./LanguagePicker";
@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { href: "/#qui", label: "Pour qui" },
   { href: "/#seniors", label: "Séniors" },
   { href: "/#heritage", label: "Pharmacopée" },
+  { href: "/zoun-min", label: "ZOUN-MIN" },
   { href: "/#offres-dediees", label: "Offres" },
   { href: "/kit-grossesse", label: "Kit Grossesse" },
   { href: "/scarification-tradition", label: "Tradition & Soin" },
@@ -37,6 +38,7 @@ const DRAWER_LINKS = [
   { href: "/#qui", label: "Pour qui", Icon: Users },
   { href: "/#seniors", label: "Programme Séniors", Icon: HeartHandshake },
   { href: "/#heritage", label: "Pharmacopée & traditions", Icon: Leaf },
+  { href: "/zoun-min", label: "ZOUN-MIN — Forêts de vie & botanique", Icon: Trees },
   { href: "/#offres-dediees", label: "Offres dédiées", Icon: GraduationCap },
   { href: "/kit-grossesse", label: "Kit Préparation Grossesse", Icon: Baby },
   { href: "/scarification-tradition", label: "Tradition & Tattoo-thérapie", Icon: Leaf },
@@ -123,4 +125,3 @@ export function LandingNav({ onStart }: Props) {
     </>
   );
 }
-

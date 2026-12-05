@@ -1199,8 +1199,9 @@ export default function LandingScreen({ onStart }: Props) {
           </div>
 
           {/* CTA */}
-          <div className="mt-12 text-center">
+          <div className="mt-12 flex flex-wrap justify-center gap-3">
             <a href="#modules" className="inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3 shadow-md transition">Découvrir le module Pharmacopée</a>
+            <a href="/zoun-min" className="inline-flex items-center gap-2 rounded-full bg-white border border-emerald-300 hover:border-emerald-500 text-emerald-800 font-semibold px-6 py-3 shadow-sm transition">Explorer ZOUN-MIN — les forêts de vie</a>
           </div>
         </div>
       </section>

@@ -121,6 +121,7 @@ const TermsScreen                         = lazy(() => import('./screens/TermsSc
 const SpecialitesScreen                   = lazy(() => import('./screens/SpecialitesScreen'));
 const KitGrossesseScreen                  = lazy(() => import('./screens/KitGrossesseScreen'));
 const ScarificationScreen                 = lazy(() => import('./screens/ScarificationScreen'));
+const ZounMinScreen                       = lazy(() => import('./screens/ZounMinScreen'));
 const CarnetSantePresentationScreen       = lazy(() => import('./screens/CarnetSantePresentationScreen'));
 const PodcastSanteScreen                  = lazy(() => import('./screens/PodcastSanteScreen'));
 const VoyagePublicScreen                  = lazy(() => import('./screens/VoyagePublicScreen'));
@@ -847,6 +848,16 @@ function ScarificationRoute() {
     </div>
   );
 }
+function ZounMinRoute() {
+  const navigate = useNavigate();
+  return (
+    <div className="h-screen overflow-y-auto">
+      <SafeSuspense fallback={<ScreenFallback />}>
+        <ZounMinScreen onStart={() => navigate('/')} />
+      </SafeSuspense>
+    </div>
+  );
+}
 
 // ---------- Router ----------
 /**
@@ -932,6 +943,7 @@ export const router = createBrowserRouter([
   { path: '/specialites', Component: SpecialitesRoute },
   { path: '/kit-grossesse', Component: KitGrossesseRoute },
   { path: '/scarification-tradition', Component: ScarificationRoute },
+  { path: '/zoun-min', Component: ZounMinRoute },
   { path: '/carnet-sante', Component: CarnetSantePresentationRoute },
   { path: '/podcast-sante', Component: PodcastSanteRoute },
   {
