@@ -2,7 +2,7 @@ import {
   ArrowRight, Heart, Sparkles, ShieldCheck, HeartHandshake, Award, CheckCircle2,
   Stethoscope, Apple, Brain, Users, Activity, FileText, Bot, Lock, Smartphone, BellRing,
   ClipboardList, TrendingUp, UserCheck, Workflow, Scale, MessageCircle,
-  Phone, Mail, Globe, MapPin,
+  Phone, Mail, Globe, MapPin, Building2, Layers, PenTool, Network,
 } from 'lucide-react';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import { HealthyPage } from '../components/Brand';
@@ -61,6 +61,30 @@ const PLATEAU = [
   { Icon: FileText, title: 'Archivage médical', desc: 'Plateformes sécurisées et conformes pour vos dossiers et examens.' },
   { Icon: Activity, title: 'Mobilité & autonomie', desc: 'Instruments d\'assistance pour le confort et le quotidien.' },
   { Icon: BellRing, title: 'Protocoles standardisés', desc: 'Procédures validées pour la prise en charge et les situations sensibles.' },
+];
+
+const ECOSYSTEM = [
+  {
+    Icon: Building2,
+    tag: 'APTDC',
+    title: 'African Production Trade Development and Councils',
+    grad: 'from-amber-500 to-orange-500',
+    desc: "Un environnement consacré au développement, à la production, à la commercialisation, au conseil et à l'accompagnement des activités et des entreprises africaines, tous secteurs confondus. Les expertises sont mobilisées selon les besoins réels de chaque activité — de la petite industrie de transformation à l'artisan, au freelance ou à l'auto-entrepreneur.",
+  },
+  {
+    Icon: Network,
+    tag: 'Z-UP.2',
+    title: 'Un outil de développement social et de prospérité',
+    grad: 'from-emerald-500 to-teal-500',
+    desc: "Destiné à l'informel actif, aux TPE/TPI, consultants, indépendants, artisans, étudiants, freelances, femmes au foyer, jeunes filles et personnes en recherche d'activité. Z-UP.2 valorise les contributions peu reconnues en rapprochant compétences, activités, besoins et opportunités dans un même environnement.",
+  },
+  {
+    Icon: PenTool,
+    tag: 'TDO',
+    title: 'Tchaou Design Office',
+    grad: 'from-sky-500 to-cyan-500',
+    desc: "Le centre consacré à l'aménagement, à la conception, au développement et à la réalisation de biens d'équipements adaptés aux besoins réels des commanditaires. Ergonomie, fonctionnalité et adaptation aux usages sont au cœur de chaque projet.",
+  },
 ];
 
 export default function AboutScreen({ onBack }: Props) {
@@ -224,6 +248,38 @@ export default function AboutScreen({ onBack }: Props) {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Éditeur & écosystème */}
+      <section className="relative bg-gradient-to-b from-violet-50 via-white to-fuchsia-50/40 border-y border-violet-100">
+        <div className="max-w-6xl mx-auto px-4 py-12 sm:py-20">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-100 text-violet-800 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+              <Layers className="w-3.5 h-3.5" /> Édité par
+            </span>
+            <h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+              <HealthyPage /> est éditée par <span className="text-violet-700">IPPOO</span>
+            </h2>
+            <p className="mt-3 text-slate-600 leading-relaxed">
+              Une plateforme conçue par <strong>IPPOO</strong> (APTDC · Z-UP.2), sous la direction créative de <strong>TDO — Tchaou Design Office</strong>. Z-UP.2 rassemble dans un même environnement des compétences, des expériences et des capacités d'intervention issues de différents secteurs, en reliant les savoir-faire disponibles aux besoins réels des utilisateurs.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-5">
+            {ECOSYSTEM.map(({ Icon, tag, title, desc, grad }) => (
+              <div key={tag} className="relative rounded-2xl sm:rounded-3xl bg-white ring-1 ring-violet-100 p-6 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition">
+                <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} text-white flex items-center justify-center shadow-lg mb-4`}>
+                  <Icon className="w-6 h-6" />
+                </div>
+                <div className="text-xs font-bold uppercase tracking-[0.18em] text-violet-600">{tag}</div>
+                <h3 className="mt-1 font-bold text-slate-900 leading-snug">{title}</h3>
+                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{desc}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-8 text-center text-sm text-slate-500">
+            African Production Trade Development and Councils — IPPOO · APTDC-Z-UP.2 · Parakou, Borgou, Bénin.
+          </p>
         </div>
       </section>
 

@@ -115,6 +115,8 @@ const AdminLoginScreen            = lazy(() => import('./screens/admin/AdminLogi
 // ── Public pages (lazy) ───────────────────────────────────────────────────────
 const LandingScreen                       = lazy(() => import('./screens/LandingScreen'));
 const AboutScreen                         = lazy(() => import('./screens/AboutScreen'));
+const PrivacyScreen                       = lazy(() => import('./screens/PrivacyScreen'));
+const TermsScreen                         = lazy(() => import('./screens/TermsScreen'));
 const SpecialitesScreen                   = lazy(() => import('./screens/SpecialitesScreen'));
 const KitGrossesseScreen                  = lazy(() => import('./screens/KitGrossesseScreen'));
 const ScarificationScreen                 = lazy(() => import('./screens/ScarificationScreen'));
@@ -749,6 +751,26 @@ function AboutRoute() {
     </div>
   );
 }
+function PrivacyRoute() {
+  const navigate = useNavigate();
+  return (
+    <div className="h-screen overflow-y-auto">
+      <SafeSuspense fallback={<ScreenFallback />}>
+        <PrivacyScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} />
+      </SafeSuspense>
+    </div>
+  );
+}
+function TermsRoute() {
+  const navigate = useNavigate();
+  return (
+    <div className="h-screen overflow-y-auto">
+      <SafeSuspense fallback={<ScreenFallback />}>
+        <TermsScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} />
+      </SafeSuspense>
+    </div>
+  );
+}
 function SpecialitesRoute() {
   const navigate = useNavigate();
   return (
@@ -827,6 +849,10 @@ export const router = createBrowserRouter([
     }
   },
   { path: '/a-propos', Component: AboutRoute },
+  { path: '/confidentialite', Component: PrivacyRoute },
+  { path: '/politique-confidentialite', Component: PrivacyRoute },
+  { path: '/utilisation', Component: TermsRoute },
+  { path: '/conditions-utilisation', Component: TermsRoute },
   { path: '/specialites', Component: SpecialitesRoute },
   { path: '/kit-grossesse', Component: KitGrossesseRoute },
   { path: '/scarification-tradition', Component: ScarificationRoute },

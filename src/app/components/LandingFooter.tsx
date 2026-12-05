@@ -88,6 +88,8 @@ export function LandingFooter({ accent = 'rose', onStart }: Props) {
             <li><a href="/kit-grossesse" className="hover:text-white">Kit Grossesse</a></li>
             <li><a href="/scarification-tradition" className="hover:text-white">Tradition & Soin</a></li>
             <li><a href="/carnet-sante" className="hover:text-white">Carnet de santé</a></li>
+            <li><a href="/confidentialite" className="hover:text-white">Politique de confidentialité</a></li>
+            <li><a href="/utilisation" className="hover:text-white">Politique d'utilisation</a></li>
           </ul>
         </div>
         <div>
@@ -132,8 +134,8 @@ export function LandingFooter({ accent = 'rose', onStart }: Props) {
       <div className="border-t border-white/10">
         <div className="max-w-6xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
           <div>
-            © 2026 <HealthyPage />. Tous droits réservés. Made with{' '}
-            <Heart className={`inline w-3 h-3 ${a.icon}`} /> à Cotonou, Abidjan & Dakar.
+            © 2026 <HealthyPage />. Édité par IPPOO · APTDC-Z-UP.2. Tous droits réservés. Made with{' '}
+            <Heart className={`inline w-3 h-3 ${a.icon}`} /> à Parakou, Cotonou & Dakar.
           </div>
           <div className="flex items-center gap-4">
             {SOCIAL_LINKS.map(({ key, label, href }) => (
