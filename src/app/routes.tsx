@@ -808,7 +808,8 @@ export const router = createBrowserRouter([
     lazy: async () => {
       const { default: C } = await import('./screens/LandingScreen');
       return { Component: () => <C onStart={() => { window.location.href = '/start'; }} /> };
-    }
+    },
+    HydrateFallback: ScreenFallback
   },
   { path: '/start', Component: RootIndex },
   { path: '/landing', element: <Navigate to="/" replace /> },
