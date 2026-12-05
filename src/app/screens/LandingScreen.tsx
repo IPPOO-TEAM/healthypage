@@ -228,7 +228,7 @@ export default function LandingScreen({ onStart }: Props) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <div className="relative min-h-screen bg-white text-slate-900 overflow-x-hidden">
+    <div className="relative min-h-screen bg-slate-100 text-slate-900 overflow-x-hidden">
       {/* Decorative wallpapers @ 3% opacity */}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <img src={bgWp1} alt="" className="absolute top-0 left-0 w-full sm:w-[60%] object-cover opacity-[0.03]" />
