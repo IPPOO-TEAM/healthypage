@@ -260,7 +260,7 @@ export default function AgendaProScreen({ proId }: Props) {
         </div>
 
         <div className="relative h-28 rounded-2xl overflow-hidden mx-2">
-          <ImageWithFallback src="https://images.unsplash.com/photo-1606166187734-a4cb74079037?w=1080" alt="Agenda médical" className="w-full h-full object-cover" />
+          <ImageWithFallback src="https://images.unsplash.com/photo-1652787542567-f86c0b4c0269?w=1080" alt="Agenda médical" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-blue-900/75 to-transparent flex items-end p-4">
             <p className="text-white text-sm">Organiser la semaine · présentiel & téléconsultation</p>
           </div>

@@ -34,7 +34,7 @@ export const IMAGES = {
   medicamentsPharmacy:
     'https://images.unsplash.com/photo-1683520701495-1888fa4633b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
   medicamentsBox:
-    'https://images.unsplash.com/photo-1542848903-8bae96214c43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
+    'https://images.unsplash.com/photo-1577401132921-cb39bb0adcff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
 
   // Bien-être, yoga, fitness, nutrition
   bienetreYoga:

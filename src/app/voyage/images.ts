@@ -245,10 +245,10 @@ export const AFR = {
   eventFestival: 'https://images.unsplash.com/photo-1776435303185-95be02310cff?auto=format&fit=crop&w=1600&q=80',
 
   // Communauté — portraits
-  commWoman1: 'https://images.unsplash.com/photo-1745572587190-962fe038f073?auto=format&fit=crop&w=800&q=80',
+  commWoman1: 'https://images.unsplash.com/photo-1730575959795-c55aba81e703?auto=format&fit=crop&w=800&q=80',
   commWoman2: 'https://images.unsplash.com/photo-1770393391946-7d9b658deec3?auto=format&fit=crop&w=800&q=80',
-  commWoman3: 'https://images.unsplash.com/photo-1745572587171-85fbb581bdb4?auto=format&fit=crop&w=800&q=80',
-  commWoman4: 'https://images.unsplash.com/photo-1745572587597-dcf157492c48?auto=format&fit=crop&w=800&q=80',
+  commWoman3: 'https://images.unsplash.com/photo-1591634616938-1dfa7ee2e617?auto=format&fit=crop&w=800&q=80',
+  commWoman4: 'https://images.unsplash.com/photo-1776780752830-ef0c19c74fe1?auto=format&fit=crop&w=800&q=80',
   commMan1: 'https://images.unsplash.com/photo-1712047153411-7dee7fdbfbb8?auto=format&fit=crop&w=800&q=80',
   commMan2: 'https://images.unsplash.com/photo-1585619588455-97b48dbf6d77?auto=format&fit=crop&w=800&q=80',
   commMan3: 'https://images.unsplash.com/photo-1712047153649-f9a2f5de0902?auto=format&fit=crop&w=800&q=80',

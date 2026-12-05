@@ -27,7 +27,7 @@ export default function SommeilScreen({ onBack }: Props) {
       </div>
 
       <div className="relative h-36 rounded-2xl overflow-hidden">
-        <ImageWithFallback src="https://images.unsplash.com/photo-1631891337287-2cc11b6c46f7?w=1080" alt="Repos paisible" className="w-full h-full object-cover" />
+        <ImageWithFallback src="https://images.unsplash.com/photo-1785760506047-a2cabda13742?w=1080" alt="Repos paisible" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-teal-900/75 to-transparent flex items-end p-4">
           <p className="text-white text-sm">Nuits réparatrices · le sommeil comme médecine</p>
         </div>

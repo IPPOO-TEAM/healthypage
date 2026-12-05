@@ -74,7 +74,7 @@ export default function MobiliteSanteScreen({ onBack }: Props) {
   return (
     <div className="space-y-4">
       <div className="relative overflow-hidden rounded-3xl shadow-lg h-52">
-        <ImageWithFallback src="https://images.unsplash.com/photo-1583912267550-d6c2ac3196c0?w=1080" alt="Ambulance" className="absolute inset-0 w-full h-full object-cover" />
+        <ImageWithFallback src="https://images.unsplash.com/photo-1647446732151-5b0cdc252b4d?w=1080" alt="Ambulance" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-teal-700/90 via-teal-600/80 to-cyan-600/70"></div>
         <div className="relative p-6 text-white">
           <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">

@@ -111,14 +111,14 @@ const RESOURCES: Resource[] = [
       "Réduire l'huile : cuire à la vapeur ou braiser, utiliser un seul type d'huile (rouge ou tournesol) avec modération. Limiter les bouillons cubes.",
       "Trois repas + une collation à base de fruit ou d'arachide. Boire 1,5 L d'eau par jour."
     ] },
-  { id: '10', title: 'Vaccination de l\'enfant : calendrier', topic: 'Pédiatrie', format: 'fiche', langs: ['fr', 'fon', 'yor', 'bam', 'wol'], duration: '4 min', level: 'débutant', audience: 'Parents', image: 'https://images.unsplash.com/photo-1632053002439-fa39ed79b8a4?w=800',
+  { id: '10', title: 'Vaccination de l\'enfant : calendrier', topic: 'Pédiatrie', format: 'fiche', langs: ['fr', 'fon', 'yor', 'bam', 'wol'], duration: '4 min', level: 'débutant', audience: 'Parents', image: 'https://images.unsplash.com/photo-1611694449252-02453c27856a?w=800',
     body: [
       "Naissance : BCG (tuberculose) + VPO0 (polio) + Hep B0. À 6, 10, 14 semaines : Penta (DTC-Hib-HepB), VPO, Pneumo, Rota.",
       "9 mois : rougeole-rubéole + fièvre jaune. 15-18 mois : rappels selon programme national.",
       "Apportez le carnet à chaque visite. La vaccination est gratuite dans les centres publics.",
       "Effets normaux : légère fièvre 24 à 48 h, rougeur au point de piqûre. Consultez si fièvre > 39 °C, convulsions, gonflement important."
     ] },
-  { id: '11', title: 'Préparer une grossesse en santé', topic: 'Maternité', format: 'audio', langs: ['fr', 'fon'], duration: '20 min', level: 'débutant', audience: 'Couples', image: 'https://images.unsplash.com/photo-1518126203403-26d5e7d4d2c2?w=800',
+  { id: '11', title: 'Préparer une grossesse en santé', topic: 'Maternité', format: 'audio', langs: ['fr', 'fon'], duration: '20 min', level: 'débutant', audience: 'Couples', image: 'https://images.unsplash.com/photo-1762538676770-b4215eff3d74?w=800',
     body: [
       "3 mois avant la conception : commencer l'acide folique (400 µg/j) pour prévenir les malformations du tube neural.",
       "Bilan préconceptionnel : groupe sanguin, sérologies (toxo, rubéole, VIH, hépatites), électrophorèse de l'hémoglobine, glycémie.",

@@ -137,7 +137,7 @@ export default function MessagerieProScreen({ proId }: Props) {
 
       <main className="px-5 mt-5 space-y-4">
         <div className="relative h-32 rounded-2xl overflow-hidden">
-          <ImageWithFallback src="https://images.unsplash.com/photo-1591854491132-9b4c4f7dba16?w=1080" alt="Communication soignant" className="w-full h-full object-cover" />
+          <ImageWithFallback src="https://images.unsplash.com/photo-1666886573553-6548db92db79?w=1080" alt="Communication soignant" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-blue-900/75 to-transparent flex items-end p-4">
             <p className="text-white text-sm">Dialoguer avec vos patients · messagerie sécurisée</p>
           </div>

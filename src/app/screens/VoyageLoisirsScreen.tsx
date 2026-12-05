@@ -68,7 +68,7 @@ const PLACES = [
   {
     id: 'p6', name: 'Forêt tropicale – Korhogo Eco', country: 'Côte d\'Ivoire', region: 'Nord',
     price: 295, rating: 4.5, reviews: 64, calm: 4, nature: 5, soins: 3,
-    img: 'https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=1200&q=80',
+    img: 'https://images.unsplash.com/photo-1621794506077-6818dd4c2042?w=1200&q=80',
     tags: ['Forêt', 'Culture', 'Artisanat'], collection: 'forets',
     intentions: ['S\'ouvrir', 'Se reconnecter', 'Apprendre'],
     feel: 'L\'humidité douce, les chants d\'oiseaux à l\'aube, l\'odeur de la terre après la pluie.',
@@ -112,7 +112,7 @@ const COLLECTIONS = [
     id: 'forets', title: 'Forêts tropicales & culture',
     hook: 'L\'authentique sans sacrifier le confort.',
     desc: 'Immersion culturelle, artisanat contemporain, cuisine vivante.',
-    img: 'https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=1600&q=80',
+    img: 'https://images.unsplash.com/photo-1621794506077-6818dd4c2042?w=1600&q=80',
   },
 ];
 

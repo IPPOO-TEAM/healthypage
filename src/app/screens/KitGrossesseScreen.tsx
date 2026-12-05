@@ -29,17 +29,17 @@ const IMG = {
   babyMother: U('photo-1689452790885-7a5156bbe265', 1600),
   finalCta: U('photo-1782478972004-886a427aa51a', 1200),
   // Catégories — bébés & mamans africains
-  cat1: U('photo-1655682597146-eb8412ca7d1c', 1080),
+  cat1: U('photo-1591451855781-9eb0f9726a33', 1080),
   cat2: U('photo-1555093279-99bf405fe600', 1080),
   cat3: U('photo-1781263409297-77997e64f2e0', 1080),
-  cat4: U('photo-1510602955109-0e2f29545fa8', 1080),
+  cat4: U('photo-1621461111591-fe005d6a4245', 1080),
   cat5: U('photo-1640563166755-ade9414bbc3c', 1080),
   cat6: U('photo-1737648987004-2f724d30e6b7', 1080),
   // Galerie tendresse africaine (4 images = grille paire)
   gal1: U('photo-1662464101531-43ad33c66f92', 900),
   gal2: U('photo-1549069786-641f4cb652c7', 900),
   gal3: U('photo-1586489250207-b9e590d5d219', 900),
-  gal4: U('photo-1580804733865-4a1985aa9557', 900),
+  gal4: U('photo-1790891883395-d8e916b0d0c5', 900),
   // Fonds des sections colorées
   bgConcept: U('flagged/photo-1551457457-699ff7c5d5f5', 1600),
   bgContenu: U('photo-1548101019-ec4610f40906', 1600),
@@ -203,7 +203,7 @@ const KITS: Kit[] = [
     it('6 bodies naissance (0–3 mois)', 'body'), it('4 pyjamas coton doux', 'pyjama'), it('Lot de langes multifonctions', 'lange'), it('Bonnet, chaussettes & gants', 'accessoires'), it('Couverture légère', 'couverture'), it('Trousse de premiers soins', 'soins') ] },
   { n: '02', title: 'Kit Valise Maternité', tagline: 'Tout prêt pour le jour J, maman et bébé.', price: 55000, tone: 'violet', img: U('photo-1710897873816-6b304a644437', 1080), items: [
     it('Tenue d’hôpital confortable', 'tenueHopital'), it('2 chemises de nuit d’allaitement', 'chemiseNuit'), it('Serviettes & culottes post-partum', 'postpartum'), it('Nécessaire de toilette maman', 'toilette'), it('Première tenue de bébé', 'tenueBebe'), it('Documents & pochette santé', 'documents') ] },
-  { n: '03', title: 'Kit Hygiène Nouveau-né', tagline: 'Une peau protégée du premier jour.', price: 38000, tone: 'sky', img: U('photo-1518200925927-aa63b1e57a84', 1080), items: [
+  { n: '03', title: 'Kit Hygiène Nouveau-né', tagline: 'Une peau protégée du premier jour.', price: 38000, tone: 'sky', img: U('photo-1746766414005-ee349f5f12bf', 1080), items: [
     it('Couches nouveau-né (2 paquets)', 'couches'), it('Lingettes douces & coton bébé', 'lingettes'), it('Gel lavant sans savon', 'gelLavant'), it('Crème érythème fessier', 'creme'), it('Sérum physiologique (dosettes)', 'serum'), it('Thermomètre digital', 'thermometre') ] },
   { n: '04', title: 'Kit Allaitement Maternel', tagline: 'Accompagner un allaitement serein.', price: 42000, tone: 'amber', img: U('photo-1535932344604-a6eb6e2b4fc8', 1080), items: [
     it('Coussin d’allaitement', 'coussinAllaitement'), it('Coussinets absorbants lavables', 'coussinets'), it('Crème apaisante mamelons', 'cremeMamelon'), it('2 soutiens-gorge d’allaitement', 'soutienGorge'), it('Tisane lactation post-partum', 'tisane'), it('Guide des positions d’allaitement', 'guide') ] },
@@ -211,7 +211,7 @@ const KITS: Kit[] = [
     it('4 biberons anti-coliques', 'biberon'), it('Tétines débit nouveau-né', 'tetines'), it('Stérilisateur manuel', 'sterilisateur'), it('Goupillon & égouttoir', 'goupillon'), it('Boîte doseuse de lait', 'doseuse'), it('6 bavoirs en coton', 'bavoirs') ] },
   { n: '06', title: 'Kit Sommeil & Confort', tagline: 'Des nuits paisibles pour bébé.', price: 60000, tone: 'violet', img: U('photo-1631954977603-3dd385a2cf7c', 1080), items: [
     it('Matelas bébé + 2 draps housse', 'matelas'), it('Nid de sommeil (cocon)', 'nid'), it('Gigoteuse légère', 'gigoteuse'), it('Veilleuse douce', 'veilleuse'), it('Doudou en coton bio', 'doudou'), it('Mobile musical', 'mobile') ] },
-  { n: '07', title: 'Kit Change & Couches', tagline: 'Le change organisé, sans rupture.', price: 40000, tone: 'sky', badge: 'Réassort mensuel', img: U('photo-1607266746207-dd74330debc6', 1080), items: [
+  { n: '07', title: 'Kit Change & Couches', tagline: 'Le change organisé, sans rupture.', price: 40000, tone: 'sky', badge: 'Réassort mensuel', img: U('photo-1554684765-8f7175aeaf81', 1080), items: [
     it('Couches (approvisionnement 1 mois)', 'couches'), it('Matelas à langer + housse', 'matelasLanger'), it('Liniment oléo-calcaire', 'liniment'), it('Coton & carrés lavables', 'cotonLavable'), it('Sac à couches nomade', 'sacCouches'), it('Poubelle à couches', 'poubelle') ] },
   { n: '08', title: 'Kit Bain & Éveil', tagline: 'Le moment du bain, tendre et ludique.', price: 44000, tone: 'emerald', img: U('photo-1758739010635-72f9b0de5ef6', 1080), items: [
     it('Baignoire bébé + support', 'baignoire'), it('Thermomètre de bain', 'thermoBain'), it('Cape de bain à capuche', 'cape'), it('2 gants de toilette', 'gants'), it('Jouets de bain flottants', 'jouetsBain'), it('Brosse & peigne bébé', 'brosse') ] },

@@ -12,7 +12,7 @@ interface Props { onBack?: () => void; onStart?: () => void }
 
 const IMG = {
   hero: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=1600',
-  studio: 'https://images.unsplash.com/photo-1590602846989-d4dfe5b87a96?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=1200',
+  studio: 'https://images.unsplash.com/photo-1589903308904-1010c2294adc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=1200',
   hostA: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=900',
   hostB: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=900',
   hostC: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=900',
@@ -22,7 +22,7 @@ const IMG = {
   cat3: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=1080',
   cat4: 'https://images.unsplash.com/photo-1581595220892-b0739db3ba8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=1080',
   cat5: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=1080',
-  cat6: 'https://images.unsplash.com/photo-1542736667-069246bdbc6d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=1080',
+  cat6: 'https://images.unsplash.com/photo-1492552085122-36706c238263?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=1080',
   ad: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=1400',
   community: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=1200',
 };

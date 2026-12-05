@@ -65,7 +65,7 @@ export default function AssistanceScreen({ onBack, initial }: Props) {
     return (
       <div className="space-y-6">
         <div className="relative overflow-hidden rounded-3xl shadow-lg p-6 text-white">
-          <ImageWithFallback src="https://images.unsplash.com/photo-1609945168638-5465dc07f1be?w=1080&q=80" alt="" className="absolute inset-0 w-full h-full object-cover" />
+          <ImageWithFallback src="https://images.unsplash.com/photo-1744973004697-f0c468d6dfc4?w=1080&q=80" alt="" className="absolute inset-0 w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-br from-teal-700/90 via-teal-600/80 to-cyan-600/70"></div>
           <div className="relative">
           <button onClick={onBack} className="mb-3 inline-flex items-center gap-2 text-white/90 hover:text-white">

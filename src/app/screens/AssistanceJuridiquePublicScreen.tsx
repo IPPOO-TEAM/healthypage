@@ -25,7 +25,7 @@ const IMG = {
   goldenScales: 'https://images.unsplash.com/photo-1687289133469-b2a07a13b78b?w=1400&q=80',
   lawBook: 'https://images.unsplash.com/photo-1618771623063-6c3faa854a61?w=1400&q=80',
   ladyJusticeStatue: 'https://images.unsplash.com/photo-1764113697577-b5899b9a339d?w=1400&q=80',
-  motherChild: 'https://images.unsplash.com/photo-1768814667211-730816cdb0a4?w=1400&q=80',
+  motherChild: 'https://images.unsplash.com/photo-1655720357740-bdf90f34483f?w=1400&q=80',
   phoneCallMan: 'https://images.unsplash.com/photo-1597389682429-10dd16d6bbd6?w=1400&q=80',
   phoneCallSuit: 'https://images.unsplash.com/photo-1603711913456-64cdf470ebdf?w=1400&q=80',
   hospital: 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=1400&q=80',

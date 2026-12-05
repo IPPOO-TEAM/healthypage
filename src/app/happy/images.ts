@@ -15,7 +15,7 @@ export const HAPPY = {
   waxClose: u('photo-1726208206168-6673899aff25'),
   background: u('photo-1669321449105-244016283fc9'),
   // Enfants / portraits joie
-  kidsHouse: u('photo-1761168434263-1a01b07b64d8'),
+  kidsHouse: u('photo-1786529743813-a40cb232c74b'),
   kidStripes: u('photo-1615802260121-b811bc9d469e'),
   kidJacket: u('photo-1542319272-42dba4f554be'),
   kidPlay: u('photo-1692855863716-c22c14183820'),
