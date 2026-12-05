@@ -91,8 +91,8 @@ async function fireAndForget(kind: string, path: string, method: 'POST' | 'PUT' 
   }
 }
 
-async function request<T>(path: string, init: RequestInit & { timeoutMs?: number; retries?: number } = {}): Promise<T> {
-  const { timeoutMs = DEFAULT_TIMEOUT_MS, retries = MAX_RETRIES, ...rest } = init;
+async function request<T>(path: string, init: RequestInit & { timeoutMs?: number; retries?: number; silent?: boolean } = {}): Promise<T> {
+  const { timeoutMs = DEFAULT_TIMEOUT_MS, retries = MAX_RETRIES, silent = false, ...rest } = init;
   const method = (rest.method ?? 'GET').toUpperCase();
   const canRetry = isIdempotent(method);
   const maxAttempts = canRetry ? retries + 1 : 1;
@@ -131,7 +131,7 @@ async function request<T>(path: string, init: RequestInit & { timeoutMs?: number
         await new Promise((r) => setTimeout(r, backoffDelay(attempt)));
         continue;
       }
-      log.error(`API network error`, { path, name });
+      if (!silent) log.error(`API network error`, { path, name });
       throw lastErr;
     }
     clearTimeout(timer);
@@ -149,7 +149,7 @@ async function request<T>(path: string, init: RequestInit & { timeoutMs?: number
       await new Promise((r) => setTimeout(r, backoffDelay(attempt, res.headers.get('Retry-After'))));
       continue;
     }
-    log.error('API request failed', { path, status: res.status, msg });
+    if (!silent) log.error('API request failed', { path, status: res.status, msg });
     throw lastErr;
   }
   // Garde-fou — ne devrait jamais être atteint.
@@ -319,7 +319,7 @@ export const api = {
     }
   },
 
-  listPros: () => request<any[]>("/pro"),
+  listPros: () => request<any[]>("/pro", { silent: true }).catch(() => [] as any[]),
   getPro: (id: string) => request<any>(`/pro/${id}`),
   createPro: (body: any) => request("/pro", { method: "POST", body: JSON.stringify(body) }),
   updatePro: (id: string, body: any) =>
@@ -363,7 +363,7 @@ export const api = {
   deleteProReview: (pid: string, id: string) =>
     request(`/pro/${pid}/reviews/${id}`, { method: "DELETE" }),
 
-  listCentres: () => request<any[]>("/centre"),
+  listCentres: () => request<any[]>("/centre", { silent: true }).catch(() => [] as any[]),
   listCentreReviews: (cid: string | number) => request<any[]>(`/centre/${cid}/reviews`),
   createCentreReview: (cid: string | number, body: any) =>
     request<any>(`/centre/${cid}/reviews`, { method: "POST", body: JSON.stringify(body) }),
@@ -484,7 +484,7 @@ export const api = {
       { method: "POST", body: JSON.stringify(body) },
     ),
 
-  adminPatients: () => request<any[]>("/admin/patients"),
-  adminRdvs: () => request<any[]>("/admin/rdvs"),
-  adminStats: () => request<{ patients: number; pros: number; centres: number; rdvs: number; growth: number; famille: number; diaspora: number; meals: number; contributions: number; filleuls: number; notifications: number }>("/admin/stats"),
+  adminPatients: () => request<any[]>("/admin/patients", { silent: true }).catch(() => [] as any[]),
+  adminRdvs: () => request<any[]>("/admin/rdvs", { silent: true }).catch(() => [] as any[]),
+  adminStats: () => request<{ patients: number; pros: number; centres: number; rdvs: number; growth: number; famille: number; diaspora: number; meals: number; contributions: number; filleuls: number; notifications: number }>("/admin/stats", { silent: true }).catch(() => ({ patients: 0, pros: 0, centres: 0, rdvs: 0, growth: 0, famille: 0, diaspora: 0, meals: 0, contributions: 0, filleuls: 0, notifications: 0 })),
 };
