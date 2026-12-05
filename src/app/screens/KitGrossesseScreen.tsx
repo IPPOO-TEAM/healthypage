@@ -211,15 +211,15 @@ export default function KitGrossesseScreen({ onStart }: Props) {
             </div>
 
             <div className="lg:col-span-6 order-1 lg:order-2">
-              <div className="columns-2 gap-2 sm:gap-4 [column-fill:_balance]">
+              <div className="grid grid-cols-2 gap-2 sm:gap-4">
                 {[
-                  { src: IMG.hero, alt: 'Future maman africaine', shadow: 'shadow-xl' },
-                  { src: IMG.heroSecondary, alt: 'Grossesse sereine', shadow: 'shadow-md' },
-                  { src: IMG.heroThird, alt: 'Bébé africain souriant', shadow: 'shadow-md' },
-                  { src: IMG.heroFourth, alt: 'Maman africaine en tenue traditionnelle', shadow: 'shadow-md' },
+                  { src: IMG.hero, alt: 'Future maman africaine' },
+                  { src: IMG.heroSecondary, alt: 'Grossesse sereine' },
+                  { src: IMG.heroThird, alt: 'Bébé africain souriant' },
+                  { src: IMG.heroFourth, alt: 'Maman africaine en tenue traditionnelle' },
                 ].map((im) => (
-                  <div key={im.src} className={`mb-2 sm:mb-4 rounded-2xl sm:rounded-3xl overflow-hidden break-inside-avoid ${im.shadow}`}>
-                    <ImageWithFallback src={im.src} alt={im.alt} className="block w-full h-auto" />
+                  <div key={im.src} className="relative aspect-[3/4] rounded-2xl sm:rounded-3xl overflow-hidden shadow-md">
+                    <ImageWithFallback src={im.src} alt={im.alt} className="absolute inset-0 w-full h-full object-cover" />
                   </div>
                 ))}
               </div>
@@ -278,8 +278,8 @@ export default function KitGrossesseScreen({ onStart }: Props) {
         <div className="grid md:grid-cols-2 gap-3 sm:gap-6">
           {CATEGORIES.map(({ Icon, n, title, items, img }) => (
             <article key={title} className="group bg-white rounded-3xl overflow-hidden border border-emerald-300 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition flex flex-col">
-              <div className="relative overflow-hidden">
-                <ImageWithFallback src={img} alt={title} className="block w-full h-auto group-hover:scale-105 transition duration-700" />
+              <div className="relative aspect-[4/3] overflow-hidden">
+                <ImageWithFallback src={img} alt={title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
               </div>
               <div className="p-6 sm:p-7 flex-1">
                 <div className="flex items-center gap-3">
@@ -303,10 +303,10 @@ export default function KitGrossesseScreen({ onStart }: Props) {
 
       {/* Mini-galerie tendresse africaine — masonry, images en pleine taille */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-12 sm:pb-20">
-        <div className="columns-2 lg:columns-4 gap-2 sm:gap-4 [column-fill:_balance]">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4">
           {[IMG.gal1, IMG.gal2, IMG.gal3, IMG.gal4].map((src, i) => (
-            <div key={i} className="mb-2 sm:mb-4 overflow-hidden rounded-2xl sm:rounded-3xl break-inside-avoid">
-              <ImageWithFallback src={src} alt="" className="block w-full h-auto hover:scale-105 transition duration-700" />
+            <div key={i} className="relative aspect-[3/4] overflow-hidden rounded-2xl sm:rounded-3xl">
+              <ImageWithFallback src={src} alt="" className="absolute inset-0 w-full h-full object-cover hover:scale-105 transition duration-700" />
             </div>
           ))}
         </div>
@@ -323,19 +323,19 @@ export default function KitGrossesseScreen({ onStart }: Props) {
             <p className="mt-4 text-slate-600 leading-relaxed">Du plus essentiel au plus complet, chaque kit est pensé pour une étape ou un besoin précis. Paiement échelonné disponible sur tous les kits.</p>
           </div>
 
-          <div className="columns-1 sm:columns-2 lg:columns-4 gap-3 sm:gap-6 [column-fill:_balance]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 items-stretch">
             {KITS.map((kit) => {
               const t = TONES[kit.tone];
               return (
-                <article key={kit.n} className={`mb-3 sm:mb-6 break-inside-avoid bg-white rounded-3xl overflow-hidden border ${t.ring} shadow-sm hover:shadow-xl transition`}>
-                  <div className="relative">
-                    <ImageWithFallback src={kit.img} alt={kit.title} className="block w-full h-auto" />
+                <article key={kit.n} className={`flex flex-col h-full bg-white rounded-3xl overflow-hidden border ${t.ring} shadow-sm hover:shadow-xl transition`}>
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <ImageWithFallback src={kit.img} alt={kit.title} className="absolute inset-0 w-full h-full object-cover" />
                     <span className="absolute top-3 left-3 text-[11px] font-mono tracking-wider text-white/90 bg-black/40 backdrop-blur rounded-full px-2.5 py-1">KIT {kit.n}</span>
                     {kit.badge && (
                       <span className={`absolute top-3 right-3 text-[11px] font-semibold rounded-full px-2.5 py-1 ${t.chip} shadow-sm`}>{kit.badge}</span>
                     )}
                   </div>
-                  <div className="p-5 sm:p-6">
+                  <div className="p-5 sm:p-6 flex flex-col flex-1">
                     <h3 className={`text-lg sm:text-xl font-bold tracking-tight ${t.title}`}>{kit.title}</h3>
                     <p className="mt-1 text-sm text-slate-600 leading-relaxed">{kit.tagline}</p>
                     <ul className="mt-4 space-y-1.5">
@@ -346,7 +346,7 @@ export default function KitGrossesseScreen({ onStart }: Props) {
                         </li>
                       ))}
                     </ul>
-                    <div className="mt-5 pt-4 border-t border-slate-100 flex items-end justify-between gap-3">
+                    <div className="mt-auto pt-4 border-t border-slate-100 flex items-end justify-between gap-3">
                       <div>
                         <div className="text-xl font-bold text-slate-900">{fcfa(kit.price)}</div>
                         <div className="text-xs text-slate-500">ou 4× {fcfa(Math.round(kit.price / 4))}</div>
