@@ -1,6 +1,6 @@
 import { Outlet, useNavigate } from 'react-router';
 import { Home, Compass, Search, Library, User, Sparkles } from 'lucide-react';
-import { ZmTopBar, ZmTabBar, ZmLegal, SWATCH } from '../components/zm/ZmChrome';
+import { ZmTopBar, ZmTabBar, ZmLegal, ZmWatermarks, WM, SWATCH } from '../components/zm/ZmChrome';
 import { PodcastPlayerProvider, usePodcastPlayer } from './PodcastPlayerContext';
 import MiniPlayer from './components/MiniPlayer';
 import FullPlayer from './components/FullPlayer';
@@ -31,7 +31,8 @@ export default function PodcastShell() {
   const TABS = useTabs();
   return (
     <PodcastPlayerProvider>
-      <div className="zm min-h-screen bg-[#f5f1e8] text-[#2c3a2a]">
+      <div className="zm zm-wm zm-t-bissap min-h-screen bg-[#f5f1e8] text-[#2c3a2a]">
+          <ZmWatermarks icons={WM.podcast} color="#8a2335" />
         <ZmTopBar
           name="Podcast"
           tagline="Voix de la santé"
@@ -42,7 +43,7 @@ export default function PodcastShell() {
         />
 
         <main className="pb-32">
-          <Outlet />
+          <div className="max-w-5xl mx-auto"><Outlet /></div>
           <ZmLegal />
         </main>
 

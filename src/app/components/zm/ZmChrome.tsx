@@ -1,6 +1,10 @@
 import type { ReactNode } from 'react';
 import { NavLink } from 'react-router';
-import { MoveLeft } from 'lucide-react';
+import {
+  MoveLeft, Scale, Leaf, Landmark, Feather, ScrollText, Sprout, Sparkles, Flower2, Puzzle, Sun, Gamepad2,
+  Mic, Headphones, AudioWaveform, Flower, Radio, TreePine, Tv, RadioTower, Clover, TreeDeciduous,
+  HeartPulse, Baby, Stethoscope, BookOpen, ShieldCheck, Siren, Shrub, LeafyGreen,
+} from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 /* ==========================================================================
@@ -110,6 +114,45 @@ export function ZmSectionTitle({
         {subtitle && <p className="mt-1.5 text-[13px] leading-snug">{subtitle}</p>}
       </div>
       {action && <div className="shrink-0 pb-1">{action}</div>}
+    </div>
+  );
+}
+
+/* ---------- Icônes en filigrane (couche fixe, derrière le contenu) ----------
+   Le parent doit porter la classe `zm-wm` : le contenu passe au-dessus et le
+   fond lin devient transparent pour laisser apparaître les icônes. */
+const WM_POS = [
+  '-top-4 -right-14 w-60 h-60 sm:w-80 sm:h-80 rotate-12 [--zm-d:26s]',
+  'bottom-20 -left-14 w-52 h-52 sm:w-72 sm:h-72 -rotate-6 [--zm-d:32s] [--zm-delay:-9s]',
+  'top-[42%] right-[6%] w-20 h-20 sm:w-28 sm:h-28 rotate-6 [--zm-d:22s] [--zm-delay:-15s]',
+  'top-[20%] left-[5%] w-24 h-24 -rotate-12 [--zm-d:29s] [--zm-delay:-5s]',
+  'bottom-[16%] right-[28%] w-32 h-32 rotate-12 [--zm-d:35s] [--zm-delay:-21s]',
+  'top-[58%] left-[36%] w-20 h-20 [--zm-d:24s] [--zm-delay:-12s]',
+];
+
+export const WM = {
+  justice: [Scale, Leaf, Landmark, Feather, ScrollText, Sprout],
+  happy: [Flower2, Sparkles, Puzzle, Sun, Leaf, Gamepad2],
+  podcast: [Mic, Leaf, Headphones, AudioWaveform, Flower, Sprout],
+  live: [RadioTower, TreePine, Tv, Leaf, Radio, Clover],
+  nature: [TreeDeciduous, Leaf, Flower2, Sprout, Clover, Feather],
+  sante: [HeartPulse, Leaf, Stethoscope, Sprout, Flower, Clover],
+  maternite: [Baby, Flower2, HeartPulse, Leaf, Sprout, Flower],
+  savoir: [BookOpen, Leaf, Feather, ShieldCheck, Sprout, ScrollText],
+  urgence: [Siren, Leaf, HeartPulse, Shrub, Sprout, Clover],
+  tradition: [Feather, LeafyGreen, Shrub, Flower, Leaf, Sun],
+} satisfies Record<string, LucideIcon[]>;
+
+export function ZmWatermarks({ icons, color, dark = false }: { icons: LucideIcon[]; color: string; dark?: boolean }) {
+  return (
+    <div
+      aria-hidden
+      className={`zm-wm-layer pointer-events-none fixed inset-0 z-0 overflow-hidden ${dark ? 'opacity-[0.2]' : 'opacity-[0.24]'}`}
+      style={{ color }}
+    >
+      {icons.slice(0, WM_POS.length).map((I, i) => (
+        <I key={i} strokeWidth={1.75} className={`absolute zm-float ${i > 2 ? 'hidden md:block' : ''} ${WM_POS[i]}`} />
+      ))}
     </div>
   );
 }

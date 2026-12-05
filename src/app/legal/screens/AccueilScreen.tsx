@@ -83,7 +83,7 @@ export default function AccueilScreen() {
 
       {/* Domaines populaires */}
       <Section title="Domaines populaires" subtitle="Choisis le sujet qui te concerne." index={3}>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {popular.map((d) => (
             <button
               key={d.id}

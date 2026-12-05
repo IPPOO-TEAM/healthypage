@@ -110,7 +110,7 @@ export default function PodcastForYouScreen() {
         <h2 className="text-[1.3rem] sm:text-[1.5rem] mb-4 pb-3 border-b border-current/15 flex items-center gap-2.5 [&>svg]:stroke-[1.25]">
           <Heart className="w-4 h-4 text-[#b8543a] fill-current" /> Selon votre humeur
         </h2>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {MOODS.map((m) => (
             <button key={m.id} onClick={() => play(episodes[0])} className="relative rounded-2xl overflow-hidden h-28 text-left text-white">
               <ImageWithFallback src={m.img} alt={m.title} className="absolute inset-0 w-full h-full object-cover" />
@@ -166,7 +166,7 @@ export default function PodcastForYouScreen() {
         <h2 className="text-[1.3rem] sm:text-[1.5rem] mb-4 pb-3 border-b border-current/15 flex items-center gap-2.5 [&>svg]:stroke-[1.25]">
           <Lightbulb className="w-4 h-4 text-[#ead09c]" /> À tester aujourd'hui
         </h2>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {TIPS.map((t) => (
             <button key={t.id} onClick={() => play(episodes[0])} className="relative rounded-2xl overflow-hidden h-28 text-left text-white">
               <ImageWithFallback src={t.img} alt={t.title} className="absolute inset-0 w-full h-full object-cover" />

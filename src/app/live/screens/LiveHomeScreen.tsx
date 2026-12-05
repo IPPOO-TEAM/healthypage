@@ -11,7 +11,7 @@ export default function LiveHomeScreen() {
   return (
     <div className="px-4 pt-4 space-y-6">
       <div onClick={() => playTV(featuredTV)}
-        className="relative rounded-3xl overflow-hidden aspect-[16/10] cursor-pointer group">
+        className="relative rounded-3xl overflow-hidden min-h-[22rem] sm:min-h-0 sm:aspect-[16/9] flex flex-col justify-end cursor-pointer group">
         <img src={featuredTV.poster} alt="" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
         <div className="absolute top-3 left-3 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-rose-500 text-white text-[10px] font-black">
@@ -20,8 +20,8 @@ export default function LiveHomeScreen() {
         <div className="absolute top-3 right-3 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-black/60 backdrop-blur text-white text-[10px] font-bold">
           <Users className="w-3 h-3" /> {featuredTV.viewers.toLocaleString()}
         </div>
-        <div className="absolute bottom-0 inset-x-0 p-4">
-          <div className="text-[11px] font-bold text-rose-400 tracking-widest">{featuredTV.name}</div>
+        <div className="relative p-4 pt-16 sm:p-6">
+          <div className="text-[11px] font-bold text-rose-300 tracking-[0.3em] uppercase">{featuredTV.name}</div>
           <h1 className="text-3xl sm:text-4xl mt-1">{featuredTV.nowPlaying.title}</h1>
           <p className="text-white text-sm">{featuredTV.tagline}</p>
           <button className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-black font-bold text-sm">
@@ -57,7 +57,7 @@ export default function LiveHomeScreen() {
         <div className="flex items-center justify-between mb-2">
           <h2 className="text-[1.3rem] sm:text-[1.5rem] inline-flex items-center gap-2.5 [&>svg]:stroke-[1.25]"><Flame className="w-4 h-4 text-orange-400" /> Radios tendance</h2>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {trendingRadios.map((s) => (
             <button key={s.id} onClick={() => playRadio(s)} className="text-left rounded-2xl overflow-hidden bg-white/5 ring-1 ring-white/10 hover:ring-rose-400/50 transition">
               <div className="relative aspect-square">
@@ -82,7 +82,7 @@ export default function LiveHomeScreen() {
 
       <section>
         <h2 className="text-[1.3rem] sm:text-[1.5rem] mb-4 pb-3 border-b border-current/15 flex items-center gap-2.5 [&>svg]:stroke-[1.25]"><Sparkles className="w-4 h-4 text-rose-400" /> Univers en direct</h2>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {[
             { id: 'sante', label: 'Santé & Prévention', sub: 'tension, diabète, vaccins', img: LIVE_IMAGES.bp, tint: 'from-rose-600/80', icon: HeartIcon },
             { id: 'nutrition', label: 'Nutrition vivante', sub: 'recettes & saveurs locales', img: LIVE_IMAGES.elderEating, tint: 'from-amber-600/80', icon: Apple },

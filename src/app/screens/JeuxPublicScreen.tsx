@@ -1,3 +1,4 @@
+import { ZmWatermarks, WM } from '../components/zm/ZmChrome';
 import {
   ArrowRight, Gamepad2, Brain, Trophy, Sparkles, Puzzle, Heart,
   Users, Timer, CheckCircle2, Star,
@@ -29,7 +30,8 @@ const BENEFITS = [
 export default function JeuxPublicScreen({ onBack, onStart }: Props) {
   const start = onStart ?? (() => { window.location.href = '/auth?from=Jeux'; });
   return (
-    <div className="zm h-screen overflow-y-auto bg-slate-100 text-slate-900">
+    <div className="zm zm-wm zm-t-kola h-screen overflow-y-auto bg-slate-100 text-slate-900">
+      <ZmWatermarks icons={WM.happy} color="#a8442c" />
       <LandingNav onStart={start} />
 
       <section className="relative overflow-hidden bg-gradient-to-br from-violet-200 via-fuchsia-100 to-purple-200 border-y border-violet-300">

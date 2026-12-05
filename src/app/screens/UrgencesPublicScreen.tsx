@@ -1,3 +1,4 @@
+import { ZmWatermarks, WM } from '../components/zm/ZmChrome';
 import {
   ArrowRight, Phone, Flame, Shield, Ambulance, AlertTriangle, MapPin,
   Clock, HeartPulse, Radio, CheckCircle2, PhoneCall, Hospital, Stethoscope,
@@ -141,12 +142,13 @@ const REGIONS = [
 export default function UrgencesPublicScreen({ onBack, onStart }: Props) {
   const start = onStart ?? (() => { window.location.href = '/auth?from=Urgences'; });
   return (
-    <div className="zm h-screen overflow-y-auto bg-slate-100 text-slate-900">
+    <div className="zm zm-wm zm-t-rooibos h-screen overflow-y-auto bg-slate-100 text-slate-900">
+      <ZmWatermarks icons={WM.urgence} color="#9a3a22" />
       <LandingNav onStart={start} />
 
       {/* HERO ÉDITORIAL avec image plein cadre */}
       <section className="relative overflow-hidden">
-        <div className="relative h-[78vh] min-h-[560px] max-h-[760px]">
+        <div className="relative min-h-[620px] sm:min-h-[78vh] flex flex-col">
           <ImageWithFallback
             src={IMG.ambulanceParamedic}
             alt="Ambulance — paramédical en intervention"
@@ -154,7 +156,7 @@ export default function UrgencesPublicScreen({ onBack, onStart }: Props) {
           />
           <div className="absolute inset-0 bg-gradient-to-br from-stone-950/85 via-stone-950/55 to-red-900/70" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(244,63,94,0.25),transparent_60%)]" />
-          <div className="relative h-full max-w-7xl mx-auto px-4 flex flex-col justify-end pb-14 sm:pb-20 text-white">
+          <div className="relative flex-1 w-full max-w-7xl mx-auto px-4 pt-24 flex flex-col justify-end pb-32 sm:pb-36 text-white">
             <p className="inline-flex items-center gap-2 self-start text-xs text-white font-medium uppercase tracking-wide">
               <AlertTriangle className="w-3.5 h-3.5 text-amber-300" /> Urgences publiques · République du Bénin
             </p>

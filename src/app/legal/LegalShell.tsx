@@ -1,7 +1,7 @@
 import { Outlet, useLocation, useNavigate } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
 import { Home, BookOpen, FolderClosed, User } from 'lucide-react';
-import { ZmTopBar, ZmTabBar, ZmLegal, SWATCH } from '../components/zm/ZmChrome';
+import { ZmTopBar, ZmTabBar, ZmLegal, ZmWatermarks, WM, SWATCH } from '../components/zm/ZmChrome';
 
 const TABS = [
   { to: '/assistance-juridique/accueil', label: 'Accueil', Icon: Home },
@@ -16,7 +16,8 @@ export default function LegalShell() {
   const isDetail = /\/assistance-juridique\/(domaine|centre)\//.test(location.pathname);
 
   return (
-    <div className="zm h-screen bg-[#f5f1e8] flex flex-col">
+    <div className="zm zm-wm zm-t-indigo h-screen bg-[#f5f1e8] flex flex-col">
+        <ZmWatermarks icons={WM.justice} color="#2f5a94" />
       <ZmTopBar
         name="Justice Page"
         tagline="Tes droits, expliqués"
@@ -35,7 +36,7 @@ export default function LegalShell() {
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           >
-            <Outlet />
+            <div className="max-w-5xl mx-auto"><Outlet /></div>
             <ZmLegal />
           </motion.div>
         </AnimatePresence>

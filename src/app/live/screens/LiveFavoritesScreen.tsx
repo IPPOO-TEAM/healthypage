@@ -48,7 +48,7 @@ export default function LiveFavoritesScreen() {
       {tvs.length > 0 && (
         <section>
           <h2 className="text-[1.3rem] sm:text-[1.5rem] mb-4 pb-3 border-b border-current/15 flex items-center gap-2.5 [&>svg]:stroke-[1.25]"><Tv className="w-4 h-4 text-rose-400" /> Chaînes TV</h2>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
             {tvs.map((c) => (
               <div key={c.id} className="rounded-2xl overflow-hidden bg-white/5 ring-1 ring-white/10">
                 <button onClick={() => playTV(c)} className="block w-full text-left">

@@ -88,7 +88,7 @@ export default function RecompensesScreen() {
       <section className="px-5 mt-8">
         <h2 className="text-[1.3rem] sm:text-[1.5rem] text-stone-900">Thèmes à débloquer</h2>
         <p className="text-xs text-stone-500 mt-0.5">Personnalise l'ambiance visuelle des jeux.</p>
-        <div className="mt-3 grid grid-cols-2 gap-3">
+        <div className="mt-3 grid grid-cols-2 md:grid-cols-3 gap-3">
           {THEMES.map((t) => (
             <button
               key={t.id}

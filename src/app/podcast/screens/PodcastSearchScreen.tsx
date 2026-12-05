@@ -112,7 +112,7 @@ export default function PodcastSearchScreen() {
             <div className="flex items-center gap-1.5 text-sm font-black mb-3">
               <Mic2 className="w-4 h-4 text-[#6a1d2a]" /> Voix populaires
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               {popularHosts.map((ep) => (
                 <button key={ep.host} onClick={() => setQuery(ep.host.split(' ')[1] ?? ep.host)}
                   className="flex items-center gap-3 rounded-2xl bg-white ring-1 ring-[#e9e3d4] p-3 text-left">
@@ -130,7 +130,7 @@ export default function PodcastSearchScreen() {
             <h2 className="text-[1.3rem] sm:text-[1.5rem] mb-4 pb-3 border-b border-current/15 flex items-center gap-2.5 [&>svg]:stroke-[1.25]">
               <Sparkles className="w-4 h-4 text-[#ead09c]" /> Parcourir par thème
             </h2>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               {CAT_BANNERS.map((b) => (
                 <button key={b.id} onClick={() => setQuery(b.label)} className="relative h-24 rounded-2xl overflow-hidden text-left text-white">
                   <ImageWithFallback src={b.img} alt={b.label} className="absolute inset-0 w-full h-full object-cover" />
@@ -171,7 +171,7 @@ export default function PodcastSearchScreen() {
             <h2 className="text-[1.3rem] sm:text-[1.5rem] mb-4 pb-3 border-b border-current/15 flex items-center gap-2.5 [&>svg]:stroke-[1.25]">
               <Sparkles className="w-4 h-4 text-[#cf9a4a]" /> Selon l'humeur
             </h2>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               {MOODS.map((m) => (
                 <button key={m.id} onClick={() => setQuery(m.title)} className="relative rounded-2xl overflow-hidden h-24 text-left text-white">
                   <ImageWithFallback src={m.img} alt={m.title} className="absolute inset-0 w-full h-full object-cover" />

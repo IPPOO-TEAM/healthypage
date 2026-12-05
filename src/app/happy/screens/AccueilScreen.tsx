@@ -90,7 +90,7 @@ export default function AccueilScreen() {
 
       {/* Collections */}
       <Section title="Collections Happy" subtitle="Des sélections pour ton humeur du moment." index={3}>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {COLLECTIONS.slice(1).map((c) => {
             const sample = GAMES.find((g) => g.id === c.games[0])!;
             return (
@@ -113,7 +113,7 @@ export default function AccueilScreen() {
 
       {/* Tous les jeux */}
       <Section title="Tous les jeux" subtitle="Découvre les 12 expériences Happy Page." index={4}>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {GAMES.map((g) => (
             <button
               key={g.id}

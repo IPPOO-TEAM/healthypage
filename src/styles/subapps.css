@@ -294,3 +294,71 @@
   --color-lime-300: #d3ddb1; --color-lime-400: #c1cf93;
 }
 .zm.zm-dark ::selection { background: #f0eee4; color: #1f3b2c; }
+
+/* --------------------------------------------------------------------------
+   Titres en grand et en couleur (teinte de la rubrique), jamais de la couleur
+   du fond. Exclus : pages ZOUN-MIN de référence (.zm-ref), titres qui portent
+   déjà une couleur chromatique, titres posés sur fond sombre/photo (text-white).
+   -------------------------------------------------------------------------- */
+.zm { --zm-title: #3f6b3a; }                 /* forêt (défaut) */
+.zm-t-foret { --zm-title: #3f6b3a; }
+.zm-t-indigo { --zm-title: #2f5a94; }
+.zm-t-kola { --zm-title: #a8442c; }
+.zm-t-bissap { --zm-title: #8a2335; }
+.zm-t-rooibos { --zm-title: #9a3a22; }
+.zm-t-eucalyptus { --zm-title: #2f6b5a; }
+.zm-t-argile { --zm-title: #8a4a2b; }
+.zm-t-ocre { --zm-title: #ead09c; }          /* sur fond sous-bois */
+
+.zm:not(.zm-ref) :is(h1, h2):not(.zm-keep) {
+  overflow-wrap: break-word;
+  hyphens: auto;
+  text-wrap: balance;
+}
+/* Agrandissement : seulement les titres qui n'ont pas déjà une grande taille
+   et qui ne sont pas posés en surimpression (cartes photo à hauteur fixe). */
+.zm:not(.zm-ref) h1:not(.zm-keep):not([class*='text-4xl'], [class*='text-5xl'], [class*='text-6xl'], [class*='text-7xl'], [class*='text-8xl']):not(.absolute *) {
+  font-size: clamp(2.1rem, 1.45rem + 3vw, 3.75rem); line-height: 1.02;
+}
+.zm:not(.zm-ref) h2:not(.zm-keep):not([class*='text-3xl'], [class*='text-4xl'], [class*='text-5xl'], [class*='text-6xl'], [class*='text-7xl']):not(.absolute *) {
+  font-size: clamp(1.6rem, 1.25rem + 1.6vw, 2.5rem); line-height: 1.06;
+}
+
+.zm:not(.zm-ref) :is(h1, h2):not(.zm-keep):not(
+  [class*='text-white'], [class*='text-black'], [class*='text-[#'], [class*='text-[var'], [class*='text-[rgb'],
+  [class*='text-rose-'], [class*='text-pink-'], [class*='text-fuchsia-'], [class*='text-amber-'], [class*='text-yellow-'],
+  [class*='text-orange-'], [class*='text-red-'], [class*='text-emerald-'], [class*='text-green-'], [class*='text-teal-'],
+  [class*='text-cyan-'], [class*='text-lime-'], [class*='text-blue-'], [class*='text-indigo-'], [class*='text-sky-'],
+  [class*='text-violet-'], [class*='text-purple-']
+):not([class*='text-white'] *, .zm-on-dark *) {
+  color: var(--zm-title);
+}
+
+/* --------------------------------------------------------------------------
+   Icônes botaniques en filigrane (couche fixe derrière le contenu)
+   -------------------------------------------------------------------------- */
+@keyframes zm-float { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(0, -16px, 0) rotate(4deg); } }
+.zm-float { animation: zm-float var(--zm-d, 26s) ease-in-out var(--zm-delay, 0s) infinite; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .zm-float { animation: none; } }
+.zm-float * { vector-effect: non-scaling-stroke; }
+
+/* Le contenu passe au-dessus de la couche filigrane ; le fond lin de la page
+   devient transparent pour laisser apparaître les icônes. */
+.zm-wm > :not(.zm-wm-layer, .sticky, .fixed, .absolute) { position: relative; z-index: 1; }
+.zm-wm > .sticky { z-index: 20; }
+.zm-wm > :not(.zm-wm-layer, .sticky, .fixed, .absolute):is(.bg-slate-100, .bg-slate-50, .bg-stone-50, .bg-white) { background-color: transparent; }
+/* Titres portant une teinte très sombre (-800/-900/-950) : ils paraissaient
+   noirs après remappage — on leur rend la couleur de la rubrique. */
+.zm:not(.zm-ref) :is(h1, h2):not(.zm-keep):is([class*='-800'], [class*='-900'], [class*='-950']):not([class*='text-white'], [class*='bg-'], [class*='text-white'] *, .zm-on-dark *) {
+  color: var(--zm-title);
+}
+/* Héros en deux colonnes : en capitales, les très grands titres débordaient de
+   leur colonne sur desktop — taille plafonnée pour garder les mots entiers. */
+@media (min-width: 1024px) {
+  .zm:not(.zm-ref) h1:not(.zm-keep):is([class*='lg:text-6xl'], [class*='lg:text-7xl']) { font-size: clamp(2.6rem, 3.4vw, 3.5rem); }
+}
+/* Menu public : la quarantaine de liens ne tient pas en ligne sur desktop
+   (logo et boutons étaient poussés hors écran) → tiroir à toutes les tailles. */
+.zm .hp-nav-links { display: none; }
+.zm .hp-nav-burger { display: inline-flex; }
+.zm .hp-nav-drawer { display: block; }

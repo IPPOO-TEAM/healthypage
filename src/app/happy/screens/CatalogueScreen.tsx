@@ -87,7 +87,7 @@ export default function CatalogueScreen() {
       {games.length === 0 ? (
         <div className="mt-10 text-center text-stone-500 text-sm">Aucun jeu trouvé. Essaie une autre recherche.</div>
       ) : (
-        <div className="mt-5 grid grid-cols-2 gap-3 pb-4">
+        <div className="mt-5 grid grid-cols-2 md:grid-cols-3 gap-3 pb-4">
           {games.map((g) => (
             <button
               key={g.id}

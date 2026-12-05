@@ -67,7 +67,7 @@ export function LandingNav({ onStart }: Props) {
           <a href="/landing" className="flex items-center gap-2">
             <img src={logo} alt="Healthy Page" className="w-20 h-20 sm:w-25 sm:h-25 object-contain" />
           </a>
-          <nav className="hidden lg:flex items-center gap-6 text-sm text-slate-600">
+          <nav className="hp-nav-links hidden lg:flex items-center gap-6 text-sm text-slate-600">
             {NAV_LINKS.map((l) => (
               <a key={l.href} href={l.href} className="hover:text-rose-600 transition">{l.label}</a>
             ))}
@@ -80,7 +80,7 @@ export function LandingNav({ onStart }: Props) {
             <button
               onClick={() => setNavOpen(true)}
               aria-label="Ouvrir le menu"
-              className="lg:hidden p-2 rounded-full text-slate-700 hover:bg-slate-100"
+              className="hp-nav-burger lg:hidden p-2 rounded-full text-slate-700 hover:bg-slate-100"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -90,7 +90,7 @@ export function LandingNav({ onStart }: Props) {
       <div aria-hidden className="h-14 sm:h-16" />
 
       {navOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className="hp-nav-drawer fixed inset-0 z-50 lg:hidden">
           <div onClick={() => setNavOpen(false)} className="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" />
           <aside className="absolute top-0 right-0 h-full w-[85%] max-w-sm bg-white shadow-2xl flex flex-col">
             <div className="flex items-center justify-between p-4 border-b border-slate-100">

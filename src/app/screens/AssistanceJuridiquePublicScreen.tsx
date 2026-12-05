@@ -1,3 +1,4 @@
+import { ZmWatermarks, WM } from '../components/zm/ZmChrome';
 import {
   ArrowRight, Phone, Scale, BookOpen, Shield, Briefcase,
   HeartHandshake, Sparkles, MapPin, Clock, CheckCircle2, FileText, MessageSquare,
@@ -156,7 +157,8 @@ const FAQ = [
 export default function AssistanceJuridiquePublicScreen({ onBack, onStart }: Props) {
   const start = onStart ?? (() => { window.location.href = '/auth?from=Juridique'; });
   return (
-    <div className="zm min-h-screen bg-slate-100 text-slate-900">
+    <div className="zm zm-wm zm-t-indigo min-h-screen bg-slate-100 text-slate-900">
+      <ZmWatermarks icons={WM.justice} color="#2f5a94" />
       <LandingNav onStart={start} />
 
       {/* HERO */}

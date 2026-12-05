@@ -141,7 +141,7 @@ export default function PodcastDiscoverScreen() {
 
       <section className="px-4 pt-6">
         <h2 className="text-[1.3rem] sm:text-[1.5rem] mb-4 pb-3 border-b border-current/15">Bannières par rubrique</h2>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {CAT_BANNERS.map((b) => (
             <button key={b.id} onClick={() => setActive(b.id)} className="relative h-32 rounded-2xl overflow-hidden text-left text-white">
               <ImageWithFallback src={b.img} alt={b.label} className="absolute inset-0 w-full h-full object-cover" />
@@ -225,7 +225,7 @@ export default function PodcastDiscoverScreen() {
         <h2 className="text-[1.3rem] sm:text-[1.5rem] mb-4 pb-3 border-b border-current/15 flex items-center gap-2.5 [&>svg]:stroke-[1.25]">
           <Users className="w-4 h-4 text-[#b8543a]" /> Cercles & communautés
         </h2>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {CIRCLES.map((c) => (
             <button key={c.id} onClick={() => play(episodes[0])} className="relative rounded-2xl overflow-hidden h-32 text-left text-white">
               <ImageWithFallback src={c.img} alt={c.title} className="absolute inset-0 w-full h-full object-cover" />
@@ -241,7 +241,7 @@ export default function PodcastDiscoverScreen() {
 
       <section className="px-4 pt-6">
         <h2 className="text-[1.3rem] sm:text-[1.5rem] mb-4 pb-3 border-b border-current/15">Pour chaque âge</h2>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {AGE_GROUPS.map((a) => (
             <button key={a.id} className="relative rounded-2xl overflow-hidden h-28 text-left text-white">
               <ImageWithFallback src={a.img} alt={a.label} className="absolute inset-0 w-full h-full object-cover" />

@@ -1,6 +1,6 @@
 import { Outlet, useNavigate } from 'react-router';
 import { Home, Radio as RadioIcon, Tv, Calendar, Heart } from 'lucide-react';
-import { ZmTopBar, ZmTabBar, ZmLegal, SWATCH } from '../components/zm/ZmChrome';
+import { ZmTopBar, ZmTabBar, ZmLegal, ZmWatermarks, WM, SWATCH } from '../components/zm/ZmChrome';
 import { LivePlayerProvider } from './LivePlayerContext';
 import { LiveMiniPlayer, LiveFullPlayer } from './components/LivePlayer';
 import { LanguagePicker } from '../components/LanguagePicker';
@@ -17,7 +17,8 @@ export default function LiveShell() {
   const navigate = useNavigate();
   return (
     <LivePlayerProvider>
-      <div className="zm zm-dark min-h-screen bg-[#1f3b2c] text-[#f0eee4]">
+      <div className="zm zm-dark zm-wm zm-t-ocre min-h-screen bg-[#1f3b2c] text-[#f0eee4]">
+          <ZmWatermarks dark icons={WM.live} color="#ead09c" />
         <ZmTopBar
           dark
           name="Live"
@@ -36,7 +37,7 @@ export default function LiveShell() {
         />
 
         <main className="pb-32">
-          <Outlet />
+          <div className="max-w-5xl mx-auto"><Outlet /></div>
           <ZmLegal dark />
         </main>
 

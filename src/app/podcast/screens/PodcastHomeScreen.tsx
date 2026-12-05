@@ -119,7 +119,7 @@ export default function PodcastHomeScreen() {
           </h2>
           <span className="text-xs text-slate-500">Top 4</span>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {trending.map((ep, idx) => (
             <button key={ep.id} onClick={() => play(ep)} className="text-left rounded-2xl overflow-hidden bg-white ring-1 ring-[#e9e3d4] active:scale-[0.99] transition">
               <div className="relative aspect-square">
@@ -201,7 +201,7 @@ export default function PodcastHomeScreen() {
             <Sparkles className="w-4 h-4 text-[#ead09c]" /> Mood du jour
           </h2>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {MOODS.map((m) => (
             <button key={m.id} onClick={() => play(episodes[0])} className="relative rounded-2xl overflow-hidden h-28 text-left text-white">
               <ImageWithFallback src={m.img} alt={m.title} className="absolute inset-0 w-full h-full object-cover" />
@@ -339,7 +339,7 @@ export default function PodcastHomeScreen() {
             <Lightbulb className="w-4 h-4 text-[#ead09c]" /> Conseils du jour
           </h2>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {TIPS.map((t) => (
             <button key={t.id} onClick={() => play(episodes[0])} className="relative rounded-2xl overflow-hidden h-28 text-left text-white">
               <ImageWithFallback src={t.img} alt={t.title} className="absolute inset-0 w-full h-full object-cover" />
@@ -379,7 +379,7 @@ export default function PodcastHomeScreen() {
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-[1.3rem] sm:text-[1.5rem]">Selon votre âge</h2>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {AGE_GROUPS.map((a) => (
             <button key={a.id} onClick={() => navigate('/podcast/decouvrir')} className="relative rounded-2xl overflow-hidden h-28 text-left text-white">
               <ImageWithFallback src={a.img} alt={a.label} className="absolute inset-0 w-full h-full object-cover" />

@@ -137,7 +137,7 @@ export default function ScarificationScreen({ onStart }: Props) {
         <div className="max-w-6xl mx-auto px-5 pt-10 pb-12 sm:pt-16 sm:pb-20">
           <div className="grid lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7">
-              <motion.h1 {...fadeUp} className="mt-4 text-[2rem] sm:text-5xl lg:text-6xl tracking-tight leading-[1.05]">
+              <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="mt-4 text-[2rem] sm:text-5xl lg:text-6xl tracking-tight leading-[1.05]">
                 <span className="bg-gradient-to-r from-orange-600 via-amber-500 to-red-500 bg-clip-text text-transparent">Scarification, Tattoo-thérapie</span><br />
                 <span className="italic font-serif text-amber-700">& médecine</span> traditionnelle.
               </motion.h1>

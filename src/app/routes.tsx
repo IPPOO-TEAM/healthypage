@@ -1,4 +1,5 @@
 import { createBrowserRouter, Navigate, Outlet, useLocation, useNavigate, useParams, useRouteError, RouterProvider } from 'react-router';
+import { ZmWatermarks, WM } from './components/zm/ZmChrome';
 import { ComponentType, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import Layout from './components/Layout';
@@ -773,7 +774,8 @@ function AdminRoute() {
 function AboutRoute() {
   const navigate = useNavigate();
   return (
-    <div className="zm h-screen overflow-y-auto bg-[#f5f1e8]">
+    <div className="zm zm-wm zm-t-foret h-screen overflow-y-auto bg-[#f5f1e8]">
+      <ZmWatermarks icons={WM.sante} color="#3f6b3a" />
       <SafeSuspense fallback={<ScreenFallback />}>
         <AboutScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} />
       </SafeSuspense>
@@ -783,7 +785,8 @@ function AboutRoute() {
 function PrivacyRoute() {
   const navigate = useNavigate();
   return (
-    <div className="zm h-screen overflow-y-auto bg-[#f5f1e8]">
+    <div className="zm zm-wm zm-t-indigo h-screen overflow-y-auto bg-[#f5f1e8]">
+      <ZmWatermarks icons={WM.savoir} color="#2f5a94" />
       <SafeSuspense fallback={<ScreenFallback />}>
         <PrivacyScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} />
       </SafeSuspense>
@@ -793,7 +796,8 @@ function PrivacyRoute() {
 function TermsRoute() {
   const navigate = useNavigate();
   return (
-    <div className="zm h-screen overflow-y-auto bg-[#f5f1e8]">
+    <div className="zm zm-wm zm-t-indigo h-screen overflow-y-auto bg-[#f5f1e8]">
+      <ZmWatermarks icons={WM.savoir} color="#2f5a94" />
       <SafeSuspense fallback={<ScreenFallback />}>
         <TermsScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} />
       </SafeSuspense>
@@ -803,7 +807,8 @@ function TermsRoute() {
 function SpecialitesRoute() {
   const navigate = useNavigate();
   return (
-    <div className="zm h-screen overflow-y-auto bg-[#f5f1e8]">
+    <div className="zm zm-wm zm-t-eucalyptus h-screen overflow-y-auto bg-[#f5f1e8]">
+      <ZmWatermarks icons={WM.sante} color="#2f6b5a" />
       <SafeSuspense fallback={<ScreenFallback />}>
         <SpecialitesScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} />
       </SafeSuspense>
@@ -813,7 +818,8 @@ function SpecialitesRoute() {
 function KitGrossesseRoute() {
   const navigate = useNavigate();
   return (
-    <div className="zm h-screen overflow-y-auto bg-[#f5f1e8]">
+    <div className="zm zm-wm zm-t-bissap h-screen overflow-y-auto bg-[#f5f1e8]">
+      <ZmWatermarks icons={WM.maternite} color="#8a2335" />
       <SafeSuspense fallback={<ScreenFallback />}>
         <KitGrossesseScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} onStart={() => navigate('/')} />
       </SafeSuspense>
@@ -823,7 +829,8 @@ function KitGrossesseRoute() {
 function CarnetSantePresentationRoute() {
   const navigate = useNavigate();
   return (
-    <div className="zm h-screen overflow-y-auto bg-[#f5f1e8]">
+    <div className="zm zm-wm zm-t-eucalyptus h-screen overflow-y-auto bg-[#f5f1e8]">
+      <ZmWatermarks icons={WM.sante} color="#2f6b5a" />
       <SafeSuspense fallback={<ScreenFallback />}>
         <CarnetSantePresentationScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} onStart={() => navigate('/')} />
       </SafeSuspense>
@@ -833,7 +840,8 @@ function CarnetSantePresentationRoute() {
 function PodcastSanteRoute() {
   const navigate = useNavigate();
   return (
-    <div className="zm h-screen overflow-y-auto bg-[#f5f1e8]">
+    <div className="zm zm-wm zm-t-bissap h-screen overflow-y-auto bg-[#f5f1e8]">
+      <ZmWatermarks icons={WM.podcast} color="#8a2335" />
       <SafeSuspense fallback={<ScreenFallback />}>
         <PodcastSanteScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} onStart={() => navigate('/')} />
       </SafeSuspense>
@@ -843,7 +851,8 @@ function PodcastSanteRoute() {
 function ScarificationRoute() {
   const navigate = useNavigate();
   return (
-    <div className="zm h-screen overflow-y-auto bg-[#f5f1e8]">
+    <div className="zm zm-wm zm-t-argile h-screen overflow-y-auto bg-[#f5f1e8]">
+      <ZmWatermarks icons={WM.tradition} color="#8a4a2b" />
       <SafeSuspense fallback={<ScreenFallback />}>
         <ScarificationScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} onStart={() => navigate('/')} />
       </SafeSuspense>
@@ -853,7 +862,7 @@ function ScarificationRoute() {
 function ZounMinRoute() {
   const navigate = useNavigate();
   return (
-    <div className="zm h-screen overflow-y-auto bg-[#f5f1e8]">
+    <div className="zm zm-ref h-screen overflow-y-auto bg-[#f5f1e8]">
       <SafeSuspense fallback={<ScreenFallback />}>
         <ZounMinScreen onStart={() => navigate('/')} />
       </SafeSuspense>
@@ -863,7 +872,7 @@ function ZounMinRoute() {
 function ZounMinPlantesRoute() {
   const navigate = useNavigate();
   return (
-    <div className="zm h-screen overflow-y-auto bg-[#f5f1e8]">
+    <div className="zm zm-ref h-screen overflow-y-auto bg-[#f5f1e8]">
       <SafeSuspense fallback={<ScreenFallback />}>
         <ZounMinPlantesScreen onStart={() => navigate('/')} />
       </SafeSuspense>
@@ -874,7 +883,7 @@ function ZounMinPlanteRoute() {
   const navigate = useNavigate();
   const { slug = '' } = useParams();
   return (
-    <div className="zm h-screen overflow-y-auto bg-[#f5f1e8]">
+    <div className="zm zm-ref h-screen overflow-y-auto bg-[#f5f1e8]">
       <SafeSuspense fallback={<ScreenFallback />}>
         <ZounMinPlanteScreen slug={slug} onStart={() => navigate('/')} />
       </SafeSuspense>
