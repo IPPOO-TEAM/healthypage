@@ -19,10 +19,11 @@ const U = (id: string, w: number) =>
   `https://images.unsplash.com/${id}?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=${w}`;
 
 const IMG = {
-  // Héro — futures mamans & bébés africains
+  // Héro — futures mamans & bébés africains (4 images = grille paire)
   hero: U('photo-1729174969691-2e72eabb4b36', 1400),
   heroSecondary: U('photo-1741885179909-d5fbda5e9b1d', 900),
   heroThird: U('photo-1649028489371-6e3c36f12ee7', 900),
+  heroFourth: U('photo-1766107349403-673a73ad5cb3', 900),
   // Bandeau & CTA
   babyMother: U('photo-1504888060547-83cbe78ccfe0', 1600),
   finalCta: U('photo-1487546331507-fcf8a5d27ab3', 1200),
@@ -33,10 +34,11 @@ const IMG = {
   cat4: U('photo-1510602955109-0e2f29545fa8', 1080),
   cat5: U('photo-1640563166755-ade9414bbc3c', 1080),
   cat6: U('photo-1737648987004-2f724d30e6b7', 1080),
-  // Galerie tendresse africaine
+  // Galerie tendresse africaine (4 images = grille paire)
   gal1: U('photo-1746766414005-ee349f5f12bf', 900),
   gal2: U('photo-1667422233599-eec3cd543f79', 900),
   gal3: U('photo-1681934518600-537956d6efee', 900),
+  gal4: U('photo-1604156533258-f95f61df71bb', 900),
   // Fonds des sections colorées
   bgConcept: U('flagged/photo-1551457457-699ff7c5d5f5', 1600),
   bgContenu: U('photo-1548101019-ec4610f40906', 1600),
@@ -209,16 +211,17 @@ export default function KitGrossesseScreen({ onStart }: Props) {
             </div>
 
             <div className="lg:col-span-6 order-1 lg:order-2">
-              <div className="columns-2 gap-3 sm:gap-4 [column-fill:_balance]">
-                <div className="mb-3 sm:mb-4 rounded-3xl overflow-hidden shadow-xl break-inside-avoid">
-                  <ImageWithFallback src={IMG.hero} alt="Future maman africaine" className="block w-full h-auto" />
-                </div>
-                <div className="mb-3 sm:mb-4 rounded-3xl overflow-hidden shadow-md break-inside-avoid">
-                  <ImageWithFallback src={IMG.heroSecondary} alt="Grossesse sereine" className="block w-full h-auto" />
-                </div>
-                <div className="mb-3 sm:mb-4 rounded-3xl overflow-hidden shadow-md break-inside-avoid">
-                  <ImageWithFallback src={IMG.heroThird} alt="Bébé africain souriant" className="block w-full h-auto" />
-                </div>
+              <div className="columns-2 gap-2 sm:gap-4 [column-fill:_balance]">
+                {[
+                  { src: IMG.hero, alt: 'Future maman africaine', shadow: 'shadow-xl' },
+                  { src: IMG.heroSecondary, alt: 'Grossesse sereine', shadow: 'shadow-md' },
+                  { src: IMG.heroThird, alt: 'Bébé africain souriant', shadow: 'shadow-md' },
+                  { src: IMG.heroFourth, alt: 'Maman africaine en tenue traditionnelle', shadow: 'shadow-md' },
+                ].map((im) => (
+                  <div key={im.src} className={`mb-2 sm:mb-4 rounded-2xl sm:rounded-3xl overflow-hidden break-inside-avoid ${im.shadow}`}>
+                    <ImageWithFallback src={im.src} alt={im.alt} className="block w-full h-auto" />
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -272,7 +275,7 @@ export default function KitGrossesseScreen({ onStart }: Props) {
           <p className="mt-4 text-slate-600 leading-relaxed">Chaque essentiel, du bain au sommeil, pour la maman comme pour bébé, pensé pour la réalité africaine.</p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-5 sm:gap-6">
+        <div className="grid md:grid-cols-2 gap-3 sm:gap-6">
           {CATEGORIES.map(({ Icon, n, title, items, img }) => (
             <article key={title} className="group bg-white rounded-3xl overflow-hidden border border-emerald-300 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition flex flex-col">
               <div className="relative overflow-hidden">
@@ -300,8 +303,8 @@ export default function KitGrossesseScreen({ onStart }: Props) {
 
       {/* Mini-galerie tendresse africaine — masonry, images en pleine taille */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-12 sm:pb-20">
-        <div className="columns-2 sm:columns-3 gap-2 sm:gap-4 [column-fill:_balance]">
-          {[IMG.gal1, IMG.gal2, IMG.gal3].map((src, i) => (
+        <div className="columns-2 lg:columns-4 gap-2 sm:gap-4 [column-fill:_balance]">
+          {[IMG.gal1, IMG.gal2, IMG.gal3, IMG.gal4].map((src, i) => (
             <div key={i} className="mb-2 sm:mb-4 overflow-hidden rounded-2xl sm:rounded-3xl break-inside-avoid">
               <ImageWithFallback src={src} alt="" className="block w-full h-auto hover:scale-105 transition duration-700" />
             </div>
@@ -320,11 +323,11 @@ export default function KitGrossesseScreen({ onStart }: Props) {
             <p className="mt-4 text-slate-600 leading-relaxed">Du plus essentiel au plus complet, chaque kit est pensé pour une étape ou un besoin précis. Paiement échelonné disponible sur tous les kits.</p>
           </div>
 
-          <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 sm:gap-6 [column-fill:_balance]">
+          <div className="columns-1 sm:columns-2 lg:columns-4 gap-3 sm:gap-6 [column-fill:_balance]">
             {KITS.map((kit) => {
               const t = TONES[kit.tone];
               return (
-                <article key={kit.n} className={`mb-5 sm:mb-6 break-inside-avoid bg-white rounded-3xl overflow-hidden border ${t.ring} shadow-sm hover:shadow-xl transition`}>
+                <article key={kit.n} className={`mb-3 sm:mb-6 break-inside-avoid bg-white rounded-3xl overflow-hidden border ${t.ring} shadow-sm hover:shadow-xl transition`}>
                   <div className="relative">
                     <ImageWithFallback src={kit.img} alt={kit.title} className="block w-full h-auto" />
                     <span className="absolute top-3 left-3 text-[11px] font-mono tracking-wider text-white/90 bg-black/40 backdrop-blur rounded-full px-2.5 py-1">KIT {kit.n}</span>
