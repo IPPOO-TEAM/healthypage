@@ -1,151 +1,128 @@
 import { createBrowserRouter, Navigate, Outlet, useLocation, useNavigate, useParams, RouterProvider } from 'react-router';
-import { ComponentType, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ComponentType, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import Layout from './components/Layout';
+
+// ── Core screens (main tabs — always in bundle) ──────────────────────────────
 import HomeScreen from './screens/HomeScreen';
-import RdvActionScreen from './screens/RdvActionScreen';
 import ProfileScreen from './screens/ProfileScreen';
-import EditProfileScreen from './screens/EditProfileScreen';
 import RdvScreen from './screens/RdvScreen';
 import ExamensScreen from './screens/ExamensScreen';
 import MedicamentsScreen from './screens/MedicamentsScreen';
 import BienEtreScreen from './screens/BienEtreScreen';
-import CenterDetailScreen from './screens/CenterDetailScreen';
-import FavoritesScreen from './screens/FavoritesScreen';
-import MesRessentisScreen from './screens/MesRessentisScreen';
-import MesRdvScreen from './screens/MesRdvScreen';
-import MesPaiementsScreen from './screens/MesPaiementsScreen';
-import NotificationsScreen from './screens/NotificationsScreen';
-import AlertesMedicalesScreen from './screens/AlertesMedicalesScreen';
-import ChatMedicalScreen from './screens/ChatMedicalScreen';
-import TeleconsultationScreen from './screens/TeleconsultationScreen';
-import CarnetSanteScreen from './screens/CarnetSanteScreen';
-import CoffreFortScreen from './screens/CoffreFortScreen';
-import RappelsVaccinScreen from './screens/RappelsVaccinScreen';
-import ProfilSanteScreen from './screens/ProfilSanteScreen';
-import ProfilSanteSectionScreen from './screens/ProfilSanteSectionScreen';
-import ParametresScreen from './screens/ParametresScreen';
-import ConseilsPersonnalisesScreen from './screens/ConseilsPersonnalisesScreen';
-import HistoriqueSoinsScreen from './screens/HistoriqueSoinsScreen';
-import NutritionScreen from './screens/bienetre/NutritionScreen';
-import SommeilScreen from './screens/bienetre/SommeilScreen';
-import ActivitePhysiqueScreen from './screens/bienetre/ActivitePhysiqueScreen';
-import GestionStressScreen from './screens/bienetre/GestionStressScreen';
-import ExercicesRespirationScreen from './screens/bienetre/ExercicesRespirationScreen';
-import YogaScreen from './screens/bienetre/YogaScreen';
-import PosologieDetailScreen from './screens/ordonnances/PosologieDetailScreen';
-import TraitementsEnCoursScreen from './screens/ordonnances/TraitementsEnCoursScreen';
-import RenouvellementOrdonnanceScreen from './screens/ordonnances/RenouvellementOrdonnanceScreen';
-import AssistanceScreen from './screens/AssistanceScreen';
-import AssurancesScreen from './screens/AssurancesScreen';
-import ParrainageScreen from './screens/ParrainageScreen';
-import ChoixSpecialisteScreen from './screens/ChoixSpecialisteScreen';
-import MedecinsScreen from './screens/MedecinsScreen';
-import AnnuaireProsScreen from './screens/AnnuaireProsScreen';
-import ProPublicProfileScreen from './screens/ProPublicProfileScreen';
+
+// ── Startup screens (needed before auth) ─────────────────────────────────────
 import RoleSelectScreen, { Role } from './screens/RoleSelectScreen';
 import SplashGridScreen from './screens/SplashGridScreen';
-import LoginProScreen from './screens/pro/LoginProScreen';
-import DashboardProScreen from './screens/pro/DashboardProScreen';
-import DossierPatientScreen from './screens/pro/DossierPatientScreen';
-import ProLayout, { ProTab } from './screens/pro/ProLayout';
-import AgendaProScreen from './screens/pro/AgendaProScreen';
-import PatientsProScreen from './screens/pro/PatientsProScreen';
-import MessagerieProScreen from './screens/pro/MessagerieProScreen';
-import ProfilProScreen from './screens/pro/ProfilProScreen';
-import AdminBackoffice from './screens/admin/AdminBackoffice';
-import AdminLoginScreen from './screens/admin/AdminLoginScreen';
-import MaCarteScreen from './screens/MaCarteScreen';
-import CentersMapScreen from './screens/CentersMapScreen';
-import RateCenterScreen from './screens/RateCenterScreen';
-import PharmacopeeScreen from './screens/PharmacopeeScreen';
-import TriageScreen from './screens/TriageScreen';
-import CarsHelfyScreen from './screens/CarsHelfyScreen';
-import HotelBienEtreScreen from './screens/HotelBienEtreScreen';
-import PedoSuiviScreen from './screens/PedoSuiviScreen';
-import DiasporaScreen from './screens/DiasporaScreen';
-import EntrepriseScreen from './screens/EntrepriseScreen';
-import CarnetFemmesScreen from './screens/CarnetFemmesScreen';
-import LaboratoireScreen from './screens/LaboratoireScreen';
-import MetaphysiqueScreen from './screens/MetaphysiqueScreen';
-import FondsScreen from './screens/FondsScreen';
-import PharmacieScreen from './screens/PharmacieScreen';
-import RuralScreen from './screens/RuralScreen';
-import MicroCabineScreen from './screens/MicroCabineScreen';
-import MobiliteSanteScreen from './screens/MobiliteSanteScreen';
-import BoxAlimentairesScreen from './screens/BoxAlimentairesScreen';
-import CarnetFamilialScreen from './screens/CarnetFamilialScreen';
-import BibliothequeScreen from './screens/BibliothequeScreen';
-import CompagnieScreen from './screens/CompagnieScreen';
-import PsychocorporelScreen from './screens/PsychocorporelScreen';
-import GuichetHospitalierScreen from './screens/GuichetHospitalierScreen';
-import CoDiagnosticScreen from './screens/CoDiagnosticScreen';
-import SemaineSanteScreen from './screens/SemaineSanteScreen';
-import CategorieAdherentScreen from './screens/CategorieAdherentScreen';
-import VoyageLoisirsScreen from './screens/VoyageLoisirsScreen';
-import UrgencesScreen from './screens/UrgencesScreen';
-import JeuxScreen from './screens/JeuxScreen';
-import LandingScreen from './screens/LandingScreen';
-import AboutScreen from './screens/AboutScreen';
-import SpecialitesScreen from './screens/SpecialitesScreen';
-import KitGrossesseScreen from './screens/KitGrossesseScreen';
-import ScarificationScreen from './screens/ScarificationScreen';
-import VoyagePublicScreen from './screens/VoyagePublicScreen';
-import VoyageShell from './voyage/VoyageShell';
-import VoyageExplorerScreen from './voyage/screens/ExplorerScreen';
-import VoyageCarteScreen from './voyage/screens/CarteScreen';
-import VoyageFavorisScreen from './voyage/screens/FavorisScreen';
-import VoyageAvantagesScreen from './voyage/screens/AvantagesScreen';
-import VoyageProfilScreen from './voyage/screens/ProfilScreen';
-import VoyageLieuDetailScreen from './voyage/screens/LieuDetailScreen';
-import VoyageRechercheScreen from './voyage/screens/RechercheScreen';
-import VoyageCollectionScreen from './voyage/screens/CollectionScreen';
-import VoyageInspirationsScreen from './voyage/screens/InspirationsScreen';
-import VoyageExperiencesScreen from './voyage/screens/ExperiencesScreen';
-import VoyageGuidesScreen from './voyage/screens/GuidesScreen';
-import VoyageGuideDetailScreen from './voyage/screens/GuideDetailScreen';
-import VoyageEvenementsScreen from './voyage/screens/EvenementsScreen';
-import VoyageCommunauteScreen from './voyage/screens/CommunauteScreen';
-import VoyageConciergerieScreen from './voyage/screens/ConciergerieScreen';
-import VoyageReservationScreen from './voyage/screens/ReservationScreen';
-import VoyageMesVoyagesScreen from './voyage/screens/MesVoyagesScreen';
-import VoyageAvisScreen from './voyage/screens/AvisScreen';
-import VoyageMessagesScreen from './voyage/screens/MessagesScreen';
-import SejourDetailScreen from './screens/SejourDetailScreen';
-import UrgencesPublicScreen from './screens/UrgencesPublicScreen';
-import AssistanceJuridiquePublicScreen from './screens/AssistanceJuridiquePublicScreen';
-import LegalShell from './legal/LegalShell';
-import LegalAccueilScreen from './legal/screens/AccueilScreen';
-import LegalDomainesScreen from './legal/screens/DomainesScreen';
-import LegalDossiersScreen from './legal/screens/DossiersScreen';
-import LegalProfilScreen from './legal/screens/ProfilScreen';
-import LegalDomainDetailScreen from './legal/screens/DomainDetailScreen';
-import LegalCentreDetailScreen from './legal/screens/CentreDetailScreen';
-import JeuxPublicScreen from './screens/JeuxPublicScreen';
-import HappyShell from './happy/HappyShell';
-import HappyAccueilScreen from './happy/screens/AccueilScreen';
-import HappyCatalogueScreen from './happy/screens/CatalogueScreen';
-import HappyRecompensesScreen from './happy/screens/RecompensesScreen';
-import HappyProfilScreen from './happy/screens/ProfilScreen';
-import HappyGameDetailScreen from './happy/screens/GameDetailScreen';
-import CarnetSantePresentationScreen from './screens/CarnetSantePresentationScreen';
-import PodcastSanteScreen from './screens/PodcastSanteScreen';
-import PodcastShell from './podcast/PodcastShell';
-import PodcastHomeScreen from './podcast/screens/PodcastHomeScreen';
-import PodcastForYouScreen from './podcast/screens/PodcastForYouScreen';
-import PodcastDiscoverScreen from './podcast/screens/PodcastDiscoverScreen';
-import PodcastSearchScreen from './podcast/screens/PodcastSearchScreen';
-import PodcastLibraryScreen from './podcast/screens/PodcastLibraryScreen';
-import PodcastProfileScreen from './podcast/screens/PodcastProfileScreen';
-import LiveShell from './live/LiveShell';
-import LiveHomeScreen from './live/screens/LiveHomeScreen';
-import LiveRadioScreen from './live/screens/LiveRadioScreen';
-import LiveTVScreen from './live/screens/LiveTVScreen';
-import LiveScheduleScreen from './live/screens/LiveScheduleScreen';
-import LiveFavoritesScreen from './live/screens/LiveFavoritesScreen';
 import { useUniversalAuth, UniversalAuthScreen, completeAuthSession } from './auth/UniversalAuth';
 import { ensureDemoSeed, getCurrentAccount, logoutAccount } from './components/accounts';
 import { api } from './components/api';
+
+// ── Pro layout shell (kept static — used on every pro route) ─────────────────
+import ProLayout, { ProTab } from './screens/pro/ProLayout';
+
+// ── Lazy screen fallback ──────────────────────────────────────────────────────
+function ScreenFallback() {
+  return (
+    <div className="flex items-center justify-center min-h-[40vh]">
+      <div className="w-7 h-7 border-2 border-teal-500 border-t-transparent rounded-full animate-spin" />
+    </div>
+  );
+}
+
+// ── Secondary patient screens (lazy) ─────────────────────────────────────────
+const FavoritesScreen             = lazy(() => import('./screens/FavoritesScreen'));
+const CenterDetailScreen          = lazy(() => import('./screens/CenterDetailScreen'));
+const CentersMapScreen            = lazy(() => import('./screens/CentersMapScreen'));
+const RateCenterScreen            = lazy(() => import('./screens/RateCenterScreen'));
+const MesRessentisScreen          = lazy(() => import('./screens/MesRessentisScreen'));
+const MesRdvScreen                = lazy(() => import('./screens/MesRdvScreen'));
+const MesPaiementsScreen          = lazy(() => import('./screens/MesPaiementsScreen'));
+const NotificationsScreen         = lazy(() => import('./screens/NotificationsScreen'));
+const AlertesMedicalesScreen      = lazy(() => import('./screens/AlertesMedicalesScreen'));
+const ChatMedicalScreen           = lazy(() => import('./screens/ChatMedicalScreen'));
+const TeleconsultationScreen      = lazy(() => import('./screens/TeleconsultationScreen'));
+const CarnetSanteScreen           = lazy(() => import('./screens/CarnetSanteScreen'));
+const CoffreFortScreen            = lazy(() => import('./screens/CoffreFortScreen'));
+const RappelsVaccinScreen         = lazy(() => import('./screens/RappelsVaccinScreen'));
+const ProfilSanteScreen           = lazy(() => import('./screens/ProfilSanteScreen'));
+const ProfilSanteSectionScreen    = lazy(() => import('./screens/ProfilSanteSectionScreen'));
+const ParametresScreen            = lazy(() => import('./screens/ParametresScreen'));
+const EditProfileScreen           = lazy(() => import('./screens/EditProfileScreen'));
+const ConseilsPersonnalisesScreen = lazy(() => import('./screens/ConseilsPersonnalisesScreen'));
+const HistoriqueSoinsScreen       = lazy(() => import('./screens/HistoriqueSoinsScreen'));
+const NutritionScreen             = lazy(() => import('./screens/bienetre/NutritionScreen'));
+const SommeilScreen               = lazy(() => import('./screens/bienetre/SommeilScreen'));
+const ActivitePhysiqueScreen      = lazy(() => import('./screens/bienetre/ActivitePhysiqueScreen'));
+const GestionStressScreen         = lazy(() => import('./screens/bienetre/GestionStressScreen'));
+const ExercicesRespirationScreen  = lazy(() => import('./screens/bienetre/ExercicesRespirationScreen'));
+const YogaScreen                  = lazy(() => import('./screens/bienetre/YogaScreen'));
+const PosologieDetailScreen       = lazy(() => import('./screens/ordonnances/PosologieDetailScreen'));
+const TraitementsEnCoursScreen    = lazy(() => import('./screens/ordonnances/TraitementsEnCoursScreen'));
+const RenouvellementOrdonnanceScreen = lazy(() => import('./screens/ordonnances/RenouvellementOrdonnanceScreen'));
+const AssistanceScreen            = lazy(() => import('./screens/AssistanceScreen'));
+const AssurancesScreen            = lazy(() => import('./screens/AssurancesScreen'));
+const ParrainageScreen            = lazy(() => import('./screens/ParrainageScreen'));
+const ChoixSpecialisteScreen      = lazy(() => import('./screens/ChoixSpecialisteScreen'));
+const MedecinsScreen              = lazy(() => import('./screens/MedecinsScreen'));
+const AnnuaireProsScreen          = lazy(() => import('./screens/AnnuaireProsScreen'));
+const ProPublicProfileScreen      = lazy(() => import('./screens/ProPublicProfileScreen'));
+const PharmacopeeScreen           = lazy(() => import('./screens/PharmacopeeScreen'));
+const TriageScreen                = lazy(() => import('./screens/TriageScreen'));
+const CarsHelfyScreen             = lazy(() => import('./screens/CarsHelfyScreen'));
+const HotelBienEtreScreen         = lazy(() => import('./screens/HotelBienEtreScreen'));
+const PedoSuiviScreen             = lazy(() => import('./screens/PedoSuiviScreen'));
+const DiasporaScreen              = lazy(() => import('./screens/DiasporaScreen'));
+const EntrepriseScreen            = lazy(() => import('./screens/EntrepriseScreen'));
+const CarnetFemmesScreen          = lazy(() => import('./screens/CarnetFemmesScreen'));
+const LaboratoireScreen           = lazy(() => import('./screens/LaboratoireScreen'));
+const MetaphysiqueScreen          = lazy(() => import('./screens/MetaphysiqueScreen'));
+const FondsScreen                 = lazy(() => import('./screens/FondsScreen'));
+const PharmacieScreen             = lazy(() => import('./screens/PharmacieScreen'));
+const RuralScreen                 = lazy(() => import('./screens/RuralScreen'));
+const MicroCabineScreen           = lazy(() => import('./screens/MicroCabineScreen'));
+const MobiliteSanteScreen         = lazy(() => import('./screens/MobiliteSanteScreen'));
+const BoxAlimentairesScreen       = lazy(() => import('./screens/BoxAlimentairesScreen'));
+const CarnetFamilialScreen        = lazy(() => import('./screens/CarnetFamilialScreen'));
+const BibliothequeScreen          = lazy(() => import('./screens/BibliothequeScreen'));
+const CompagnieScreen             = lazy(() => import('./screens/CompagnieScreen'));
+const PsychocorporelScreen        = lazy(() => import('./screens/PsychocorporelScreen'));
+const GuichetHospitalierScreen    = lazy(() => import('./screens/GuichetHospitalierScreen'));
+const CoDiagnosticScreen          = lazy(() => import('./screens/CoDiagnosticScreen'));
+const SemaineSanteScreen          = lazy(() => import('./screens/SemaineSanteScreen'));
+const CategorieAdherentScreen     = lazy(() => import('./screens/CategorieAdherentScreen'));
+const VoyageLoisirsScreen         = lazy(() => import('./screens/VoyageLoisirsScreen'));
+const UrgencesScreen              = lazy(() => import('./screens/UrgencesScreen'));
+const JeuxScreen                  = lazy(() => import('./screens/JeuxScreen'));
+const MaCarteScreen               = lazy(() => import('./screens/MaCarteScreen'));
+const RdvActionScreen             = lazy(() => import('./screens/RdvActionScreen'));
+
+// ── Pro screens (lazy) ────────────────────────────────────────────────────────
+const LoginProScreen              = lazy(() => import('./screens/pro/LoginProScreen'));
+const DashboardProScreen          = lazy(() => import('./screens/pro/DashboardProScreen'));
+const DossierPatientScreen        = lazy(() => import('./screens/pro/DossierPatientScreen'));
+const AgendaProScreen             = lazy(() => import('./screens/pro/AgendaProScreen'));
+const PatientsProScreen           = lazy(() => import('./screens/pro/PatientsProScreen'));
+const MessagerieProScreen         = lazy(() => import('./screens/pro/MessagerieProScreen'));
+const ProfilProScreen             = lazy(() => import('./screens/pro/ProfilProScreen'));
+
+// ── Admin screens (lazy) ──────────────────────────────────────────────────────
+const AdminBackoffice             = lazy(() => import('./screens/admin/AdminBackoffice'));
+const AdminLoginScreen            = lazy(() => import('./screens/admin/AdminLoginScreen'));
+
+// ── Public pages (lazy) ───────────────────────────────────────────────────────
+const LandingScreen                       = lazy(() => import('./screens/LandingScreen'));
+const AboutScreen                         = lazy(() => import('./screens/AboutScreen'));
+const SpecialitesScreen                   = lazy(() => import('./screens/SpecialitesScreen'));
+const KitGrossesseScreen                  = lazy(() => import('./screens/KitGrossesseScreen'));
+const ScarificationScreen                 = lazy(() => import('./screens/ScarificationScreen'));
+const CarnetSantePresentationScreen       = lazy(() => import('./screens/CarnetSantePresentationScreen'));
+const PodcastSanteScreen                  = lazy(() => import('./screens/PodcastSanteScreen'));
+const VoyagePublicScreen                  = lazy(() => import('./screens/VoyagePublicScreen'));
+const UrgencesPublicScreen                = lazy(() => import('./screens/UrgencesPublicScreen'));
+const AssistanceJuridiquePublicScreen     = lazy(() => import('./screens/AssistanceJuridiquePublicScreen'));
+const JeuxPublicScreen                    = lazy(() => import('./screens/JeuxPublicScreen'));
+const SejourDetailScreen                  = lazy(() => import('./screens/SejourDetailScreen'));
 
 // ---------- Storage helpers ----------
 const ls = {
@@ -253,10 +230,14 @@ function RootIndex() {
 
   if (typeof window !== 'undefined' && window.location.search.includes('admin')) {
     try { window.localStorage.removeItem('healthy-page:role'); } catch {}
-    return <AdminLoginScreen
-      onLogin={() => { window.location.href = '/admin'; }}
-      onBack={() => { window.location.href = '/'; }}
-    />;
+    return (
+      <Suspense fallback={<ScreenFallback />}>
+        <AdminLoginScreen
+          onLogin={() => { window.location.href = '/admin'; }}
+          onBack={() => { window.location.href = '/'; }}
+        />
+      </Suspense>
+    );
   }
   if (role) return <Navigate to={roleHome(role)} replace />;
 
@@ -268,11 +249,9 @@ function RootIndex() {
       if (r === 'admin') { window.location.href = '/?admin=1'; return; }
       if (r === 'pro') { window.location.href = '/pro/login'; return; }
       setPickedRole(r);
-      // Sélection profil → directement à l'inscription/connexion (pas de landing).
       open({ from: 'Sélection profil' });
     }} />;
   }
-  // Filet de sécurité : si l'auth ne s'ouvre pas, on tente à nouveau.
   return <RoleSelectScreen onSelect={(r) => {
     if (r === 'admin') { window.location.href = '/?admin=1'; return; }
     if (r === 'pro') { window.location.href = '/pro/login'; return; }
@@ -294,9 +273,6 @@ function PatientShell() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Self-heal : un compte créé localement (acc_xxx) peut ne pas encore exister
-  // côté backend si l'auth s'est terminée avant la sync. On crée le patient
-  // backend et on met à jour patientId pour éviter les 404 sur /patients/acc_xxx.
   useEffect(() => {
     const pid = ls.get('healthy-page:patientId');
     if (!pid || !pid.startsWith('acc_')) return;
@@ -309,6 +285,7 @@ function PatientShell() {
       } catch {}
     })();
   }, []);
+
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     const saved = ls.get('healthy-page:theme');
     if (saved === 'dark') return true;
@@ -322,7 +299,6 @@ function PatientShell() {
     ls.set('healthy-page:theme', darkMode ? 'dark' : 'light');
   }, [darkMode]);
 
-  // scroll memory per route, hooks must run before any early return
   const scrollMem = useRef<Record<string, number>>({});
   const prevKey = useRef<string>(location.pathname);
   useLayoutEffect(() => {
@@ -338,8 +314,6 @@ function PatientShell() {
 
   if (!role) return <Navigate to="/" replace />;
   if (role !== 'patient') return <Navigate to={roleHome(role as Role)} replace />;
-  // L'inscription est désormais minimaliste : on accède directement au tableau de bord
-  // et on complète le profil depuis l'app si besoin.
   if (!onboarded) ls.set('healthy-page:onboarded', 'true');
 
   const segment = location.pathname.split('/')[2] || 'home';
@@ -378,7 +352,11 @@ function ProfileRoute() {
 }
 function FavoritesRoute() {
   const navigate = useNavigate();
-  return <FavoritesScreen onBack={() => navigate('/patient/profile')} onSelectCenter={(id) => navigate(`/patient/center/${id}`)} />;
+  return (
+    <Suspense fallback={<ScreenFallback />}>
+      <FavoritesScreen onBack={() => navigate('/patient/profile')} onSelectCenter={(id) => navigate(`/patient/center/${id}`)} />
+    </Suspense>
+  );
 }
 function RdvRoute() {
   const nav = usePatientNavigate();
@@ -397,96 +375,125 @@ function BienEtreRoute() {
 function CenterRoute() {
   const { id } = useParams();
   const navigate = useNavigate();
-  return <CenterDetailScreen centerId={Number(id)} onBack={() => navigate(-1)} onRate={() => navigate(`/patient/center/${id}/rate`)} />;
+  return (
+    <Suspense fallback={<ScreenFallback />}>
+      <CenterDetailScreen centerId={Number(id)} onBack={() => navigate(-1)} onRate={() => navigate(`/patient/center/${id}/rate`)} />
+    </Suspense>
+  );
 }
 function CentersMapRoute() {
   const navigate = useNavigate();
-  return <CentersMapScreen onBack={() => navigate(-1)} onSelectCenter={(id) => navigate(`/patient/center/${id}`)} />;
+  return (
+    <Suspense fallback={<ScreenFallback />}>
+      <CentersMapScreen onBack={() => navigate(-1)} onSelectCenter={(id) => navigate(`/patient/center/${id}`)} />
+    </Suspense>
+  );
 }
 function RateCenterRoute() {
   const { id } = useParams();
   const navigate = useNavigate();
-  return <RateCenterScreen centerId={Number(id)} onBack={() => navigate(-1)} />;
+  return (
+    <Suspense fallback={<ScreenFallback />}>
+      <RateCenterScreen centerId={Number(id)} onBack={() => navigate(-1)} />
+    </Suspense>
+  );
 }
 
-function withBack<P extends { onBack: () => void }>(Comp: ComponentType<P>, extra?: (nav: ReturnType<typeof usePatientNavigate>) => Partial<P>) {
+// withBack wraps lazy components — Suspense included
+function withBack<P extends { onBack: () => void }>(
+  Comp: ComponentType<P>,
+  extra?: (nav: ReturnType<typeof usePatientNavigate>) => Partial<P>
+) {
   return function Wrapped() {
     const navigate = useNavigate();
     const nav = usePatientNavigate();
     const props = { onBack: () => navigate(-1), ...(extra ? extra(nav) : {}) } as P;
-    return <Comp {...props} />;
+    return (
+      <Suspense fallback={<ScreenFallback />}>
+        <Comp {...props} />
+      </Suspense>
+    );
   };
 }
 
-const RessentisRoute = withBack(MesRessentisScreen, (nav) => ({ onNavigate: nav }) as any);
-const MesRdvRoute = withBack(MesRdvScreen, (nav) => ({ onNavigate: nav }) as any);
-const MesPaiementsRoute = withBack(MesPaiementsScreen);
-const NotificationsRoute = withBack(NotificationsScreen);
-const AlertesRoute = withBack(AlertesMedicalesScreen, (nav) => ({ onNavigate: nav }) as any);
-const ChatRoute = withBack(ChatMedicalScreen, (nav) => ({ onNavigate: nav }) as any);
+const RessentisRoute        = withBack(MesRessentisScreen, (nav) => ({ onNavigate: nav }) as any);
+const MesRdvRoute           = withBack(MesRdvScreen, (nav) => ({ onNavigate: nav }) as any);
+const MesPaiementsRoute     = withBack(MesPaiementsScreen);
+const NotificationsRoute    = withBack(NotificationsScreen);
+const AlertesRoute          = withBack(AlertesMedicalesScreen, (nav) => ({ onNavigate: nav }) as any);
+const ChatRoute             = withBack(ChatMedicalScreen, (nav) => ({ onNavigate: nav }) as any);
 const TeleconsultationRoute = withBack(TeleconsultationScreen, (nav) => ({ onNavigate: nav }) as any);
-const CarnetRoute = withBack(CarnetSanteScreen);
-const CoffreFortRoute = withBack(CoffreFortScreen);
-const RappelsVaccinRoute = withBack(RappelsVaccinScreen);
-const ProfilSanteRoute = withBack(ProfilSanteScreen);
+const CarnetRoute           = withBack(CarnetSanteScreen);
+const CoffreFortRoute       = withBack(CoffreFortScreen);
+const RappelsVaccinRoute    = withBack(RappelsVaccinScreen);
+const ProfilSanteRoute      = withBack(ProfilSanteScreen);
 const ProfilSanteSectionRoute = withBack(ProfilSanteSectionScreen);
-const ParametresRoute = withBack(ParametresScreen);
-const EditProfileRoute = withBack(EditProfileScreen);
-const ConseilsRoute = withBack(ConseilsPersonnalisesScreen, (nav) => ({ onNavigate: nav }) as any);
-const HistoriqueRoute = withBack(HistoriqueSoinsScreen);
-const NutritionRoute = withBack(NutritionScreen);
-const SommeilRoute = withBack(SommeilScreen);
-const ActiviteRoute = withBack(ActivitePhysiqueScreen);
-const StressRoute = withBack(GestionStressScreen, (nav) => ({ onNavigate: nav }) as any);
-const RespirationRoute = withBack(ExercicesRespirationScreen);
-const YogaRoute = withBack(YogaScreen);
-const PosologieRoute = withBack(PosologieDetailScreen);
-const TraitementsRoute = withBack(TraitementsEnCoursScreen, (nav) => ({ onNavigate: nav }) as any);
-const RenouvellementRoute = withBack(RenouvellementOrdonnanceScreen);
-const AssistanceRoute = withBack(AssistanceScreen);
-const AssurancesRoute = withBack(AssurancesScreen);
-const ParrainageRoute = withBack(ParrainageScreen);
-const PharmacopeeRoute = withBack(PharmacopeeScreen);
-const TriageRoute = withBack(TriageScreen);
-const CarsHelfyRoute = withBack(CarsHelfyScreen);
-const HotelRoute = withBack(HotelBienEtreScreen);
-const PedoRoute = withBack(PedoSuiviScreen);
-const DiasporaRoute = withBack(DiasporaScreen);
-const EntrepriseRoute = withBack(EntrepriseScreen);
-const FemmesRoute = withBack(CarnetFemmesScreen);
-const LaboratoireRoute = withBack(LaboratoireScreen);
-const MetaphysiqueRoute = withBack(MetaphysiqueScreen);
-const FondsRoute = withBack(FondsScreen);
-const PharmacieRoute = withBack(PharmacieScreen);
-const RuralRoute = withBack(RuralScreen);
-const MicroCabineRoute = withBack(MicroCabineScreen);
-const MobiliteRoute = withBack(MobiliteSanteScreen);
-const BoxRoute = withBack(BoxAlimentairesScreen);
-const FamilleRoute = withBack(CarnetFamilialScreen);
-const BibliothequeRoute = withBack(BibliothequeScreen);
-const CompagnieRoute = withBack(CompagnieScreen);
-const PsychocorporelRoute = withBack(PsychocorporelScreen);
-const GuichetRoute = withBack(GuichetHospitalierScreen);
-const CoDiagRoute = withBack(CoDiagnosticScreen);
-const SasRoute = withBack(SemaineSanteScreen);
-const CategorieRoute = withBack(CategorieAdherentScreen);
-const VoyageRoute = withBack(VoyageLoisirsScreen);
-const UrgencesRoute = withBack(UrgencesScreen);
-const JeuxRoute = withBack(JeuxScreen);
+const ParametresRoute       = withBack(ParametresScreen);
+const EditProfileRoute      = withBack(EditProfileScreen);
+const ConseilsRoute         = withBack(ConseilsPersonnalisesScreen, (nav) => ({ onNavigate: nav }) as any);
+const HistoriqueRoute       = withBack(HistoriqueSoinsScreen);
+const NutritionRoute        = withBack(NutritionScreen);
+const SommeilRoute          = withBack(SommeilScreen);
+const ActiviteRoute         = withBack(ActivitePhysiqueScreen);
+const StressRoute           = withBack(GestionStressScreen, (nav) => ({ onNavigate: nav }) as any);
+const RespirationRoute      = withBack(ExercicesRespirationScreen);
+const YogaRoute             = withBack(YogaScreen);
+const PosologieRoute        = withBack(PosologieDetailScreen);
+const TraitementsRoute      = withBack(TraitementsEnCoursScreen, (nav) => ({ onNavigate: nav }) as any);
+const RenouvellementRoute   = withBack(RenouvellementOrdonnanceScreen);
+const AssistanceRoute       = withBack(AssistanceScreen);
+const AssurancesRoute       = withBack(AssurancesScreen);
+const ParrainageRoute       = withBack(ParrainageScreen);
+const PharmacopeeRoute      = withBack(PharmacopeeScreen);
+const TriageRoute           = withBack(TriageScreen);
+const CarsHelfyRoute        = withBack(CarsHelfyScreen);
+const HotelRoute            = withBack(HotelBienEtreScreen);
+const PedoRoute             = withBack(PedoSuiviScreen);
+const DiasporaRoute         = withBack(DiasporaScreen);
+const EntrepriseRoute       = withBack(EntrepriseScreen);
+const FemmesRoute           = withBack(CarnetFemmesScreen);
+const LaboratoireRoute      = withBack(LaboratoireScreen);
+const MetaphysiqueRoute     = withBack(MetaphysiqueScreen);
+const FondsRoute            = withBack(FondsScreen);
+const PharmacieRoute        = withBack(PharmacieScreen);
+const RuralRoute            = withBack(RuralScreen);
+const MicroCabineRoute      = withBack(MicroCabineScreen);
+const MobiliteRoute         = withBack(MobiliteSanteScreen);
+const BoxRoute              = withBack(BoxAlimentairesScreen);
+const FamilleRoute          = withBack(CarnetFamilialScreen);
+const BibliothequeRoute     = withBack(BibliothequeScreen);
+const CompagnieRoute        = withBack(CompagnieScreen);
+const PsychocorporelRoute   = withBack(PsychocorporelScreen);
+const GuichetRoute          = withBack(GuichetHospitalierScreen);
+const CoDiagRoute           = withBack(CoDiagnosticScreen);
+const SasRoute              = withBack(SemaineSanteScreen);
+const CategorieRoute        = withBack(CategorieAdherentScreen);
+const VoyageRoute           = withBack(VoyageLoisirsScreen);
+const UrgencesRoute         = withBack(UrgencesScreen);
+const JeuxRoute             = withBack(JeuxScreen);
+
 function SpecialistesRoute() {
   const navigate = useNavigate();
-  return <ChoixSpecialisteScreen onBack={() => navigate(-1)} onSelect={(s) => navigate(`/patient/medecins?specialty=${encodeURIComponent(s)}`)} />;
+  return (
+    <Suspense fallback={<ScreenFallback />}>
+      <ChoixSpecialisteScreen onBack={() => navigate(-1)} onSelect={(s) => navigate(`/patient/medecins?specialty=${encodeURIComponent(s)}`)} />
+    </Suspense>
+  );
 }
 
 function AnnuaireProsRoute() {
   const navigate = useNavigate();
   const params = new URLSearchParams(useLocation().search);
   const initialSpecialty = params.get('specialty') ?? '';
-  return <AnnuaireProsScreen
-    onBack={() => navigate(-1)}
-    onSelectPro={(id) => navigate(`/patient/pro/${id}`)}
-    initialSpecialty={initialSpecialty}
-  />;
+  return (
+    <Suspense fallback={<ScreenFallback />}>
+      <AnnuaireProsScreen
+        onBack={() => navigate(-1)}
+        onSelectPro={(id) => navigate(`/patient/pro/${id}`)}
+        initialSpecialty={initialSpecialty}
+      />
+    </Suspense>
+  );
 }
 
 function ProPublicProfileRoute() {
@@ -501,18 +508,22 @@ function ProPublicProfileRoute() {
       if (name) setPatientName(name);
     }).catch(() => {});
   }, []);
-  return <ProPublicProfileScreen
-    proId={id!}
-    onBack={() => navigate(-1)}
-    patientName={patientName}
-  />;
+  return (
+    <Suspense fallback={<ScreenFallback />}>
+      <ProPublicProfileScreen proId={id!} onBack={() => navigate(-1)} patientName={patientName} />
+    </Suspense>
+  );
 }
 
 function MedecinsRoute() {
   const navigate = useNavigate();
   const params = new URLSearchParams(useLocation().search);
   const initialQuery = params.get('specialty') ?? '';
-  return <MedecinsScreen onBack={() => navigate(-1)} onBook={() => navigate('/patient/mesrdv')} initialQuery={initialQuery} />;
+  return (
+    <Suspense fallback={<ScreenFallback />}>
+      <MedecinsScreen onBack={() => navigate(-1)} onBook={() => navigate('/patient/mesrdv')} initialQuery={initialQuery} />
+    </Suspense>
+  );
 }
 
 function MaCarteRoute() {
@@ -542,8 +553,12 @@ function MaCarteRoute() {
       .catch((e) => setError(e?.message ?? 'Erreur chargement'));
   }, []);
   if (error) return <div className="p-6 text-red-700">{error}</div>;
-  if (!subject) return <div className="p-6 text-gray-500">Chargement de votre carte…</div>;
-  return <MaCarteScreen subject={subject} onBack={() => navigate(-1)} />;
+  if (!subject) return <ScreenFallback />;
+  return (
+    <Suspense fallback={<ScreenFallback />}>
+      <MaCarteScreen subject={subject} onBack={() => navigate(-1)} />
+    </Suspense>
+  );
 }
 
 // ---------- Pro shell ----------
@@ -605,46 +620,66 @@ function ProLoginRoute() {
   const navigate = useNavigate();
   return (
     <div className="h-full overflow-y-auto bg-gradient-to-b from-slate-50 via-blue-50/30 to-indigo-50/30">
-      <LoginProScreen
-        onBack={() => resetRoleAndGoHome(navigate)}
-        onComplete={(id) => { ls.set('healthy-page:proId', id); ls.set('healthy-page:proOwnerId', id); window.location.href = '/pro/home'; }}
-      />
+      <Suspense fallback={<ScreenFallback />}>
+        <LoginProScreen
+          onBack={() => resetRoleAndGoHome(navigate)}
+          onComplete={(id) => { ls.set('healthy-page:proId', id); ls.set('healthy-page:proOwnerId', id); window.location.href = '/pro/home'; }}
+        />
+      </Suspense>
     </div>
   );
 }
 function ProHomeRoute() {
   const proId = ls.get('healthy-page:proId') as string;
   const navigate = useNavigate();
-  return <DashboardProScreen
-    proId={proId}
-    onLogout={() => resetRoleAndGoHome(navigate)}
-    onOpenPatient={(id) => navigate(`/pro/patient/${id}`)}
-  />;
+  return (
+    <Suspense fallback={<ScreenFallback />}>
+      <DashboardProScreen proId={proId} onLogout={() => resetRoleAndGoHome(navigate)} onOpenPatient={(id) => navigate(`/pro/patient/${id}`)} />
+    </Suspense>
+  );
 }
 function ProAgendaRoute() {
   const proId = ls.get('healthy-page:proId') as string;
-  return <AgendaProScreen proId={proId} />;
+  return (
+    <Suspense fallback={<ScreenFallback />}>
+      <AgendaProScreen proId={proId} />
+    </Suspense>
+  );
 }
 function ProPatientsRoute() {
   const navigate = useNavigate();
   const proId = ls.get('healthy-page:proId') as string;
-  return <PatientsProScreen proId={proId} onOpenPatient={(id) => navigate(`/pro/patient/${id}`)} />;
+  return (
+    <Suspense fallback={<ScreenFallback />}>
+      <PatientsProScreen proId={proId} onOpenPatient={(id) => navigate(`/pro/patient/${id}`)} />
+    </Suspense>
+  );
 }
 function ProMessagesRoute() {
   const proId = ls.get('healthy-page:proId') as string;
-  return <MessagerieProScreen proId={proId} />;
+  return (
+    <Suspense fallback={<ScreenFallback />}>
+      <MessagerieProScreen proId={proId} />
+    </Suspense>
+  );
 }
 function ProProfilRoute() {
   const proId = ls.get('healthy-page:proId') as string;
   const navigate = useNavigate();
-  return <ProfilProScreen proId={proId} onLogout={() => resetRoleAndGoHome(navigate)} />;
+  return (
+    <Suspense fallback={<ScreenFallback />}>
+      <ProfilProScreen proId={proId} onLogout={() => resetRoleAndGoHome(navigate)} />
+    </Suspense>
+  );
 }
 function ProDossierRoute() {
   const { id } = useParams();
   const navigate = useNavigate();
   return (
     <div className="h-full overflow-y-auto">
-      <DossierPatientScreen patientId={id!} onBack={() => navigate(-1)} />
+      <Suspense fallback={<ScreenFallback />}>
+        <DossierPatientScreen patientId={id!} onBack={() => navigate(-1)} />
+      </Suspense>
     </div>
   );
 }
@@ -672,80 +707,13 @@ function AuthRoute() {
   );
 }
 
-function AboutRoute() {
-  const navigate = useNavigate();
-  return (
-    <div className="h-screen overflow-y-auto">
-      <AboutScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} />
-    </div>
-  );
-}
-
-function SpecialitesRoute() {
-  const navigate = useNavigate();
-  return (
-    <div className="h-screen overflow-y-auto">
-      <SpecialitesScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} />
-    </div>
-  );
-}
-
-function KitGrossesseRoute() {
-  const navigate = useNavigate();
-  return (
-    <div className="h-screen overflow-y-auto">
-      <KitGrossesseScreen
-        onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }}
-        onStart={() => navigate('/')}
-      />
-    </div>
-  );
-}
-
-function CarnetSantePresentationRoute() {
-  const navigate = useNavigate();
-  return (
-    <div className="h-screen overflow-y-auto">
-      <CarnetSantePresentationScreen
-        onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }}
-        onStart={() => navigate('/')}
-      />
-    </div>
-  );
-}
-
-function PodcastSanteRoute() {
-  const navigate = useNavigate();
-  return (
-    <div className="h-screen overflow-y-auto">
-      <PodcastSanteScreen
-        onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }}
-        onStart={() => navigate('/')}
-      />
-    </div>
-  );
-}
-
-function ScarificationRoute() {
-  const navigate = useNavigate();
-  return (
-    <div className="h-screen overflow-y-auto">
-      <ScarificationScreen
-        onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }}
-        onStart={() => navigate('/')}
-      />
-    </div>
-  );
-}
-
-// ---------- Admin ----------
+// ── Admin ----------
 function AdminLoginRoute() {
   const navigate = useNavigate();
   return (
-    <AdminLoginScreen
-      onLogin={() => { window.location.href = '/admin'; }}
-      onBack={() => navigate('/')}
-    />
+    <Suspense fallback={<ScreenFallback />}>
+      <AdminLoginScreen onLogin={() => { window.location.href = '/admin'; }} onBack={() => navigate('/')} />
+    </Suspense>
   );
 }
 
@@ -753,14 +721,79 @@ function AdminRoute() {
   const role = ls.get('healthy-page:role');
   const navigate = useNavigate();
   if (!role || role !== 'admin') {
-    return <AdminLoginScreen
-      onLogin={() => { window.location.href = '/admin'; }}
-      onBack={() => navigate('/')}
-    />;
+    return (
+      <Suspense fallback={<ScreenFallback />}>
+        <AdminLoginScreen onLogin={() => { window.location.href = '/admin'; }} onBack={() => navigate('/')} />
+      </Suspense>
+    );
   }
   return (
     <div className="h-full overflow-y-auto">
-      <AdminBackoffice onLogout={() => resetRoleAndGoHome(navigate)} />
+      <Suspense fallback={<ScreenFallback />}>
+        <AdminBackoffice onLogout={() => resetRoleAndGoHome(navigate)} />
+      </Suspense>
+    </div>
+  );
+}
+
+// ── Public page wrappers ──────────────────────────────────────────────────────
+function AboutRoute() {
+  const navigate = useNavigate();
+  return (
+    <div className="h-screen overflow-y-auto">
+      <Suspense fallback={<ScreenFallback />}>
+        <AboutScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} />
+      </Suspense>
+    </div>
+  );
+}
+function SpecialitesRoute() {
+  const navigate = useNavigate();
+  return (
+    <div className="h-screen overflow-y-auto">
+      <Suspense fallback={<ScreenFallback />}>
+        <SpecialitesScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} />
+      </Suspense>
+    </div>
+  );
+}
+function KitGrossesseRoute() {
+  const navigate = useNavigate();
+  return (
+    <div className="h-screen overflow-y-auto">
+      <Suspense fallback={<ScreenFallback />}>
+        <KitGrossesseScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} onStart={() => navigate('/')} />
+      </Suspense>
+    </div>
+  );
+}
+function CarnetSantePresentationRoute() {
+  const navigate = useNavigate();
+  return (
+    <div className="h-screen overflow-y-auto">
+      <Suspense fallback={<ScreenFallback />}>
+        <CarnetSantePresentationScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} onStart={() => navigate('/')} />
+      </Suspense>
+    </div>
+  );
+}
+function PodcastSanteRoute() {
+  const navigate = useNavigate();
+  return (
+    <div className="h-screen overflow-y-auto">
+      <Suspense fallback={<ScreenFallback />}>
+        <PodcastSanteScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} onStart={() => navigate('/')} />
+      </Suspense>
+    </div>
+  );
+}
+function ScarificationRoute() {
+  const navigate = useNavigate();
+  return (
+    <div className="h-screen overflow-y-auto">
+      <Suspense fallback={<ScreenFallback />}>
+        <ScarificationScreen onBack={() => { if (window.history.length > 1) navigate(-1); else navigate('/'); }} onStart={() => navigate('/')} />
+      </Suspense>
     </div>
   );
 }
@@ -768,78 +801,109 @@ function AdminRoute() {
 // ---------- Router ----------
 export const router = createBrowserRouter([
   { path: '/', index: true, Component: RootIndex },
-  { path: '/landing', element: <LandingScreen onStart={() => { window.location.href = '/auth?from=Landing'; }} /> },
-  { path: '/auth', Component: AuthRoute },
-  { path: '/r/:token', Component: function RdvActionRoute() {
-      const { token } = useParams();
-      const navigate = useNavigate();
-      return <RdvActionScreen token={token!} onDone={() => navigate('/')} />;
-    } },
-  { path: '/a-propos', element: <AboutRoute /> },
-  { path: '/specialites', element: <SpecialitesRoute /> },
-  { path: '/kit-grossesse', element: <KitGrossesseRoute /> },
-  { path: '/scarification-tradition', element: <ScarificationRoute /> },
-  { path: '/carnet-sante', element: <CarnetSantePresentationRoute /> },
-  { path: '/podcast-sante', element: <PodcastSanteRoute /> },
-  { path: '/voyage-loisirs/about', element: <VoyagePublicScreen /> },
   {
-    path: '/voyage-loisirs',
-    Component: VoyageShell,
-    children: [
-      { index: true, element: <Navigate to="/voyage-loisirs/explorer" replace /> },
-      { path: 'explorer', Component: VoyageExplorerScreen },
-      { path: 'carte', Component: VoyageCarteScreen },
-      { path: 'favoris', Component: VoyageFavorisScreen },
-      { path: 'avantages', Component: VoyageAvantagesScreen },
-      { path: 'profil', Component: VoyageProfilScreen },
-      { path: 'lieu/:id', Component: VoyageLieuDetailScreen },
-      { path: 'recherche', Component: VoyageRechercheScreen },
-      { path: 'collection/:id', Component: VoyageCollectionScreen },
-      { path: 'inspirations', Component: VoyageInspirationsScreen },
-      { path: 'experiences', Component: VoyageExperiencesScreen },
-      { path: 'guides', Component: VoyageGuidesScreen },
-      { path: 'guide/:country', Component: VoyageGuideDetailScreen },
-      { path: 'evenements', Component: VoyageEvenementsScreen },
-      { path: 'communaute', Component: VoyageCommunauteScreen },
-      { path: 'conciergerie', Component: VoyageConciergerieScreen },
-      { path: 'reservation/:id', Component: VoyageReservationScreen },
-      { path: 'mes-voyages', Component: VoyageMesVoyagesScreen },
-      { path: 'avis/:id', Component: VoyageAvisScreen },
-      { path: 'messages', Component: VoyageMessagesScreen },
-      { path: 'messages/:lieuId', Component: VoyageMessagesScreen },
-    ],
-  },
-  { path: '/sejour/:sejourId', Component: function SejourRoute() {
-      const { sejourId } = useParams();
-      return <SejourDetailScreen sejourId={sejourId} />;
+    path: '/landing',
+    lazy: async () => {
+      const { default: C } = await import('./screens/LandingScreen');
+      return { Component: () => <C onStart={() => { window.location.href = '/auth?from=Landing'; }} /> };
     }
   },
-  { path: '/urgences-publiques', element: <UrgencesPublicScreen /> },
-  { path: '/assistance-juridique/about', element: <AssistanceJuridiquePublicScreen /> },
+  { path: '/auth', Component: AuthRoute },
   {
-    path: '/assistance-juridique',
-    Component: LegalShell,
+    path: '/r/:token',
+    Component: function RdvActionRoute() {
+      const { token } = useParams();
+      const navigate = useNavigate();
+      return (
+        <Suspense fallback={<ScreenFallback />}>
+          <RdvActionScreen token={token!} onDone={() => navigate('/')} />
+        </Suspense>
+      );
+    }
+  },
+  { path: '/a-propos', Component: AboutRoute },
+  { path: '/specialites', Component: SpecialitesRoute },
+  { path: '/kit-grossesse', Component: KitGrossesseRoute },
+  { path: '/scarification-tradition', Component: ScarificationRoute },
+  { path: '/carnet-sante', Component: CarnetSantePresentationRoute },
+  { path: '/podcast-sante', Component: PodcastSanteRoute },
+  {
+    path: '/voyage-loisirs/about',
+    lazy: async () => ({ Component: (await import('./screens/VoyagePublicScreen')).default })
+  },
+  {
+    path: '/voyage-loisirs',
+    lazy: async () => ({ Component: (await import('./voyage/VoyageShell')).default }),
     children: [
-      { index: true, element: <Navigate to="/assistance-juridique/accueil" replace /> },
-      { path: 'accueil', Component: LegalAccueilScreen },
-      { path: 'domaines', Component: LegalDomainesScreen },
-      { path: 'dossiers', Component: LegalDossiersScreen },
-      { path: 'profil', Component: LegalProfilScreen },
-      { path: 'domaine/:id', Component: LegalDomainDetailScreen },
-      { path: 'centre/:id', Component: LegalCentreDetailScreen },
+      { index: true, element: <Navigate to="/voyage-loisirs/explorer" replace /> },
+      { path: 'explorer',      lazy: async () => ({ Component: (await import('./voyage/screens/ExplorerScreen')).default }) },
+      { path: 'carte',         lazy: async () => ({ Component: (await import('./voyage/screens/CarteScreen')).default }) },
+      { path: 'favoris',       lazy: async () => ({ Component: (await import('./voyage/screens/FavorisScreen')).default }) },
+      { path: 'avantages',     lazy: async () => ({ Component: (await import('./voyage/screens/AvantagesScreen')).default }) },
+      { path: 'profil',        lazy: async () => ({ Component: (await import('./voyage/screens/ProfilScreen')).default }) },
+      { path: 'lieu/:id',      lazy: async () => ({ Component: (await import('./voyage/screens/LieuDetailScreen')).default }) },
+      { path: 'recherche',     lazy: async () => ({ Component: (await import('./voyage/screens/RechercheScreen')).default }) },
+      { path: 'collection/:id',lazy: async () => ({ Component: (await import('./voyage/screens/CollectionScreen')).default }) },
+      { path: 'inspirations',  lazy: async () => ({ Component: (await import('./voyage/screens/InspirationsScreen')).default }) },
+      { path: 'experiences',   lazy: async () => ({ Component: (await import('./voyage/screens/ExperiencesScreen')).default }) },
+      { path: 'guides',        lazy: async () => ({ Component: (await import('./voyage/screens/GuidesScreen')).default }) },
+      { path: 'guide/:country',lazy: async () => ({ Component: (await import('./voyage/screens/GuideDetailScreen')).default }) },
+      { path: 'evenements',    lazy: async () => ({ Component: (await import('./voyage/screens/EvenementsScreen')).default }) },
+      { path: 'communaute',    lazy: async () => ({ Component: (await import('./voyage/screens/CommunauteScreen')).default }) },
+      { path: 'conciergerie',  lazy: async () => ({ Component: (await import('./voyage/screens/ConciergerieScreen')).default }) },
+      { path: 'reservation/:id',lazy: async () => ({ Component: (await import('./voyage/screens/ReservationScreen')).default }) },
+      { path: 'mes-voyages',   lazy: async () => ({ Component: (await import('./voyage/screens/MesVoyagesScreen')).default }) },
+      { path: 'avis/:id',      lazy: async () => ({ Component: (await import('./voyage/screens/AvisScreen')).default }) },
+      { path: 'messages',      lazy: async () => ({ Component: (await import('./voyage/screens/MessagesScreen')).default }) },
+      { path: 'messages/:lieuId', lazy: async () => ({ Component: (await import('./voyage/screens/MessagesScreen')).default }) },
     ],
   },
-  { path: '/jeux-bien-etre/about', element: <JeuxPublicScreen /> },
+  {
+    path: '/sejour/:sejourId',
+    Component: function SejourRoute() {
+      const { sejourId } = useParams();
+      return (
+        <Suspense fallback={<ScreenFallback />}>
+          <SejourDetailScreen sejourId={sejourId} />
+        </Suspense>
+      );
+    }
+  },
+  {
+    path: '/urgences-publiques',
+    lazy: async () => ({ Component: (await import('./screens/UrgencesPublicScreen')).default })
+  },
+  {
+    path: '/assistance-juridique/about',
+    lazy: async () => ({ Component: (await import('./screens/AssistanceJuridiquePublicScreen')).default })
+  },
+  {
+    path: '/assistance-juridique',
+    lazy: async () => ({ Component: (await import('./legal/LegalShell')).default }),
+    children: [
+      { index: true, element: <Navigate to="/assistance-juridique/accueil" replace /> },
+      { path: 'accueil',      lazy: async () => ({ Component: (await import('./legal/screens/AccueilScreen')).default }) },
+      { path: 'domaines',     lazy: async () => ({ Component: (await import('./legal/screens/DomainesScreen')).default }) },
+      { path: 'dossiers',     lazy: async () => ({ Component: (await import('./legal/screens/DossiersScreen')).default }) },
+      { path: 'profil',       lazy: async () => ({ Component: (await import('./legal/screens/ProfilScreen')).default }) },
+      { path: 'domaine/:id',  lazy: async () => ({ Component: (await import('./legal/screens/DomainDetailScreen')).default }) },
+      { path: 'centre/:id',   lazy: async () => ({ Component: (await import('./legal/screens/CentreDetailScreen')).default }) },
+    ],
+  },
+  {
+    path: '/jeux-bien-etre/about',
+    lazy: async () => ({ Component: (await import('./screens/JeuxPublicScreen')).default })
+  },
   {
     path: '/jeux-bien-etre',
-    Component: HappyShell,
+    lazy: async () => ({ Component: (await import('./happy/HappyShell')).default }),
     children: [
       { index: true, element: <Navigate to="/jeux-bien-etre/accueil" replace /> },
-      { path: 'accueil', Component: HappyAccueilScreen },
-      { path: 'catalogue', Component: HappyCatalogueScreen },
-      { path: 'recompenses', Component: HappyRecompensesScreen },
-      { path: 'profil', Component: HappyProfilScreen },
-      { path: 'jeu/:id', Component: HappyGameDetailScreen },
+      { path: 'accueil',    lazy: async () => ({ Component: (await import('./happy/screens/AccueilScreen')).default }) },
+      { path: 'catalogue',  lazy: async () => ({ Component: (await import('./happy/screens/CatalogueScreen')).default }) },
+      { path: 'recompenses',lazy: async () => ({ Component: (await import('./happy/screens/RecompensesScreen')).default }) },
+      { path: 'profil',     lazy: async () => ({ Component: (await import('./happy/screens/ProfilScreen')).default }) },
+      { path: 'jeu/:id',    lazy: async () => ({ Component: (await import('./happy/screens/GameDetailScreen')).default }) },
     ],
   },
   {
@@ -847,76 +911,76 @@ export const router = createBrowserRouter([
     Component: PatientShell,
     children: [
       { index: true, element: <Navigate to="/patient/home" replace /> },
-      { path: 'home', Component: HomeRoute },
-      { path: 'profile', Component: ProfileRoute },
-      { path: 'favorites', Component: FavoritesRoute },
-      { path: 'rdv', Component: RdvRoute },
-      { path: 'examens', Component: ExamensRoute },
-      { path: 'medicaments', Component: MedicamentsRoute },
-      { path: 'bienetre', Component: BienEtreRoute },
-      { path: 'ressentis', Component: RessentisRoute },
-      { path: 'mesrdv', Component: MesRdvRoute },
-      { path: 'paiements', Component: MesPaiementsRoute },
-      { path: 'notifications', Component: NotificationsRoute },
-      { path: 'alertes', Component: AlertesRoute },
-      { path: 'chat', Component: ChatRoute },
-      { path: 'teleconsultation', Component: TeleconsultationRoute },
-      { path: 'carnet', Component: CarnetRoute },
-      { path: 'coffre', Component: CoffreFortRoute },
-      { path: 'vaccins', Component: RappelsVaccinRoute },
-      { path: 'profil-sante', Component: ProfilSanteRoute },
+      { path: 'home',           Component: HomeRoute },
+      { path: 'profile',        Component: ProfileRoute },
+      { path: 'favorites',      Component: FavoritesRoute },
+      { path: 'rdv',            Component: RdvRoute },
+      { path: 'examens',        Component: ExamensRoute },
+      { path: 'medicaments',    Component: MedicamentsRoute },
+      { path: 'bienetre',       Component: BienEtreRoute },
+      { path: 'ressentis',      Component: RessentisRoute },
+      { path: 'mesrdv',         Component: MesRdvRoute },
+      { path: 'paiements',      Component: MesPaiementsRoute },
+      { path: 'notifications',  Component: NotificationsRoute },
+      { path: 'alertes',        Component: AlertesRoute },
+      { path: 'chat',           Component: ChatRoute },
+      { path: 'teleconsultation',Component: TeleconsultationRoute },
+      { path: 'carnet',         Component: CarnetRoute },
+      { path: 'coffre',         Component: CoffreFortRoute },
+      { path: 'vaccins',        Component: RappelsVaccinRoute },
+      { path: 'profil-sante',   Component: ProfilSanteRoute },
       { path: 'profil-sante/:section', Component: ProfilSanteSectionRoute },
-      { path: 'parametres', Component: ParametresRoute },
-      { path: 'edit-profile', Component: EditProfileRoute },
-      { path: 'conseils', Component: ConseilsRoute },
-      { path: 'historique', Component: HistoriqueRoute },
-      { path: 'nutrition', Component: NutritionRoute },
-      { path: 'sommeil', Component: SommeilRoute },
-      { path: 'activite', Component: ActiviteRoute },
-      { path: 'stress', Component: StressRoute },
-      { path: 'respiration', Component: RespirationRoute },
-      { path: 'yoga', Component: YogaRoute },
-      { path: 'posologie', Component: PosologieRoute },
-      { path: 'traitements', Component: TraitementsRoute },
+      { path: 'parametres',     Component: ParametresRoute },
+      { path: 'edit-profile',   Component: EditProfileRoute },
+      { path: 'conseils',       Component: ConseilsRoute },
+      { path: 'historique',     Component: HistoriqueRoute },
+      { path: 'nutrition',      Component: NutritionRoute },
+      { path: 'sommeil',        Component: SommeilRoute },
+      { path: 'activite',       Component: ActiviteRoute },
+      { path: 'stress',         Component: StressRoute },
+      { path: 'respiration',    Component: RespirationRoute },
+      { path: 'yoga',           Component: YogaRoute },
+      { path: 'posologie',      Component: PosologieRoute },
+      { path: 'traitements',    Component: TraitementsRoute },
       { path: 'renouvellement', Component: RenouvellementRoute },
-      { path: 'assistance', Component: AssistanceRoute },
-      { path: 'assurances', Component: AssurancesRoute },
-      { path: 'parrainage', Component: ParrainageRoute },
-      { path: 'specialistes', Component: SpecialistesRoute },
-      { path: 'medecins', Component: MedecinsRoute },
-      { path: 'annuaire', Component: AnnuaireProsRoute },
-      { path: 'pro/:id', Component: ProPublicProfileRoute },
-      { path: 'macarte', Component: MaCarteRoute },
-      { path: 'center/:id', Component: CenterRoute },
-      { path: 'center/:id/rate', Component: RateCenterRoute },
-      { path: 'carte', Component: CentersMapRoute },
-      { path: 'pharmacopee', Component: PharmacopeeRoute },
-      { path: 'triage', Component: TriageRoute },
-      { path: 'cars', Component: CarsHelfyRoute },
-      { path: 'hotel', Component: HotelRoute },
-      { path: 'pedo', Component: PedoRoute },
-      { path: 'diaspora', Component: DiasporaRoute },
-      { path: 'entreprise', Component: EntrepriseRoute },
-      { path: 'femmes', Component: FemmesRoute },
-      { path: 'laboratoire', Component: LaboratoireRoute },
-      { path: 'metaphysique', Component: MetaphysiqueRoute },
-      { path: 'fonds', Component: FondsRoute },
-      { path: 'pharmacie', Component: PharmacieRoute },
-      { path: 'rural', Component: RuralRoute },
-      { path: 'microcabine', Component: MicroCabineRoute },
-      { path: 'mobilite', Component: MobiliteRoute },
-      { path: 'box', Component: BoxRoute },
-      { path: 'famille', Component: FamilleRoute },
-      { path: 'bibliotheque', Component: BibliothequeRoute },
-      { path: 'compagnie', Component: CompagnieRoute },
+      { path: 'assistance',     Component: AssistanceRoute },
+      { path: 'assurances',     Component: AssurancesRoute },
+      { path: 'parrainage',     Component: ParrainageRoute },
+      { path: 'specialistes',   Component: SpecialistesRoute },
+      { path: 'medecins',       Component: MedecinsRoute },
+      { path: 'annuaire',       Component: AnnuaireProsRoute },
+      { path: 'pro/:id',        Component: ProPublicProfileRoute },
+      { path: 'macarte',        Component: MaCarteRoute },
+      { path: 'center/:id',     Component: CenterRoute },
+      { path: 'center/:id/rate',Component: RateCenterRoute },
+      { path: 'carte',          Component: CentersMapRoute },
+      { path: 'pharmacopee',    Component: PharmacopeeRoute },
+      { path: 'triage',         Component: TriageRoute },
+      { path: 'cars',           Component: CarsHelfyRoute },
+      { path: 'hotel',          Component: HotelRoute },
+      { path: 'pedo',           Component: PedoRoute },
+      { path: 'diaspora',       Component: DiasporaRoute },
+      { path: 'entreprise',     Component: EntrepriseRoute },
+      { path: 'femmes',         Component: FemmesRoute },
+      { path: 'laboratoire',    Component: LaboratoireRoute },
+      { path: 'metaphysique',   Component: MetaphysiqueRoute },
+      { path: 'fonds',          Component: FondsRoute },
+      { path: 'pharmacie',      Component: PharmacieRoute },
+      { path: 'rural',          Component: RuralRoute },
+      { path: 'microcabine',    Component: MicroCabineRoute },
+      { path: 'mobilite',       Component: MobiliteRoute },
+      { path: 'box',            Component: BoxRoute },
+      { path: 'famille',        Component: FamilleRoute },
+      { path: 'bibliotheque',   Component: BibliothequeRoute },
+      { path: 'compagnie',      Component: CompagnieRoute },
       { path: 'psychocorporel', Component: PsychocorporelRoute },
-      { path: 'guichet', Component: GuichetRoute },
-      { path: 'codiag', Component: CoDiagRoute },
-      { path: 'sas', Component: SasRoute },
-      { path: 'categorie', Component: CategorieRoute },
-      { path: 'voyage', Component: VoyageRoute },
-      { path: 'urgences', Component: UrgencesRoute },
-      { path: 'jeux', Component: JeuxRoute }
+      { path: 'guichet',        Component: GuichetRoute },
+      { path: 'codiag',         Component: CoDiagRoute },
+      { path: 'sas',            Component: SasRoute },
+      { path: 'categorie',      Component: CategorieRoute },
+      { path: 'voyage',         Component: VoyageRoute },
+      { path: 'urgences',       Component: UrgencesRoute },
+      { path: 'jeux',           Component: JeuxRoute }
     ]
   },
   { path: '/patient/onboarding', element: <Navigate to="/patient/home" replace /> },
@@ -925,36 +989,36 @@ export const router = createBrowserRouter([
     Component: ProShell,
     children: [
       { index: true, element: <Navigate to="/pro/home" replace /> },
-      { path: 'login', Component: ProLoginRoute },
-      { path: 'home', Component: ProHomeRoute },
-      { path: 'agenda', Component: ProAgendaRoute },
+      { path: 'login',    Component: ProLoginRoute },
+      { path: 'home',     Component: ProHomeRoute },
+      { path: 'agenda',   Component: ProAgendaRoute },
       { path: 'patients', Component: ProPatientsRoute },
       { path: 'messages', Component: ProMessagesRoute },
-      { path: 'profil', Component: ProProfilRoute },
+      { path: 'profil',   Component: ProProfilRoute },
       { path: 'patient/:id', Component: ProDossierRoute }
     ]
   },
   {
     path: '/podcast',
-    Component: PodcastShell,
+    lazy: async () => ({ Component: (await import('./podcast/PodcastShell')).default }),
     children: [
-      { index: true, Component: PodcastHomeScreen },
-      { path: 'pour-vous', Component: PodcastForYouScreen },
-      { path: 'decouvrir', Component: PodcastDiscoverScreen },
-      { path: 'recherche', Component: PodcastSearchScreen },
-      { path: 'bibliotheque', Component: PodcastLibraryScreen },
-      { path: 'profil', Component: PodcastProfileScreen },
+      { index: true,         lazy: async () => ({ Component: (await import('./podcast/screens/PodcastHomeScreen')).default }) },
+      { path: 'pour-vous',   lazy: async () => ({ Component: (await import('./podcast/screens/PodcastForYouScreen')).default }) },
+      { path: 'decouvrir',   lazy: async () => ({ Component: (await import('./podcast/screens/PodcastDiscoverScreen')).default }) },
+      { path: 'recherche',   lazy: async () => ({ Component: (await import('./podcast/screens/PodcastSearchScreen')).default }) },
+      { path: 'bibliotheque',lazy: async () => ({ Component: (await import('./podcast/screens/PodcastLibraryScreen')).default }) },
+      { path: 'profil',      lazy: async () => ({ Component: (await import('./podcast/screens/PodcastProfileScreen')).default }) },
     ],
   },
   {
     path: '/live',
-    Component: LiveShell,
+    lazy: async () => ({ Component: (await import('./live/LiveShell')).default }),
     children: [
-      { index: true, Component: LiveHomeScreen },
-      { path: 'radio', Component: LiveRadioScreen },
-      { path: 'tv', Component: LiveTVScreen },
-      { path: 'grille', Component: LiveScheduleScreen },
-      { path: 'favoris', Component: LiveFavoritesScreen },
+      { index: true,   lazy: async () => ({ Component: (await import('./live/screens/LiveHomeScreen')).default }) },
+      { path: 'radio', lazy: async () => ({ Component: (await import('./live/screens/LiveRadioScreen')).default }) },
+      { path: 'tv',    lazy: async () => ({ Component: (await import('./live/screens/LiveTVScreen')).default }) },
+      { path: 'grille',lazy: async () => ({ Component: (await import('./live/screens/LiveScheduleScreen')).default }) },
+      { path: 'favoris',lazy: async () => ({ Component: (await import('./live/screens/LiveFavoritesScreen')).default }) },
     ],
   },
   { path: '/fitness/*', lazy: async () => ({ Component: (await import('./fitness/FitnessApp')).default, HydrateFallback: () => null }) },
