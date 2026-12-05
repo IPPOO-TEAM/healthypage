@@ -140,17 +140,15 @@ export default function KitGrossesseScreen({ onStart }: Props) {
             </div>
 
             <div className="lg:col-span-6 order-1 lg:order-2">
-              <div className="grid grid-cols-5 gap-3 sm:gap-4">
-                <div className="col-span-3 relative aspect-[3/4] rounded-3xl overflow-hidden shadow-xl">
-                  <ImageWithFallback src={IMG.hero} alt="Future maman africaine" className="w-full h-full object-cover" />
+              <div className="columns-2 gap-3 sm:gap-4 [column-fill:_balance]">
+                <div className="mb-3 sm:mb-4 rounded-3xl overflow-hidden shadow-xl break-inside-avoid">
+                  <ImageWithFallback src={IMG.hero} alt="Future maman africaine" className="block w-full h-auto" />
                 </div>
-                <div className="col-span-2 flex flex-col gap-3 sm:gap-4">
-                  <div className="relative aspect-square rounded-3xl overflow-hidden shadow-md">
-                    <ImageWithFallback src={IMG.heroSecondary} alt="Grossesse sereine" className="w-full h-full object-cover" />
-                  </div>
-                  <div className="relative flex-1 rounded-3xl overflow-hidden shadow-md">
-                    <ImageWithFallback src={IMG.heroThird} alt="Bébé africain souriant" className="w-full h-full object-cover" />
-                  </div>
+                <div className="mb-3 sm:mb-4 rounded-3xl overflow-hidden shadow-md break-inside-avoid">
+                  <ImageWithFallback src={IMG.heroSecondary} alt="Grossesse sereine" className="block w-full h-auto" />
+                </div>
+                <div className="mb-3 sm:mb-4 rounded-3xl overflow-hidden shadow-md break-inside-avoid">
+                  <ImageWithFallback src={IMG.heroThird} alt="Bébé africain souriant" className="block w-full h-auto" />
                 </div>
               </div>
             </div>
@@ -208,8 +206,8 @@ export default function KitGrossesseScreen({ onStart }: Props) {
         <div className="grid md:grid-cols-2 gap-5 sm:gap-6">
           {CATEGORIES.map(({ Icon, n, title, items, img }) => (
             <article key={title} className="group bg-white rounded-3xl overflow-hidden border border-emerald-300 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition flex flex-col">
-              <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-emerald-50 to-lime-50 flex items-center justify-center">
-                <ImageWithFallback src={img} alt={title} className="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-105 transition duration-700" />
+              <div className="relative overflow-hidden">
+                <ImageWithFallback src={img} alt={title} className="block w-full h-auto group-hover:scale-105 transition duration-700" />
               </div>
               <div className="p-6 sm:p-7 flex-1">
                 <div className="flex items-center gap-3">
@@ -231,12 +229,12 @@ export default function KitGrossesseScreen({ onStart }: Props) {
         </div>
       </section>
 
-      {/* Mini-galerie tendresse africaine */}
+      {/* Mini-galerie tendresse africaine — masonry, images en pleine taille */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-12 sm:pb-20">
-        <div className="grid grid-cols-3 sm:grid-cols-3 gap-2 sm:gap-4">
+        <div className="columns-2 sm:columns-3 gap-2 sm:gap-4 [column-fill:_balance]">
           {[IMG.gal1, IMG.gal2, IMG.gal3].map((src, i) => (
-            <div key={i} className="relative aspect-[3/4] rounded-2xl sm:rounded-3xl overflow-hidden">
-              <ImageWithFallback src={src} alt="" className="w-full h-full object-cover hover:scale-105 transition duration-700" />
+            <div key={i} className="mb-2 sm:mb-4 overflow-hidden rounded-2xl sm:rounded-3xl break-inside-avoid">
+              <ImageWithFallback src={src} alt="" className="block w-full h-auto hover:scale-105 transition duration-700" />
             </div>
           ))}
         </div>
