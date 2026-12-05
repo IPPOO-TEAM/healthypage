@@ -13,6 +13,7 @@ import {
   isSessionExpired,
 } from '../components/accounts';
 import { assertAllowed, recordFailure, recordAttempt, clearBucket } from '../components/rateLimit';
+import { validateLoginIdentifier, validatePassword, validateName, validateDob, validatePhoneE164 } from '../components/validators';
 import { COUNTRIES, Country } from './countries';
 import { QRCode } from './QRCode';
 import logoBrand from '../../imports/1.png';
@@ -537,7 +538,8 @@ function EmailPanel({ onError, onSuccess }: { onError: (m: string | null) => voi
     }
     clearBucket('passwordReset', id);
     clearBucket('login', id);
-    if (newPwd.length < 4) { onError('Mot de passe trop court (4 caractères min.).'); return; }
+    const pwdCheck = validatePassword(newPwd);
+    if (!pwdCheck.ok) { onError(pwdCheck.error); return; }
     setBusy(true);
     try {
       const { resetPassword } = await import('../components/accounts');
@@ -558,6 +560,8 @@ function EmailPanel({ onError, onSuccess }: { onError: (m: string | null) => voi
     onError(null);
     const id = identifier.trim();
     if (!id || !pwd) { onError('Identifiant et mot de passe requis.'); return; }
+    const idCheck = validateLoginIdentifier(id);
+    if (!idCheck.ok) { onError(idCheck.error); return; }
     setBusy(true);
     try {
       if (mode === 'login') {
@@ -574,9 +578,14 @@ function EmailPanel({ onError, onSuccess }: { onError: (m: string | null) => voi
         onSuccess(acc);
         return;
       }
-      if (!first.trim() || !last.trim()) { onError('Nom et prénom requis.'); return; }
-      if (!dob) { onError('Date de naissance requise.'); return; }
-      if (pwd.length < 4) { onError('Mot de passe trop court (4 caractères min.).'); return; }
+      const firstCheck = validateName(first, 'Prénom');
+      if (!firstCheck.ok) { onError(firstCheck.error); return; }
+      const lastCheck = validateName(last, 'Nom');
+      if (!lastCheck.ok) { onError(lastCheck.error); return; }
+      const dobCheck = validateDob(dob);
+      if (!dobCheck.ok) { onError(dobCheck.error); return; }
+      const pwdCheck = validatePassword(pwd);
+      if (!pwdCheck.ok) { onError(pwdCheck.error); return; }
       const looksLikeEmail = id.includes('@');
       if (findAccountByLogin(id)) { onError(`Un compte existe déjà avec ${looksLikeEmail ? 'cet email' : 'ce numéro'}.`); return; }
       const { createAccount } = await import('../components/accounts');
@@ -799,9 +808,16 @@ function PhonePanel({ onError, onSuccess }: { onError: (m: string | null) => voi
 
   const finalizeSignup = async () => {
     onError(null);
-    if (!first.trim() || !last.trim()) { onError('Nom et prénom requis.'); return; }
-    if (!dob) { onError('Date de naissance requise.'); return; }
-    if (!pwd || pwd.length < 4) { onError('Mot de passe requis (4 caractères min.).'); return; }
+    const phoneCheck = validatePhoneE164(e164);
+    if (!phoneCheck.ok) { onError(phoneCheck.error); return; }
+    const firstCheck = validateName(first, 'Prénom');
+    if (!firstCheck.ok) { onError(firstCheck.error); return; }
+    const lastCheck = validateName(last, 'Nom');
+    if (!lastCheck.ok) { onError(lastCheck.error); return; }
+    const dobCheck = validateDob(dob);
+    if (!dobCheck.ok) { onError(dobCheck.error); return; }
+    const pwdCheck = validatePassword(pwd);
+    if (!pwdCheck.ok) { onError(pwdCheck.error); return; }
     setBusy(true);
     try {
       const { createAccount } = await import('../components/accounts');
