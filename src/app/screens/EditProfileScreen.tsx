@@ -3,6 +3,7 @@ import { ArrowLeft, Save, User, Phone, Mail, MapPin, Calendar, Droplet, Ruler, W
 import { motion } from 'motion/react';
 import { api } from '../components/api';
 import { getPatientId } from '../components/usePatientId';
+import { getCurrentAccount, updateAccount, accountToPatient } from '../components/accounts';
 import { compressImage } from '../components/imageCompress';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 
@@ -40,30 +41,36 @@ export default function EditProfileScreen({ onBack }: Props) {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    const fill = (patient: any, emergency: any) => {
+      setF({
+        firstName: patient?.firstName ?? '',
+        lastName: patient?.lastName ?? '',
+        phone: patient?.phone ?? '',
+        email: patient?.email ?? '',
+        address: patient?.address ?? '',
+        dob: patient?.dob ?? '',
+        gender: patient?.gender ?? patient?.sex ?? '',
+        bloodType: patient?.bloodType ?? patient?.blood ?? '',
+        height: patient?.height ?? '',
+        weight: patient?.weight ?? '',
+        bloodPressure: patient?.bloodPressure ?? '',
+        emName: emergency?.name ?? '',
+        emRelation: emergency?.relation ?? '',
+        emPhone: emergency?.phone ?? '',
+        photo: patient?.photo ?? ''
+      });
+    };
     const load = () => {
+      // Pré-remplissage immédiat depuis le compte local (données d'inscription).
+      const local = getCurrentAccount();
+      if (local) { const m = accountToPatient(local); fill(m.patient, m.emergency); }
       const pid = getPatientId();
       if (!pid) { setLoading(false); return; }
       api.getPatient(pid)
         .then(({ patient, emergency }: any) => {
-          setF({
-            firstName: patient?.firstName ?? '',
-            lastName: patient?.lastName ?? '',
-            phone: patient?.phone ?? '',
-            email: patient?.email ?? '',
-            address: patient?.address ?? '',
-            dob: patient?.dob ?? '',
-            gender: patient?.gender ?? patient?.sex ?? '',
-            bloodType: patient?.bloodType ?? patient?.blood ?? '',
-            height: patient?.height ?? '',
-            weight: patient?.weight ?? '',
-            bloodPressure: patient?.bloodPressure ?? '',
-            emName: emergency?.name ?? '',
-            emRelation: emergency?.relation ?? '',
-            emPhone: emergency?.phone ?? '',
-            photo: patient?.photo ?? ''
-          });
+          if (patient) fill(patient, emergency);
         })
-        .catch((e) => setError(`Erreur de chargement : ${e?.message ?? e}`))
+        .catch(() => { /* on garde le repli local, pas d'erreur bloquante */ })
         .finally(() => setLoading(false));
     };
     load();
@@ -99,32 +106,53 @@ export default function EditProfileScreen({ onBack }: Props) {
   };
 
   const save = async () => {
+    const local = getCurrentAccount();
     const pid = getPatientId();
-    if (!pid) {
+    if (!pid && !local) {
       setError("Aucun compte patient actif. Veuillez vous reconnecter.");
       return;
     }
     setSaving(true); setError(null); setSaved(false);
+
+    // Persistance locale d'abord : les modifications survivent au rechargement
+    // même si le backend est injoignable (source de vérité côté client).
+    if (local) {
+      updateAccount(local.id, {
+        firstName: f.firstName, lastName: f.lastName, phone: f.phone, email: f.email,
+        address: f.address, dob: f.dob, sex: (f.gender as 'F' | 'M') || undefined,
+        bloodType: f.bloodType,
+        height: f.height ? Number(f.height) : undefined,
+        weight: f.weight ? Number(f.weight) : undefined,
+        emName: f.emName, emRelation: f.emRelation, emPhone: f.emPhone,
+      });
+    }
+
     try {
       let photoUrl = f.photo;
-      if (f.photo && f.photo.startsWith('data:')) {
+      if (pid && f.photo && f.photo.startsWith('data:')) {
         const uploaded = await api.uploadPhoto('patient', pid, f.photo);
         photoUrl = uploaded.url;
         set('photo', photoUrl);
       }
-      const payload: any = {
-        firstName: f.firstName, lastName: f.lastName, phone: f.phone, email: f.email,
-        address: f.address, dob: f.dob, gender: f.gender, sex: f.gender,
-        bloodType: f.bloodType, blood: f.bloodType,
-        height: f.height, weight: f.weight, bloodPressure: f.bloodPressure,
-        photo: photoUrl,
-        emergency: (f.emName || f.emPhone) ? { name: f.emName, relation: f.emRelation, phone: f.emPhone } : null
-      };
-      await api.updatePatient(pid, payload);
+      if (pid) {
+        const payload: any = {
+          firstName: f.firstName, lastName: f.lastName, phone: f.phone, email: f.email,
+          address: f.address, dob: f.dob, gender: f.gender, sex: f.gender,
+          bloodType: f.bloodType, blood: f.bloodType,
+          height: f.height, weight: f.weight, bloodPressure: f.bloodPressure,
+          photo: photoUrl,
+          emergency: (f.emName || f.emPhone) ? { name: f.emName, relation: f.emRelation, phone: f.emPhone } : null
+        };
+        await api.updatePatient(pid, payload);
+      }
       setSaved(true);
+      window.dispatchEvent(new Event('hp:profile:updated'));
       setTimeout(() => setSaved(false), 2500);
     } catch (e: any) {
-      setError(`Échec de l'enregistrement : ${e?.message ?? e}`);
+      // La sauvegarde locale a réussi ; on signale seulement l'échec backend.
+      setError(`Enregistré localement. Synchronisation backend échouée : ${e?.message ?? e}`);
+      setSaved(true);
+      setTimeout(() => setSaved(false), 2500);
     } finally {
       setSaving(false);
     }

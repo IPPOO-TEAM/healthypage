@@ -1,3 +1,5 @@
+import { safeStorage } from './safeStorage';
+
 export function getPatientId(): string | null {
-  try { return window.localStorage.getItem('healthy-page:patientId'); } catch { return null; }
+  return safeStorage.get('healthy-page:patientId');
 }

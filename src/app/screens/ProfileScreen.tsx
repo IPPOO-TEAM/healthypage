@@ -31,6 +31,7 @@ import { useFavorites } from '../components/useFavorites';
 import { api } from '../components/api';
 import { getPatientId } from '../components/usePatientId';
 import { isDemoPatient } from '../components/demo';
+import { getCurrentAccount, accountToPatient } from '../components/accounts';
 
 interface ProfileScreenProps {
   onNavigate?: (screen: string) => void;
@@ -51,11 +52,19 @@ export default function ProfileScreen({ onNavigate }: ProfileScreenProps = {}) {
   const [emergency, setEmergency] = useState<any>(null);
 
   useEffect(() => {
+    // Repli local : affiche immédiatement les données du compte (saisies à
+    // l'inscription) même si le backend est injoignable ou n'a pas le patient.
+    const local = getCurrentAccount();
+    if (local) {
+      const mapped = accountToPatient(local);
+      setPatient(mapped.patient);
+      setEmergency(mapped.emergency);
+    }
     const pid = getPatientId();
     if (!pid) return;
     api.getPatient(pid).then((res: any) => {
-      setPatient(res?.patient ?? null);
-      setEmergency(res?.emergency ?? null);
+      if (res?.patient) setPatient(res.patient);
+      if (res?.emergency) setEmergency(res.emergency);
     }).catch(() => {});
   }, []);
 

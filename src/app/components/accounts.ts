@@ -59,10 +59,15 @@ export function touchSession() {
 
 export function getSessionMeta(): SessionMeta | null { return readSession(); }
 
+// Passe par safeStorage pour bénéficier du repli mémoire quand localStorage
+// est indisponible (Safari privé, quota, iframe sandboxée). Sinon les comptes,
+// le patientId et la session disparaissaient silencieusement au rechargement.
+import { safeStorage } from './safeStorage';
+
 const ls = {
-  get: (k: string) => { try { return window.localStorage.getItem(k); } catch { return null; } },
-  set: (k: string, v: string) => { try { window.localStorage.setItem(k, v); } catch {} },
-  del: (k: string) => { try { window.localStorage.removeItem(k); } catch {} },
+  get: (k: string) => safeStorage.get(k),
+  set: (k: string, v: string) => { safeStorage.set(k, v); },
+  del: (k: string) => { safeStorage.del(k); },
 };
 
 function hash(s: string): string {
@@ -149,6 +154,9 @@ export function setCurrentAccount(id: string) {
   ls.set('healthy-page:role', 'patient');
   const now = Date.now();
   writeSession({ loginAt: now, lastActivityAt: now });
+  // Les données de démonstration (famille/entreprise/favoris) ne sont amorcées
+  // que pour le compte démo, jamais pour un vrai utilisateur.
+  if (id === DEMO_ID) seedDemoDataStores();
 }
 
 export function updateAccount(id: string, patch: Partial<PatientAccount>) {
@@ -209,6 +217,39 @@ export function getCurrentAccount(): PatientAccount | null {
   return getAccount(id) ?? null;
 }
 
+// Convertit le compte local (source des données saisies à l'inscription) vers
+// la forme "patient/emergency" attendue par les écrans. Sert de repli quand le
+// backend n'a pas encore le patient (ou est injoignable), pour que les données
+// d'inscription s'affichent immédiatement.
+export function accountToPatient(acc: PatientAccount): { patient: any; emergency: any } {
+  return {
+    patient: {
+      id: acc.backendId || acc.id,
+      firstName: acc.firstName,
+      lastName: acc.lastName,
+      dob: acc.dob,
+      gender: acc.sex,
+      email: acc.email,
+      phone: acc.phone,
+      address: acc.address,
+      city: acc.city,
+      region: acc.city,
+      country: acc.country,
+      bloodType: acc.bloodType,
+      height: acc.height,
+      weight: acc.weight,
+      allergies: acc.allergies,
+      chronicDiseases: acc.chronicDiseases,
+      insurer: acc.insurer,
+      policyNumber: acc.policyNumber,
+      profession: acc.profession,
+    },
+    emergency: (acc.emName || acc.emPhone)
+      ? { name: acc.emName, relation: acc.emRelation, phone: acc.emPhone }
+      : null,
+  };
+}
+
 export function logoutAccount() {
   ls.del(CURRENT_KEY);
   ls.del(SESSION_KEY);
@@ -252,8 +293,12 @@ export function ensureDemoSeed() {
   };
   list.push(demo);
   saveAccounts(list);
+}
 
-  // Seed local data stores so the demo account feels populated.
+// Amorce les magasins de données locaux UNIQUEMENT pour le compte démo.
+// Auparavant appelé pour tout le monde au démarrage : les vrais utilisateurs
+// voyaient une fausse famille/entreprise/favoris qui n'étaient pas les leurs.
+export function seedDemoDataStores() {
   const SEED_VERSION = '2';
   if (ls.get('healthy-page:famille-seed-v') !== SEED_VERSION) {
     ls.del('healthy-page:famille');

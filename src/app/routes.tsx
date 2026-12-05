@@ -17,6 +17,7 @@ import RoleSelectScreen, { Role } from './screens/RoleSelectScreen';
 import SplashGridScreen from './screens/SplashGridScreen';
 import { useUniversalAuth, UniversalAuthScreen, completeAuthSession } from './auth/UniversalAuth';
 import { ensureDemoSeed, getCurrentAccount, logoutAccount } from './components/accounts';
+import { safeStorage } from './components/safeStorage';
 import { api } from './components/api';
 
 // ── Pro layout shell (kept static — used on every pro route) ─────────────────
@@ -129,10 +130,12 @@ const JeuxPublicScreen                    = lazy(() => import('./screens/JeuxPub
 const SejourDetailScreen                  = lazy(() => import('./screens/SejourDetailScreen'));
 
 // ---------- Storage helpers ----------
+// Via safeStorage : repli mémoire si localStorage indisponible, sinon le rôle
+// et l'état de navigation se perdaient au rechargement.
 const ls = {
-  get: (k: string) => { try { return window.localStorage.getItem(k); } catch { return null; } },
-  set: (k: string, v: string) => { try { window.localStorage.setItem(k, v); } catch {} },
-  del: (k: string) => { try { window.localStorage.removeItem(k); } catch {} }
+  get: (k: string) => safeStorage.get(k),
+  set: (k: string, v: string) => { safeStorage.set(k, v); },
+  del: (k: string) => { safeStorage.del(k); }
 };
 
 // ---------- Patient screen-id → path mapping ----------
@@ -233,7 +236,7 @@ function RootIndex() {
   }, [user]);
 
   if (typeof window !== 'undefined' && window.location.search.includes('admin')) {
-    try { window.localStorage.removeItem('healthy-page:role'); } catch {}
+    ls.del('healthy-page:role');
     return (
       <SafeSuspense fallback={<ScreenFallback />}>
         <AdminLoginScreen
@@ -251,7 +254,7 @@ function RootIndex() {
   if (!pickedRole) {
     return <RoleSelectScreen onSelect={(r) => {
       if (r === 'admin') { window.location.href = '/?admin=1'; return; }
-      if (r === 'pro') { window.location.href = '/pro/login'; return; }
+      if (r === 'pro') { ls.set('healthy-page:role', 'pro'); window.location.href = '/pro/login'; return; }
       setPickedRole(r);
       open({ from: 'Sélection profil' });
     }} />;

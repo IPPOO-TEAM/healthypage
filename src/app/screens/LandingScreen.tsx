@@ -244,7 +244,7 @@ export default function LandingScreen({ onStart }: Props) {
         <div className="relative max-w-7xl mx-auto px-4 pt-8 pb-16 sm:pt-16 sm:pb-28 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left content */}
           <div className="lg:col-span-6 relative z-10">
-            <h1 className="text-[2.25rem] leading-[1.05] sm:text-5xl lg:text-7xl font-bold tracking-tight text-rose-700">
+            <h1 className="text-[2.25rem] leading-[1.05] sm:text-5xl lg:text-7xl font-bold tracking-tight text-teal-900">
               Toute votre santé,<br />
               <span className="bg-gradient-to-r from-teal-600 via-cyan-500 to-emerald-500 bg-clip-text text-transparent">enfin réunie.</span>
             </h1>
@@ -342,7 +342,7 @@ export default function LandingScreen({ onStart }: Props) {
         <div className="absolute -bottom-32 -left-32 w-[28rem] h-[28rem] bg-fuchsia-500/15 blur-3xl rounded-full" />
         <div className="relative max-w-6xl mx-auto px-4 py-12 sm:py-20">
           <div className="text-center mb-8 sm:mb-10">
-            <h2 className="mt-4 text-2xl sm:text-4xl font-bold tracking-tight text-amber-300">L'impact de <HealthyPage /> en chiffres</h2>
+            <h2 className="mt-4 text-2xl sm:text-4xl font-bold tracking-tight text-white">L'impact de <HealthyPage /> en chiffres</h2>
             <p className="mt-3 text-slate-300 max-w-2xl mx-auto">Trois ans pour transformer l'accès aux soins en Afrique francophone et sa diaspora.</p>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
@@ -372,7 +372,7 @@ export default function LandingScreen({ onStart }: Props) {
           <ImageWithFallback src={IMG.motherBaby} alt="Mère africaine avec son enfant" className="block w-full h-auto" />
         </div>
         <div>
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-amber-700">Une santé digne, accessible et bienveillante pour chaque Africain.e.</h2>
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-teal-900">Une santé digne, accessible et bienveillante pour chaque Africain.e.</h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
             En Afrique francophone, plus de 60% des familles renoncent à des soins par manque d'accès, de temps ou d'information. <HealthyPage /> existe pour briser cette barrière. Nous croyons qu'avec un téléphone et un peu de réseau, chacun peut être suivi par un médecin compétent, comprendre son corps, protéger ses enfants et être écouté.e.
           </p>
@@ -400,7 +400,7 @@ export default function LandingScreen({ onStart }: Props) {
         <img src={imgDoctorOffice} alt="" aria-hidden className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-5 mix-blend-multiply" />
         <div className="max-w-6xl mx-auto px-4 py-12 sm:py-24">
           <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-12">
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-emerald-700">Tout ce dont une famille africaine a besoin</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-teal-900">Tout ce dont une famille africaine a besoin</h2>
             <p className="mt-3 text-slate-600">De la première consultation à la pharmacie à domicile : 15 modules pensés pour vos vies réelles.</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -432,7 +432,7 @@ export default function LandingScreen({ onStart }: Props) {
       {/* Gallery, modern African healthcare */}
       <section className="max-w-7xl mx-auto px-4 py-12 sm:py-24">
         <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-12">
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-violet-700">Une nouvelle génération de soignants</h2>
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-teal-900">Une nouvelle génération de soignants</h2>
           <p className="mt-3 text-slate-600">Des médecins, sages-femmes, infirmiers, biologistes, chirurgiens africains formés aux standards les plus élevés. C'est avec eux que nous construisons <HealthyPage />.</p>
         </div>
 
@@ -465,7 +465,7 @@ export default function LandingScreen({ onStart }: Props) {
       {/* Feature highlight 1, Femmes */}
       <section className="max-w-6xl mx-auto px-4 py-12 sm:py-24 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
         <div className="order-2 lg:order-1">
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-pink-700">Écouter votre corps, à chaque étape de votre vie.</h2>
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-teal-900">Écouter votre corps, à chaque étape de votre vie.</h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
             Des premières règles à la ménopause, la grossesse, le post-partum, la sororité. <HealthyPage /> accompagne chaque femme africaine avec respect, sans tabou et en confidentialité absolue.
           </p>
@@ -503,7 +503,7 @@ export default function LandingScreen({ onStart }: Props) {
           {/* Hero */}
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5">
-              <h2 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-orange-700 leading-[1.05]">
+              <h2 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-teal-900 leading-[1.05]">
                 Bien manger, <span className="bg-gradient-to-br from-emerald-600 via-lime-500 to-amber-500 bg-clip-text text-transparent">la première médecine</span> du corps.
               </h2>
               <p className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed">
@@ -565,21 +565,21 @@ export default function LandingScreen({ onStart }: Props) {
               <div className="absolute top-0 left-6 -translate-y-1/2 w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30">
                 <UserCheck className="w-6 h-6" />
               </div>
-              <h3 className="mt-6 font-bold text-fuchsia-700 text-lg">Adapter à votre condition réelle</h3>
+              <h3 className="mt-6 font-bold text-teal-800 text-lg">Adapter à votre condition réelle</h3>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">Maladies, habitudes, âge, activité, état émotionnel, historique médical : nous analysons votre profil global pour proposer une alimentation qui correspond vraiment à votre corps. Optimiser, prévenir, énergiser.</p>
             </div>
             <div className="relative rounded-2xl sm:rounded-3xl bg-white ring-1 ring-emerald-300 p-6 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition">
               <div className="absolute top-0 left-6 -translate-y-1/2 w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center shadow-lg shadow-amber-500/30">
                 <ChefHat className="w-6 h-6" />
               </div>
-              <h3 className="mt-6 font-bold text-red-700 text-lg">Mets sur mesure</h3>
+              <h3 className="mt-6 font-bold text-teal-800 text-lg">Mets sur mesure</h3>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">Suggestions de repas personnalisés : variés, équilibrés, délicieux et accessibles. Perte de poids, prise de masse, régulation métabolique, gestion des maladies chroniques, toujours sans frustration.</p>
             </div>
             <div className="relative rounded-2xl sm:rounded-3xl bg-white ring-1 ring-emerald-300 p-6 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition">
               <div className="absolute top-0 left-6 -translate-y-1/2 w-12 h-12 rounded-2xl bg-gradient-to-br from-lime-500 to-emerald-500 text-white flex items-center justify-center shadow-lg shadow-lime-500/30">
                 <TrendingUp className="w-6 h-6" />
               </div>
-              <h3 className="mt-6 font-bold text-teal-700 text-lg">Suivi diététique régulier</h3>
+              <h3 className="mt-6 font-bold text-teal-800 text-lg">Suivi diététique régulier</h3>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">Suivez vos progrès, ajustez les plans, corrigez les habitudes néfastes, installez de nouvelles routines positives et stabilisez durablement votre état de santé.</p>
             </div>
           </div>
@@ -590,7 +590,7 @@ export default function LandingScreen({ onStart }: Props) {
               <ImageWithFallback src={imgNutri6} alt="Cuisine saine et conviviale" className="w-full h-full object-cover" />
             </div>
             <div className="lg:col-span-7 rounded-2xl sm:rounded-3xl bg-white ring-1 ring-emerald-300 p-8 sm:p-10 shadow-sm">
-              <h3 className="text-2xl sm:text-3xl font-bold text-cyan-700 leading-tight">Une relation équilibrée avec la nourriture, un bien-être profond.</h3>
+              <h3 className="text-2xl sm:text-3xl font-bold text-teal-800 leading-tight">Une relation équilibrée avec la nourriture, un bien-être profond.</h3>
               <ul className="mt-6 space-y-3">
                 <li className="flex gap-3 text-slate-700"><CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" /><span>Renforce le système immunitaire, améliore sommeil, humeur, digestion et concentration.</span></li>
                 <li className="flex gap-3 text-slate-700"><CheckCircle2 className="w-5 h-5 text-lime-600 flex-shrink-0 mt-0.5" /><span>Réduit les risques de diabète, hypertension, obésité et troubles digestifs.</span></li>
@@ -605,7 +605,7 @@ export default function LandingScreen({ onStart }: Props) {
       {/* Feature highlight 3, Bien-être */}
       <section className="max-w-6xl mx-auto px-4 py-12 sm:py-24 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
         <div className="order-2 lg:order-1">
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-lime-700">Prendre soin de l'esprit autant que du corps.</h2>
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-teal-900">Prendre soin de l'esprit autant que du corps.</h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
             La santé mentale en Afrique reste taboue. <HealthyPage /> propose un espace sûr, anonyme et accessible : psychologues certifiés, exercices de respiration, méditation guidée en français et en langues locales, sommeil, gestion du stress.
           </p>
@@ -634,7 +634,7 @@ export default function LandingScreen({ onStart }: Props) {
         <img src={imgNurseChart} alt="" aria-hidden className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-5 mix-blend-multiply" />
         <div className="max-w-6xl mx-auto px-4 py-14">
           <div className="text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-rose-700">Pensée pour les réalités africaines</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-teal-900">Pensée pour les réalités africaines</h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {FEATURES_DEEP.map((f, i) => {
@@ -658,7 +658,7 @@ export default function LandingScreen({ onStart }: Props) {
       {/* How it works */}
       <section className="max-w-6xl mx-auto px-4 py-12 sm:py-24">
         <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-12">
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-emerald-700">Comment ça marche ?</h2>
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-teal-900">Comment ça marche ?</h2>
           <p className="mt-3 text-slate-600">Quatre étapes simples pour reprendre votre santé en main.</p>
         </div>
         <div className="grid md:grid-cols-2 gap-6">
@@ -683,7 +683,7 @@ export default function LandingScreen({ onStart }: Props) {
         <img src={imgFamilyKitchen} alt="" aria-hidden className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-5 mix-blend-multiply" />
         <div className="max-w-6xl mx-auto px-4 py-12 sm:py-24">
           <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-12">
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-violet-700">Pour qui est <HealthyPage /> ?</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-teal-900">Pour qui est <HealthyPage /> ?</h2>
             <p className="mt-3 text-slate-600">Une expérience taillée pour chaque profil.</p>
           </div>
           <div className="grid md:grid-cols-2 gap-5">
@@ -728,7 +728,7 @@ export default function LandingScreen({ onStart }: Props) {
           {/* Hero */}
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5">
-              <h2 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-pink-700 leading-[1.05]">
+              <h2 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-teal-900 leading-[1.05]">
                 Bien vieillir, c'est <span className="bg-gradient-to-br from-rose-600 via-orange-500 to-amber-500 bg-clip-text text-transparent">vivre mieux</span>, entouré et en confiance.
               </h2>
               <p className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed">
@@ -795,42 +795,42 @@ export default function LandingScreen({ onStart }: Props) {
               <div className="absolute top-0 left-6 -translate-y-1/2 w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-orange-500 text-white flex items-center justify-center shadow-lg shadow-rose-500/30">
                 <Stethoscope className="w-6 h-6" />
               </div>
-              <h3 className="mt-6 font-bold text-orange-700 text-lg">Suivi santé régulier</h3>
+              <h3 className="mt-6 font-bold text-teal-800 text-lg">Suivi santé régulier</h3>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">Évaluation de l'état général, surveillance des constantes, prise de médicaments, coordination avec médecins et spécialistes, organisation des rendez-vous.</p>
             </div>
             <div className="relative rounded-3xl bg-white ring-1 ring-stone-300 p-6 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition">
               <div className="absolute top-0 left-6 -translate-y-1/2 w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-500 to-pink-500 text-white flex items-center justify-center shadow-lg shadow-fuchsia-500/30">
                 <HeartHandshake className="w-6 h-6" />
               </div>
-              <h3 className="mt-6 font-bold text-fuchsia-700 text-lg">Personne de compagnie</h3>
+              <h3 className="mt-6 font-bold text-teal-800 text-lg">Personne de compagnie</h3>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">Pour rompre l'isolement : moments chaleureux partagés, accompagnement aux sorties, écoute active et environnement social rassurant.</p>
             </div>
             <div className="relative rounded-3xl bg-white ring-1 ring-stone-300 p-6 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition">
               <div className="absolute top-0 left-6 -translate-y-1/2 w-12 h-12 rounded-2xl bg-gradient-to-br from-lime-500 to-emerald-500 text-white flex items-center justify-center shadow-lg shadow-lime-500/30">
                 <ChefHat className="w-6 h-6" />
               </div>
-              <h3 className="mt-6 font-bold text-red-700 text-lg">Accompagnement nutritionnel</h3>
+              <h3 className="mt-6 font-bold text-teal-800 text-lg">Accompagnement nutritionnel</h3>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">Plans alimentaires équilibrés et personnalisés, suivi des apports, conseils sur les bonnes pratiques pour un mode de vie sain et durable.</p>
             </div>
             <div className="relative rounded-3xl bg-white ring-1 ring-stone-300 p-6 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition">
               <div className="absolute top-0 left-6 -translate-y-1/2 w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white flex items-center justify-center shadow-lg shadow-sky-500/30">
                 <Sparkles className="w-6 h-6" />
               </div>
-              <h3 className="mt-6 font-bold text-teal-700 text-lg">Hygiène & cadre de vie</h3>
+              <h3 className="mt-6 font-bold text-teal-800 text-lg">Hygiène & cadre de vie</h3>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">Aide à l'hygiène, organisation du cadre de vie, assistance quotidienne et confort à domicile pour préserver dignité et sérénité.</p>
             </div>
             <div className="relative rounded-3xl bg-white ring-1 ring-stone-300 p-6 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition">
               <div className="absolute top-0 left-6 -translate-y-1/2 w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-500 text-white flex items-center justify-center shadow-lg shadow-violet-500/30">
                 <Brain className="w-6 h-6" />
               </div>
-              <h3 className="mt-6 font-bold text-cyan-700 text-lg">Soutien psycho & cognitif</h3>
+              <h3 className="mt-6 font-bold text-teal-800 text-lg">Soutien psycho & cognitif</h3>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">Soutien psychologique bienveillant et activités de stimulation cognitive pour préserver l'éveil et la sérénité de l'esprit.</p>
             </div>
             <div className="relative rounded-3xl bg-white ring-1 ring-stone-300 p-6 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition">
               <div className="absolute top-0 left-6 -translate-y-1/2 w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-yellow-500 text-white flex items-center justify-center shadow-lg shadow-amber-500/30">
                 <FileText className="w-6 h-6" />
               </div>
-              <h3 className="mt-6 font-bold text-lime-700 text-lg">Gestion administrative santé</h3>
+              <h3 className="mt-6 font-bold text-teal-800 text-lg">Gestion administrative santé</h3>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">Démarches d'assurance, dossier médical, prise de RDV, accès à des conseils spécialisés pour un bien-être global et durable.</p>
             </div>
           </div>
@@ -851,7 +851,7 @@ export default function LandingScreen({ onStart }: Props) {
               </div>
             </div>
             <div className="lg:col-span-7 rounded-3xl bg-white ring-1 ring-stone-300 p-8 sm:p-10 shadow-sm">
-              <h3 className="text-2xl sm:text-3xl font-bold text-rose-700 leading-tight">Une présence, un soutien, un compagnon de vie.</h3>
+              <h3 className="text-2xl sm:text-3xl font-bold text-teal-800 leading-tight">Une présence, un soutien, un compagnon de vie.</h3>
               <ul className="mt-6 space-y-3">
                 <li className="flex gap-3 text-slate-700"><CheckCircle2 className="w-5 h-5 text-rose-600 flex-shrink-0 mt-0.5" /><span>Une présence et un compagnon de vie pour chaque sénior, au quotidien.</span></li>
                 <li className="flex gap-3 text-slate-700"><CheckCircle2 className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" /><span>La garantie d'un accompagnement humain, sécurisé et respectueux.</span></li>
@@ -866,7 +866,7 @@ export default function LandingScreen({ onStart }: Props) {
       {/* Offres dédiées */}
       <section id="offres-dediees" className="max-w-6xl mx-auto px-4 py-12 sm:py-24">
         <div className="max-w-2xl mx-auto text-center mb-10 sm:mb-14">
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-amber-700">Des offres pensées pour chaque étape de vie</h2>
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-teal-900">Des offres pensées pour chaque étape de vie</h2>
           <p className="mt-3 text-slate-600">Étudiants, futures mamans, familles, crèches & centres de loisirs : un accompagnement sur-mesure, humain et accessible.</p>
         </div>
 
@@ -884,7 +884,7 @@ export default function LandingScreen({ onStart }: Props) {
                 <GraduationCap className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-xl font-bold tracking-tight text-emerald-700">Santé & Bien-être Étudiants</h3>
+                <h3 className="text-xl font-bold tracking-tight text-teal-800">Santé & Bien-être Étudiants</h3>
               </div>
             </div>
             <p className="text-slate-700 leading-relaxed">
@@ -914,7 +914,7 @@ export default function LandingScreen({ onStart }: Props) {
                 <Baby className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-xl font-bold tracking-tight text-sky-700">Maternité & Grossesse</h3>
+                <h3 className="text-xl font-bold tracking-tight text-teal-800">Maternité & Grossesse</h3>
               </div>
             </div>
             <p className="text-slate-700 leading-relaxed">
@@ -947,7 +947,7 @@ export default function LandingScreen({ onStart }: Props) {
                 <Users className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-xl font-bold tracking-tight text-violet-700">Familles & Équilibre du Foyer</h3>
+                <h3 className="text-xl font-bold tracking-tight text-teal-800">Familles & Équilibre du Foyer</h3>
               </div>
             </div>
             <p className="text-slate-700 leading-relaxed">
@@ -977,7 +977,7 @@ export default function LandingScreen({ onStart }: Props) {
                 <Building2 className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-xl font-bold tracking-tight text-pink-700">Centres de Loisirs, Garderie & Crèche</h3>
+                <h3 className="text-xl font-bold tracking-tight text-teal-800">Centres de Loisirs, Garderie & Crèche</h3>
               </div>
             </div>
             <p className="text-slate-700 leading-relaxed">
@@ -1010,7 +1010,7 @@ export default function LandingScreen({ onStart }: Props) {
             <p className="inline-flex items-center gap-2 text-xs text-rose-700 font-medium uppercase tracking-wide">
               <QrCode className="w-3.5 h-3.5" /> Carte d'abonné HEALTHY PAGE
             </p>
-            <h2 className="mt-4 text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-orange-700">
+            <h2 className="mt-4 text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-teal-900">
               Une carte unique, un QR code,<br className="hidden sm:block" /> tout votre univers santé.
             </h2>
             <div className="mt-6 space-y-5 text-slate-700 leading-relaxed text-[15px] sm:text-base">
@@ -1072,7 +1072,7 @@ export default function LandingScreen({ onStart }: Props) {
       {/* Testimonials */}
       <section id="avis" className="max-w-6xl mx-auto px-4 py-12 sm:py-24">
         <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-12">
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-red-700">Ils nous racontent</h2>
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-teal-900">Ils nous racontent</h2>
           <p className="mt-3 text-slate-600">Des milliers de personnes ont déjà transformé leur santé. Voici quelques voix.</p>
         </div>
         <div className="grid sm:grid-cols-2 gap-5">
@@ -1118,7 +1118,7 @@ export default function LandingScreen({ onStart }: Props) {
         <img src={imgMomBoy} alt="" aria-hidden className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-5 mix-blend-multiply" />
         <div className="max-w-7xl mx-auto px-4 py-16 sm:py-28">
           <div className="text-center mb-12">
-            <h2 className="mt-4 text-3xl sm:text-5xl font-bold tracking-tight text-teal-700">Botanique, pharmacopée & médecine ancestrale</h2>
+            <h2 className="mt-4 text-3xl sm:text-5xl font-bold tracking-tight text-teal-900">Botanique, pharmacopée & médecine ancestrale</h2>
             <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-3xl mx-auto">Un pont entre les savoirs traditionnels d'Afrique et la médecine moderne. Plantes, préparations et rituels documentés par des praticiens, en dialogue avec les soins cliniques.</p>
           </div>
 
@@ -1154,7 +1154,7 @@ export default function LandingScreen({ onStart }: Props) {
                 </div>
               </div>
               <div className="p-6">
-                <h3 className="mt-2 text-xl font-bold text-cyan-700">Le savoir des plantes</h3>
+                <h3 className="mt-2 text-xl font-bold text-teal-800">Le savoir des plantes</h3>
                 <p className="mt-3 text-sm text-slate-600">Identification, fiches d'usage, précautions et interactions des plantes médicinales locales (moringa, kinkéliba, neem, vernonia, hibiscus…), vérifiées par des praticiens.</p>
               </div>
             </article>
@@ -1173,7 +1173,7 @@ export default function LandingScreen({ onStart }: Props) {
                 </div>
               </div>
               <div className="p-6">
-                <h3 className="mt-2 text-xl font-bold text-lime-700">Préparations documentées</h3>
+                <h3 className="mt-2 text-xl font-bold text-teal-800">Préparations documentées</h3>
                 <p className="mt-3 text-sm text-slate-600">Tisanes, décoctions, macérations et cataplasmes : recettes traditionnelles, posologies, indications et contre-indications, validées en collaboration avec des pharmaciens.</p>
               </div>
             </article>
@@ -1192,7 +1192,7 @@ export default function LandingScreen({ onStart }: Props) {
                 </div>
               </div>
               <div className="p-6">
-                <h3 className="mt-2 text-xl font-bold text-rose-700">Savoirs transmis</h3>
+                <h3 className="mt-2 text-xl font-bold text-teal-800">Savoirs transmis</h3>
                 <p className="mt-3 text-sm text-slate-600">Protocoles ancestraux, accompagnement holistique, rituels de soin du corps et de l'esprit, en dialogue respectueux avec la médecine moderne.</p>
               </div>
             </article>
@@ -1278,7 +1278,7 @@ export default function LandingScreen({ onStart }: Props) {
             <p className="inline-flex items-center gap-2 text-xs text-rose-800 font-medium uppercase tracking-wide">
               <Sparkles className="w-3.5 h-3.5" /> Univers HEALTHY PAGE
             </p>
-            <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-amber-700">Au-delà du soin, trois rubriques pour mieux vivre</h2>
+            <h2 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-teal-900">Au-delà du soin, trois rubriques pour mieux vivre</h2>
             <p className="mt-3 text-slate-600">Chaque univers a sa propre destination dédiée — accessible depuis le menu.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-5">
@@ -1327,7 +1327,7 @@ export default function LandingScreen({ onStart }: Props) {
 
       <section id="faq" className="max-w-3xl mx-auto px-4 py-12 sm:py-20">
         <div className="text-center mb-10">
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-violet-700">Questions fréquentes</h2>
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-teal-900">Questions fréquentes</h2>
           <p className="mt-3 text-slate-600">Tout ce qu'il faut savoir avant de commencer.</p>
         </div>
         <div className="space-y-3">
@@ -1364,7 +1364,7 @@ export default function LandingScreen({ onStart }: Props) {
           <div className="relative grid lg:grid-cols-2 gap-8 lg:gap-10 items-center">
             <div>
               <img src={logo} alt="Healthy Page" className="w-14 h-14 mb-5 drop-shadow-lg" />
-              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-cyan-300">Votre santé mérite mieux que d'attendre.</h2>
+              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-white">Votre santé mérite mieux que d'attendre.</h2>
               <p className="mt-4 text-white leading-relaxed">Rejoignez les 120 000+ utilisateurs qui ont fait le choix d'une santé simple, accessible et bienveillante. Gratuit pour commencer · sans carte bancaire.</p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <button onClick={onStart} className="px-7 py-3.5 bg-white text-rose-700 hover:bg-rose-50 rounded-full font-semibold inline-flex items-center gap-2 shadow-lg">

@@ -1,22 +1,16 @@
 import { useCallback, useEffect, useState } from 'react';
+import { safeStorage } from './safeStorage';
 
 function readKey<T>(key: string, fallback: T): T {
-  if (typeof window === 'undefined') return fallback;
-  try {
-    const raw = window.localStorage.getItem(key);
-    if (raw == null) return fallback;
-    return JSON.parse(raw) as T;
-  } catch {
-    return fallback;
-  }
+  return safeStorage.getJSON<T>(key, fallback);
 }
 
 export function useStoredState<T>(key: string, initial: T) {
   const [value, setValue] = useState<T>(() => readKey(key, initial));
 
   useEffect(() => {
+    safeStorage.setJSON(key, value);
     try {
-      window.localStorage.setItem(key, JSON.stringify(value));
       window.dispatchEvent(new CustomEvent('hp-storage-changed', { detail: { key } }));
     } catch {}
   }, [key, value]);
@@ -42,7 +36,7 @@ export function useStoredState<T>(key: string, initial: T) {
   }, [key]);
 
   const reset = useCallback(() => {
-    try { window.localStorage.removeItem(key); } catch {}
+    safeStorage.del(key);
     setValue(initial);
   }, [key, initial]);
 

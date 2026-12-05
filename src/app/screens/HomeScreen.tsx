@@ -38,6 +38,7 @@ import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import { IMAGES } from '../components/images';
 import { api } from '../components/api';
 import { getPatientId } from '../components/usePatientId';
+import { getCurrentAccount } from '../components/accounts';
 import { CmsBanner } from '../components/CmsBanner';
 import { useCms } from '../components/cms';
 
@@ -49,10 +50,13 @@ export default function HomeScreen({ onNavigate }: HomeScreenProps) {
   const [firstName, setFirstName] = useState<string>('');
   const cms = useCms();
   useEffect(() => {
+    // Repli local immédiat sur le prénom saisi à l'inscription.
+    const local = getCurrentAccount();
+    if (local?.firstName) setFirstName(local.firstName);
     const pid = getPatientId();
     if (!pid) return;
     api.getPatient(pid).then((res: any) => {
-      setFirstName(res?.patient?.firstName ?? '');
+      if (res?.patient?.firstName) setFirstName(res.patient.firstName);
     }).catch(() => {});
   }, []);
   const today = new Date().toLocaleDateString('fr-FR', {
