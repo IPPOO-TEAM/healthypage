@@ -14,20 +14,33 @@ import { HealthyPage } from '../components/Brand';
 
 interface Props { onBack?: () => void; onStart?: () => void }
 
+// Chaque URL est unique — aucune image n'est réutilisée deux fois sur la page.
+const U = (id: string, w: number) =>
+  `https://images.unsplash.com/${id}?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=${w}`;
+
 const IMG = {
-  hero: 'https://images.unsplash.com/photo-1623669118847-9587296277e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=1400',
-  heroSecondary: 'https://images.unsplash.com/photo-1623259669885-a5ba5a58fefe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=900',
-  babyMother: 'https://images.unsplash.com/photo-1509099342178-e323b1717dba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=1200',
-  finalCta: 'https://images.unsplash.com/photo-1629032449128-eba4d4ebf6f7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=1200',
-  cat1: 'https://images.unsplash.com/photo-1716972065448-e08a46809530?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=1080',
-  cat2: 'https://images.unsplash.com/photo-1662464101535-9c52ede67cf8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=1080',
-  cat3: 'https://images.unsplash.com/photo-1720649069293-f1e0e100be09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=1080',
-  cat4: 'https://images.unsplash.com/photo-1662464101531-43ad33c66f92?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=1080',
-  cat5: 'https://images.unsplash.com/photo-1767820437264-96f7c4156af8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=1080',
-  cat6: 'https://images.unsplash.com/photo-1737648987004-2f724d30e6b7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=1080',
-  gal1: 'https://images.unsplash.com/photo-1662464101594-7c3af4e4d97c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=900',
-  gal2: 'https://images.unsplash.com/photo-1729189264840-68a4e839e8ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=900',
-  gal3: 'https://images.unsplash.com/photo-1667422233599-eec3cd543f79?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=85&w=900',
+  // Héro
+  hero: U('photo-1729174969691-2e72eabb4b36', 1400),
+  heroSecondary: U('photo-1741885179909-d5fbda5e9b1d', 900),
+  heroThird: U('photo-1649028489371-6e3c36f12ee7', 900),
+  // Bandeau & CTA
+  babyMother: U('photo-1504888060547-83cbe78ccfe0', 1600),
+  finalCta: U('photo-1741940423441-3241db9d8cc3', 1200),
+  // Catégories
+  cat1: U('photo-1636905206149-bc3217e6a198', 1080),
+  cat2: U('photo-1569974641446-22542de88536', 1080),
+  cat3: U('photo-1584367368243-c0c59fd4a1f9', 1080),
+  cat4: U('photo-1691624546911-61cad4c17760', 1080),
+  cat5: U('photo-1593296123312-d6555e88dc75', 1080),
+  cat6: U('photo-1616666428759-679a7d578307', 1080),
+  // Galerie tendresse
+  gal1: U('photo-1746766414005-ee349f5f12bf', 900),
+  gal2: U('photo-1667422233599-eec3cd543f79', 900),
+  gal3: U('photo-1681934518600-537956d6efee', 900),
+  // Fonds des sections colorées
+  bgConcept: U('flagged/photo-1551457457-699ff7c5d5f5', 1600),
+  bgContenu: U('photo-1766918780914-e19d9de76d85', 1600),
+  bgObjectif: U('photo-1548783102-9eed000b70ef', 1600),
 };
 
 const CATEGORIES = [
@@ -136,7 +149,7 @@ export default function KitGrossesseScreen({ onStart }: Props) {
                     <ImageWithFallback src={IMG.heroSecondary} alt="Grossesse sereine" className="w-full h-full object-cover" />
                   </div>
                   <div className="relative flex-1 rounded-3xl overflow-hidden shadow-md">
-                    <ImageWithFallback src={IMG.gal1} alt="Bébé africain souriant" className="w-full h-full object-cover" />
+                    <ImageWithFallback src={IMG.heroThird} alt="Bébé africain souriant" className="w-full h-full object-cover" />
                   </div>
                 </div>
               </div>
@@ -147,7 +160,8 @@ export default function KitGrossesseScreen({ onStart }: Props) {
 
       {/* Concept — bande premium */}
       <section className="relative overflow-hidden bg-gradient-to-br from-rose-200 via-pink-100 to-fuchsia-200 border-y border-rose-300">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 grid sm:grid-cols-3 gap-6 sm:gap-10">
+        <ImageWithFallback src={IMG.bgConcept} alt="" className="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none" />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 grid sm:grid-cols-3 gap-6 sm:gap-10">
           {[
             { Icon: Sparkles, t: 'Concept', d: 'Une prévoyance familiale qui transforme l\'angoisse en sérénité, mois après mois.' },
             { Icon: Wallet, t: 'Accessible', d: 'Paiement échelonné. Chaque élément devient progressivement disponible.' },
@@ -184,7 +198,8 @@ export default function KitGrossesseScreen({ onStart }: Props) {
 
       {/* Contenu du kit — éditorial */}
       <section id="contenu" className="relative overflow-hidden bg-gradient-to-br from-emerald-200 via-lime-100 to-green-200 border-y border-emerald-300">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+        <ImageWithFallback src={IMG.bgContenu} alt="" className="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none" />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
         <div className="max-w-2xl mb-10 sm:mb-14">
           <h2 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight text-emerald-700">Six catégories. <span className="italic font-serif text-lime-700">Zéro oubli.</span></h2>
           <p className="mt-4 text-slate-600 leading-relaxed">Chaque essentiel, du bain au sommeil, pour la maman comme pour bébé, pensé pour la réalité africaine.</p>
@@ -273,7 +288,8 @@ export default function KitGrossesseScreen({ onStart }: Props) {
 
       {/* Objectif social */}
       <section className="relative overflow-hidden bg-gradient-to-br from-sky-200 via-blue-100 to-cyan-200 border-y border-sky-300">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+        <ImageWithFallback src={IMG.bgObjectif} alt="" className="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none" />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
         <div className="grid lg:grid-cols-12 gap-8 sm:gap-12 items-start">
           <div className="lg:col-span-5">
             <h2 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight text-sky-700">Un objectif <span className="italic font-serif text-violet-700">social,</span> pas commercial.</h2>
