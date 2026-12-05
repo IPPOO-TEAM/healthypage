@@ -75,12 +75,14 @@ end $$;
 --    acceptez que n'importe qui disposant de la clé anon publique puisse LIRE
 --    ces tables. Recommandé uniquement pour des tables non sensibles.
 -- ---------------------------------------------------------------------------
--- do $$
--- declare t text; tables text[] := array['pro','centre','centerreview','proreview','podcast'];
--- begin
---   foreach t in array tables loop
---     execute format('drop policy if exists "anon read" on public.hp_%s', t);
---     execute format($f$create policy "anon read" on public.hp_%s
---       for select to anon, authenticated using (true)$f$, t);
---   end loop;
--- end $$;
+-- ACTIVÉ pour les tables publiques non sensibles (annuaire pros/centres,
+-- avis, podcasts) afin de permettre le Realtime navigateur via realtime.ts.
+do $$
+declare t text; tables text[] := array['pro','centre','centerreview','proreview','podcast'];
+begin
+  foreach t in array tables loop
+    execute format('drop policy if exists "anon read" on public.hp_%s', t);
+    execute format($f$create policy "anon read" on public.hp_%s
+      for select to anon, authenticated using (true)$f$, t);
+  end loop;
+end $$;

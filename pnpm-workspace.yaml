@@ -1,2 +1,9 @@
 packages:
   - '.'
+allowBuilds:
+  '@tailwindcss/oxide': set this to true or false
+  core-js: set this to true or false
+  esbuild: set this to true or false
+  tesseract.js: set this to true or false
+minimumReleaseAgeExclude:
+  - '@exodus/bytes@1.16.0'
