@@ -8,22 +8,97 @@ const fnName     = import.meta.env.VITE_SUPABASE_FN_NAME     || "make-server-7cb
 
 const BASE = `https://${projectId}.supabase.co/functions/v1/${fnName}`;
 
-async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const res = await fetch(`${BASE}${path}`, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${publicAnonKey}`,
-      ...(init.headers ?? {}),
-    },
-  });
-  const json = await res.json().catch(() => ({}));
-  if (!res.ok || json?.ok === false) {
-    const msg = json?.error ?? `HTTP ${res.status}`;
-    console.error(`API ${path} failed:`, msg, json);
-    throw new Error(msg);
+/** Erreur API normalisée : code HTTP, payload, et flag réseau. */
+export class ApiError extends Error {
+  status: number;
+  payload: any;
+  isNetwork: boolean;
+  isTimeout: boolean;
+  constructor(message: string, opts: { status?: number; payload?: any; isNetwork?: boolean; isTimeout?: boolean } = {}) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = opts.status ?? 0;
+    this.payload = opts.payload;
+    this.isNetwork = !!opts.isNetwork;
+    this.isTimeout = !!opts.isTimeout;
   }
-  return json.data as T;
+}
+
+const DEFAULT_TIMEOUT_MS = 15_000;
+const MAX_RETRIES = 2;
+const RETRYABLE_STATUS = new Set([408, 425, 429, 500, 502, 503, 504]);
+
+function isIdempotent(method?: string) {
+  const m = (method ?? 'GET').toUpperCase();
+  return m === 'GET' || m === 'HEAD';
+}
+
+function backoffDelay(attempt: number, retryAfterHeader?: string | null): number {
+  if (retryAfterHeader) {
+    const s = Number(retryAfterHeader);
+    if (Number.isFinite(s) && s > 0) return Math.min(s * 1000, 10_000);
+  }
+  // 400ms, 1200ms, 3600ms… + jitter
+  const base = 400 * Math.pow(3, attempt);
+  return Math.min(base + Math.random() * 200, 6_000);
+}
+
+async function request<T>(path: string, init: RequestInit & { timeoutMs?: number; retries?: number } = {}): Promise<T> {
+  const { timeoutMs = DEFAULT_TIMEOUT_MS, retries = MAX_RETRIES, ...rest } = init;
+  const method = (rest.method ?? 'GET').toUpperCase();
+  const canRetry = isIdempotent(method);
+  const maxAttempts = canRetry ? retries + 1 : 1;
+
+  let lastErr: ApiError | null = null;
+
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    let res: Response;
+    try {
+      res = await fetch(`${BASE}${path}`, {
+        ...rest,
+        signal: rest.signal ?? controller.signal,
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${publicAnonKey}`,
+          ...(rest.headers ?? {}),
+        },
+      });
+    } catch (e: any) {
+      clearTimeout(timer);
+      const isTimeout = e?.name === 'AbortError';
+      lastErr = new ApiError(
+        isTimeout ? `Délai dépassé pour ${path}` : `Réseau indisponible (${path})`,
+        { isNetwork: true, isTimeout },
+      );
+      if (attempt < maxAttempts - 1) {
+        await new Promise((r) => setTimeout(r, backoffDelay(attempt)));
+        continue;
+      }
+      console.error(`API ${path} network error:`, e);
+      throw lastErr;
+    }
+    clearTimeout(timer);
+
+    const json = await res.json().catch(() => ({}));
+    if (res.ok && json?.ok !== false) {
+      return json.data as T;
+    }
+
+    const msg = json?.error ?? `HTTP ${res.status}`;
+    lastErr = new ApiError(msg, { status: res.status, payload: json });
+
+    const retriable = RETRYABLE_STATUS.has(res.status) && canRetry;
+    if (retriable && attempt < maxAttempts - 1) {
+      await new Promise((r) => setTimeout(r, backoffDelay(attempt, res.headers.get('Retry-After'))));
+      continue;
+    }
+    console.error(`API ${path} failed:`, msg, json);
+    throw lastErr;
+  }
+  // Garde-fou — ne devrait jamais être atteint.
+  throw lastErr ?? new ApiError(`Échec inconnu (${path})`);
 }
 
 export const api = {
