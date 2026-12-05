@@ -1,7 +1,7 @@
 import {
   ArrowRight, CheckCircle2, CreditCard, Calendar, Phone, MessageCircle,
   Heart, Shirt, Milk, Moon, Stethoscope, BookOpen, Sparkles, Wallet,
-  ShieldCheck, Globe2, Leaf, Users,
+  ShieldCheck, Globe2, Leaf, Users, Package, ShoppingBag,
 } from 'lucide-react';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import { LandingNav } from '../components/LandingNav';
@@ -86,6 +86,75 @@ const CATEGORIES = [
     'Accès WhatsApp / app / téléphone',
   ]},
 ];
+
+// Catalogue des kits — chaque kit a une image africaine unique (aucune répétition).
+type Kit = {
+  n: string;
+  title: string;
+  tagline: string;
+  price: number;       // prix total en FCFA
+  items: string[];
+  img: string;
+  badge?: string;
+  tone: 'rose' | 'emerald' | 'sky' | 'amber' | 'violet';
+};
+
+const fcfa = (n: number) => n.toLocaleString('fr-FR') + ' FCFA';
+
+const KITS: Kit[] = [
+  { n: '01', title: 'Kit Naissance Essentiel', tagline: 'Le strict nécessaire pour accueillir bébé sereinement.', price: 45000, tone: 'rose', badge: 'Le plus choisi', img: U('photo-1547082722-ebad0c0cb815', 1080), items: [
+    '6 bodies naissance (0–3 mois)', '4 pyjamas coton doux', 'Lot de langes multifonctions', 'Bonnet, chaussettes & gants', 'Couverture légère', 'Trousse de premiers soins' ] },
+  { n: '02', title: 'Kit Valise Maternité', tagline: 'Tout prêt pour le jour J, maman et bébé.', price: 55000, tone: 'violet', img: U('photo-1710897873816-6b304a644437', 1080), items: [
+    'Tenue d’hôpital confortable', '2 chemises de nuit d’allaitement', 'Serviettes & culottes post-partum', 'Nécessaire de toilette maman', 'Première tenue de bébé', 'Documents & pochette santé' ] },
+  { n: '03', title: 'Kit Hygiène Nouveau-né', tagline: 'Une peau protégée du premier jour.', price: 38000, tone: 'sky', img: U('photo-1518200925927-aa63b1e57a84', 1080), items: [
+    'Couches nouveau-né (2 paquets)', 'Lingettes douces & coton bébé', 'Gel lavant sans savon', 'Crème érythème fessier', 'Sérum physiologique (dosettes)', 'Thermomètre digital' ] },
+  { n: '04', title: 'Kit Allaitement Maternel', tagline: 'Accompagner un allaitement serein.', price: 42000, tone: 'amber', img: U('photo-1535932344604-a6eb6e2b4fc8', 1080), items: [
+    'Coussin d’allaitement', 'Coussinets absorbants lavables', 'Crème apaisante mamelons', '2 soutiens-gorge d’allaitement', 'Tisane lactation post-partum', 'Guide des positions d’allaitement' ] },
+  { n: '05', title: 'Kit Biberon & Alimentation', tagline: 'Pour un relais biberon en toute hygiène.', price: 48000, tone: 'emerald', img: U('photo-1660841811567-210d7167911b', 1080), items: [
+    '4 biberons anti-coliques', 'Tétines débit nouveau-né', 'Stérilisateur manuel', 'Goupillon & égouttoir', 'Boîte doseuse de lait', '6 bavoirs en coton' ] },
+  { n: '06', title: 'Kit Sommeil & Confort', tagline: 'Des nuits paisibles pour bébé.', price: 60000, tone: 'violet', img: U('photo-1631954977603-3dd385a2cf7c', 1080), items: [
+    'Matelas bébé + 2 draps housse', 'Nid de sommeil (cocon)', 'Gigoteuse légère', 'Veilleuse douce', 'Doudou en coton bio', 'Mobile musical' ] },
+  { n: '07', title: 'Kit Change & Couches', tagline: 'Le change organisé, sans rupture.', price: 40000, tone: 'sky', badge: 'Réassort mensuel', img: U('photo-1607266746207-dd74330debc6', 1080), items: [
+    'Couches (approvisionnement 1 mois)', 'Matelas à langer + housse', 'Liniment oléo-calcaire', 'Coton & carrés lavables', 'Sac à couches nomade', 'Poubelle à couches' ] },
+  { n: '08', title: 'Kit Bain & Éveil', tagline: 'Le moment du bain, tendre et ludique.', price: 44000, tone: 'emerald', img: U('photo-1758739010635-72f9b0de5ef6', 1080), items: [
+    'Baignoire bébé + support', 'Thermomètre de bain', 'Cape de bain à capuche', '2 gants de toilette', 'Jouets de bain flottants', 'Brosse & peigne bébé' ] },
+  { n: '09', title: 'Kit Vêtements 0–3 mois', tagline: 'Une garde-robe douce et complète.', price: 50000, tone: 'rose', img: U('photo-1623137124446-0cc256f96d6b', 1080), items: [
+    '8 bodies manches courtes/longues', '5 pyjamas coton', '3 ensembles jour', 'Brassière & gilet', 'Chaussons & moufles', 'Bonnets (×2)' ] },
+  { n: '10', title: 'Kit Premiers Soins & Santé', tagline: 'Prêt à réagir aux petits maux.', price: 35000, tone: 'sky', img: U('photo-1651614928696-eaeb04df77ed', 1080), items: [
+    'Thermomètre frontal', 'Mouche-bébé', 'Sérum physiologique', 'Pansements & compresses', 'Paracétamol nourrisson (sur avis)', 'Carnet de suivi santé' ] },
+  { n: '11', title: 'Kit Post-partum Maman', tagline: 'Prendre soin de soi après la naissance.', price: 46000, tone: 'amber', img: U('photo-1686902711018-03d075fbd77b', 1080), items: [
+    'Ceinture de gaine post-partum', 'Culottes & serviettes post-accouchement', 'Coussin bouée d’assise', 'Baume cicatrisant', 'Compléments fer & vitamines (sur avis)', 'Tisane récupération' ] },
+  { n: '12', title: 'Kit Prématuré', tagline: 'Adapté aux tout-petits fragiles.', price: 58000, tone: 'violet', img: U('photo-1630250207662-43eeb3965f6b', 1080), items: [
+    'Bodies taille prématuré', 'Pyjamas ultra-doux', 'Bonnet & chaussons miniatures', 'Couverture peau à peau', 'Lange léger respirant', 'Guide soins prématuré' ] },
+  { n: '13', title: 'Kit Jumeaux', tagline: 'Doublé pour accueillir deux merveilles.', price: 95000, tone: 'emerald', badge: 'Édition double', img: U('photo-1647616927583-1d44a79a38a5', 1080), items: [
+    '12 bodies (×2 bébés)', '8 pyjamas assortis', 'Coussin d’allaitement double', '6 biberons', '2 nids de sommeil', 'Sac à langer double compartiment' ] },
+  { n: '14', title: 'Kit Sortie de Maternité', tagline: 'Une première tenue et un retour en douceur.', price: 39000, tone: 'rose', img: U('photo-1547226846-000337daf073', 1080), items: [
+    'Tenue de sortie complète', 'Nid d’ange / combi-pilote léger', 'Couverture d’accueil', 'Bonnet & moufles', 'Lange souvenir brodé', 'Trousse change express' ] },
+  { n: '15', title: 'Kit 1er Trimestre', tagline: 'Bien démarrer la grossesse.', price: 30000, tone: 'sky', img: U('photo-1716263361859-06e0db15fa02', 1080), items: [
+    'Acide folique & vitamines (sur avis)', 'Journal de grossesse', 'Tisanes anti-nausées', 'Guide nutrition 1er trimestre', 'Coussin de repos', 'Accès suivi HEALTHY PAGE' ] },
+  { n: '16', title: 'Kit 2e Trimestre', tagline: 'Accompagner le ventre qui s’arrondit.', price: 34000, tone: 'amber', img: U('photo-1729863974777-1e50a94adbd8', 1080), items: [
+    'Vêtements de grossesse (2 pièces)', 'Crème anti-vergetures', 'Coussin de maternité', 'Bas de contention', 'Guide exercices doux', 'Playlist & fiches bien-être' ] },
+  { n: '17', title: 'Kit 3e Trimestre', tagline: 'La dernière ligne droite, prête.', price: 40000, tone: 'violet', img: U('photo-1716263768545-0597f82fd7e8', 1080), items: [
+    'Coussin d’allaitement précoce', 'Ceinture de soutien lombaire', 'Check-list valise maternité', 'Guide signes du travail', 'Contacts d’urgence pré-remplis', 'Séance de préparation à l’accouchement' ] },
+  { n: '18', title: 'Kit Papa & Famille', tagline: 'Impliquer toute la famille.', price: 28000, tone: 'emerald', img: U('photo-1549068294-04a001ee0638', 1080), items: [
+    'Porte-bébé physiologique', 'Guide « papa présent »', 'T-shirt peau à peau', 'Carnet de rôles & tâches', 'Kit photo souvenir', 'Accès app pour co-parent' ] },
+  { n: '19', title: 'Kit Voyage & Mobilité', tagline: 'Se déplacer avec bébé, l’esprit léger.', price: 52000, tone: 'sky', img: U('photo-1745335126374-0daeefe4428f', 1080), items: [
+    'Sac à langer nomade', 'Matelas à langer pliable', 'Biberon isotherme', 'Couches format voyage', 'Écharpe de portage', 'Protection soleil & moustiques' ] },
+  { n: '20', title: 'Kit Saison Chaude', tagline: 'Pensé pour le climat africain.', price: 36000, tone: 'amber', badge: 'Adapté climat', img: U('photo-1772723347879-46b5f522edee', 1080), items: [
+    'Bodies légers en coton respirant', 'Moustiquaire berceau', 'Brumisateur & lingettes fraîcheur', 'Chapeau anti-UV', 'Crème solaire nourrisson', 'Gigoteuse d’été fine' ] },
+  { n: '21', title: 'Kit Solidaire Essentiel', tagline: 'L’indispensable, au prix le plus juste.', price: 22000, tone: 'rose', badge: 'Prix solidaire', img: U('photo-1697341619864-a2e715be60b7', 1080), items: [
+    '4 bodies naissance', '3 pyjamas', 'Lange multifonction', 'Couches (1 paquet)', 'Savon doux bébé', 'Guide essentiel offert' ] },
+  { n: '22', title: 'Kit Premium Complet', tagline: 'Tout, absolument tout, du premier jour.', price: 150000, tone: 'violet', badge: 'Tout inclus', img: U('photo-1748531231258-f9ddfe848a77', 1080), items: [
+    'Contenu des kits Naissance + Hygiène', 'Alimentation & allaitement complets', 'Sommeil, bain & éveil', 'Post-partum maman', 'Suivi premium & téléconsultations', 'Livraison prioritaire à domicile' ] },
+];
+
+const TONES: Record<Kit['tone'], { chip: string; title: string; ring: string; btn: string }> = {
+  rose:    { chip: 'bg-rose-50 text-rose-700',       title: 'text-rose-700',    ring: 'border-rose-200',    btn: 'bg-rose-700 hover:bg-rose-800' },
+  emerald: { chip: 'bg-emerald-50 text-emerald-700', title: 'text-emerald-700', ring: 'border-emerald-200', btn: 'bg-emerald-700 hover:bg-emerald-800' },
+  sky:     { chip: 'bg-sky-50 text-sky-700',         title: 'text-sky-700',     ring: 'border-sky-200',     btn: 'bg-sky-700 hover:bg-sky-800' },
+  amber:   { chip: 'bg-amber-50 text-amber-800',     title: 'text-amber-800',   ring: 'border-amber-200',   btn: 'bg-amber-600 hover:bg-amber-700' },
+  violet:  { chip: 'bg-violet-50 text-violet-700',   title: 'text-violet-700',  ring: 'border-violet-200',  btn: 'bg-violet-700 hover:bg-violet-800' },
+};
 
 const OBJECTIFS = [
   { Icon: ShieldCheck, t: 'Réduire les accouchements sans préparation matérielle' },
@@ -237,6 +306,57 @@ export default function KitGrossesseScreen({ onStart }: Props) {
               <ImageWithFallback src={src} alt="" className="block w-full h-auto hover:scale-105 transition duration-700" />
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Catalogue des kits — 22 kits détaillés */}
+      <section id="kits" className="relative overflow-hidden bg-gradient-to-br from-amber-100 via-rose-50 to-fuchsia-100 border-y border-rose-200">
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+          <div className="max-w-2xl mb-8 sm:mb-12">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-rose-700 bg-white/70 rounded-full px-3 py-1">
+              <Package className="w-3.5 h-3.5" /> 22 kits au choix
+            </div>
+            <h2 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">Composez le kit <span className="italic font-serif text-rose-700">qui vous ressemble.</span></h2>
+            <p className="mt-4 text-slate-600 leading-relaxed">Du plus essentiel au plus complet, chaque kit est pensé pour une étape ou un besoin précis. Paiement échelonné disponible sur tous les kits.</p>
+          </div>
+
+          <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 sm:gap-6 [column-fill:_balance]">
+            {KITS.map((kit) => {
+              const t = TONES[kit.tone];
+              return (
+                <article key={kit.n} className={`mb-5 sm:mb-6 break-inside-avoid bg-white rounded-3xl overflow-hidden border ${t.ring} shadow-sm hover:shadow-xl transition`}>
+                  <div className="relative">
+                    <ImageWithFallback src={kit.img} alt={kit.title} className="block w-full h-auto" />
+                    <span className="absolute top-3 left-3 text-[11px] font-mono tracking-wider text-white/90 bg-black/40 backdrop-blur rounded-full px-2.5 py-1">KIT {kit.n}</span>
+                    {kit.badge && (
+                      <span className={`absolute top-3 right-3 text-[11px] font-semibold rounded-full px-2.5 py-1 ${t.chip} shadow-sm`}>{kit.badge}</span>
+                    )}
+                  </div>
+                  <div className="p-5 sm:p-6">
+                    <h3 className={`text-lg sm:text-xl font-bold tracking-tight ${t.title}`}>{kit.title}</h3>
+                    <p className="mt-1 text-sm text-slate-600 leading-relaxed">{kit.tagline}</p>
+                    <ul className="mt-4 space-y-1.5">
+                      {kit.items.map((it) => (
+                        <li key={it} className="flex items-start gap-2 text-sm text-slate-700">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
+                          <span className="leading-relaxed">{it}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-5 pt-4 border-t border-slate-100 flex items-end justify-between gap-3">
+                      <div>
+                        <div className="text-xl font-bold text-slate-900">{fcfa(kit.price)}</div>
+                        <div className="text-xs text-slate-500">ou 4× {fcfa(Math.round(kit.price / 4))}</div>
+                      </div>
+                      <button onClick={start} className={`px-4 py-2.5 rounded-full text-white text-sm font-semibold inline-flex items-center gap-1.5 shadow-sm ${t.btn}`}>
+                        <ShoppingBag className="w-4 h-4" /> Composer
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 
