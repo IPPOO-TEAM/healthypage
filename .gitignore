@@ -22,7 +22,8 @@ out/
 secrets.json
 
 # Local credentials / personal notes (never commit tokens)
-fiche.txt
+# fiche.txt, FICHE.txt, Fiche (1).TXT… (Git respecte la casse sous Linux)
+/[Ff][Ii][Cc][Hh][Ee]*.[Tt][Xx][Tt]
 *.token
 .github-token
 credentials*.json
