@@ -9,6 +9,24 @@ const fnName     = import.meta.env.VITE_SUPABASE_FN_NAME     || "make-server-7cb
 
 const BASE = `https://${projectId}.supabase.co/functions/v1/${fnName}`;
 
+/**
+ * Runner pour `offlineQueue.flush` — rejoue une mutation persistée.
+ * Throws sur erreur (réseau ou HTTP non-2xx) pour que la file le retienne.
+ */
+export async function replayMutation(m: { url: string; method: string; body?: unknown; headers?: Record<string, string> }): Promise<void> {
+  const isAbsolute = /^https?:\/\//i.test(m.url);
+  const res = await fetch(isAbsolute ? m.url : `${BASE}${m.url}`, {
+    method: m.method,
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${publicAnonKey}`,
+      ...(m.headers ?? {}),
+    },
+    body: m.body !== undefined ? JSON.stringify(m.body) : undefined,
+  });
+  if (!res.ok) throw new ApiError(`Rejeu HTTP ${res.status}`, { status: res.status });
+}
+
 /** Réponse enveloppe renvoyée par toutes les Edge Functions Healthy Page. */
 interface ApiEnvelope {
   ok?: boolean;

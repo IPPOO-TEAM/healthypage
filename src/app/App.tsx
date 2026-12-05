@@ -7,9 +7,13 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { OfflineBanner } from './components/OfflineBanner';
 import { HpToaster } from './components/Notify';
 import { installCSP } from './components/csp';
+import { installAutoFlush } from './components/offlineQueue';
+import { replayMutation } from './components/api';
 
 // Installer la CSP avant tout rendu (idempotent, no-op côté Node).
 installCSP();
+// Rejeu automatique des mutations enfilées hors-ligne à la reconnexion.
+installAutoFlush(replayMutation);
 
 export default function App() {
   return (
