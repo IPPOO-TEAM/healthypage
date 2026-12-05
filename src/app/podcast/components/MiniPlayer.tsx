@@ -15,7 +15,7 @@ export default function MiniPlayer() {
         <motion.div initial={{ y: 100 }} animate={{ y: 0 }} exit={{ y: 100 }}
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
           className="fixed bottom-14 left-2 right-2 z-30">
-          <div onClick={() => setExpanded(true)} className="rounded-2xl bg-gradient-to-r from-[#3B1E8A] to-[#6C4BFF] text-white shadow-2xl ring-1 ring-white/10 overflow-hidden cursor-pointer">
+          <div onClick={() => setExpanded(true)} className="rounded-2xl bg-[#3B1E8A] text-white shadow-2xl ring-1 ring-white/10 overflow-hidden cursor-pointer">
             <div className="h-1 bg-white/10">
               <div className="h-full bg-[#FFD24C]" style={{ width: `${(time / (duration || 1)) * 100}%` }} />
             </div>

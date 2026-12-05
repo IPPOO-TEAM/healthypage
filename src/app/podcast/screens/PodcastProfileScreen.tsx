@@ -31,7 +31,7 @@ export default function PodcastProfileScreen() {
 
   return (
     <div className="px-4 pt-5 space-y-5">
-      <header className="rounded-3xl bg-gradient-to-br from-[#1A0B3D] via-[#6C4BFF] to-[#12C76F] text-white p-5">
+      <header className="rounded-3xl bg-[#2E1065] text-white p-5">
         <Headphones className="w-7 h-7" />
         <h1 className="font-black text-2xl mt-2">Profil podcast</h1>
         <p className="text-white/80 text-sm mt-1">Préférences d'écoute, hors-ligne et historique.</p>

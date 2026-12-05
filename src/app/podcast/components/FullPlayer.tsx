@@ -71,7 +71,7 @@ export default function FullPlayer() {
               <button className="p-2 rounded-full bg-white shadow-sm ring-1 ring-[#E8E0FF]"><MoreHorizontal className="w-5 h-5" /></button>
             </div>
 
-            <div className="mt-6 mx-auto w-full max-w-sm aspect-square rounded-3xl overflow-hidden shadow-2xl relative bg-gradient-to-br from-[#6C4BFF] via-[#7C5CFC] to-[#3B1E8A]">
+            <div className="mt-6 mx-auto w-full max-w-sm aspect-square rounded-3xl overflow-hidden shadow-2xl relative bg-[#6C4BFF]">
               <PodcastCharacter className="absolute inset-0 w-full h-full" />
               <div className="absolute inset-0 flex flex-col justify-between p-5 text-white pointer-events-none">
                 <div className="text-[10px] font-black tracking-[0.3em]">PODCAST</div>

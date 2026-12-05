@@ -27,7 +27,7 @@ export default function PodcastHomeScreen() {
   return (
     <div className="pb-2">
       <section className="px-4 pt-5">
-        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#6C4BFF] via-[#5A3AE8] to-[#2E1065] text-white shadow-xl shadow-[#6C4BFF]/30">
+        <div className="relative rounded-3xl overflow-hidden bg-[#2E1065] text-white shadow-xl shadow-[#6C4BFF]/30">
           {top && (
             <div className="absolute inset-0">
               <ImageWithFallback src={top.cover} alt="" className="w-full h-full object-cover opacity-30 mix-blend-luminosity" />
