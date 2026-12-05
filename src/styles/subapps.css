@@ -139,6 +139,10 @@
 .gg-details[open] .gg-chevron { transform: rotate(180deg); }
 
 /* Header public (LandingNav) — rubriques en méga-menu à partir de xl, menu plein écran en dessous. */
+/* Hauteur du header public, lue par les barres collantes et ancres de ZOUN-MIN (voir HEADER_H dans LandingNav). */
+:root { --zm-header-h: 72px; }
+@media (min-width: 1024px) { :root { --zm-header-h: 80px; } }
+
 @layer components {
   .hp-header { font-family: Urbanist, ui-sans-serif, system-ui, sans-serif; }
   .hp-mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }

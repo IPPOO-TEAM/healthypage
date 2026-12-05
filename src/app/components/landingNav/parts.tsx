@@ -20,8 +20,8 @@ function BrandLogo({ className = '' }: { className?: string }) {
 export function HeaderBrand() {
   return (
     <span className="flex flex-col items-start gap-[3px]">
-      <BrandLogo className="w-[54px] h-[30px] sm:w-[65px] sm:h-[36px]" />
-      <span className="hp-mono text-[8px] min-[380px]:text-[9px] sm:text-[10px] leading-none tracking-[0.06em] sm:tracking-[0.08em] text-[#6E685F] whitespace-nowrap">
+      <BrandLogo className="w-[69px] h-[38px] sm:w-[76px] sm:h-[42px] lg:w-[83px] lg:h-[46px]" />
+      <span className="hp-mono text-[8px] min-[380px]:text-[9px] sm:text-[10px] lg:text-[11px] leading-none tracking-[0.06em] sm:tracking-[0.08em] text-[#6E685F] whitespace-nowrap">
         by APTDC-Z-UP.2/TDO
       </span>
     </span>

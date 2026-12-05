@@ -29,6 +29,7 @@ zoun-min/
 - React 18+, **react-router 7** (paquet `react-router`), **lucide-react**
 - **Tailwind CSS v4** qui scanne ce dossier (ajoutez `@source './chemin/vers/zoun-min';` si besoin)
 - Facultatif : `tw-animate-css` (classes `animate-in fade-in`)
+- Facultatif : `--zm-header-h` sur `:root`, hauteur du header fixe de l'hôte. Les sous-navigations collantes et les ancres se placent dessous (par défaut : 3.5rem, puis 4rem dès `sm`).
 
 ## Intégration en 3 étapes
 

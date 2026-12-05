@@ -54,7 +54,7 @@ export default function ZounMinPlantesScreen({ onStart }: { onStart: () => void 
       <ZmHeader onStart={onStart} />
 
       {/* Fil d’Ariane */}
-      <nav aria-label="Fil d’Ariane" className={`sticky top-14 sm:top-16 z-20 bg-[#f5f1e8]/95 backdrop-blur border-b ${LINE}`}>
+      <nav aria-label="Fil d’Ariane" className={`sticky top-[var(--zm-header-h,3.5rem)] sm:top-[var(--zm-header-h,4rem)] z-20 bg-[#f5f1e8]/95 backdrop-blur border-b ${LINE}`}>
         <ol className="max-w-[1440px] mx-auto px-5 sm:px-10 h-12 flex items-center gap-2 text-[13px]">
           <li className="whitespace-nowrap"><Link to={zmPath()} className="hover:underline underline-offset-4">ZOUN-MIN</Link></li>
           <li aria-hidden className={MUTED}>/</li>
@@ -105,7 +105,7 @@ export default function ZounMinPlantesScreen({ onStart }: { onStart: () => void 
       </section>
 
       {/* ---------- Les plantes ---------- */}
-      <section id="plantes" className="relative isolate scroll-mt-28">
+      <section id="plantes" className="relative isolate scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)]">
         <Watermarks marks={marksFrom([Leaf, Sprout, Flower2, Sun], 'b')} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-16 sm:py-24">
           <div className="grid lg:grid-cols-12 gap-6 items-end">
@@ -182,7 +182,7 @@ export default function ZounMinPlantesScreen({ onStart }: { onStart: () => void 
       </section>
 
       {/* ---------- Lire les fiches ---------- */}
-      <section id="lecture" className={`relative isolate scroll-mt-28 ${tone('lichen')}`}>
+      <section id="lecture" className={`relative isolate scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)] ${tone('lichen')}`}>
         <Watermarks marks={marksFrom([FlaskConical, BookOpen, ScrollText, Leaf], 'a')} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-16 sm:py-24">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10">

@@ -84,7 +84,7 @@ export default function ZounMinPlanteScreen({ slug, onStart }: { slug: string; o
 
 function Crumbs({ current, prev, next }: { current: string; prev: MedPlant; next: MedPlant }) {
   return (
-    <nav aria-label="Fil d’Ariane" className={`sticky top-14 sm:top-16 z-20 bg-[#f5f1e8]/95 backdrop-blur border-b ${LINE}`}>
+    <nav aria-label="Fil d’Ariane" className={`sticky top-[var(--zm-header-h,3.5rem)] sm:top-[var(--zm-header-h,4rem)] z-20 bg-[#f5f1e8]/95 backdrop-blur border-b ${LINE}`}>
       <div className="max-w-[1440px] mx-auto px-5 sm:px-10 h-12 flex items-center justify-between gap-6 text-[13px]">
         <ol className="flex items-center gap-2 min-w-0">
           <li className="shrink-0 whitespace-nowrap"><Link to={zmPath()} className="hover:underline underline-offset-4">ZOUN-MIN</Link></li>
@@ -225,7 +225,7 @@ function PlantPage({ plant }: { plant: MedPlant }) {
       </section>
 
       {/* ---------- Présentation + fiche d’identité ---------- */}
-      <section id="presentation" className="relative isolate scroll-mt-28">
+      <section id="presentation" className="relative isolate scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)]">
         <Watermarks marks={marksFrom([ScrollText, Leaf, Sprout, Feather], 'b')} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-16 sm:py-24 grid lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-5">
@@ -260,7 +260,7 @@ function PlantPage({ plant }: { plant: MedPlant }) {
       </section>
 
       {/* ---------- Histoire ---------- */}
-      <section id="histoire" className={`relative isolate scroll-mt-28 ${tone('karite')}`}>
+      <section id="histoire" className={`relative isolate scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)] ${tone('karite')}`}>
         <Watermarks marks={marksFrom([Hourglass, ScrollText, Landmark, BookOpen, Feather], 'a')} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-16 sm:py-24">
           <SectionHead eyebrow={`${plant.name} · Histoire`} title="Mémoire et transmission" />
@@ -296,7 +296,7 @@ function PlantPage({ plant }: { plant: MedPlant }) {
       </section>
 
       {/* ---------- Atouts et bienfaits étudiés ---------- */}
-      <section id="atouts" className={`relative isolate scroll-mt-28 ${tone(plant.tone)}`}>
+      <section id="atouts" className={`relative isolate scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)] ${tone(plant.tone)}`}>
         <Watermarks marks={marksFrom(icons.slice().reverse(), 'b')} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-16 sm:py-24">
           <SectionHead eyebrow="Ce que l’on sait" title="Atouts et bienfaits étudiés">
@@ -318,7 +318,7 @@ function PlantPage({ plant }: { plant: MedPlant }) {
       </section>
 
       {/* ---------- Cas d’usage ---------- */}
-      <section id="usages" className="relative isolate scroll-mt-28">
+      <section id="usages" className="relative isolate scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)]">
         <Watermarks marks={marksFrom([Handshake, LeafyGreen, Sun, Leaf], 'a')} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-16 sm:py-24 grid lg:grid-cols-12 gap-10 lg:gap-16">
           <div className="lg:col-span-4">
@@ -342,7 +342,7 @@ function PlantPage({ plant }: { plant: MedPlant }) {
       </section>
 
       {/* ---------- Préparations ---------- */}
-      <section id="preparations" className={`relative isolate scroll-mt-28 ${tone('lichen')}`}>
+      <section id="preparations" className={`relative isolate scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)] ${tone('lichen')}`}>
         <Watermarks marks={marksFrom([Flame, Droplets, CupSoda, Leaf, Soup], 'a')} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-16 sm:py-24">
           <SectionHead eyebrow="Savoir-faire" title="Préparations traditionnelles">
@@ -368,7 +368,7 @@ function PlantPage({ plant }: { plant: MedPlant }) {
       </section>
 
       {/* ---------- Recherche ---------- */}
-      <section id="recherche" className="relative isolate scroll-mt-28">
+      <section id="recherche" className="relative isolate scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)]">
         <Watermarks marks={marksFrom([FlaskConical, Microscope, Atom, TestTube], 'b')} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-16 sm:py-24 grid lg:grid-cols-12 gap-10 lg:gap-16">
           <div className="lg:col-span-7">
@@ -389,7 +389,7 @@ function PlantPage({ plant }: { plant: MedPlant }) {
       </section>
 
       {/* ---------- Culture et récolte ---------- */}
-      <section id="culture" className={`relative isolate scroll-mt-28 ${tone('menthe')}`}>
+      <section id="culture" className={`relative isolate scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)] ${tone('menthe')}`}>
         <Watermarks marks={marksFrom([Shovel, Sprout, Sun, Droplets], 'a')} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-16 sm:py-24">
           <SectionHead eyebrow="De la graine à la récolte" title="Culture et récolte durable" />
@@ -406,7 +406,7 @@ function PlantPage({ plant }: { plant: MedPlant }) {
       </section>
 
       {/* ---------- Précautions ---------- */}
-      <section id="precautions" className="scroll-mt-28 max-w-[1440px] mx-auto px-5 sm:px-10 py-16 sm:py-24">
+      <section id="precautions" className="scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)] max-w-[1440px] mx-auto px-5 sm:px-10 py-16 sm:py-24">
         <div className={`relative isolate ${tone('terre')} grid lg:grid-cols-12 gap-8 lg:gap-12 p-6 sm:p-12`}>
           <Watermarks marks={marksFrom([Leaf, Sprout, Feather], 'panel')} />
           <div className="lg:col-span-4">

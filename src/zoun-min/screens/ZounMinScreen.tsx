@@ -600,7 +600,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* Sous-navigation */}
-      <nav aria-label="Sections ZOUN-MIN" className="sticky top-14 sm:top-16 z-20 bg-[#f5f1e8]/95 backdrop-blur border-b border-[color-mix(in_srgb,var(--ink)_10%,transparent)]">
+      <nav aria-label="Sections ZOUN-MIN" className="sticky top-[var(--zm-header-h,3.5rem)] sm:top-[var(--zm-header-h,4rem)] z-20 bg-[#f5f1e8]/95 backdrop-blur border-b border-[color-mix(in_srgb,var(--ink)_10%,transparent)]">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 flex gap-7 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {SECTIONS.map((sec) => (
             <button
@@ -616,7 +616,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </nav>
 
       {/* ================= INTRODUCTION ================= */}
-      <section id="introduction" className="relative isolate scroll-mt-28 max-w-[1440px] mx-auto px-5 sm:px-10 pt-16 sm:pt-24 pb-20 sm:pb-28">
+      <section id="introduction" className="relative isolate scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)] max-w-[1440px] mx-auto px-5 sm:px-10 pt-16 sm:pt-24 pb-20 sm:pb-28">
         <Watermarks marks={MARKS.intro} />
         <div className="max-w-3xl mx-auto text-center">
           <Eyebrow center>ZOUN-MIN · Healthy Page</Eyebrow>
@@ -645,7 +645,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= VISION ================= */}
-      <section id="vision" className="scroll-mt-28">
+      <section id="vision" className="scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)]">
         <div className={`relative isolate ${tone('sauge')}`}>
           <Watermarks marks={MARKS.vision} />
           <div className="max-w-[1440px] mx-auto grid lg:grid-cols-2">
@@ -675,7 +675,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= FORÊTS ================= */}
-      <section id="forets" className={`relative isolate scroll-mt-28 ${tone('foret')}`}>
+      <section id="forets" className={`relative isolate scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)] ${tone('foret')}`}>
         <Watermarks marks={MARKS.forets} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
           <div className="max-w-3xl mx-auto text-center">
@@ -718,7 +718,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= PATRIMOINE ================= */}
-      <section id="patrimoine" className={`relative isolate scroll-mt-28 ${tone('karite')}`}>
+      <section id="patrimoine" className={`relative isolate scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)] ${tone('karite')}`}>
         <Watermarks marks={MARKS.patrimoine} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10">
@@ -790,7 +790,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= RECHERCHE ================= */}
-      <section id="recherche" className={`relative isolate scroll-mt-28 ${tone('eucalyptus')}`}>
+      <section id="recherche" className={`relative isolate scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)] ${tone('eucalyptus')}`}>
         <Watermarks marks={MARKS.recherche} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-24">
           <p className="inline-flex items-center gap-3 uppercase text-[15px] tracking-wide">
@@ -849,7 +849,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= NUTRITION ================= */}
-      <section id="nutrition" className={`relative isolate scroll-mt-28 ${tone('bissap')}`}>
+      <section id="nutrition" className={`relative isolate scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)] ${tone('bissap')}`}>
         <Watermarks marks={MARKS.nutrition} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
@@ -907,7 +907,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= EAU, SOLS & MINÉRAUX ================= */}
-      <section id="environnement" className={`relative isolate scroll-mt-28 ${tone('lichen')}`}>
+      <section id="environnement" className={`relative isolate scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)] ${tone('lichen')}`}>
         <Watermarks marks={MARKS.environnement} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10">
@@ -950,7 +950,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= AGROFORESTERIE ================= */}
-      <section id="agroforesterie" className={`relative isolate scroll-mt-28 ${tone('moringa')}`}>
+      <section id="agroforesterie" className={`relative isolate scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)] ${tone('moringa')}`}>
         <Watermarks marks={MARKS.moringa} />
         <div className={`relative isolate ${tone('mousse')}`}>
           <Watermarks marks={MARKS.mousse} />
@@ -1053,7 +1053,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= PROFILS ================= */}
-      <section id="profils" className={`relative isolate scroll-mt-28 ${tone('terre')}`}>
+      <section id="profils" className={`relative isolate scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)] ${tone('terre')}`}>
         <Watermarks marks={MARKS.profils} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
           <div className="max-w-2xl">
@@ -1090,7 +1090,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= BIBLIOTHÈQUE ================= */}
-      <section id="bibliotheque" className={`relative isolate scroll-mt-28 ${tone('indigo')}`}>
+      <section id="bibliotheque" className={`relative isolate scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)] ${tone('indigo')}`}>
         <Watermarks marks={MARKS.bibliotheque} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
@@ -1111,7 +1111,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
             </div>
           </div>
 
-          <div id="almanach" className="scroll-mt-32 mt-20">
+          <div id="almanach" className="scroll-mt-[calc(var(--zm-header-h,4rem)_+_4rem)] mt-20">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[color-mix(in_srgb,var(--ink)_20%,transparent)]">
               <div className="flex gap-7 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {LIBRARY_FILTERS.map((f) => (
@@ -1165,7 +1165,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= ENGAGEMENT ================= */}
-      <section id="medecines" className={`relative isolate scroll-mt-28 ${tone('ocre')}`}>
+      <section id="medecines" className={`relative isolate scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)] ${tone('ocre')}`}>
         <Watermarks marks={MARKS.medecines} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10">
@@ -1213,7 +1213,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
         </div>
       </section>
 
-      <section id="engagement" className={`relative isolate scroll-mt-28 ${tone('baobab')}`}>
+      <section id="engagement" className={`relative isolate scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)] ${tone('baobab')}`}>
         <Watermarks marks={MARKS.engagement} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10">
@@ -1259,7 +1259,7 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
       </section>
 
       {/* ================= REJOINDRE ================= */}
-      <section id="rejoindre" className={`relative isolate scroll-mt-28 ${tone('menthe')}`}>
+      <section id="rejoindre" className={`relative isolate scroll-mt-[calc(var(--zm-header-h,4rem)_+_3rem)] ${tone('menthe')}`}>
         <Watermarks marks={MARKS.rejoindre} />
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28 grid lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-4">

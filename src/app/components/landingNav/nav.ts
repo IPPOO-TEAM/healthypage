@@ -3,8 +3,8 @@ import imgConsultation from '../../../imports/photo_2_2026-05-08_00-42-28.jpg';
 import imgYoga from '../../../imports/photo_4_2026-05-08_00-42-28.jpg';
 import imgSoignante from '../../../imports/photo_19_2026-04-30_21-36-08.jpg';
 
-/** Couleur de la PWA dans la barre d'état (manifest `theme_color`), reprise par les filets du header. */
-export const THEME_COLOR = '#0F766E';
+/** Filets horizontaux du header : rouge du lettrage « Healthy » du logo. */
+export const RULE_COLOR = '#FC000C';
 
 export const ACCENT = {
   teal: '#0F766E',

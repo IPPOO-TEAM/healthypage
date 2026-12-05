@@ -3,13 +3,15 @@ import { useLocation } from "react-router";
 import { ArrowRight, ArrowUpRight, Menu, Minus, Plus, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { LanguagePicker } from "./LanguagePicker";
-import { NAV_GROUPS, UTILITY_LINKS, THEME_COLOR, isLightColor, onLight, type NavGroup } from "./landingNav/nav";
+import { NAV_GROUPS, UTILITY_LINKS, RULE_COLOR, isLightColor, onLight, type NavGroup } from "./landingNav/nav";
 import { Backdrop, HeaderBrand } from "./landingNav/parts";
 
 interface Props { onStart: () => void }
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const DISPLAY = { fontWeight: 300, letterSpacing: "-0.02em" } as const;
+/** Hauteur du header (72 px, 80 px dès lg) — synchronisée avec `--zm-header-h` dans subapps.css. */
+const HEADER_H = "h-[72px] lg:h-[80px]";
 
 export function LandingNav({ onStart }: Props) {
   const [navOpen, setNavOpen] = useState(false);
@@ -48,11 +50,11 @@ export function LandingNav({ onStart }: Props) {
     <>
       {/* ── Header principal ── */}
       <header className="hp-header fixed inset-x-0 top-0 z-40 bg-[#FCF6EC]" onMouseLeave={() => setOpenMenu(null)}>
-        {/* Filets haut et bas, à la couleur de la PWA dans la barre d'état */}
-        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[3px] h-[3px] z-10" style={{ backgroundColor: THEME_COLOR }} />
-        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[3px] h-[3px] z-10" style={{ backgroundColor: THEME_COLOR }} />
+        {/* Filets rouges haut et bas */}
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[3px] h-[3px] z-10" style={{ backgroundColor: RULE_COLOR }} />
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[3px] h-[3px] z-10" style={{ backgroundColor: RULE_COLOR }} />
         <div className="max-w-[1280px] mx-auto px-3 sm:px-6">
-          <div className="h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-6">
+          <div className={`${HEADER_H} flex items-center justify-between gap-2 sm:gap-6`}>
             <a href="/landing" className="shrink-0" aria-label="HEALTHY PAGE by APTDC-Z-UP.2/TDO · Accueil">
               <HeaderBrand />
             </a>
@@ -69,14 +71,14 @@ export function LandingNav({ onStart }: Props) {
                       onFocus={() => setOpenMenu(g.label)}
                       onClick={closeAll}
                       aria-expanded={open}
-                      className={`relative h-full flex items-center px-3 2xl:px-4 text-[11px] uppercase tracking-[0.14em] whitespace-nowrap transition-colors duration-300 ${
+                      className={`relative h-full flex items-center px-3 2xl:px-4 text-[12px] uppercase tracking-[0.14em] whitespace-nowrap transition-colors duration-300 ${
                         active || open ? "text-[#0B0F14]" : "text-[#2B3440] hover:text-[#0B0F14]"
                       }`}
                       style={{ fontWeight: 500 }}
                     >
                       {g.label}
                       <span
-                        className={`absolute left-3 right-3 2xl:left-4 2xl:right-4 bottom-[10px] h-[3px] origin-left transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        className={`absolute left-3 right-3 2xl:left-4 2xl:right-4 bottom-[14px] h-[3px] origin-left transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           active || open ? "scale-x-100" : "scale-x-0"
                         }`}
                         style={{ backgroundColor: g.accent }}
@@ -109,7 +111,7 @@ export function LandingNav({ onStart }: Props) {
           {activeMega && (
             <motion.div
               key={activeMega.label}
-              className="hidden xl:block absolute left-0 right-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto bg-[#FCF6EC] border-t border-[#E4DFD7] shadow-[0_40px_60px_-40px_rgba(11,15,20,0.35)]"
+              className="hidden xl:block absolute left-0 right-0 top-full max-h-[calc(100dvh-80px)] overflow-y-auto bg-[#FCF6EC] border-t border-[#E4DFD7] shadow-[0_40px_60px_-40px_rgba(11,15,20,0.35)]"
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
@@ -184,7 +186,7 @@ export function LandingNav({ onStart }: Props) {
           )}
         </AnimatePresence>
       </header>
-      <div aria-hidden className="h-14 sm:h-16" />
+      <div aria-hidden className={HEADER_H} />
 
       {/* Voile sous le méga-menu */}
       <AnimatePresence>
@@ -213,8 +215,8 @@ export function LandingNav({ onStart }: Props) {
             aria-modal="true"
             aria-label="Menu"
           >
-            <div className="relative flex items-center justify-between h-14 sm:h-16 px-3 sm:px-6 border-b border-[#E4DFD7] shrink-0">
-              <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[3px] h-[3px]" style={{ backgroundColor: THEME_COLOR }} />
+            <div className={`relative flex items-center justify-between ${HEADER_H} px-3 sm:px-6 border-b border-[#E4DFD7] shrink-0`}>
+              <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[3px] h-[3px]" style={{ backgroundColor: RULE_COLOR }} />
               <HeaderBrand />
               <button onClick={() => setNavOpen(false)} aria-label="Fermer" className="p-2 rounded-full hover:bg-slate-100">
                 <X className="w-5 h-5 text-slate-700" />
