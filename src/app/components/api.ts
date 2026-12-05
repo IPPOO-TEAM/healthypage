@@ -49,6 +49,12 @@ async function request<T>(path: string, init: RequestInit & { timeoutMs?: number
   const canRetry = isIdempotent(method);
   const maxAttempts = canRetry ? retries + 1 : 1;
 
+  // Court-circuit offline : évite d'attendre le timeout réseau quand le navigateur
+  // sait déjà qu'il n'y a pas de connectivité.
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    throw new ApiError(`Hors ligne — action impossible pour le moment (${path})`, { isNetwork: true });
+  }
+
   let lastErr: ApiError | null = null;
 
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
