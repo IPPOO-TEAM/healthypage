@@ -1,6 +1,12 @@
-import { projectId, publicAnonKey } from "../../../utils/supabase/info";
+import { projectId as _projectId, publicAnonKey as _publicAnonKey } from "../../../utils/supabase/info";
 
-const BASE = `https://${projectId}.supabase.co/functions/v1/make-server-7cbeffac`;
+// Prefer explicit env vars (production deployments) — fall back to the
+// platform-generated values when running inside Figma Make.
+const projectId  = import.meta.env.VITE_SUPABASE_PROJECT_ID  || _projectId;
+const publicAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || _publicAnonKey;
+const fnName     = import.meta.env.VITE_SUPABASE_FN_NAME     || "make-server-7cbeffac";
+
+const BASE = `https://${projectId}.supabase.co/functions/v1/${fnName}`;
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const res = await fetch(`${BASE}${path}`, {

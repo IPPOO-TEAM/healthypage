@@ -1,18 +1,42 @@
+# Dependencies
 node_modules/
+.pnpm-store/
+
+# Build output
 dist/
 build/
+.vite/
+
+# Environment variables — NE JAMAIS committer
+.env.local
+.env.*.local
+.env.production
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# TypeScript
+*.tsbuildinfo
+
 .cache/
 .env*
-.vite/
 vite.config.*.timestamp-*
-*.tsbuildinfo
 *-debug.log*
 logs/
-*.log
 .claude-replay.*
 .tmp-*
 /.figma/design-context/
-
 # Platform-managed agentplat state, not project source. In the
 # client-initiated single-repo workspace layout (make's `Path: "."` spec) the
 # repo root IS the workspace root, so these land inside this repo rather than
