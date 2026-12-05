@@ -374,8 +374,8 @@ export default function LandingScreen({ onStart }: Props) {
 
       {/* Mission */}
       <section className="max-w-6xl mx-auto px-4 py-12 sm:py-24 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-        <div className="relative aspect-[4/3] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl">
-          <ImageWithFallback src={IMG.motherBaby} alt="Mère africaine avec son enfant" className="w-full h-full object-cover" />
+        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl">
+          <ImageWithFallback src={IMG.motherBaby} alt="Mère africaine avec son enfant" className="block w-full h-auto" />
         </div>
         <div>
           <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-amber-700">Une santé digne, accessible et bienveillante pour chaque Africain.e.</h2>
@@ -491,8 +491,8 @@ export default function LandingScreen({ onStart }: Props) {
             Découvrir le module femmes <ArrowRight className="w-4 h-4" />
           </button>
         </div>
-        <div className="order-1 lg:order-2 relative aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl">
-          <ImageWithFallback src={IMG.teenGirl} alt="Jeune fille africaine confiante" className="w-full h-full object-cover" />
+        <div className="order-1 lg:order-2 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl">
+          <ImageWithFallback src={IMG.teenGirl} alt="Jeune fille africaine confiante" className="block w-full h-auto" />
           <div className="absolute inset-0 bg-gradient-to-tr from-pink-600/30 to-transparent" />
         </div>
       </section>
@@ -630,8 +630,8 @@ export default function LandingScreen({ onStart }: Props) {
             Explorer le bien-être <ArrowRight className="w-4 h-4" />
           </button>
         </div>
-        <div className="order-1 lg:order-2 relative aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl">
-          <ImageWithFallback src={IMG.yoga} alt="Femme africaine pratiquant le yoga" className="w-full h-full object-cover" />
+        <div className="order-1 lg:order-2 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl">
+          <ImageWithFallback src={IMG.yoga} alt="Femme africaine pratiquant le yoga" className="block w-full h-auto" />
         </div>
       </section>
 
@@ -695,8 +695,8 @@ export default function LandingScreen({ onStart }: Props) {
           <div className="grid md:grid-cols-2 gap-5">
             {AUDIENCES.map((a, i) => (
               <div key={i} className="bg-white rounded-3xl border border-slate-300 overflow-hidden shadow-sm hover:shadow-lg transition">
-                <div className="relative h-40 sm:h-48">
-                  <ImageWithFallback src={a.img} alt={a.t} className="w-full h-full object-cover" />
+                <div className="relative">
+                  <ImageWithFallback src={a.img} alt={a.t} className="block w-full h-auto" />
                   <div className={`absolute inset-0 bg-gradient-to-t ${a.color} opacity-60`} />
                   <div className="absolute top-4 left-4 w-12 h-12 rounded-2xl bg-white/95 backdrop-blur flex items-center justify-center text-slate-900 shadow-md">
                     <a.Icon className="w-6 h-6" />
