@@ -2,7 +2,8 @@ import { Hono } from "npm:hono";
 import { cors } from "npm:hono/cors";
 import { logger } from "npm:hono/logger";
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import * as kv from "./kv_store.tsx";
+import * as kv from "./kv.tsx";
+import { backfillAll, MIRROR_DOMAINS, tableFor } from "./db_mirror.tsx";
 
 const app = new Hono();
 
@@ -40,6 +41,30 @@ const err = (message: string, status = 400) => ({ ok: false, error: message, sta
 
 // ---------- Health ----------
 app.get(`${BASE}/health`, (c) => c.json({ status: "ok" }));
+
+// ---------- Miroir KV -> tables SQL (hp_*) ----------
+// Liste des domaines/tables miroir.
+app.get(`${BASE}/admin/mirror/domains`, (c) =>
+  c.json(ok({
+    domains: MIRROR_DOMAINS,
+    tables: MIRROR_DOMAINS.map((d) => tableFor(d)),
+  })),
+);
+
+// Backfill : recopie tout le KV existant vers les tables hp_*.
+// Protégé par ADMIN_CRON_TOKEN si défini (header x-cron-token).
+app.post(`${BASE}/admin/mirror/backfill`, async (c) => {
+  const token = Deno.env.get("ADMIN_CRON_TOKEN");
+  if (token && (c.req.header("x-cron-token") ?? "") !== token) {
+    return c.json(err("forbidden", 403), 403);
+  }
+  try {
+    const result = await backfillAll();
+    return c.json(ok(result));
+  } catch (e) {
+    return c.json(err(`backfill failed: ${e}`, 500), 500);
+  }
+});
 
 // ---------- Storage (avatars) ----------
 const PHOTO_BUCKET = "make-7cbeffac-photos";
