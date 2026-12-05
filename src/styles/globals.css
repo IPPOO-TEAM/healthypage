@@ -67,3 +67,11 @@ body.sheet-open { overflow: hidden; }
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Performance images ---------- */
+/* Différer le rendu des images hors écran (gain GPU + paint). Conserve la
+   place via contain-intrinsic-size pour éviter les sauts de layout. */
+img {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 200px;
+}
