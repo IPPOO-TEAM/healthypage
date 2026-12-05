@@ -5,6 +5,7 @@ import { UniversalAuthProvider } from './auth/UniversalAuth';
 import { GlobalTranslator } from './i18n/GlobalTranslator';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { OfflineBanner } from './components/OfflineBanner';
+import { HpToaster } from './components/Notify';
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
           </div>
           <AIAssistant />
           <GlobalTranslator />
+          <HpToaster />
         </UniversalAuthProvider>
       </LocaleProvider>
     </ErrorBoundary>
