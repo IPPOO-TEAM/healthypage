@@ -1,74 +1,17 @@
-import type { Credit, ThemeKey } from './ui';
+import { th, og, cc, us, un, F } from './plantes/base';
+import type { MedPlant } from './plantes/base';
+import { OUEST } from './plantes/ouest';
+import { CENTRE_EST } from './plantes/centre-est';
+import { AUSTRALE } from './plantes/australe';
+import { NORD_MADAGASCAR } from './plantes/nord-madagascar';
+export * from './plantes/base';
 
-/* ==========================================================================
-   ZOUN-MIN — Médecines douces africaines : plantes traditionnelles
-   Règles éditoriales
-   • Chaque « atout » porte un niveau de preuve explicite (tradition,
-     composition, laboratoire, clinique, reconnaissance officielle, écologie).
-   • Les préparations médicinales sont décrites à titre documentaire ; seules
-     les préparations culinaires sont détaillées comme des recettes.
-   • Chaque image représente réellement l’espèce ; aucune image n’est répétée
-     sur une même page ni d’une fiche à l’autre. Crédits Commons affichés.
-   ========================================================================== */
-
-export type Pic = { src: string; alt: string; caption: string; credit?: Credit; pos?: string };
-
-export type Level = 'tradition' | 'composition' | 'labo' | 'clinique' | 'officiel' | 'ecologie';
-export const LEVELS: Record<Level, { label: string; desc: string; dot: string }> = {
-  tradition: { label: 'Usage traditionnel', desc: 'Pratique transmise par les communautés et décrite par la littérature ethnobotanique.', dot: 'bg-[#c9a227]' },
-  composition: { label: 'Composition analysée', desc: 'Teneurs en nutriments ou en composés mesurées en laboratoire.', dot: 'bg-[#6f8f3a]' },
-  labo: { label: 'Études en laboratoire', desc: 'Résultats in vitro ou sur modèles animaux, non transposables directement à l’être humain.', dot: 'bg-[#3f7f8c]' },
-  clinique: { label: 'Essais cliniques', desc: 'Études menées chez l’être humain ; leur qualité et leurs conclusions peuvent varier.', dot: 'bg-[#7a4fa0]' },
-  officiel: { label: 'Reconnaissance officielle', desc: 'Monographie, autorisation ou statut délivré par une autorité publique.', dot: 'bg-[#2f4f9a]' },
-  ecologie: { label: 'Rôle écologique', desc: 'Contribution de la plante aux écosystèmes et à la biodiversité.', dot: 'bg-[#2f7d5b]' },
-};
-
-export type Region = 'Afrique de l’Ouest' | 'Afrique centrale' | 'Afrique de l’Est' | 'Afrique australe';
-export const REGIONS: Region[] = ['Afrique de l’Ouest', 'Afrique centrale', 'Afrique de l’Est', 'Afrique australe'];
-
-export type MedPlant = {
-  slug: string;
-  name: string;
-  latin: string;
-  authority: string;
-  family: string;
-  tone: ThemeKey;
-  regions: Region[];
-  tagline: string;
-  vernacular: string[];
-  intro: string;
-  identity: { label: string; value: string }[];
-  history: string[];
-  milestones: { when: string; text: string }[];
-  quote?: { text: string; author: string };
-  benefits: { level: Level; title: string; text: string }[];
-  uses: { tag: string; title: string; text: string }[];
-  preparations: { method: string; title: string; parts: string; text: string; culinary?: boolean }[];
-  research: string[];
-  compounds: string[];
-  culture: { title: string; text: string }[];
-  precautions: string[];
-  zounmin: string;
-  hero: Pic;
-  gallery: Pic[];
-};
-
-/* ---------- Sources d’images ---------- */
-const un = (id: string, w = 1600) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
-const C = 'https://thumb.wikimedia.org/wikipedia/commons/thumb';
-const U = 'https://upload.wikimedia.org/wikipedia/commons';
-const F = 'https://commons.wikimedia.org/wiki/File:';
-/** Vignette Commons (h = chemin de hachage « a/ab », f = nom de fichier encodé). */
-export const th = (h: string, f: string, w: 1280 | 1920 = 1920) => `${C}/${h}/${f}/${w}px-${f}`;
-const og = (h: string, f: string) => `${U}/${h}/${f}`;
-export const cc = (author: string, license: string, file: string): Credit => ({ author, license, url: `${F}${file}`, source: 'Wikimedia Commons' });
-const us = (author: string): Credit => ({ author, license: 'Licence Unsplash', source: 'Unsplash' });
-
+/* Les 12 premières fiches (sélection « vedette » affichée sur la page d’accueil). */
 /* ---------------------------------------------------------------------------
    LES PLANTES
    --------------------------------------------------------------------------- */
 
-export const MED_PLANTS: MedPlant[] = [
+const CORE: MedPlant[] = [
   /* ------------------------------------------------------------------ 01 */
   {
     slug: 'kinkeliba',
@@ -975,5 +918,11 @@ export const MED_PLANTS: MedPlant[] = [
     ],
   },
 ];
+
+/* Bibliothèque complète : 12 fiches vedettes puis les fiches régionales.
+   Une fiche sans photographie validée est écartée par sécurité. */
+export const FEATURED_COUNT = CORE.length;
+export const MED_PLANTS: MedPlant[] = [...CORE, ...OUEST, ...CENTRE_EST, ...AUSTRALE, ...NORD_MADAGASCAR]
+  .filter((p) => p.hero.src && p.gallery.length >= 3);
 
 export const medPlantBySlug = (slug: string) => MED_PLANTS.find((p) => p.slug === slug);

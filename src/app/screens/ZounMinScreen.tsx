@@ -17,7 +17,7 @@ import {
   FloatStyle, Watermarks, LinkDark, PhotoCredit,
 } from './zounmin/ui';
 import type { Mark, Credit } from './zounmin/ui';
-import { MED_PLANTS, th, cc } from './zounmin/medicinales';
+import { MED_PLANTS, FEATURED_COUNT, th, cc } from './zounmin/medicinales';
 
 /* ==========================================================================
    ZOUN-MIN — direction artistique inspirée de cosentino.com (titres capitales
@@ -1174,15 +1174,15 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
               <Eyebrow>Médecines douces africaines</Eyebrow>
               <h2 className={`mt-4 ${H2}`}>Plantes de grandes vertus, savoirs ancestraux</h2>
             </div>
-            <p className={`lg:col-span-4 ${LEAD}`}>Kinkéliba, feuille amère, kola, rooibos, griffe du diable, aloès du Cap… Douze plantes de la pharmacopée traditionnelle africaine, chacune avec sa page dédiée.</p>
+            <p className={`lg:col-span-4 ${LEAD}`}>Kinkéliba, karité, néré, rooibos, encens, arganier, centella… {MED_PLANTS.length} plantes de la pharmacopée traditionnelle africaine, de l’Afrique de l’Ouest à Madagascar, chacune avec sa page dédiée.</p>
             <div className="lg:col-span-4">
               <p className={BODY}>Histoire, cas d’usage, préparations, atouts assortis de leur niveau de preuve, recherche et précautions : des fiches illustrées par des photographies réelles de chaque espèce.</p>
-              <div className="mt-6"><LinkDark to="/zoun-min/plantes-medicinales">Voir toutes les plantes</LinkDark></div>
+              <div className="mt-6"><LinkDark to="/zoun-min/plantes-medicinales">Voir les {MED_PLANTS.length} plantes</LinkDark></div>
             </div>
           </div>
           <div className="mt-14"><RailControls rail={medRail} label="Plantes médicinales" /></div>
           <div ref={medRail.ref} className={`mt-6 ${RAIL}`}>
-            {MED_PLANTS.map((p, k) => (
+            {MED_PLANTS.slice(0, FEATURED_COUNT).map((p, k) => (
               <Link key={p.slug} to={`/zoun-min/plantes-medicinales/${p.slug}`} className="group snap-start shrink-0 w-[78%] sm:w-[42%] lg:w-[calc((100%_-_3rem)/4)] flex flex-col">
                 <div className={`relative aspect-[4/5] overflow-hidden ${IMG_BG}`}>
                   <ImageWithFallback src={p.hero.src.replace('/1920px-', '/960px-').replace('w=1800', 'w=900')} alt={p.hero.alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] group-hover:scale-105" />
@@ -1197,6 +1197,19 @@ export default function ZounMinScreen({ onStart }: { onStart: () => void }) {
                 <span className="mt-4 inline-flex items-center gap-3 self-start text-sm border-b border-[var(--ink)] pb-1">Découvrir la plante <MoveRight strokeWidth={1.25} className="w-4 h-4 transition-transform group-hover:translate-x-1" /></span>
               </Link>
             ))}
+            {/* Carte finale : accès à toute la bibliothèque */}
+            <Link to="/zoun-min/plantes-medicinales" className="group snap-start shrink-0 w-[78%] sm:w-[42%] lg:w-[calc((100%_-_3rem)/4)] flex flex-col">
+              <div className="relative aspect-[4/5] flex flex-col justify-between p-6 bg-[var(--ink)] text-[var(--paper)]">
+                <span className="text-sm tabular-nums opacity-70">+{MED_PLANTS.length - FEATURED_COUNT}</span>
+                <div>
+                  <p className="text-[11px] uppercase tracking-[0.16em] opacity-70">Toute l’Afrique</p>
+                  <p className="mt-3 uppercase font-light text-[2.2rem] leading-[0.95]">{MED_PLANTS.length} plantes<br />à explorer</p>
+                  <p className="mt-4 text-sm leading-relaxed opacity-80">Afrique de l’Ouest, centrale, de l’Est, australe, du Nord et Madagascar.</p>
+                </div>
+                <ArrowUpRight strokeWidth={1} className="w-10 h-10 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden />
+              </div>
+              <span className="mt-4 inline-flex items-center gap-3 self-start text-sm border-b border-[var(--ink)] pb-1">Voir la bibliothèque <MoveRight strokeWidth={1.25} className="w-4 h-4 transition-transform group-hover:translate-x-1" /></span>
+            </Link>
           </div>
         </div>
       </section>

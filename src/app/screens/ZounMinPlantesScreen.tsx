@@ -19,7 +19,7 @@ import { EvidenceLegend } from './zounmin/evidence';
 /* ==========================================================================
    ZOUN-MIN — « Médecines douces africaines »
    Page d’accueil des fiches plantes : héros typographique façon Cosentino,
-   filtres par région, recherche, grille des 12 plantes, lecture des niveaux
+   filtres par région, recherche, grille de toutes les plantes, lecture des niveaux
    de preuve et charte éthique.
    ========================================================================== */
 
@@ -79,7 +79,7 @@ export default function ZounMinPlantesScreen({ onStart }: { onStart: () => void 
           <div className="lg:col-span-5">
             <p className={LEAD}>Des plantes de grandes vertus, des savoirs ancestraux et des histoires transmises de génération en génération.</p>
             <p className={`mt-4 ${BODY}`}>
-              Du kinkéliba des matins sahéliens au rooibos des montagnes du Cederberg, découvrez douze plantes de la pharmacopée traditionnelle africaine : leur histoire, leurs usages, leurs préparations, ce qu’en dit la recherche et les précautions à connaître.
+              Du kinkéliba des matins sahéliens au rooibos du Cederberg, de l’arganier marocain à la centella de Madagascar, découvrez {MED_PLANTS.length} plantes de la pharmacopée traditionnelle africaine : leur histoire, leurs usages, leurs préparations, ce qu’en dit la recherche et les précautions à connaître.
             </p>
             <dl className={`mt-8 grid grid-cols-3 border-t ${LINE}`}>
               {[
@@ -129,6 +129,7 @@ export default function ZounMinPlantesScreen({ onStart }: { onStart: () => void 
                   className={`shrink-0 pb-3.5 -mb-px border-b text-[15px] transition-colors ${region === r ? 'border-[var(--ink)]' : `border-transparent ${MUTED} hover:text-[var(--ink)]`}`}
                 >
                   {r === 'Toutes' ? 'Toutes les régions' : r}
+                  <sup className="ml-1 text-[11px] tabular-nums opacity-60">{r === 'Toutes' ? MED_PLANTS.length : MED_PLANTS.filter((p) => p.regions.includes(r)).length}</sup>
                 </button>
               ))}
             </div>

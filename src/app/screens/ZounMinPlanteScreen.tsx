@@ -445,7 +445,16 @@ function PlantPage({ plant }: { plant: MedPlant }) {
 
       {/* ---------- Autres plantes ---------- */}
       <section className="max-w-[1440px] mx-auto px-5 sm:px-10 py-16 sm:py-24">
-        <PlantSwatches items={MED_PLANTS.filter((p) => p.slug !== plant.slug)} title="Explorer les autres plantes" />
+        <PlantSwatches
+          items={MED_PLANTS
+            .filter((p) => p.slug !== plant.slug)
+            .map((p) => ({ p, score: p.regions.filter((r) => plant.regions.includes(r)).length + (p.regions[0] === plant.regions[0] ? 2 : 0) }))
+            .sort((x, y) => y.score - x.score)
+            .slice(0, 12)
+            .map((x) => x.p)}
+          title={`Plantes à découvrir · ${plant.regions[0]}`}
+        />
+        <div className="mt-8"><LinkOutline to={HUB}>Voir les {MED_PLANTS.length} plantes de la bibliothèque</LinkOutline></div>
       </section>
 
       {/* ---------- Précédente / suivante ---------- */}
