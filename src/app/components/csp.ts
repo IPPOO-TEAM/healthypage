@@ -1,0 +1,71 @@
+// Content-Security-Policy runtime pour Healthy Page.
+//
+// Pourquoi : ce setup Figma Make ne nous donne pas la main sur `index.html` ni
+// sur les headers HTTP. On injecte donc la CSP via une balise <meta http-equiv>
+// le plus tôt possible (au boot de App). Limitations connues du meta-CSP :
+//  - `frame-ancestors`, `report-uri`, `sandbox` sont ignorés en meta.
+//  - La balise doit être posée AVANT toute requête déclenchée par le HTML.
+// Pour la prod, doubler avec un header HTTP côté CDN/edge (Cloudflare, Vercel).
+
+const DIRECTIVES: Record<string, string[]> = {
+  // Par défaut : tout ce qui n'est pas explicité passe par self.
+  'default-src': ["'self'"],
+
+  // Vite (dev + chargement de chunks Make) + libs qui évaluent (recharts, motion).
+  // En prod stricte on retirera 'unsafe-eval' et idéalement 'unsafe-inline'.
+  'script-src': ["'self'", "'unsafe-inline'", "'unsafe-eval'", 'https:'],
+
+  // Tailwind v4 injecte des styles inline + Radix peut faire pareil.
+  'style-src': ["'self'", "'unsafe-inline'", 'https:'],
+
+  // Images : assets locaux + data: (avatars base64) + blob: (uploads) + https:.
+  'img-src': ["'self'", 'data:', 'blob:', 'https:'],
+
+  // Fonts Google + data:.
+  'font-src': ["'self'", 'data:', 'https:'],
+
+  // API Supabase + WebSocket (Realtime) + Unsplash si utilisé.
+  'connect-src': [
+    "'self'",
+    'https://*.supabase.co',
+    'wss://*.supabase.co',
+    'https://api.unsplash.com',
+    'https://images.unsplash.com',
+  ],
+
+  // Audio/vidéo : podcasts + uploads + blob:.
+  'media-src': ["'self'", 'blob:', 'https:'],
+
+  // Pas d'iframe externe ni d'objet/embed.
+  'frame-src': ["'none'"],
+  'object-src': ["'none'"],
+
+  // Durcissement standard.
+  'base-uri': ["'self'"],
+  'form-action': ["'self'"],
+};
+
+function buildPolicy(): string {
+  return Object.entries(DIRECTIVES)
+    .map(([k, v]) => `${k} ${v.join(' ')}`)
+    .join('; ');
+}
+
+let installed = false;
+
+/** Injecte la CSP en <head>. Idempotent ; safe en SSR/Node (no-op). */
+export function installCSP(): void {
+  if (installed) return;
+  if (typeof document === 'undefined') return;
+  installed = true;
+  // Si une CSP existe déjà (ex. injectée par l'hébergeur), on ne double pas.
+  const existing = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+  if (existing) return;
+  const meta = document.createElement('meta');
+  meta.setAttribute('http-equiv', 'Content-Security-Policy');
+  meta.setAttribute('content', buildPolicy());
+  document.head.prepend(meta);
+}
+
+/** Exposé pour les tests. */
+export const __cspInternal = { buildPolicy };

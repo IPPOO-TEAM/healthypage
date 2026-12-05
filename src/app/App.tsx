@@ -6,6 +6,10 @@ import { GlobalTranslator } from './i18n/GlobalTranslator';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { OfflineBanner } from './components/OfflineBanner';
 import { HpToaster } from './components/Notify';
+import { installCSP } from './components/csp';
+
+// Installer la CSP avant tout rendu (idempotent, no-op côté Node).
+installCSP();
 
 export default function App() {
   return (
