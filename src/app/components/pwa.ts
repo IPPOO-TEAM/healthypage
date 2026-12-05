@@ -84,13 +84,19 @@ function injectManifest() {
   if (!document.querySelector('meta[name="theme-color"]')) {
     const meta = document.createElement('meta');
     meta.name = 'theme-color';
-    meta.content = '#0f172a';
+    meta.content = '#0f766e';
     document.head.appendChild(meta);
   }
   if (!document.querySelector('meta[name="apple-mobile-web-app-capable"]')) {
     const meta = document.createElement('meta');
     meta.name = 'apple-mobile-web-app-capable';
     meta.content = 'yes';
+    document.head.appendChild(meta);
+  }
+  if (!document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')) {
+    const meta = document.createElement('meta');
+    meta.name = 'apple-mobile-web-app-status-bar-style';
+    meta.content = 'black-translucent';
     document.head.appendChild(meta);
   }
 }
