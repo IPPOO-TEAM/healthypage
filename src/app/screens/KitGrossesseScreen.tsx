@@ -208,8 +208,8 @@ export default function KitGrossesseScreen({ onStart }: Props) {
         <div className="grid md:grid-cols-2 gap-5 sm:gap-6">
           {CATEGORIES.map(({ Icon, n, title, items, img }) => (
             <article key={title} className="group bg-white rounded-3xl overflow-hidden border border-emerald-300 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition flex flex-col">
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <ImageWithFallback src={img} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+              <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-emerald-50 to-lime-50 flex items-center justify-center">
+                <ImageWithFallback src={img} alt={title} className="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-105 transition duration-700" />
               </div>
               <div className="p-6 sm:p-7 flex-1">
                 <div className="flex items-center gap-3">
